@@ -25,7 +25,7 @@ import time
 import urllib.request
 
 TOWERS_URLS = [u.strip() for u in os.environ.get("TOWERS_URL", "http://127.0.0.1:7777/events").split(",") if u.strip()]
-TOWERS_KEY = os.environ.get("TOWERS_KEY", "")
+TOWERS_KEY = os.environ.get("TOWERS_KEY", "").strip()  # pasted keys often carry stray spaces or newlines
 _MAX_QUEUE = 20000
 _BATCH = 500
 
