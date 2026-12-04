@@ -1,5 +1,5 @@
 # Cameron's X research with Grok. Manual only: Actions > "Cameron X research" > Run workflow.
-# Paid: needs the repository secret XAI_API_KEY. Each run is capped at run_limit USD, and all runs
+# Paid: needs the repository secret GROK_API (or XAI_API_KEY). Each run is capped at run_limit USD, and all runs
 # together at $15 (spend log kept in the Actions cache). Tests always run first, without paid calls.
 name: Cameron X research
 on:
@@ -42,14 +42,14 @@ jobs:
       - name: Search X with Grok
         if: github.event_name == 'workflow_dispatch'
         env:
-          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY || secrets.GROK_API }}
           TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
           TICKERS: ${{ inputs.tickers }}
           DAYS: ${{ inputs.days }}
           RUN_LIMIT: ${{ inputs.run_limit }}
           SEND: ${{ inputs.send_to_towers }}
         run: |
-          if [ -z "$XAI_API_KEY" ]; then echo "::error::Add the XAI_API_KEY repository secret first."; exit 1; fi
+          if [ -z "$XAI_API_KEY" ]; then echo "::error::Add the GROK_API (or XAI_API_KEY) repository secret first."; exit 1; fi
           if [ "$SEND" = "true" ] && [ -n "$TOWERS_KEY" ]; then export TOWERS_URL=https://agent-towers.onrender.com/events; fi
           python3 examples/cameron_x.py $TICKERS --provider grok --allow-spend --days "$DAYS" --run-limit "$RUN_LIMIT"
       - name: Save spend log
