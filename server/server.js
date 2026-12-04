@@ -6,11 +6,12 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { normalizeEvent } = require('./events');
+const store = require('./store');
 
 const PORT = Number(process.env.PORT) || 8080;
 const WRITE_KEY = process.env.WRITE_KEY || '';
 const VIEW_KEY = process.env.VIEW_KEY || ''; // optional: if set, viewers need ?key=VIEW_KEY in the link
-const MAX_PER_AGENT = 400;
+const MAX_PER_AGENT = 800; // events kept per agent
 const MAX_AGENTS = 100;
 const MAX_VIEWERS = 200;
 
@@ -22,9 +23,12 @@ if (WRITE_KEY.length < 16) {
 const page = fs.readFileSync(path.join(__dirname, 'public', 'index.html'), 'utf8')
   .replace('<!--LIVE-->', '<script>window.TOWERS_LIVE=true</script>');
 
-// Latest state of each trade, so a viewer who joins late sees the current towers.
-const agents = new Map(); // agent -> Map(id -> event)
+// Everything agents have posted, oldest first, so a viewer who joins late (or after a restart)
+// sees the towers and every agent's log.
+const history = []; // events
+const agentCounts = new Map(); // agent -> number of events kept
 const viewers = new Set();
+let dirty = false;
 
 function safeEqual(a, b) {
   const x = Buffer.from(String(a)), y = Buffer.from(String(b));
@@ -32,30 +36,22 @@ function safeEqual(a, b) {
 }
 
 function remember(ev) {
-  let trades = agents.get(ev.agent);
-  if (!trades) {
-    if (agents.size >= MAX_AGENTS) return false;
-    trades = new Map();
-    agents.set(ev.agent, trades);
+  const n = agentCounts.get(ev.agent);
+  if (n === undefined && agentCounts.size >= MAX_AGENTS) return false;
+  history.push(ev);
+  agentCounts.set(ev.agent, (n || 0) + 1);
+  // drop the oldest event of any agent over its limit
+  if (agentCounts.get(ev.agent) > MAX_PER_AGENT) {
+    const i = history.findIndex((e) => e.agent === ev.agent);
+    history.splice(i, 1);
+    agentCounts.set(ev.agent, agentCounts.get(ev.agent) - 1);
   }
-  if (ev.status === 'canceled') trades.delete(ev.id);
-  else {
-    // merge with the earlier update, so a closing event keeps the opening event's reasons
-    const prev = trades.get(ev.id);
-    const merged = prev ? { ...prev } : {};
-    for (const [k, v] of Object.entries(ev)) if (v !== null && v !== undefined) merged[k] = v;
-    if (ev.status === 'open') merged.pnl = null;
-    trades.delete(ev.id); // re-insert so the newest update is last
-    trades.set(ev.id, merged);
-    while (trades.size > MAX_PER_AGENT) trades.delete(trades.keys().next().value);
-  }
+  dirty = true;
   return true;
 }
 
 function snapshot() {
-  const out = [];
-  for (const trades of agents.values()) for (const ev of trades.values()) out.push(ev);
-  return out;
+  return history;
 }
 
 function broadcast(events) {
@@ -72,7 +68,7 @@ const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
   const viewOk = !VIEW_KEY || safeEqual(url.searchParams.get('key') || '', VIEW_KEY);
 
-  if (req.method === 'GET' && url.pathname === '/health') return json(res, 200, { ok: true, viewers: viewers.size, agents: agents.size });
+  if (req.method === 'GET' && url.pathname === '/health') return json(res, 200, { ok: true, viewers: viewers.size, agents: agentCounts.size, events: history.length, history: store.describe() });
 
   if (req.method === 'GET' && url.pathname === '/') {
     if (!viewOk) { res.writeHead(403, { 'Content-Type': 'text/plain' }); return res.end('This link needs the right ?key='); }
@@ -97,7 +93,9 @@ const server = http.createServer((req, res) => {
     const key = auth.startsWith('Bearer ') ? auth.slice(7) : req.headers['x-towers-key'] || '';
     if (!safeEqual(key, WRITE_KEY)) return json(res, 401, { error: 'missing or wrong write key' });
     if (url.pathname === '/clear') {
-      agents.clear();
+      history.length = 0;
+      agentCounts.clear();
+      dirty = true;
       for (const v of viewers) v.write('event: clear\ndata: {}\n\n');
       return json(res, 200, { ok: true });
     }
@@ -133,4 +131,23 @@ const server = http.createServer((req, res) => {
 // keep connections alive through proxies
 setInterval(() => { for (const v of viewers) v.write(': ping\n\n'); }, 20000).unref();
 
-server.listen(PORT, () => console.log(`Agent Towers server on port ${PORT}${VIEW_KEY ? ' (viewers need ?key=)' : ''}`));
+async function saveHistory() {
+  if (!dirty || !store.enabled) return;
+  dirty = false;
+  try { await store.save(history); } catch (e) { dirty = true; console.error('History save failed:', e.message); }
+}
+setInterval(saveHistory, 60000).unref();
+for (const sig of ['SIGTERM', 'SIGINT']) {
+  process.on(sig, async () => { await saveHistory(); process.exit(0); });
+}
+
+(async () => {
+  if (store.enabled) {
+    try {
+      for (const ev of await store.load()) remember(ev);
+      dirty = false;
+      console.log(`Loaded ${history.length} saved events from ${store.describe()}`);
+    } catch (e) { console.error('Could not load saved history:', e.message); }
+  }
+  server.listen(PORT, () => console.log(`Agent Towers server on port ${PORT}${VIEW_KEY ? ' (viewers need ?key=)' : ''}; history saving: ${store.describe()}`));
+})();

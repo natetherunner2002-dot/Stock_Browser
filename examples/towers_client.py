@@ -117,16 +117,25 @@ def trade_canceled(agent, trade_id):
     return send({"agent": agent, "id": str(trade_id), "status": "canceled"})
 
 
-def research(agent, summary, source=None, symbols=None, to=None):
-    """A research agent reported a finding (blue window). to: which agents it was sent to."""
+def research(agent, summary, source=None, symbols=None, to=None, uncertainty=None, links=None):
+    """A research agent reported a finding (blue window). links: source URLs. to: which agents it was sent to."""
     return send({"type": "research", "agent": agent, "summary": summary, "source": source,
-                 "symbols": symbols, "to": to})
+                 "symbols": symbols, "to": to, "uncertainty": uncertainty, "links": links})
 
 
-def prediction(agent, call, symbol=None, confidence=None, reasoning=None, vote=None):
-    """A predictor made a call (amber window). confidence: 0-1. vote: whose reasoning it voted for."""
+def prediction(agent, call, symbol=None, confidence=None, reasoning=None, vote=None,
+               horizon=None, evidence=None, assumptions=None, vote_reason=None):
+    """A predictor made a call (amber window). confidence: 0-1. evidence/assumptions: lists of short strings.
+    vote: whose reasoning it voted for; vote_reason: why."""
     return send({"type": "prediction", "agent": agent, "call": call, "symbol": symbol,
-                 "confidence": confidence, "reasoning": reasoning, "vote": vote})
+                 "confidence": confidence, "reasoning": reasoning, "vote": vote, "horizon": horizon,
+                 "evidence": evidence, "assumptions": assumptions, "vote_reason": vote_reason})
+
+
+def note(agent, text, kind="thought", symbol=None, ref=None):
+    """Anything else an agent is thinking or posting; shows in its log.
+    kind: e.g. "thought", "review", "vote", "skip". ref: the trade id it is about (e.g. a post-trade review)."""
+    return send({"type": "note", "agent": agent, "text": text, "kind": kind, "symbol": symbol, "ref": ref})
 
 
 if __name__ == "__main__":

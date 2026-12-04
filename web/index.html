@@ -55,6 +55,7 @@ label.inline{display:flex;gap:8px;align-items:center;color:var(--muted);font-siz
 .w.win{background:var(--win);box-shadow:0 0 8px rgba(43,212,107,.6)}
 .w.loss{background:var(--loss);box-shadow:0 0 8px rgba(255,77,77,.6)}
 .manager .w:hover{outline:2px solid var(--open)}
+.base{cursor:pointer}.base:hover .name{text-decoration:underline}
 .w.sel{outline:2px solid var(--open);outline-offset:1px}
 .base{background:var(--panel);border:1px solid var(--line);border-radius:0 0 8px 8px;padding:8px 10px;font-size:13px}
 .name{font:700 15px Archivo,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -91,6 +92,27 @@ code{overflow-wrap:anywhere}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;align-items:center}
 .msg{font-size:14px;color:var(--muted)}.msg.err{color:var(--loss)}
 input[type=file]{font-size:14px;color:var(--muted)}
+/* agent logs */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin:4px 0 12px}
+.tab{flex:none;min-height:40px;border-radius:99px;padding:0 14px;display:flex;align-items:center;gap:8px}
+.tab .dot{width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.tab.research .dot{background:var(--res)}.tab.predict .dot{background:var(--pred)}.tab.manager .dot{background:var(--win)}
+.tab[aria-selected=true]{background:#24305e;border-color:var(--open)}
+.tab .n{color:var(--muted);font-size:13px}
+.logbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.logbar input{font:16px Inter,sans-serif;color:var(--ink);background:#0d1428;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:min(100%,320px)}
+.logwho{display:flex;flex-direction:column}
+.loglist{max-height:640px;overflow-y:auto;padding-right:4px}
+.entry{display:grid;grid-template-columns:88px minmax(0,1fr);gap:4px 14px;border-top:1px solid #1c2645;padding:12px 0}
+.entry .when{color:var(--muted);font-size:13px;white-space:nowrap}
+.entry .kind{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:0 9px;margin-right:6px;color:#071022;background:var(--muted)}
+.kind.research{background:var(--res)}.kind.prediction,.kind.vote{background:var(--pred)}.kind.win{background:var(--win)}.kind.loss{background:var(--loss);color:#fff}
+.kind.open{background:var(--open)}.kind.review{background:#c9a7ff}.kind.skip,.kind.canceled{background:#8b93a7}
+.entry ul{margin:4px 0 0;padding-left:18px}.entry li{margin:2px 0}
+.entry .sub2{color:var(--muted);font-size:13px;margin-top:4px}
+.entry a{color:var(--res)}
+.entry button.link{min-height:32px;padding:0 10px;font-size:13px;margin-top:6px}
+@media(max-width:600px){.entry{grid-template-columns:minmax(0,1fr)}}
 @keyframes flick{50%{opacity:.5}}@keyframes beacon{50%{opacity:.15}}
 @media(prefers-reduced-motion:reduce){.w.open,.roof::after{animation:none}}
 @media(max-width:600px){.skyline{height:460px}}
@@ -145,6 +167,18 @@ input[type=file]{font-size:14px;color:var(--muted)}
   </div>
 </section>
 
+<section class="band" id="logs" style="padding-top:0">
+  <div class="card">
+    <h2>Agent logs</h2>
+    <p class="note" style="margin-top:0">Everything each agent has posted: research and sources, predictions with their evidence and assumptions, votes and why, trades, and reviews. Click a tower's name to jump here.</p>
+    <div class="tabs" role="tablist" id="tabs" aria-label="Agents"></div>
+    <div class="logbar"><div class="logwho"><b id="logname"></b><span class="note" id="logrole" style="margin:0"></span></div>
+      <input type="search" id="logq" placeholder="Search this log" aria-label="Search this log"></div>
+    <div class="loglist" id="loglist" role="tabpanel"></div>
+    <p class="empty" id="logempty">Nothing posted yet.</p>
+  </div>
+</section>
+
 <section class="band grid" id="tools">
   <div class="card">
     <h2>Replay real activity</h2>
@@ -160,10 +194,12 @@ input[type=file]{font-size:14px;color:var(--muted)}
     <h2>Event format</h2>
     <p class="note" style="margin-top:0">Your agents send these to the live server (or the desktop app). Only <code>agent</code> and, for trades, <code>id</code> are required.</p>
 <pre>{"type":"research","agent":"Cameron","source":"X",
- "summary":"...","symbols":["TSLA"]}
+ "summary":"...","symbols":["TSLA"],"uncertainty":"...",
+ "links":["https://x.com/..."]}
 {"type":"prediction","agent":"Patrick","symbol":"TSLA",
- "call":"TSLA down 2% in 3 days","confidence":0.64,
- "reasoning":"...","vote":"Matthew"}
+ "call":"TSLA down 2% in 3 days","confidence":0.64,"horizon":"3 days",
+ "reasoning":"...","evidence":["..."],"assumptions":["..."],
+ "vote":"Matthew","vote_reason":"why Matthew's case is stronger"}
 {"agent":"Taylor","id":"T-104","status":"open",
  "symbol":"TSLA","side":"SELL","qty":3,
  "reason":"why Taylor placed it",
@@ -171,7 +207,9 @@ input[type=file]{font-size:14px;color:var(--muted)}
  "predictions":[{"agent":"Patrick","call":"...","confidence":0.64,"vote":"Matthew"}],
  "winner":"Matthew","tiebreak":false}
 {"agent":"Taylor","id":"T-104","status":"closed","pnl":-12.5,
- "feedback":"what Taylor reported back"}</pre>
+ "feedback":"what Taylor reported back"}
+{"type":"note","agent":"Patrick","kind":"review","ref":"T-104",
+ "text":"what Patrick learned from this trade"}</pre>
     <p class="note">Trade <code>status</code>: <code>open</code>, <code>closed</code> with <code>pnl</code>, <code>win</code>, <code>loss</code> or <code>canceled</code>. The closing event only needs <code>id</code>, <code>pnl</code> and any <code>feedback</code>; earlier details are kept.</p>
   </div>
 </section>
@@ -181,14 +219,16 @@ input[type=file]{font-size:14px;color:var(--muted)}
 //
 // type "trade" (default): { agent, id, status, pnl, symbol, side, qty, reason, research[], predictions[], winner, tiebreak, feedback }
 //   status: "open" (white), "win" (green), "loss" (red), "canceled" (light removed), or "closed" + pnl.
-// type "research":   { agent, id, summary, source, symbols[], to[] }      a research agent's finding
-// type "prediction": { agent, id, symbol, call, confidence, reasoning, vote }   a predictor's call and vote
+// type "research":   { agent, id, summary, source, symbols[], uncertainty, links[], to[] }   a research agent's finding
+// type "prediction": { agent, id, symbol, call, confidence, horizon, reasoning, evidence[], assumptions[], vote, vote_reason }
+// type "note":       { agent, id, kind, text, symbol, ref }   anything else an agent is thinking or posting
+//                    (kind e.g. "thought", "review", "vote", "skip"; ref = a trade id it is about)
 const OPEN = new Set(['open', 'pending', 'attempting', 'submitted', 'entered']);
 const WIN = new Set(['win', 'profit', 'won', 'gain']);
 const LOSS = new Set(['loss', 'lose', 'lost']);
 const CANCEL = new Set(['canceled', 'cancelled', 'cancel', 'rejected', 'expired']);
 const CLOSED = new Set(['closed', 'close', 'exit', 'filled_close', 'done']);
-const TYPES = new Set(['trade', 'research', 'prediction']);
+const TYPES = new Set(['trade', 'research', 'prediction', 'note']);
 
 const str = (v, n) => (v === undefined || v === null || v === '' ? null : String(v).slice(0, n));
 const strList = (v, maxItems, n) => (Array.isArray(v) ? v.slice(0, maxItems).map((x) => str(x, n)).filter(Boolean) : []);
@@ -204,20 +244,25 @@ function prediction(p) {
   const agent = str(p.agent, 64);
   if (!agent) return null;
   return { agent, symbol: str(p.symbol, 16), call: str(p.call, 240), confidence: conf(p.confidence),
-           reasoning: str(p.reasoning, 800), vote: str(p.vote, 64) };
+           horizon: str(p.horizon, 40), reasoning: str(p.reasoning, 1200), evidence: strList(p.evidence, 8, 300),
+           assumptions: strList(p.assumptions, 8, 300), vote: str(p.vote, 64), vote_reason: str(p.vote_reason, 600) };
 }
 function finding(r) {
   if (!r || typeof r !== 'object') return null;
   const agent = str(r.agent, 64);
   if (!agent) return null;
-  return { agent, source: str(r.source, 80), summary: str(r.summary, 500), symbols: strList(r.symbols, 10, 12) };
+  return { agent, source: str(r.source, 80), summary: str(r.summary, 900), symbols: strList(r.symbols, 10, 12),
+           uncertainty: str(r.uncertainty, 400), links: links(r.links) };
 }
+
+// only plain web links, so a page can safely show them as links
+const links = (v) => strList(v, 8, 300).filter((u) => /^https?:\/\/[^\s"'<>]+$/i.test(u));
 
 let autoId = 0;
 function normalizeEvent(raw) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { error: 'event must be a JSON object' };
   const type = String(raw.type || 'trade').toLowerCase();
-  if (!TYPES.has(type)) return { error: `unknown type "${type}" (use trade, research or prediction)` };
+  if (!TYPES.has(type)) return { error: `unknown type "${type}" (use trade, research, prediction or note)` };
   const agent = raw.agent ?? raw.agent_id ?? raw.agentId;
   if (agent === undefined || agent === null || agent === '') return { error: 'missing "agent"' };
   let id = raw.id ?? raw.trade_id ?? raw.tradeId;
@@ -228,6 +273,13 @@ function normalizeEvent(raw) {
     id = id ?? `r${ts}-${++autoId}`;
     return { event: { ...base, id: String(id).slice(0, 128), ...finding({ ...raw, agent: base.agent }), agent: base.agent,
                       to: strList(raw.to, 8, 64) } };
+  }
+  if (type === 'note') {
+    const text = str(raw.text ?? raw.summary ?? raw.message, 1500);
+    if (!text) return { error: 'note needs "text"' };
+    id = id ?? `n${ts}-${++autoId}`;
+    return { event: { ...base, id: String(id).slice(0, 128), kind: str(raw.kind, 24) || 'thought', text,
+                      symbol: str(raw.symbol, 16), ref: str(raw.ref, 128) } };
   }
   if (type === 'prediction') {
     id = id ?? `p${ts}-${++autoId}`;
@@ -289,7 +341,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const money=v=>(v<0?'-$':'$')+Math.abs(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
 const pct=c=>c==null?'':Math.round(c*100)+'%';
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
-const roleOf=(name,type)=>{const t=TEAM.find(x=>x.name.toLowerCase()===String(name).toLowerCase());return t?t.role:type==='research'?'research':type==='prediction'?'predict':'manager'};
+const roleOf=(name,type)=>{const t=TEAM.find(x=>x.name.toLowerCase()===String(name).toLowerCase());return t?t.role:type==='research'||type==='note'?'research':type==='prediction'?'predict':'manager'};
 let selected=null;
 
 function tower(name,type){
@@ -306,6 +358,8 @@ function tower(name,type){
   t={name,role,e,b,st:base.querySelector('.stats'),wins:0,losses:0,pnl:0,reports:0,preds:0,picks:0,pickWins:0,pickLosses:0,skipped:0,lights:new Map()};
   towers.set(name.toLowerCase(),t);
   if(role==='manager')b.addEventListener('click',ev=>{const id=ev.target.dataset&&ev.target.dataset.id;if(id)show(id)});
+  base.addEventListener('click',()=>openLog(name,true));base.title=`Open ${name}'s log`;
+  addTab(name,role);
   stats(t);return t;
 }
 function stats(t){
@@ -349,6 +403,13 @@ const managers=()=>[...towers.values()].filter(t=>t.role==='manager').map(t=>t.n
 function say(parts){ticker.innerHTML='';for(const[p,bold]of parts)ticker.appendChild(bold?el('b',null,p):document.createTextNode(p))}
 
 function apply(ev,live=true){
+  logAdd(ev);
+  if(ev.type==='note'){
+    const t=tower(ev.agent,'note');
+    if(ev.kind==='skip'&&t.role==='manager'){t.skipped++;stats(t)}
+    if(live)say([[ev.agent,1],[ev.kind==='review'?' reviews: ':ev.kind==='skip'?' skipped: ':': '],[ev.text]]);
+    return;
+  }
   if(ev.type==='research'){
     const t=tower(ev.agent,'research');t.reports++;
     light(t,ev.id,'res',[ev.source,ev.summary].filter(Boolean).join(': '));stats(t);
@@ -421,7 +482,7 @@ function show(id,scroll=true){
   s.append(el('h3',null,'Why it was placed'));
   s.append(el('p',null,tr.reason||'No reason was sent with this trade.'));
   s.append(el('h3',null,'What prompted it'));
-  if(tr.research&&tr.research.length)for(const r of tr.research){const it=el('div','item res');it.append(el('div','who',`${r.agent}${r.source?' · '+r.source:''}`),el('div',null,r.summary||''));if(r.symbols&&r.symbols.length)it.append(el('div','meta',r.symbols.join(', ')));s.append(it)}
+  if(tr.research&&tr.research.length)for(const r of tr.research){const it=el('div','item res');it.append(el('div','who',`${r.agent}${r.source?' · '+r.source:''}`),el('div',null,r.summary||''));if(r.uncertainty)it.append(el('div','meta','Uncertainty: '+r.uncertainty));if(r.symbols&&r.symbols.length)it.append(el('div','meta',r.symbols.join(', ')));s.append(it)}
   else s.append(el('p','empty','No research findings were sent with this trade.'));
   s.append(el('h3',null,'Predictions and the vote'));
   if(tr.predictions&&tr.predictions.length){
@@ -430,7 +491,9 @@ function show(id,scroll=true){
       const it=el('div','item pred');
       it.append(el('div','who',`${p.agent}${won?' · won the vote':''}`),el('div',null,[p.call,p.confidence!=null?`(${pct(p.confidence)} confident)`:''].filter(Boolean).join(' ')));
       if(p.reasoning)it.append(el('div','meta',p.reasoning));
-      it.append(el('div','meta',`${p.vote?'Voted for '+p.vote:'No vote recorded'} · ${votes.length?'votes from '+votes.join(' and '):'no votes received'}`));
+      if(p.evidence&&p.evidence.length)it.append(el('div','meta','Evidence: '+p.evidence.join('; ')));
+      if(p.assumptions&&p.assumptions.length)it.append(el('div','meta','Assumes: '+p.assumptions.join('; ')));
+      it.append(el('div','meta',`${p.vote?'Voted for '+p.vote+(p.vote_reason?` (${p.vote_reason})`:''):'No vote recorded'} · ${votes.length?'votes from '+votes.join(' and '):'no votes received'}`));
       s.append(it)}
     s.append(el('p','note',tr.winner?(tr.tiebreak?`The vote was tied, so Taylor reviewed the cases and chose ${tr.winner}.`:`${tr.winner}'s prediction won the vote.`):'No winner was recorded.'));
   }else s.append(el('p','empty',tr.winner?`Went with ${tr.winner}'s prediction. No vote details were sent.`:'No prediction details were sent with this trade.'));
@@ -439,13 +502,94 @@ function show(id,scroll=true){
   it.append(el('div','who',tr.status==='open'?'Still open':tr.pnl!=null?(tr.pnl>=0?'Earned ':'Lost ')+money(Math.abs(tr.pnl)):tr.status));
   it.append(el('div',null,tr.feedback||(tr.status==='open'?'Taylor reports back to the predictors once the trade closes.':'No feedback was sent.')));
   s.append(it);
+  const reviews=[];for(const[n,list]of logs)for(const e of list)if(e.type==='note'&&e.ref===tr.id)reviews.push(e);
+  if(reviews.length){s.append(el('h3',null,'What the agents learned'));for(const r of reviews){const x=el('div','item pred');x.append(el('div','who',r.agent),el('div',null,r.text));s.append(x)}}
   if(scroll&&innerWidth<1000)document.getElementById('story').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
 }
 
+// ---------- agent logs ----------
+const logs=new Map(),MAXLOG=1500;let activeLog=null;
+const tabsEl=document.getElementById('tabs'),listEl=document.getElementById('loglist'),qEl=document.getElementById('logq');
+const slug=n=>'log-'+String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-');
+function addTab(name,role){
+  if(tabsEl.querySelector(`[data-agent="${CSS.escape(name)}"]`))return;
+  const b=el('button','tab '+role);b.type='button';b.setAttribute('role','tab');b.dataset.agent=name;b.setAttribute('aria-selected','false');
+  b.append(el('span','dot'),el('span',null,name),el('span','n','0'));
+  b.addEventListener('click',()=>openLog(name,false));
+  b.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const all=[...tabsEl.children],i=all.indexOf(b),n=all[(i+(e.key==='ArrowRight'?1:all.length-1))%all.length];n.focus();n.click()});
+  tabsEl.appendChild(b);
+}
+function logAdd(ev){
+  tower(ev.agent,ev.type==='trade'?'trade':ev.type);
+  const key=ev.agent.toLowerCase();let list=logs.get(key);if(!list){list=[];logs.set(key,list)}
+  list.push(ev);if(list.length>MAXLOG)list.shift();
+  const tab=tabsEl.querySelector(`[data-agent="${CSS.escape(towerName(ev.agent))}"] .n`);if(tab)tab.textContent=list.length;
+  if(activeLog&&activeLog.toLowerCase()===key&&matches(ev)){listEl.prepend(entry(ev));while(listEl.children.length>400)listEl.lastElementChild.remove();document.getElementById('logempty').hidden=true}
+}
+const towerName=n=>{const t=towers.get(String(n).toLowerCase());return t?t.name:n};
+function openLog(name,jump){
+  activeLog=name;const t=towers.get(name.toLowerCase());
+  for(const b of tabsEl.children){const on=b.dataset.agent.toLowerCase()===name.toLowerCase();b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1}
+  document.getElementById('logname').textContent=`${name}'s log`;
+  const info=TEAM.find(x=>x.name.toLowerCase()===name.toLowerCase());document.getElementById('logrole').textContent=info?info.desc:'';
+  renderLog();
+  if(location.hash!=='#'+slug(name))history.replaceState(null,'','#'+slug(name));
+  if(jump)document.getElementById('logs').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+}
+function matches(ev){const q=qEl.value.trim().toLowerCase();return !q||JSON.stringify(ev).toLowerCase().includes(q)}
+function renderLog(){
+  listEl.innerHTML='';if(!activeLog)return;
+  const list=(logs.get(activeLog.toLowerCase())||[]).filter(matches);
+  for(let i=list.length-1;i>=0&&listEl.children.length<400;i--)listEl.appendChild(entry(list[i]));
+  const e=document.getElementById('logempty');e.hidden=list.length>0;e.textContent=qEl.value.trim()?'Nothing in this log matches.':'Nothing posted yet.';
+}
+qEl.addEventListener('input',renderLog);
+function bullets(title,items){const d=el('div','sub2');d.append(el('span',null,title));const ul=el('ul');for(const x of items)ul.appendChild(el('li',null,x));d.appendChild(ul);return d}
+function entry(ev){
+  const row=el('div','entry'),body=el('div');
+  row.append(el('div','when',new Date(ev.ts).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})),body);
+  const head=el('div');let kind,cls;
+  if(ev.type==='research'){kind='Research';cls='research'}
+  else if(ev.type==='prediction'){kind='Prediction';cls='prediction'}
+  else if(ev.type==='note'){kind=ev.kind.charAt(0).toUpperCase()+ev.kind.slice(1);cls=ev.kind}
+  else{kind=ev.status==='open'?'Trade placed':ev.status==='canceled'?'Canceled':'Trade closed';cls=ev.status}
+  head.appendChild(el('span','kind '+cls,kind));body.appendChild(head);
+  if(ev.type==='research'){
+    head.append(document.createTextNode([ev.source,ev.symbols&&ev.symbols.join(', ')].filter(Boolean).join(' · ')));
+    body.append(el('div',null,ev.summary||''));
+    if(ev.uncertainty)body.append(el('div','sub2','Uncertainty: '+ev.uncertainty));
+    if(ev.links&&ev.links.length){const d=el('div','sub2','Sources: ');ev.links.forEach((u,i)=>{const a=el('a',null,(()=>{try{return new URL(u).host}catch{return 'link'}})());a.href=u;a.target='_blank';a.rel='noopener noreferrer';if(i)d.append(', ');d.append(a)});body.append(d)}
+  }else if(ev.type==='prediction'){
+    head.append(document.createTextNode([ev.symbol,ev.confidence!=null?pct(ev.confidence)+' confident':'',ev.horizon].filter(Boolean).join(' · ')));
+    body.append(el('div',null,ev.call||''));
+    if(ev.reasoning)body.append(el('div','sub2',ev.reasoning));
+    if(ev.evidence&&ev.evidence.length)body.append(bullets('Evidence',ev.evidence));
+    if(ev.assumptions&&ev.assumptions.length)body.append(bullets('Assumptions',ev.assumptions));
+    if(ev.vote)body.append(el('div','sub2',`Voted for ${ev.vote}${ev.vote_reason?': '+ev.vote_reason:''}`));
+  }else if(ev.type==='note'){
+    if(ev.symbol)head.append(document.createTextNode(ev.symbol));
+    body.append(el('div',null,ev.text));
+  }else{
+    const tr=trades.get(ev.id)||{};
+    head.append(document.createTextNode(`${ev.side||tr.side||''} ${ev.symbol||tr.symbol||''}`.trim()));
+    if(ev.status==='open'){
+      if(ev.winner)body.append(el('div',null,`Going with ${ev.winner}'s prediction${ev.tiebreak?' after a tied vote':''}${ev.qty?` · ${ev.qty} share${ev.qty===1?'':'s'}`:''}`));
+      if(ev.reason)body.append(el('div','sub2',ev.reason));
+    }else if(ev.status!=='canceled'){
+      body.append(el('div',ev.pnl>=0?'pos':'neg',ev.pnl!=null?(ev.pnl>=0?'Made ':'Lost ')+money(Math.abs(ev.pnl)):ev.status));
+      if(ev.feedback)body.append(el('div','sub2','Feedback: '+ev.feedback));
+    }
+  }
+  if(ev.ref||(ev.type==='trade'&&ev.status!=='canceled')){const id=ev.ref||ev.id;const b=el('button','link','Why this trade');b.type='button';b.addEventListener('click',()=>{if(trades.has(id))show(id);document.getElementById('story').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});body.append(b)}
+  return row;
+}
+addEventListener('hashchange',()=>{const n=[...tabsEl.children].find(b=>'#'+slug(b.dataset.agent)===location.hash);if(n)openLog(n.dataset.agent,true)});
+
 function clearAll(){
-  for(const t of towers.values())t.e.remove();towers.clear();trades.clear();tbody.innerHTML='';selected=null;flow.innerHTML='';
+  for(const t of towers.values())t.e.remove();towers.clear();trades.clear();logs.clear();tabsEl.innerHTML='';tbody.innerHTML='';selected=null;flow.innerHTML='';
   document.getElementById('sbody').hidden=true;document.getElementById('sempty').hidden=false;refreshEmpty();
   for(const m of TEAM)tower(m.name);
+  openLog(activeLog&&TEAM.some(m=>m.name===activeLog)?activeLog:'Taylor',false);
   ticker.textContent='Waiting for the next research run…';
 }
 
@@ -455,23 +599,25 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const X=['Posts about {n} supply shortages are spreading fast, mostly unverified','Analysts on X are split on {n} after a viral earnings-preview thread','Sharp rise in positive mentions of {n} after a product demo clip','Rumor of a {n} executive departure is trending; no credible source yet','Retail traders are piling into {n} options, sentiment very bullish'];
 const NEWS=[['Reuters','{n} raises full-year guidance on stronger demand'],['AP News','Regulators open an inquiry into {n} pricing'],['NYT','{n} signs a multi-year cloud contract'],['CNN','{n} shares slide as a key supplier warns on margins'],['Fox Business','{n} beats on revenue but trims outlook']];
 const WHY=['strong revenue trend in the last 4 quarters','price already near its 52-week high, so upside may be priced in','two independent sources agree','social buzz without a credible source, so lower weight','volume spike supports the move'];
-let timer=null,cycleNo=0,speed=1,demoOn=false;const pending=new Set();
+let timer=null,cycleNo=0,speed=1,demoOn=false,closeAt=0;const pending=new Set();
 function later(fn,ms){const h=setTimeout(()=>{pending.delete(h);if(demoOn)fn()},ms*speed);pending.add(h)}
 function cycle(){
   cycleNo++;const s=pick(Object.keys(SYM)),n=SYM[s];
-  const x={type:'research',agent:'Cameron',source:'X',summary:pick(X).replace('{n}',n),symbols:[s]};
-  const [src,hl]=pick(NEWS);const d={type:'research',agent:'Dillon',source:src,summary:hl.replace('{n}',n),symbols:[s]};
+  const x={type:'research',agent:'Cameron',source:'X',summary:pick(X).replace('{n}',n),symbols:[s],uncertainty:pick(['Few accounts, some may be bots.','No credible outlet has confirmed it yet.','Sentiment swings fast on X.'])};
+  const [src,hl]=pick(NEWS);const d={type:'research',agent:'Dillon',source:src,summary:hl.replace('{n}',n),symbols:[s],uncertainty:pick(['Only one outlet so far.','Details of the deal are not public.','The market may already expect this.'])};
   later(()=>apply(normalizeEvent(x).event),0);later(()=>apply(normalizeEvent(d).event),500);
   const up=Math.random()<.55,names=['Patrick','Matthew','Clayton'];
   const preds=names.map(a=>{const dir=Math.random()<.75?up:!up,pctMove=(1+Math.random()*3).toFixed(1),days=pick([2,3,5]);
-    return{agent:a,symbol:s,call:`${s} ${dir?'up':'down'} ${pctMove}% in ${days} days`,confidence:+(.5+Math.random()*.35).toFixed(2),reasoning:`${pick(WHY)}; ${pick(WHY)}.`,dir}});
-  preds.forEach(p=>{const others=names.filter(o=>o!==p.agent);p.vote=pick(others)});
+    return{agent:a,symbol:s,call:`${s} ${dir?'up':'down'} ${pctMove}% in ${days} days`,horizon:`${days} days`,confidence:+(.5+Math.random()*.35).toFixed(2),reasoning:`${pick(WHY)}; ${pick(WHY)}.`,
+      evidence:[`Cameron: ${x.summary}`,`Dillon (${d.source}): ${d.summary}`].slice(0,a==='Clayton'?1:2).concat(a==='Clayton'?[`${s} volume ${pick(['40% above','near its','25% below'])} its 30-day average`]:[]),
+      assumptions:[pick(['The news is not already priced in','No market-wide selloff this week','The source is reliable','Earnings guidance holds'])],dir}});
+  preds.forEach(p=>{const others=names.filter(o=>o!==p.agent);p.vote=pick(others);p.vote_reason=pick(['clearer evidence and a tighter time frame','better accounts for the downside risk','relies on confirmed news rather than buzz','its confidence matches the evidence'])});
   const tally={};preds.forEach(p=>tally[p.vote]=(tally[p.vote]||0)+1);
   const top=Math.max(...Object.values(tally)),leaders=Object.keys(tally).filter(k=>tally[k]===top);
   const tiebreak=leaders.length>1,winner=tiebreak?preds.filter(p=>leaders.includes(p.agent)).sort((a,b)=>b.confidence-a.confidence)[0].agent:leaders[0];
   preds.forEach((p,i)=>later(()=>apply(normalizeEvent({type:'prediction',...p}).event),1500+i*450));
   const w=preds.find(p=>p.agent===winner);
-  if(w.confidence<.56){later(()=>say([['Taylor',1],[` skipped ${s}: ${winner}'s call was only ${pct(w.confidence)} confident.`]]),3400);towers.get('taylor')&&later(()=>{const t=towers.get('taylor');t.skipped++;stats(t)},3400);return}
+  if(w.confidence<.56){later(()=>apply(normalizeEvent({type:'note',agent:'Taylor',kind:'skip',symbol:s,text:`No trade on ${s}: ${winner}'s call won the vote but was only ${pct(w.confidence)} confident, below the 56% bar.`}).event),3400);return}
   const id=`T-${1000+cycleNo}`,side=w.dir?'BUY':'SELL',qty=1+Math.floor(Math.random()*5);
   later(()=>apply(normalizeEvent({agent:'Taylor',id,status:'open',symbol:s,side,qty,winner,tiebreak,
     reason:`${winner}'s case won${tiebreak?' after a tied vote':' the vote'} (${pct(w.confidence)} confident). ${w.reasoning.charAt(0).toUpperCase()+w.reasoning.slice(1)} Position kept small under the risk limits.`,
@@ -479,7 +625,9 @@ function cycle(){
     predictions:preds.map(({dir,...p})=>p)}).event),3400);
   const right=Math.random()<w.confidence-.05,pnl=+((right?1:-1)*(5+Math.random()*60)).toFixed(2);
   later(()=>apply(normalizeEvent({agent:'Taylor',id,status:'closed',pnl,
-    feedback:right?`${s} moved as ${winner} predicted. The supporting research held up.`:`${s} went the other way. ${pick(['The news was already priced in.','The social buzz was not confirmed by any credible source.','A market-wide selloff swamped the signal.','Direction was right but the timing was off.'])}`}).event),3400+(4000+Math.random()*6000));
+    feedback:right?`${s} moved as ${winner} predicted. The supporting research held up.`:`${s} went the other way. ${pick(['The news was already priced in.','The social buzz was not confirmed by any credible source.','A market-wide selloff swamped the signal.','Direction was right but the timing was off.'])}`}).event),3400+(closeAt=4000+Math.random()*6000));
+  preds.forEach((p,i)=>later(()=>apply(normalizeEvent({type:'note',agent:p.agent,kind:'review',symbol:s,ref:id,
+    text:(p.dir===w.dir)===right?pick([`My ${s} call held up. ${p.evidence.length>1?'Both sources pointed the same way.':'The volume signal was useful.'}`,`Right direction on ${s}. I'll keep weighting confirmed news over buzz.`]):pick([`I missed on ${s}. I assumed "${p.assumptions[0].toLowerCase()}" without checking.`,`Wrong on ${s}. Next time I'll lower confidence when only social posts support the call.`,`${s} went against me; timing, not direction, looks like the problem.`])}).event),3400+closeAt+600+i*400));
 }
 const demoBtn=document.getElementById('demo'),modeEl=document.getElementById('mode');
 function startDemo(){stopReplay();demoOn=true;clearInterval(timer);cycle();timer=setInterval(cycle,4200*speed);demoBtn.textContent='Pause demo';modeEl.textContent='Showing a simulated team with made-up trades, not real ones.'}
@@ -515,6 +663,7 @@ document.getElementById('file').addEventListener('change',e=>{const f=e.target.f
 
 for(const m of TEAM)tower(m.name);
 refreshEmpty();
+{const n=[...tabsEl.children].find(b=>'#'+slug(b.dataset.agent)===location.hash);openLog(n?n.dataset.agent:'Taylor',!!n)}
 
 if(window.TOWERS_LIVE){
   for(const id of['demo','tools'])document.getElementById(id).style.display='none';

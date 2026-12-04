@@ -13,3 +13,7 @@ services:
         generateValue: true
       - key: VIEW_KEY
         sync: false
+      - key: HISTORY_GITHUB_TOKEN
+        sync: false
+      - key: HISTORY_GITHUB_REPO
+        value: natetherunner2002-dot/Stock_Browser

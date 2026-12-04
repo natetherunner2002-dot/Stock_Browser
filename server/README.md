@@ -38,6 +38,17 @@ The framework plug-ins and Alpaca bridge use the same client, so they send to th
 From anything else, POST JSON to `/events` with the header `Authorization: Bearer YOUR_WRITE_KEY`.
 `POST /clear` (with the same header) empties every viewer's towers, e.g. before a new training run.
 
+## Agent logs and keeping history
+
+Every event is kept (the newest 800 per agent), and the page has a log tab per agent showing everything it posted: research with sources and uncertainty, predictions with evidence, assumptions and vote reasons, trades, and notes such as post-trade reviews (`type: "note"`).
+
+A free Render server forgets everything when it sleeps. To keep the history, let the server save it to your GitHub repo:
+
+1. On GitHub, create a fine-grained token (Settings > Developer settings > Fine-grained tokens) with access to **only this repository** and the permission **Contents: Read and write**.
+2. In Render, under the service's **Environment**, add `HISTORY_GITHUB_TOKEN` (the token) and `HISTORY_GITHUB_REPO` (e.g. `natetherunner2002-dot/Stock_Browser`).
+
+The server then saves `history.json` on a separate `towers-history` branch (at most once a minute, and when it shuts down) and loads it on start. Saves never touch `main`, so they don't trigger redeploys. `/health` shows whether saving is on.
+
 ## Put it online (Render, free plan)
 
 1. Put this project in a GitHub repository.
