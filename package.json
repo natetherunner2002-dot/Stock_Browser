@@ -1,0 +1,13 @@
+{
+  "name": "agent-towers",
+  "version": "0.1.0",
+  "description": "Desktop app that shows each trading AI agent as a tower of trade lights.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "demo-feed": "node examples/send-demo-trades.js"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}

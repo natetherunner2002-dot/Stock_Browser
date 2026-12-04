@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'" />
+  <title>Agent Towers</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Agent Towers</h1>
+    <div class="legend">
+      <span><i class="light open"></i>Attempting</span>
+      <span><i class="light win"></i>Made money</span>
+      <span><i class="light loss"></i>Lost money</span>
+    </div>
+    <div class="controls">
+      <span id="server" class="server">Starting listener…</span>
+      <button id="demo">Start demo</button>
+      <button id="clear">Clear</button>
+    </div>
+  </header>
+  <main id="towers">
+    <div id="empty" class="empty">
+      <p>No agents yet.</p>
+      <p>Click <b>Start demo</b> to see simulated agents, or send trades to
+        <code id="endpoint">http://127.0.0.1:7777/events</code>.</p>
+    </div>
+  </main>
+  <script src="events.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>
