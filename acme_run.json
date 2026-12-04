@@ -1,0 +1,104 @@
+{
+  "scenario": "fixed ACME mock",
+  "research": [
+    {
+      "agent": "Cameron",
+      "ticker": "ACME",
+      "source": "Mock Twitter (X)",
+      "timestamp": "2026-12-04T14:00:00Z",
+      "finding": "Several retailers posted that ACME's new product sold out in its first weekend.",
+      "uncertainty": "The reports are anecdotal."
+    },
+    {
+      "agent": "Dillon",
+      "ticker": "ACME",
+      "source": "Mock news outlet",
+      "timestamp": "2026-12-04T14:10:00Z",
+      "finding": "A fictional news outlet reports that ACME announced a new distribution deal.",
+      "uncertainty": "The financial terms are unknown."
+    }
+  ],
+  "prior_closes_usd": [
+    98,
+    99,
+    100
+  ],
+  "predictions": [
+    {
+      "agent": "Patrick",
+      "ticker": "ACME",
+      "horizon": "next session close",
+      "forecast_usd": 104,
+      "rationale": "Several retailers posted that ACME's new product sold out in its first weekend. A fictional news outlet reports that ACME announced a new distribution deal. Together they suggest stronger demand."
+    },
+    {
+      "agent": "Matthew",
+      "ticker": "ACME",
+      "horizon": "next session close",
+      "forecast_usd": 99,
+      "rationale": "The reports are anecdotal. The financial terms are unknown. Limited supply could explain the sellouts."
+    },
+    {
+      "agent": "Clayton",
+      "ticker": "ACME",
+      "horizon": "next session close",
+      "forecast_usd": 102,
+      "rationale": "Closes rose from 98 to 99 to 100. Momentum could continue."
+    }
+  ],
+  "tally": {
+    "votes": {
+      "Patrick": "Clayton",
+      "Matthew": "Patrick",
+      "Clayton": "Patrick"
+    },
+    "counts": {
+      "Patrick": 2,
+      "Matthew": 0,
+      "Clayton": 1
+    },
+    "winner": "Patrick",
+    "status": "selected"
+  },
+  "trade": {
+    "agent": "Taylor",
+    "selected_case": "Patrick",
+    "ticker": "ACME",
+    "shares": 1,
+    "entry_usd": 100,
+    "fees_usd": 0,
+    "slippage_usd": 0,
+    "exit_usd": 103,
+    "profit_usd": 3,
+    "return_pct": 3.0
+  },
+  "reviews": [
+    {
+      "agent": "Patrick",
+      "forecast_usd": 104,
+      "actual_usd": 103,
+      "forecast_minus_actual_usd": 1,
+      "direction_correct": true,
+      "hypothesis": "Reported sellouts may overstate demand.",
+      "adjustment_to_test": "Compare sellouts with inventory before estimating upside."
+    },
+    {
+      "agent": "Matthew",
+      "forecast_usd": 99,
+      "actual_usd": 103,
+      "forecast_minus_actual_usd": -4,
+      "direction_correct": false,
+      "hypothesis": "Uncertain deal terms may have received too much weight.",
+      "adjustment_to_test": "Test bearish calls against a neutral baseline when terms are missing."
+    },
+    {
+      "agent": "Clayton",
+      "forecast_usd": 102,
+      "actual_usd": 103,
+      "forecast_minus_actual_usd": -1,
+      "direction_correct": true,
+      "hypothesis": "The recent uptrend matched the direction; its cause is unknown.",
+      "adjustment_to_test": "Compare momentum alone with momentum plus news on unseen cases."
+    }
+  ]
+}
