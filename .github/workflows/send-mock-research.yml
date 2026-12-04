@@ -1,0 +1,24 @@
+# Sends Cameron's and Dillon's mock research reports to the live towers site.
+# Needs the repository secret TOWERS_KEY (the server's WRITE_KEY).
+name: Send mock research to towers
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/towers-mock-research]
+    paths: [.github/workflows/send-mock-research.yml]
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Send reports
+        env:
+          TOWERS_URL: https://agent-towers.onrender.com/events
+          TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
+        run: |
+          if [ -z "$TOWERS_KEY" ]; then echo "::notice::TOWERS_KEY secret not set yet; skipping."; exit 0; fi
+          cd examples && python3 send_mock_research.py
