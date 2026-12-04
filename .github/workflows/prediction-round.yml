@@ -1,0 +1,32 @@
+# Tests the prediction agents, then runs a free mock practice round and sends it to the live towers.
+# Sending needs the repository secret TOWERS_KEY (the server's WRITE_KEY). No paid model is called.
+name: Prediction agents
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: [predictors/**, tests/**, examples/prediction_round.py, examples/taylor_votes.py, examples/mock_research.py]
+  push:
+    branches: [claude/prediction-agents]
+    paths: [predictors/**, tests/**, examples/prediction_round.py, .github/workflows/prediction-round.yml]
+jobs:
+  test-and-send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Practice round (mock model) to the live towers
+        if: github.event_name != 'pull_request'
+        env:
+          TOWERS_URL: https://agent-towers.onrender.com/events
+          TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
+        run: |
+          if [ -z "$TOWERS_KEY" ]; then unset TOWERS_URL; echo "::notice::TOWERS_KEY not set; running without sending."; fi
+          python3 examples/prediction_round.py --provider mock --pace 1.5
