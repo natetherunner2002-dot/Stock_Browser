@@ -52,7 +52,7 @@ FALLBACK_TOKEN_PRICE = (4.00, 12.00)  # unknown model: assume the dearest listed
 
 SOURCE = "X via Grok x_search"
 MAX_ITEMS = 6
-POST_URL = re.compile(r"^https://(?:www\.)?(?:x|twitter)\.com/[A-Za-z0-9_]{1,15}/status/\d{5,25}(?:[/?#].*)?$")
+POST_URL = re.compile(r"^https://(?:www\.|mobile\.)?(?:x|twitter)\.com/[A-Za-z0-9_]{1,15}/status/(\d{5,25})(?:[/?#].*)?$")
 CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f​-‏‪-‮⁦-⁩]")
 
 _item = {
@@ -173,8 +173,13 @@ def clean_text(value, limit):
 
 def normalize_post_url(url):
     url = clean_text(url, 300)
-    url = url.replace("://twitter.com/", "://x.com/").replace("://www.", "://")
+    url = url.replace("://twitter.com/", "://x.com/").replace("://www.", "://").replace("://mobile.", "://")
     return url.split("?")[0].split("#")[0].rstrip("/") if POST_URL.match(url) else None
+
+
+def post_id(url):
+    m = POST_URL.match(url or "")
+    return m.group(1) if m else None
 
 
 def collect_citations(response):
@@ -187,7 +192,23 @@ def collect_citations(response):
             for a in part.get("annotations") or [] if isinstance(part, dict) else []:
                 if isinstance(a, dict) and isinstance(a.get("url"), str):
                     urls.add(a["url"])
-    return {n for n in (normalize_post_url(u) for u in urls) if n}
+    # Citations may use x.com/i/status/<id> while Grok writes x.com/<handle>/status/<id>,
+    # so they are compared by post id.
+    return {i for i in (post_id(normalize_post_url(u)) for u in urls) if i}
+
+
+def citation_sample(response, n=5):
+    """A few raw citation URLs, kept in the report to diagnose dropped items."""
+    seen = []
+    for u in response.get("citations") or []:
+        if isinstance(u, str):
+            seen.append(u)
+    for item in response.get("output") or []:
+        for part in (item.get("content") or []) if isinstance(item, dict) else []:
+            for a in part.get("annotations") or [] if isinstance(part, dict) else []:
+                if isinstance(a, dict) and isinstance(a.get("url"), str):
+                    seen.append(a["url"])
+    return [clean_text(u, 200) for u in list(dict.fromkeys(seen))[:n]]
 
 
 def output_text(response):
@@ -206,7 +227,7 @@ def clean_items(items, cited):
     kept, dropped = [], 0
     for it in items[: MAX_ITEMS * 2]:
         url = normalize_post_url(it.get("url"))
-        if not url or (cited and url not in cited):
+        if not url or (cited and post_id(url) not in cited):
             dropped += 1
             continue
         kept.append({"claim": clean_text(it["claim"], 240), "url": url,
@@ -306,8 +327,10 @@ class GrokXProvider:
         self.cap.record(cost, ticker=ticker, model=self.model,
                         posts=tools.get("x_posts_fetched"), profiles=tools.get("x_users_fetched"))
         reply = parse_json(output_text(response))
-        return build_report(reply, ticker, collect_citations(response),
-                            model=self.model, cost=cost, window=window)
+        report = build_report(reply, ticker, collect_citations(response),
+                              model=self.model, cost=cost, window=window)
+        report["citation_sample"] = citation_sample(response)
+        return report
 
 
 def get_x_provider(name, **kwargs):
