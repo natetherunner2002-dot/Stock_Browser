@@ -1,0 +1,67 @@
+# Cameron's X research with Grok. Manual only: Actions > "Cameron X research" > Run workflow.
+# Paid: needs the repository secret XAI_API_KEY. Each run is capped at run_limit USD, and all runs
+# together at $15 (spend log kept in the Actions cache). Tests always run first, without paid calls.
+name: Cameron X research
+on:
+  workflow_dispatch:
+    inputs:
+      tickers:
+        description: "Tickers, space separated (max 3)"
+        default: "NVDA"
+      days:
+        description: "Days of posts to search (1-7)"
+        default: "1"
+      run_limit:
+        description: "Most this run may spend, USD"
+        default: "0.50"
+      send_to_towers:
+        description: "Light Cameron's tower on the live site"
+        type: boolean
+        default: true
+  pull_request:
+    paths: [research/**, tests/test_cameron_x.py, examples/cameron_x.py]
+concurrency: cameron-x   # one run at a time, so the spend log stays accurate
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tests (no paid calls)
+        run: python3 -m unittest tests.test_cameron_x -v
+      - name: Restore spend log
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/cache/restore@v4
+        with:
+          path: runs/grok_spend.jsonl
+          key: grok-spend-${{ github.run_id }}
+          restore-keys: grok-spend-
+      - name: Search X with Grok
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
+          TICKERS: ${{ inputs.tickers }}
+          DAYS: ${{ inputs.days }}
+          RUN_LIMIT: ${{ inputs.run_limit }}
+          SEND: ${{ inputs.send_to_towers }}
+        run: |
+          if [ -z "$XAI_API_KEY" ]; then echo "::error::Add the XAI_API_KEY repository secret first."; exit 1; fi
+          if [ "$SEND" = "true" ] && [ -n "$TOWERS_KEY" ]; then export TOWERS_URL=https://agent-towers.onrender.com/events; fi
+          python3 examples/cameron_x.py $TICKERS --provider grok --allow-spend --days "$DAYS" --run-limit "$RUN_LIMIT"
+      - name: Save spend log
+        if: always() && github.event_name == 'workflow_dispatch'
+        uses: actions/cache/save@v4
+        with:
+          path: runs/grok_spend.jsonl
+          key: grok-spend-${{ github.run_id }}
+      - name: Upload reports
+        if: always() && github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: cameron-reports
+          path: runs/cameron_reports.jsonl
+          if-no-files-found: ignore
