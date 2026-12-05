@@ -1,0 +1,81 @@
+# Patrick on Claude. Manual only for paid runs: Actions > "Patrick with Claude" > Run workflow.
+# Paid: needs the repository secret ANTHROPIC_API_KEY. Matthew and Clayton stay on the free mock model.
+# Each run is capped at run_limit USD and all runs together at $10 (spend log kept in the Actions cache).
+# Pushes and pull requests only run the tests, which never call Claude.
+name: Patrick with Claude
+on:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: "Practice cases, space separated (ACME ELM ORIN)"
+        default: "ACME"
+      effort:
+        description: "How hard Claude thinks"
+        type: choice
+        options: [low, medium, high, xhigh]
+        default: high
+      run_limit:
+        description: "Most this run may spend, USD"
+        default: "1.00"
+      send_to_towers:
+        description: "Show the round on the live site"
+        type: boolean
+        default: true
+  push:
+    branches: [claude/patrick-claude]
+    paths: [predictors/**, tests/**, examples/prediction_round.py, .github/workflows/patrick-claude.yml]
+  pull_request:
+    paths: [predictors/**, tests/**, examples/prediction_round.py]
+concurrency: patrick-claude   # one run at a time, so the spend log stays accurate
+jobs:
+  patrick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install the Anthropic SDK
+        run: pip install "anthropic>=2.17,<3"
+      - name: Tests (no paid calls)
+        run: python3 -m unittest discover -s tests -v
+      - name: Restore spend log
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/cache/restore@v4
+        with:
+          path: runs/claude_spend.jsonl
+          key: claude-spend-${{ github.run_id }}
+          restore-keys: claude-spend-
+      - name: Practice round with Patrick on Claude
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
+          CASES: ${{ inputs.cases }}
+          EFFORT: ${{ inputs.effort }}
+          RUN_LIMIT: ${{ inputs.run_limit }}
+          SEND: ${{ inputs.send_to_towers }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then echo "::error::Add the ANTHROPIC_API_KEY repository secret first."; exit 1; fi
+          if [ "$SEND" = "true" ] && [ -n "$TOWERS_KEY" ]; then export TOWERS_URL=https://agent-towers.onrender.com/events; fi
+          args=""
+          for c in $CASES; do case "$c" in ACME|ELM|ORIN) args="$args --case $c";; *) echo "::error::Unknown case $c"; exit 1;; esac; done
+          python3 examples/prediction_round.py --claude Patrick --allow-spend --effort "$EFFORT" \
+            --run-limit "$RUN_LIMIT" --total-limit 10 --pace 1.5 --ledger runs/patrick_ledger.jsonl $args
+      - name: Save spend log
+        if: always() && github.event_name == 'workflow_dispatch'
+        uses: actions/cache/save@v4
+        with:
+          path: runs/claude_spend.jsonl
+          key: claude-spend-${{ github.run_id }}
+      - name: Upload ledger
+        if: always() && github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: patrick-claude-ledger
+          path: runs/
+          if-no-files-found: ignore

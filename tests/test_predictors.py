@@ -119,7 +119,8 @@ class RoundTests(unittest.TestCase):
         types = [e.get("type", "trade") for e in events]
         self.assertEqual(types[:2], ["research", "research"])
         self.assertEqual(types[2:8], ["prediction"] * 6)  # 3 calls, then 3 votes (same ids)
-        self.assertEqual([e.get("status") for e in events[8:]], ["open", "closed"])
+        self.assertEqual([e.get("status") for e in events[8:] if e.get("type") != "note"], ["open", "closed"])
+        self.assertEqual([e["agent"] for e in events if e.get("type") == "note"], ["Patrick", "Matthew", "Clayton"])
 
 
 @unittest.skipUnless(shutil.which("node"), "node not installed")

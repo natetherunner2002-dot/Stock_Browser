@@ -10,8 +10,8 @@ Providers here cost nothing:
                     simple rules per agent. Used by tests and practice runs.
     OllamaProvider  a model running locally in Ollama (Drew's Qwen 2.5 7B setup).
 
-A paid provider (Claude, OpenAI) only needs a class with the same generate()
-method. Per the plan, add one only after mock runs work, with a spending cap.
+A paid provider only needs a class with the same generate() method; Claude
+is in claude_provider.py, behind a spending cap.
 """
 import json
 import os

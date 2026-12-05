@@ -26,6 +26,12 @@ def call_text(p):
             f"({p['horizon']}), {p['action']}")
 
 
+def evidence_lines(p):
+    """Supporting evidence, then contradicting evidence and invalidation conditions, for the tower log."""
+    return (list(p["supporting_evidence"]) + [f"Against: {e}" for e in p["contradicting_evidence"]]
+            + [f"Wrong if: {e}" for e in p["invalidation_conditions"]])[:8]
+
+
 def taylor_tiebreak(predictions):
     """Tied vote: take the most probable non-abstaining call; if every agent abstained, the first agent."""
     live = {a: p for a, p in predictions.items() if p["action"] != "abstain"} or predictions
@@ -64,7 +70,8 @@ def run_round(case, agents, ledger, emit=lambda event: None, run_id=None, shares
         p["made_at"] = utc_now()
         ledger.append("prediction", run_id, p, agent=agent.name)
         emit({"type": "prediction", "agent": agent.name, "id": f"{run_id}-{agent.name}", "symbol": ticker,
-              "call": call_text(p), "confidence": p["probability"], "reasoning": p["summary"]})
+              "call": call_text(p), "confidence": p["probability"], "horizon": p["horizon"],
+              "reasoning": p["summary"], "evidence": evidence_lines(p), "assumptions": p["assumptions"]})
     locked = {r["agent"]: r["data"] for r in ledger.records("prediction", run_id)}
 
     # 3. Reconciliation: where they agree and disagree (computed, not a model call).
@@ -83,6 +90,7 @@ def run_round(case, agents, ledger, emit=lambda event: None, run_id=None, shares
         votes[agent.name] = v
         ledger.append("vote", run_id, v, agent=agent.name)
         emit({"type": "prediction", "agent": agent.name, "id": f"{run_id}-{agent.name}", "vote": v["candidate"],
+              "vote_reason": v["reason"],
               "reasoning": f"{locked[agent.name]['summary']} Vote: {v['candidate']}. {v['reason']}"})
     tally = tally_votes({a: v["candidate"] for a, v in votes.items()})
     tiebreak = tally["winner"] is None
@@ -131,6 +139,10 @@ def run_round(case, agents, ledger, emit=lambda event: None, run_id=None, shares
         r = agent.review(own, {**outcome, **scores[agent.name]})
         reviews[agent.name] = r
         ledger.append("review", run_id, {"score": scores[agent.name], **r}, agent=agent.name)
+        s = scores[agent.name]
+        emit({"type": "note", "agent": agent.name, "kind": "review", "symbol": ticker, "ref": trade_id,
+              "text": f"{'Right' if s['direction_correct'] else 'Wrong'} direction, off ${abs(s['forecast_error_usd']):.2f}. "
+                      f"{r['category'].replace('_', ' ').capitalize()}. Next: {r['improvement_hypothesis']}"})
 
     if trade:
         feedback = (f"{ticker} closed ${close:g} ({actual_pct:+.2f}%). Taylor {'+' if pnl >= 0 else '-'}"

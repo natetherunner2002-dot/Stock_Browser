@@ -6,7 +6,21 @@ Step 12 of the plan, plus the first part of the review loop (Steps 13–15), run
 python3 examples/prediction_round.py                    # free mock model, three fictional cases
 python3 examples/prediction_round.py --provider ollama  # local Ollama model (OLLAMA_MODEL, default qwen2.5:7b-instruct)
 python3 -m unittest discover -s tests                   # tests, no model calls
+ANTHROPIC_API_KEY=... python3 examples/prediction_round.py --claude Patrick --allow-spend --case ACME   # paid
 ```
+
+## Patrick on Claude
+
+`--claude Patrick` puts Patrick on Claude (`claude_provider.py`, model `claude-opus-5-5`, adaptive thinking,
+effort `high` by default) while Matthew and Clayton stay on `--provider`. Patrick's reply is constrained to the
+prediction, vote or review schema with structured outputs and still goes through the same validation and retry.
+His thinking summary is posted to his tower log as a "thought" note just before each prediction, vote and review.
+
+Spending is off unless `--allow-spend` is passed and `ANTHROPIC_API_KEY` is set. Each call is checked against a
+per-run cap (`--run-limit`, default $1) and a total cap across runs (`--total-limit`, default $10, summed from
+`runs/claude_spend.jsonl`) using its worst case before it is made. One practice case is three calls (predict,
+vote, review), usually a few cents each. The GitHub workflow **Patrick with Claude** runs this by hand
+(secret `ANTHROPIC_API_KEY`), keeps the spend log in the Actions cache, and sends the round to the live towers.
 
 Set `TOWERS_URL` and `TOWERS_KEY` to send the round to Agent Towers (`--pace 2` spaces the events out).
 The GitHub workflow `Prediction agents` runs the tests and sends a mock round to the live towers on each push to this branch.
@@ -26,10 +40,11 @@ The GitHub workflow `Prediction agents` runs the tests and sends a mock round to
 | File | What it does |
 | --- | --- |
 | `schema.py` | JSON Schemas for prediction, vote and review, and a standard-library validator. The same schemas can be handed to any model with structured output. |
-| `providers.py` | The model interface. `MockProvider` (free, deterministic, reasons from what the agent may see with simple rules per agent) and `OllamaProvider` (local). Paid providers are deliberately not wired in yet. |
+| `providers.py` | The model interface. `MockProvider` (free, deterministic, reasons from what the agent may see with simple rules per agent) and `OllamaProvider` (local). Claude lives in `claude_provider.py`. |
 | `agents.py` | The three personas (Patrick: evidence and events; Matthew: alternative hypotheses and downside; Clayton: price data vs benchmark) and the ask, validate, retry-once loop with consistency checks. |
 | `ledger.py` | Append-only, hash-chained JSONL record. Editing an earlier prediction breaks `verify()`. Default file `runs/ledger.jsonl` (git-ignored). |
 | `cases.py` | Fictional practice cases: ACME (Drew's fixture, +$3), ELM (delay, short wins), ORIN (mixed news, short loses). |
+| `claude_provider.py` | `ClaudeProvider` (paid, spend caps, thinking notes) and `RoutedProvider` (some agents on one provider, the rest on another). |
 | `towers.py` | Sends events to Agent Towers in order and reports how many were accepted. |
 
 The mock results are scripted reasoning on fictional cases. They show the pipeline works; they say nothing about predictive skill.
@@ -38,4 +53,4 @@ The mock results are scripted reasoning on fictional cases. They show the pipeli
 
 - Peer review of each other's reviews, the proposed vs validated lesson stores, calibration statistics and champion vs challenger (Steps 13, 16, 17).
 - Real research input (Drew's Cameron and Dillon still use fixtures) and historical cases with hidden outcomes.
-- A paid provider, behind a spending cap, once the plan says to.
+- Claude for Matthew and Clayton (same flag: `--claude Matthew`), and real cases instead of fictional ones.

@@ -2,6 +2,8 @@
 
     python3 examples/prediction_round.py                      # free mock model, prints results
     python3 examples/prediction_round.py --provider ollama    # local Ollama model (free)
+    ANTHROPIC_API_KEY=... python3 examples/prediction_round.py --claude Patrick --allow-spend --case ACME
+                                                              # Patrick on Claude (paid), the others on --provider
     TOWERS_URL=https://agent-towers.onrender.com/events TOWERS_KEY=<WRITE_KEY> \\
         python3 examples/prediction_round.py --pace 2         # also light up the live towers
 
@@ -17,6 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from predictors.agents import default_agents  # noqa: E402
 from predictors.cases import practice_cases  # noqa: E402
 from predictors.ledger import Ledger  # noqa: E402
+from predictors.claude_provider import ClaudeError, ClaudeProvider, RoutedProvider, SpendCap, SpendCapError  # noqa: E402
 from predictors.providers import get_provider  # noqa: E402
 from predictors.round import run_round  # noqa: E402
 from predictors.towers import TowersSender  # noqa: E402
@@ -25,6 +28,13 @@ from predictors.towers import TowersSender  # noqa: E402
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--provider", default="mock", help="mock (default) or ollama")
+    ap.add_argument("--claude", action="append", default=[], metavar="AGENT",
+                    help="put this agent on Claude (paid), e.g. --claude Patrick; repeatable")
+    ap.add_argument("--allow-spend", action="store_true", help="required for --claude")
+    ap.add_argument("--model", help="Claude model (default claude-opus-5-5)")
+    ap.add_argument("--effort", help="Claude effort: low, medium, high (default), xhigh or max")
+    ap.add_argument("--run-limit", type=float, default=1.00, help="USD cap on Claude for this run")
+    ap.add_argument("--total-limit", type=float, default=10.00, help="USD cap on Claude across logged runs")
     ap.add_argument("--case", action="append", help="case id to run (default: all)")
     ap.add_argument("--ledger", default="runs/ledger.jsonl")
     ap.add_argument("--pace", type=float, default=0.0, help="seconds between events sent to the towers")
@@ -32,12 +42,23 @@ def main(argv=None):
     args = ap.parse_args(argv)
 
     cases = [c for c in practice_cases() if not args.case or c["case_id"] in args.case]
-    agents = default_agents(get_provider(args.provider))
     ledger = Ledger(args.ledger)
     sender = TowersSender(pace=args.pace)
     emit = sender if sender.urls else (lambda event: None)
+    provider = claude = get_provider(args.provider)
+    if args.claude:
+        claude = ClaudeProvider(model=args.model, effort=args.effort, allow_spend=args.allow_spend, emit=emit,
+                                cap=SpendCap(run_limit=args.run_limit, total_limit=args.total_limit))
+        provider = RoutedProvider({name: claude for name in args.claude}, default=provider)
+    agents = default_agents(provider)
 
-    results = [run_round(case, agents, ledger, emit) for case in cases]
+    results, stopped = [], None
+    for case in cases:
+        try:
+            results.append(run_round(case, agents, ledger, emit))
+        except (SpendCapError, ClaudeError) as e:
+            stopped = f"{case['case_id']}: stopped, {e}"
+            break
     ledger.verify()
 
     if args.json:
@@ -55,14 +76,22 @@ def main(argv=None):
             head = f"  Taylor follows {r['winner']}{' (tie-break)' if r['tiebreak'] else ''}: "
             print(head + (f"{t['side']} {t['qty']} @ ${t['entry_usd']:g} -> ${r['outcome']['close_usd']:g}, "
                           f"P&L ${r['outcome']['taylor_pnl_usd']:+.2f}" if t else "no trade (winning call abstained)"))
+    if args.claude:
+        for c in claude.calls:
+            print(f"\n  [{c['agent']} {c['task']} on {c['model']}, ${c['cost_usd']:.4f}] thinking: "
+                  f"{c['thinking'][:600] or '(none returned)'}")
+        print(f"\nClaude spend this run: ${claude.cap.run_spent:.4f} over {len(claude.calls)} call(s); "
+              f"all logged runs: ${claude.cap.total_spent():.4f}")
+    if stopped:
+        print(stopped)
     print(f"\nLedger: {args.ledger} ({len(ledger.records())} records, hash chain verified)")
     if sender.urls:
         print(f"Towers: {sender.accepted} of {sender.sent} events accepted")
         for e in sorted(set(sender.errors)):
             print(f"  {e}")
-        return 1 if sender.errors else 0
+        return 1 if sender.errors or stopped else 0
     print("Towers: not sent (set TOWERS_URL to send)")
-    return 0
+    return 1 if stopped else 0
 
 
 if __name__ == "__main__":
