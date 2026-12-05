@@ -29,6 +29,11 @@ on:
         type: choice
         options: [claude, mock]
         default: claude
+      cameron_sources:
+        description: "Posts from small/unverified X accounts: downgrade (facts become unconfirmed speculation), strict (dropped) or off"
+        type: choice
+        options: [downgrade, strict, off]
+        default: downgrade
       grok_per_stock:
         default: "0.15"
       settle_only:
@@ -81,6 +86,7 @@ jobs:
           TOP: ${{ inputs.top || '3' }}
           TICKERS: ${{ inputs.tickers || '' }}
           CAMERON: ${{ inputs.cameron || 'grok' }}
+          CAMERON_SOURCE_MODE: ${{ inputs.cameron_sources || 'downgrade' }}
           PATRICK: ${{ inputs.patrick || 'claude' }}
           GROK_PER_STOCK: ${{ inputs.grok_per_stock || '0.15' }}
           SETTLE_ONLY: ${{ inputs.settle_only || false }}
