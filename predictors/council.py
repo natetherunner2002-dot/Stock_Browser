@@ -159,6 +159,7 @@ class DebateAgent(PredictionAgent):
         role, stance, persona = ROLES[name]
         super().__init__(name, provider, persona=persona, retries=retries)
         self.role, self.stance = role, stance
+        self.lessons = ""  # lessons.prompt_block(...): a few lines from this agent's own past calls, or ""
 
     @property
     def system(self):
@@ -182,6 +183,8 @@ class DebateAgent(PredictionAgent):
             f"worth_voting false, with a short pass_reason, if the information is too thin, unconfirmed or the "
             f"idea doesn't make sense; otherwise leave pass_reason empty."
         )
+        if self.lessons:
+            prompt += f"\n\n{self.lessons}"
 
         def check(a):
             if a["stance"] != self.stance:

@@ -14,6 +14,9 @@ Each morning, before the market opens:
      Matthew (bear, free mock stand-in until Drew's model is ready), the gate, the vote, Taylor's risk
      checks. The round stays open (white tower) until it is settled the next morning.
 
+  1b. Learn (free): rebuild the lessons memory (predictors/lessons.py) from every settled round; Patrick and
+     Cameron read their live lessons, Clayton uses his re-tuned call threshold, the towers show what changed.
+
 Everything is kept in --state (committed to the daily-rounds branch by the workflow): pending/ and
 settled/ rounds, days/<date>.json summaries, the hash-chained ledger, both spend logs and costs.json.
 No orders are placed anywhere: the trades are simulated.
@@ -26,7 +29,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from predictors.claude_provider import ClaudeError, ClaudeProvider, RoutedProvider, SpendCap, SpendCapError  # noqa: E402
-from predictors.council import BEAR, BULL, STATS, Taylor, run_council_round, settle_council_round  # noqa: E402
+from predictors import lessons  # noqa: E402
+from predictors.clayton_stats import forecast as clayton_forecast  # noqa: E402
+from predictors.council import BEAR, BULL, STATS, Taylor, council_agents, run_council_round, settle_council_round  # noqa: E402
 from predictors.ledger import Ledger  # noqa: E402
 from predictors.market_data import BENCHMARK, AlpacaData, MarketDataError, _ny_date, alpaca_cases, tickers_arg  # noqa: E402
 from predictors.providers import get_provider  # noqa: E402
@@ -122,6 +127,7 @@ def settle(state, data, provider, emit, log=print, now=None):
             if spy_day and rec.get("benchmark_close_usd"):
                 outcome["benchmark_return_pct"] = round((spy_day[2] / rec["benchmark_close_usd"] - 1) * 100, 3)
             result = settle_council_round(rec, outcome, provider, state.ledger, emit)
+            result["learning"] = lessons.digest(rec)
             result["outcome"]["date"] = day
             state.settle_file(f, result, day)
             o = result["outcome"]
@@ -135,8 +141,13 @@ def settle(state, data, provider, emit, log=print, now=None):
     return done
 
 
-def decide(args, state, data, provider, emit, cameron_provider=None, log=print):
-    """Scan, research and run today's council rounds; each is saved as pending."""
+def decide(args, state, data, provider, emit, cameron_provider=None, log=print, store=None):
+    """Scan, research and run today's council rounds; each is saved as pending.
+
+    store: the lessons memory. Patrick reads his live lessons in his prompt, Clayton uses his re-tuned call
+    threshold, and each round records which lessons version it ran with."""
+    store = store or lessons.empty_store()
+    z_call = store["settings"]["Clayton"]["z_call"]
     tickers = tickers_arg(args.tickers)
     cases = alpaca_cases(tickers, mode="live", data=data, news=True, scan=None if tickers else args.scan,
                          top=args.top, log=log)
@@ -156,13 +167,20 @@ def decide(args, state, data, provider, emit, cameron_provider=None, log=print):
             except (cameron_x.SpendCapError, cameron_x.GrokError, ValueError) as e:
                 log(f"  Cameron skipped: {e}")
         try:
-            rec = run_council_round(case, provider, state.ledger, emit, taylor=taylor, defer_outcome=True)
+            bull, bear, clayton = council_agents(provider, lambda pub: clayton_forecast(pub, z_call=z_call))
+            bull.lessons = lessons.prompt_block(store, BULL)
+            bear.lessons = lessons.prompt_block(store, BEAR)  # "" while Matthew is Drew's (not in INJECT)
+            rec = run_council_round(case, provider, state.ledger, emit, taylor=taylor, defer_outcome=True,
+                                    agents=(bull, bear, clayton))
         except (SpendCapError, ClaudeError) as e:
             stopped = f"{case['ticker']}: stopped, {e}"
             log(stopped)
             break
         rec["benchmark_close_usd"] = next((c for d, c in spy if d == case["as_of"]), None)
         rec["decided_at"] = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+        rec["modes"] = lessons.modes_for(getattr(args, "patrick", "mock"), getattr(args, "cameron", "mock")
+                                         if cameron_provider else "off")
+        rec["lessons_version"] = store.get("version", 0)
         state.save_pending(rec)
         rounds.append(rec)
         p, s = rec["proposal"], rec["stats"]
@@ -220,6 +238,14 @@ def main(argv=None, data=None, now=None):
     except MarketDataError as e:
         print(f"Alpaca: {e}")
         return 1
+    # 1b. Learn from everything settled so far (free): update the lessons memory and show it on the towers.
+    store, changes = lessons.update(state.root, today)
+    for note in lessons.towers_notes(store, changes):
+        emit(note)
+    summary["lessons"] = lessons.summary(store, changes)
+    for c in changes:
+        print(f"Lessons v{store['version']}: {c['change']} {c['lesson']} ({c['why']})")
+
     summary["settled"] = [{"ticker": r["ticker"], "run_id": r["run_id"], "trade": bool(r["trade"]),
                            "outcome": r["outcome"], "scores": r["scores"]} for r in settled]
     settle_claude = claude.cap.run_spent if claude else 0.0
@@ -240,9 +266,11 @@ def main(argv=None, data=None, now=None):
                     kw = {"allow_spend": args.allow_spend,
                           "cap": cameron_x.SpendCap(run_limit=args.grok_per_stock, total_limit=args.grok_total,
                                                     reserve=min(0.08, args.grok_per_stock), log_path=str(state.grok_log))}
-                return cameron_x.get_x_provider(args.cameron, **kw).report(ticker, days=max(1, min(7, args.cameron_days)))
+                xp = cameron_x.get_x_provider(args.cameron, **kw)
+                xp.lessons = lessons.prompt_block(store, "Cameron")
+                return xp.report(ticker, days=max(1, min(7, args.cameron_days)))
         try:
-            rounds, costs, stopped = decide(args, state, data, provider, emit, cam)
+            rounds, costs, stopped = decide(args, state, data, provider, emit, cam, store=store)
         except MarketDataError as e:
             print(f"Alpaca: {e}")
             return 1

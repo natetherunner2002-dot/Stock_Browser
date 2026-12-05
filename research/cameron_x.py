@@ -314,6 +314,7 @@ class GrokXProvider:
         self.max_turns, self.max_output_tokens, self.timeout = max_turns, max_output_tokens, timeout
         self.opener = opener or urllib.request.urlopen
         self.source_mode = source_mode
+        self.lessons = ""  # lessons.prompt_block(store, "Cameron"): a few lines from past rounds, or ""
 
     def request_body(self, ticker, days, until=None):
         """until='YYYY-MM-DD' (a replay): only posts from before 00:00 UTC that day, so nothing from the
@@ -331,7 +332,7 @@ class GrokXProvider:
                    f"(ticker {ticker}) and the company behind it. Report as instructed.")
         body = {
             "model": self.model,
-            "instructions": SYSTEM,
+            "instructions": SYSTEM + (f"\n\n{self.lessons}" if self.lessons else ""),
             "input": ask,
             "tools": [{"type": "x_search", "from_date": window["from"], "to_date": window["to"]}],
             "max_turns": self.max_turns,

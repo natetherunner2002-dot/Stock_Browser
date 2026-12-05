@@ -96,6 +96,26 @@ caps and log, and is skipped if it fails. `--clayton provider` puts Clayton back
 The workflow **Clayton stats** runs the tests and a free round to the live towers on each push to
 `claude/clayton-stats`, and by hand with an optional `explain` switch (off by default).
 
+## Learning from mistakes (`predictors/lessons.py`, free)
+
+Every daily run rebuilds a shared, versioned lessons memory from all settled real rounds and the agents' own
+post-trade reviews (no model calls). It lives on the `daily-rounds` branch as `lessons.json`, with every change
+and the numbers behind it in `lessons_log.jsonl`.
+
+- **Patrick** reads up to 3 live lessons at the end of his argue prompt (about 100-200 extra tokens): repeated
+  mistakes from his reviews (overlooked information, already priced in, failed assumption, each with his own latest
+  suggestion) and a calibration lesson when his stated odds and the real win rate drift apart by 15+ points.
+- **Cameron** reads his in Grok's instructions, e.g. when rounds led by mostly-speculation research kept losing.
+- **Clayton** learns in numbers: his buy/sell threshold (z_call) is re-tuned walk-forward on his live record
+  (needs 40+ real rounds; one step of 0.05 at a time, between 0.05 and 0.40, at most once a week, and only when
+  the newest third of rounds, unseen by the choice, agrees).
+- **Matthew, Dillon, Taylor** (Drew's): lessons are worked out and shown, never fed in. Drew can opt in by adding
+  the name to `lessons.INJECT`.
+- Guards: a lesson needs 3+ cases on 2+ different days; evidence fades with a 14-day half-life and a faded lesson
+  retires; practice tickers and mock agents never count; each round records the lessons version it used.
+- Visible: a "lessons" note on each tower every morning, `lessons` in `days/<date>.json`, and
+  `reports/report_card.py --lessons lessons.json` adds a Learning section (weekly trend, live lessons, changes).
+
 ## What happens in a round (`predictors/round.py`)
 
 1. **Research.** Cameron's and Dillon's reports go to the three predictors (blue windows).

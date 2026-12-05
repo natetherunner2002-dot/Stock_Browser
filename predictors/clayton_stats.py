@@ -137,8 +137,11 @@ FEATURE_NAMES = {"base": "long-run market drift", "r1": "yesterday's move", "m5"
                  "trend": "20-day trend line", "spy_r1": "S&P 500 yesterday", "spy_m5": "S&P 500 last 5 days"}
 
 
-def analyze(closes, bench=None):
-    """Everything Clayton knows about one price series (and optionally SPY's closes to the same day)."""
+def analyze(closes, bench=None, z_call=None):
+    """Everything Clayton knows about one price series (and optionally SPY's closes to the same day).
+
+    z_call overrides the model file's call threshold (the lessons memory re-tunes it on his live record)."""
+    z_call = Z_CALL if z_call is None else z_call
     closes = [float(c) for c in closes]
     last = closes[-1]
     if len(closes) < 3:
@@ -151,7 +154,7 @@ def analyze(closes, bench=None):
     contrib = model_contributions(f) if len(closes) > 20 else {}
     mu = sum(contrib.values())
     z = mu / vol
-    call = enough and abs(z) >= Z_CALL
+    call = enough and abs(z) >= z_call
     probs = band_probabilities(mu, vol)
     if mu == 0:
         direction = "flat"
@@ -185,7 +188,7 @@ def analyze(closes, bench=None):
                      "improvement": rec["vs_no_change_pct"] / 100, "hit_rate": rec["call_hit_rate"]},
         "trust": 1.0 if call else 0.0, "expected_return_pct": round(mu, 3),
         "probabilities": {k: round(v, 3) for k, v in probs.items()}, "direction": direction,
-        "model_version": MODEL["version"],
+        "model_version": MODEL["version"], "z_call": z_call,
     }
 
 
@@ -225,7 +228,7 @@ def prediction_from(stats, ctx):
     if not stats["enough_history"]:
         contradicting.append(f"Only {stats['days']} closes: a call needs a year ({YEAR + 1}), so this is a lean, not a call.")
     elif not stats["call"]:
-        contradicting.append(f"Expected move is {abs(stats['z']):.3f} volatilities, under the {Z_CALL:g} needed to call "
+        contradicting.append(f"Expected move is {abs(stats['z']):.3f} volatilities, under the {stats.get('z_call', Z_CALL):g} needed to call "
                              "a side, so Clayton abstains.")
     contradicting.append(f"Daily volatility is {vol:.2f}%, so a one-day move of that size is ordinary noise.")
     if stats["return_20d_pct"] is not None:
@@ -248,7 +251,7 @@ def prediction_from(stats, ctx):
         "summary": (f"{ctx['ticker']} {_pct(mu)} expected ({direction}, p={p:.2f}), 50% range "
                     f"{_usd(stats['range50_usd'])}; vol {vol:.2f}%/day; "
                     + (f"{action} ({abs(stats['z']):.3f} vols)." if action != "abstain"
-                       else f"abstain ({abs(stats['z']):.3f} vols, needs {Z_CALL:g})."))[:300],
+                       else f"abstain ({abs(stats['z']):.3f} vols, needs {stats.get('z_call', Z_CALL):g})."))[:300],
     }
 
 
@@ -309,13 +312,13 @@ def bench_for(ctx):
     return ctx.get("benchmark_history_usd")
 
 
-def forecast(public_case):
+def forecast(public_case, z_call=None):
     """Clayton's prediction for a public case (no outcome), as a PREDICTION_SCHEMA dict. Free.
 
     Uses public_case["price_history_usd"] when present, else prior_closes_usd, and
     public_case["benchmark_history_usd"] (SPY closes) when present.
     """
-    return prediction_from(analyze(closes_for(public_case), bench_for(public_case)), public_case)
+    return prediction_from(analyze(closes_for(public_case), bench_for(public_case), z_call=z_call), public_case)
 
 
 def stats_note(stats):
@@ -325,7 +328,7 @@ def stats_note(stats):
                "abstain" + ("" if stats["enough_history"] else f" (needs {YEAR + 1} closes)"))
     return (f"Numbers ({stats['days']} closes, model v{stats['model_version']}): vol {stats['volatility_pct']:.2f}%/day; "
             f"inputs {parts} -> expected {stats['expected_return_pct']:+.2f}% ({abs(stats['z']):.3f} vols, "
-            f"call needs {Z_CALL:g}): {verdict}. 50% range ${stats['range50_usd'][0]:g}-${stats['range50_usd'][1]:g}, "
+            f"call needs {stats.get('z_call', Z_CALL):g}): {verdict}. 50% range ${stats['range50_usd'][0]:g}-${stats['range50_usd'][1]:g}, "
             f"80% ${stats['range80_usd'][0]:g}-${stats['range80_usd'][1]:g}; "
             f"P(up/flat/down) {p['up']:.2f}/{p['flat']:.2f}/{p['down']:.2f}; 20-day trend "
             f"{stats['trend_slope_pct']:+.2f}%/day (t={stats['trend_t']:.1f}).")

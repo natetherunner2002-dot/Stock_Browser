@@ -99,6 +99,47 @@ class DailyRoundTest(unittest.TestCase):
             kinds = [json.loads(line)["kind"] for line in (state / "ledger.jsonl").read_text().splitlines()]
             self.assertIn("pending", kinds)
             self.assertIn("outcome", kinds)
+            # The settled rounds carry what the lessons memory needs, and the memory was rebuilt (free).
+            r = json.loads(settled[0].read_text())
+            self.assertIn("clayton_z", r["learning"])
+            self.assertEqual(r["learning"]["modes"]["Patrick"], "mock")
+            self.assertTrue((state / "lessons.json").exists())
+            day = json.loads((state / "days" / "2026-12-12.json").read_text())
+            self.assertIn("lessons", day)
+            self.assertEqual(day["lessons"]["changes"], [])  # mock rounds teach nothing
+
+    def test_live_lessons_reach_patricks_prompt(self):
+        from predictors import lessons
+        with tempfile.TemporaryDirectory() as tmp:
+            state = Path(tmp)
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            from test_lessons import result
+            for d in ("2026-12-01", "2026-12-02", "2026-12-03"):
+                (state / "settled" / d).mkdir(parents=True)
+                (state / "settled" / d / "r.json").write_text(json.dumps(
+                    result(d, correct=False, category="already_priced_in", hyp="LESSON-MARKER check the move")))
+            prompts = []
+            from predictors import providers
+            orig = providers.MockProvider.generate
+
+            def spy(self, req):
+                prompts.append((req.agent, req.task, req.prompt))
+                return orig(self, req)
+            providers.MockProvider.generate = spy
+            try:
+                mon = datetime(2026, 12, 7, 12, 40, tzinfo=timezone.utc)
+                code, out = self.run_main(["--state", tmp, "--tickers", "UPCO", "--pace", "0"],
+                                          FakeData("2026-12-04"), mon)
+            finally:
+                providers.MockProvider.generate = orig
+            self.assertEqual(code, 0, out)
+            argue = [p for a, t, p in prompts if t == "argue"]
+            self.assertTrue(argue, out)
+            self.assertTrue(any("LESSON-MARKER" in p for a, t, p in prompts if a == "Patrick" and t == "argue"))
+            self.assertFalse(any("LESSON-MARKER" in p for a, t, p in prompts if a == "Matthew"))
+            rec = json.loads(sorted(state.glob("pending/*.json"))[0].read_text())
+            self.assertEqual(rec["lessons_version"], 1)
+            self.assertIn("activated Patrick:review:already_priced_in", out)
 
     def test_trade_filled_at_open(self):
         from predictors.council import Taylor
