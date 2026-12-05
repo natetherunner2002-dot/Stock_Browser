@@ -3,6 +3,7 @@ Clayton checks the numbers, and all three vote yes or no.
 
     research -> Clayton's stats forecast (locked) -> Taylor proposes a trade
     -> Patrick (bull) argues FOR it, Matthew (bear) argues AGAINST it (both locked)
+    -> the gate: each says whether the idea is worth a vote at all; fewer than 2 of 3 -> no vote, no trade
     -> each sees the other's case and votes yes/no; Clayton votes from his stats
     -> 2 of 3 yes passes -> Taylor's fixed risk checks -> simulated paper trade
     -> outcome revealed -> everyone reviews their own call
@@ -36,7 +37,8 @@ _str_list = {"type": "array", "items": _str, "maxItems": 6}
 ARGUMENT_SCHEMA = {
     "type": "object",
     "additionalProperties": False,
-    "required": ["stance", "points", "risks", "assumptions", "probability", "expected_return_pct", "summary"],
+    "required": ["stance", "points", "risks", "assumptions", "probability", "expected_return_pct",
+                 "confidence", "worth_voting", "pass_reason", "summary"],
     "properties": {
         "stance": {"type": "string", "enum": ["for", "against"]},
         "points": {**_str_list, "minItems": 1},        # the case being argued
@@ -44,6 +46,11 @@ ARGUMENT_SCHEMA = {
         "assumptions": {**_str_list, "minItems": 1},
         "probability": {"type": "number", "minimum": 0, "maximum": 1},   # that the trade makes money
         "expected_return_pct": {"type": "number", "minimum": -100, "maximum": 1000},  # of the trade itself
+        # The gate: is the idea worth a vote at all? confidence is in the analysis itself
+        # (enough information, makes sense), not in the trade's direction.
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "worth_voting": {"type": "boolean"},
+        "pass_reason": {"type": "string", "maxLength": 300},  # why not, when worth_voting is false
         "summary": {"type": "string", "minLength": 1, "maxLength": 300},
     },
 }
@@ -85,6 +92,8 @@ class RiskRules:
     min_price_usd: float = 1.0          # skip penny stocks
     stop_loss_pct: float = 5.0          # a losing trade is closed at -5%
     min_yes_votes: int = 2              # of 3
+    min_confident: int = 2              # of 3 must think the idea is worth a vote, or there is no vote
+    min_confidence: float = 0.5         # bull/bear self-rated confidence needed to count as "worth voting"
 
 
 class Taylor:
@@ -159,7 +168,11 @@ class DebateAgent(PredictionAgent):
             f"Research reports:\n{json.dumps(case['research'], indent=2)}\n\n"
             f"Argue {self.stance.upper()} this trade. Set stance to \"{self.stance}\". Give your main points, the "
             f"risks or counterpoints you see, your assumptions, the probability (0-1) that the trade makes money, "
-            f"the expected % return of the trade itself (positive means the trade profits), and a short summary."
+            f"the expected % return of the trade itself (positive means the trade profits), and a short summary.\n"
+            f"Also judge whether this idea is worth a vote at all: confidence (0-1) in your own analysis, meaning "
+            f"there is enough reliable information and the idea makes sense (not whether it will profit). Set "
+            f"worth_voting false, with a short pass_reason, if the information is too thin, unconfirmed or the "
+            f"idea doesn't make sense; otherwise leave pass_reason empty."
         )
 
         def check(a):
@@ -224,6 +237,12 @@ class StatsAgent:
         return {"vote": "no", "reason": f"Stats point {stats['direction']} "
                                         f"({stats['expected_return_pct']:+.2f}%), not {want}."}
 
+    def screen(self, stats):
+        """The gate: Clayton is confident only when his method beat the no-change baseline and cleared 55%."""
+        if stats["action"] != "abstain" and stats["probability"] >= self.min_probability:
+            return True, f"Stats beat the baseline: {stats['direction']} at {stats['probability']:.0%}."
+        return False, f"Sitting out: {stats['summary']}"
+
     def review_call(self, stats, outcome):
         return mock_review({"agent": self.name, "prediction": stats, "outcome": outcome})
 
@@ -272,7 +291,7 @@ def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=No
     if proposal is None:
         emit({"type": "note", "agent": TAYLOR, "kind": "skip", "symbol": ticker, "ref": trade_id,
               "text": "No trade proposed: research is neutral and Clayton's stats are flat."})
-        return _finish(run_id, case, pub, stats, None, {}, {}, None, [], None, ledger, clayton, None, emit, taylor)
+        return _finish(run_id, case, pub, stats, None, {}, {}, None, [], None, ledger, clayton, None, emit, taylor, {})
     emit({"type": "note", "agent": TAYLOR, "kind": "proposal", "symbol": ticker, "ref": trade_id,
           "text": f"Proposal: {proposal['side']} {proposal['qty']} {ticker} at ${entry:g}, stop -"
                   f"{proposal['stop_loss_pct']:g}%. Why: {proposal['why']}. Bull, bear and stats, please vote."})
@@ -289,7 +308,32 @@ def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=No
               "confidence": a["probability"], "horizon": proposal["horizon"], "reasoning": a["summary"],
               "evidence": (a["points"] + [f"Risk: {x}" for x in a["risks"]])[:8], "assumptions": a["assumptions"]})
 
-    # 5. Votes: yes/no from each, from the locked records only.
+    # 5. The gate: the idea goes to a vote only if enough of the three think it is worth one.
+    gate = {}
+    for agent in (bull, bear):
+        a = arguments[agent.name]
+        ok = a["worth_voting"] and a["confidence"] >= taylor.rules.min_confidence
+        why = (f"Confident enough ({a['confidence']:.0%})." if ok else
+               f"Pass ({a['confidence']:.0%} confident): {a['pass_reason'] or 'below the confidence bar'}")
+        gate[agent.name] = {"worth_voting": ok, "reason": why}
+    ok, why = clayton.screen(stats)
+    gate[STATS] = {"worth_voting": ok, "reason": why}
+    confident = [n for n in VOTERS if gate[n]["worth_voting"]]
+    ledger.append("gate", run_id, {"gate": gate, "confident": confident}, agent=TAYLOR)
+    for n in VOTERS:
+        emit({"type": "note", "agent": n, "kind": "gate" if gate[n]["worth_voting"] else "pass", "symbol": ticker,
+              "ref": trade_id, "text": f"Worth a vote? {'Yes' if gate[n]['worth_voting'] else 'No'}. "
+                                       f"{gate[n]['reason']}"})
+    if len(confident) < taylor.rules.min_confident:
+        why = (f"not enough confidence to vote ({len(confident)} of {len(VOTERS)} confident: "
+               f"{', '.join(confident) or 'none'})")
+        ledger.append("trade", run_id, {"agent": TAYLOR, "skipped": why, "proposal": proposal}, agent=TAYLOR)
+        emit({"type": "note", "agent": TAYLOR, "kind": "skip", "symbol": ticker, "ref": trade_id,
+              "text": f"No vote, no trade: {why}."})
+        return _finish(run_id, case, pub, stats, proposal, arguments, {}, None, [], None, ledger, clayton,
+                       (bull, bear), emit, taylor, gate)
+
+    # 6. Votes: yes/no from each, from the locked records only.
     votes = {
         BULL: bull.ballot(arguments[BULL], BEAR, arguments[BEAR], proposal, stats),
         BEAR: bear.ballot(arguments[BEAR], BULL, arguments[BULL], proposal, stats),
@@ -303,7 +347,7 @@ def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=No
     passed = len(yes) >= taylor.rules.min_yes_votes
     tally_text = f"Vote {len(yes)}-{len(VOTERS) - len(yes)} " + ", ".join(f"{n} {votes[n]['vote']}" for n in VOTERS)
 
-    # 6. Taylor's risk checks, then the simulated trade.
+    # 7. Taylor's risk checks, then the simulated trade.
     checks = taylor.risk_checks(proposal) if passed else []
     trade = None
     if passed and all(ok for _, ok in checks):
@@ -328,15 +372,15 @@ def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=No
         emit({"type": "note", "agent": TAYLOR, "kind": "skip", "symbol": ticker, "ref": trade_id,
               "text": f"No trade: {why}."})
     return _finish(run_id, case, pub, stats, proposal, arguments, votes, trade, checks, passed, ledger,
-                   clayton, (bull, bear), emit, taylor)
+                   clayton, (bull, bear), emit, taylor, gate)
 
 
 def _finish(run_id, case, pub, stats, proposal, arguments, votes, trade, checks, passed, ledger, clayton,
-            debaters, emit, taylor):
+            debaters, emit, taylor, gate):
     ticker, entry = pub["ticker"], pub["prior_closes_usd"][-1]
     trade_id = f"{run_id}-trade"
 
-    # 7. Only now reveal the outcome.
+    # 8. Only now reveal the outcome.
     close = float(case["outcome"]["close_usd"])
     bench = case["outcome"].get("benchmark_return_pct", 0.0)
     actual_pct = round((close - entry) / entry * 100, 2)
@@ -353,22 +397,27 @@ def _finish(run_id, case, pub, stats, proposal, arguments, votes, trade, checks,
             pnl = outcome["taylor_pnl_usd"] = would_pnl
     ledger.append("outcome", run_id, outcome)
 
-    # 8. Reviews: Clayton's forecast is scored like a prediction; the bull and bear on their votes.
+    # 9. Reviews: Clayton's forecast is scored like a prediction; the bull and bear on their votes
+    #    (or, when there was no vote, on their gate call: "worth voting" counts as a yes).
     scores, reviews = {}, {}
     scores[STATS] = score(stats, entry, close)
     reviews[STATS] = clayton.review_call(stats, {**outcome, **scores[STATS]})
     if proposal:
         profitable = outcome["proposed_trade_pnl_usd"] > 0
         for agent in debaters:
-            a, v = arguments[agent.name], votes[agent.name]
+            a = arguments[agent.name]
+            v = votes.get(agent.name) or {"vote": "yes" if gate[agent.name]["worth_voting"] else "no",
+                                          "reason": "No vote was held; judged on the gate call.",
+                                          "gate_only": True}
             hit = (v["vote"] == "yes") == profitable
             scores[agent.name] = {"vote": v["vote"], "trade_profitable": profitable, "vote_correct": hit,
                                   "brier": round((a["probability"] - (1.0 if profitable else 0.0)) ** 2, 4)}
             reviews[agent.name] = agent.review_call(
                 a, v, {**outcome, **scores[agent.name], "direction_correct": hit,
                        "return_pct": outcome["trade_return_pct"]})
-        scores[STATS]["vote"] = votes[STATS]["vote"]
-        scores[STATS]["vote_correct"] = (votes[STATS]["vote"] == "yes") == profitable
+        sv = votes[STATS]["vote"] if STATS in votes else ("yes" if gate[STATS]["worth_voting"] else "no")
+        scores[STATS]["vote"] = sv
+        scores[STATS]["vote_correct"] = (sv == "yes") == profitable
     for name, r in reviews.items():
         s = scores[name]
         ledger.append("review", run_id, {"score": s, **r}, agent=name)
@@ -388,5 +437,5 @@ def _finish(run_id, case, pub, stats, proposal, arguments, votes, trade, checks,
         emit({"agent": TAYLOR, "id": trade_id, "status": "closed", "pnl": pnl, "feedback": feedback})
 
     return {"run_id": run_id, "case_id": case["case_id"], "ticker": ticker, "stats": stats, "proposal": proposal,
-            "arguments": arguments, "votes": votes, "passed": passed, "risk_checks": checks, "trade": trade,
+            "arguments": arguments, "gate": gate, "votes": votes, "passed": passed, "risk_checks": checks, "trade": trade,
             "outcome": outcome, "scores": scores, "reviews": reviews, "rules": asdict(taylor.rules)}

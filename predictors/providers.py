@@ -217,7 +217,12 @@ def mock_argue(ctx):
     p = round(min(0.85, max(0.15, p)), 2)
     exp = round((p - 0.5) * 6, 2)
     side = "for" if ctx["role"] == "bull" else "against"
-    return {"stance": side, "points": points[:6], "risks": risks[:6], "assumptions": assumptions,
+    # Confidence in the analysis: more corroborating reports and a clearer signal help, open doubts hurt.
+    confidence = round(min(0.9, max(0.1, 0.35 + 0.1 * len(case["research"]) + 0.05 * abs(aligned)
+                                    - 0.05 * len(doubts))), 2)
+    worth = confidence >= 0.5 and len(case["research"]) >= 2
+    return {"stance": side, "confidence": confidence, "worth_voting": worth,
+            "pass_reason": "" if worth else "Too little confirmed information to judge this trade.", "points": points[:6], "risks": risks[:6], "assumptions": assumptions,
             "probability": p, "expected_return_pct": exp,
             "summary": f"{ctx['role'].capitalize()} case {side} {prop['side']} {prop['symbol']}: "
                        f"{p:.0%} chance it profits, {len(points)} point(s), {len(risks)} risk(s) admitted."}

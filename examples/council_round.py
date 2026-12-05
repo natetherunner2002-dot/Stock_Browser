@@ -17,12 +17,25 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from predictors.cases import practice_cases  # noqa: E402
+from predictors.cases import practice_cases, price_history  # noqa: E402
 from predictors.claude_provider import ClaudeError, ClaudeProvider, RoutedProvider, SpendCap, SpendCapError  # noqa: E402
 from predictors.council import BEAR, BULL, STATS, Taylor, run_council_round  # noqa: E402
 from predictors.ledger import Ledger  # noqa: E402
 from predictors.providers import get_provider  # noqa: E402
 from predictors.towers import TowersSender  # noqa: E402
+
+
+def thin_case():
+    """A fictional idea with one unconfirmed rumor: the gate should stop it before any vote."""
+    closes = [22.0, 22.3, 22.1]
+    return {"case_id": "THIN", "ticker": "THIN", "horizon": "next session close", "benchmark": "S&P 500",
+            "benchmark_expected_return_pct": 0.05, "prior_closes_usd": closes,
+            "price_history_usd": price_history(closes, seed="THIN"),
+            "research": [{"agent": "Cameron", "ticker": "THIN", "source": "Mock Twitter (X)",
+                          "timestamp": "2026-12-04T16:00:00Z",
+                          "finding": "One anonymous account claims THIN has a record deal coming.",
+                          "uncertainty": "Single unverified post; no news coverage."}],
+            "outcome": {"close_usd": 21.6, "benchmark_return_pct": 0.1}}
 
 
 def main(argv=None):
@@ -41,7 +54,7 @@ def main(argv=None):
     ap.add_argument("--json", action="store_true", help="print full results as JSON")
     args = ap.parse_args(argv)
 
-    cases = [c for c in practice_cases() if not args.case or c["case_id"] in args.case]
+    cases = [c for c in practice_cases() + [thin_case()] if not args.case or c["case_id"] in args.case]
     ledger = Ledger(args.ledger)
     sender = TowersSender(pace=args.pace)
     emit = sender if sender.urls else (lambda event: None)
@@ -74,6 +87,12 @@ def main(argv=None):
                 print("  Taylor: no proposal (neutral research, flat stats)")
                 continue
             print(f"  Taylor proposes {p['side']} {p['qty']} @ ${p['entry_usd']:g} ({p['why']})")
+            for n in (BULL, BEAR, STATS):
+                g = r["gate"][n]
+                print(f"  {n:8} worth a vote? {'yes' if g['worth_voting'] else 'no '} {g['reason']}")
+            if not r["votes"]:
+                print("  No vote: not enough of them were confident. No trade.")
+                continue
             for n in (BULL, BEAR):
                 a = r["arguments"][n]
                 print(f"  {n:8} {a['stance']:7} p(profit)={a['probability']:.2f}  vote {r['votes'][n]['vote']}")

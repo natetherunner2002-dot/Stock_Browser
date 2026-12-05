@@ -57,7 +57,7 @@ class CouncilTests(unittest.TestCase):
     def test_full_round_is_recorded_and_ordered(self):
         r, ledger, events, _ = run()
         kinds = [x["kind"] for x in ledger.records()]
-        for kind, n in (("prediction", 1), ("proposal", 1), ("argument", 2), ("vote", 3), ("trade", 1),
+        for kind, n in (("prediction", 1), ("proposal", 1), ("argument", 2), ("gate", 1), ("vote", 3), ("trade", 1),
                         ("outcome", 1), ("review", 3)):
             self.assertEqual(kinds.count(kind), n, kind)
         self.assertTrue(ledger.verify())
@@ -156,6 +156,34 @@ class CouncilTests(unittest.TestCase):
             self.assertTrue(any(e.get("agent") == name and e.get("kind") == "review" for e in events), name)
         self.assertTrue(any(e.get("agent") == "Patrick" and "Bull case" in (e.get("call") or "") for e in events))
         self.assertTrue(any(e.get("agent") == "Taylor" and e.get("kind") == "proposal" for e in events))
+
+
+    def test_gate_stops_the_vote_when_too_few_are_confident(self):
+        unsure = {("Patrick", "argue"): lambda ctx: {**providers.mock_argue(ctx), "worth_voting": False,
+                                                     "pass_reason": "rumor only"},
+                  **ballots("yes", "yes")}
+        r, ledger, events, provider = run(provider=MockProvider(unsure), stats=stats_says("up", 0.4, "abstain"))
+        self.assertEqual(r["votes"], {})
+        self.assertIsNone(r["trade"])
+        self.assertFalse(any(c.task == "ballot" for c in provider.calls))
+        self.assertIn("not enough confidence", ledger.records("trade")[0]["data"]["skipped"])
+        self.assertTrue(any(e.get("agent") == "Patrick" and e.get("kind") == "pass" and "rumor only" in e["text"]
+                            for e in events))
+        self.assertTrue(any(e.get("agent") == "Taylor" and "No vote, no trade" in e.get("text", "") for e in events))
+        self.assertIn("vote_correct", r["scores"]["Patrick"])  # still reviewed on the gate call
+
+    def test_low_confidence_counts_as_a_pass(self):
+        low = {("Matthew", "argue"): lambda ctx: {**providers.mock_argue(ctx), "confidence": 0.2}}
+        r, _, _, _ = run(provider=MockProvider(low), stats=stats_says("up"))
+        self.assertFalse(r["gate"]["Matthew"]["worth_voting"])
+        self.assertTrue(r["gate"]["Clayton"]["worth_voting"])
+        self.assertTrue(r["votes"])  # Patrick + Clayton are 2 of 3, so it still goes to a vote
+
+    def test_thin_case_is_stopped_by_the_gate(self):
+        sys.path.insert(0, str(ROOT / "examples"))
+        from council_round import thin_case
+        r, _, _, _ = run(thin_case())
+        self.assertEqual(r["votes"], {})
 
 
 if __name__ == "__main__":
