@@ -1,0 +1,277 @@
+"""The daily pre-market round on real data: settle yesterday's calls, then make today's.
+
+    python3 examples/daily_round.py --scan both --top 3 --cameron grok --patrick claude --allow-spend   # paid, capped
+    python3 examples/daily_round.py --tickers NVDA,AAPL                       # free: mock Cameron and Patrick
+    python3 examples/daily_round.py --settle-only                             # free unless Patrick reviews on Claude
+
+Each morning, before the market opens:
+  1. Settle: every pending round whose next session has closed gets its outcome. Taylor's simulated trade
+     is filled at that session's OPEN (the decision was made before the open, so the overnight gap is not
+     counted as skill) and scored on its close. Everyone reviews their call; the tower turns green or red.
+  2. Decide (weekdays): scan the S&P 500 and Nasdaq-100 with Alpaca's daily closes (free), keep the --top
+     most promising, attach Dillon's overnight headlines (free), have Cameron search X on Grok (paid, top
+     picks only), then the council round: Clayton's stats, Taylor's proposal, Patrick (bull, Claude) and
+     Matthew (bear, free mock stand-in until Drew's model is ready), the gate, the vote, Taylor's risk
+     checks. The round stays open (white tower) until it is settled the next morning.
+
+Everything is kept in --state (committed to the daily-rounds branch by the workflow): pending/ and
+settled/ rounds, days/<date>.json summaries, the hash-chained ledger, both spend logs and costs.json.
+No orders are placed anywhere: the trades are simulated.
+"""
+import argparse
+import json
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from predictors.claude_provider import ClaudeError, ClaudeProvider, RoutedProvider, SpendCap, SpendCapError  # noqa: E402
+from predictors.council import BEAR, BULL, STATS, Taylor, run_council_round, settle_council_round  # noqa: E402
+from predictors.ledger import Ledger  # noqa: E402
+from predictors.market_data import BENCHMARK, AlpacaData, MarketDataError, _ny_date, alpaca_cases, tickers_arg  # noqa: E402
+from predictors.providers import get_provider  # noqa: E402
+from predictors.towers import TowersSender  # noqa: E402
+from research import cameron_x  # noqa: E402
+
+
+def cameron_research(report):
+    """Cameron's X report as research items: a summary item, then one item per post (dated by the post)."""
+    items = [{"agent": "Cameron", "ticker": report["ticker"], "source": report["source"],
+              "timestamp": report["timestamp"], "finding": report["finding"][:400],
+              "uncertainty": report["uncertainty"][:450], "links": report.get("source_links", [])[:8]}]
+    for kind, key in (("Fact", "facts"), ("Speculation", "speculation")):
+        for i in report.get(key, [])[:4]:
+            items.append({"agent": "Cameron", "ticker": report["ticker"], "source": f"X post by @{i['author']}",
+                          "timestamp": i["posted_at"], "finding": f"{kind}: {i['claim']}"[:300], "links": [i["url"]]})
+    return items
+
+
+class State:
+    def __init__(self, root):
+        self.root = Path(root)
+        for d in ("pending", "settled", "days"):
+            (self.root / d).mkdir(parents=True, exist_ok=True)
+        self.ledger = Ledger(str(self.root / "ledger.jsonl"))
+        self.claude_log = self.root / "claude_spend.jsonl"
+        self.grok_log = self.root / "grok_spend.jsonl"
+
+    def pending(self):
+        return sorted(self.root.glob("pending/*.json"))
+
+    def save_pending(self, rec):
+        (self.root / "pending" / f"{rec['run_id']}.json").write_text(json.dumps(rec, indent=1))
+
+    def settle_file(self, path, result, day):
+        out = self.root / "settled" / day
+        out.mkdir(parents=True, exist_ok=True)
+        (out / path.name).write_text(json.dumps(result, indent=1))
+        path.unlink()
+
+    def day_file(self, day):
+        return self.root / "days" / f"{day}.json"
+
+    def add_costs(self, day, costs):
+        p = self.root / "costs.json"
+        data = json.loads(p.read_text()) if p.exists() else {"by_day": {}}
+        d = data["by_day"].setdefault(day, {})
+        for agent, usd in costs.items():
+            if usd:
+                d[agent] = round(d.get(agent, 0.0) + usd, 6)
+        p.write_text(json.dumps(data, indent=1, sort_keys=True))
+
+
+def make_providers(args, state, emit):
+    """Patrick on Claude (paid) or the mock; Matthew is always the free mock stand-in here."""
+    provider = get_provider("mock")
+    claude = None
+    if args.patrick == "claude":
+        claude = ClaudeProvider(effort=args.effort, allow_spend=args.allow_spend, emit=emit, max_tokens=args.max_tokens,
+                                cap=SpendCap(run_limit=args.claude_limit, total_limit=args.claude_total,
+                                             log_path=str(state.claude_log)))
+        provider = RoutedProvider({BULL: claude}, default=provider)
+    return provider, claude
+
+
+def settle(state, data, provider, emit, log=print, now=None):
+    """Finish every pending round whose next session has closed. Returns the settled results."""
+    done = []
+    files = state.pending()
+    if not files:
+        log("Settle: nothing pending.")
+        return done
+    recs = [(f, json.loads(f.read_text())) for f in files]
+    groups = {}
+    for f, rec in recs:
+        groups.setdefault(rec["case"]["as_of"], []).append((f, rec))
+    for as_of, group in sorted(groups.items()):
+        symbols = sorted({rec["case"]["ticker"] for _, rec in group} | {BENCHMARK})
+        sessions = data.sessions_after(symbols, as_of, now=now)
+        spy = sessions.get(BENCHMARK) or []
+        for f, rec in group:
+            bars = sessions.get(rec["case"]["ticker"]) or []
+            if not bars:
+                log(f"Settle: {rec['run_id']} still waiting for the session after {as_of} to close.")
+                continue
+            day, open_px, close_px = bars[0]
+            outcome = {"date": day, "open_usd": round(open_px, 2), "close_usd": round(close_px, 2)}
+            spy_day = next((b for b in spy if b[0] == day), None)
+            if spy_day and rec.get("benchmark_close_usd"):
+                outcome["benchmark_return_pct"] = round((spy_day[2] / rec["benchmark_close_usd"] - 1) * 100, 3)
+            result = settle_council_round(rec, outcome, provider, state.ledger, emit)
+            result["outcome"]["date"] = day
+            state.settle_file(f, result, day)
+            o = result["outcome"]
+            line = f"Settle: {result['ticker']} {day} open ${o.get('open_usd', 0):g} close ${o['close_usd']:g} ({o['return_pct']:+.2f}%)"
+            if result["trade"]:
+                line += f", Taylor P&L ${o['taylor_pnl_usd']:+.2f}"
+            elif result["proposal"]:
+                line += f", no trade (would have made ${o['proposed_trade_pnl_usd']:+.2f})"
+            log(line)
+            done.append(result)
+    return done
+
+
+def decide(args, state, data, provider, emit, cameron_provider=None, log=print):
+    """Scan, research and run today's council rounds; each is saved as pending."""
+    tickers = tickers_arg(args.tickers)
+    cases = alpaca_cases(tickers, mode="live", data=data, news=True, scan=None if tickers else args.scan,
+                         top=args.top, log=log)
+    spy = data.daily_closes([BENCHMARK], days=3).get(BENCHMARK) or []
+    taylor = Taylor()  # one Taylor for the day: the trade limit and cash carry across the picks
+    rounds, costs, stopped = [], {"Cameron": 0.0}, None
+    for case in cases:
+        log(f"{case['ticker']}: decide before the open, last close {case['as_of']} ${case['prior_closes_usd'][-1]:g}, "
+            f"{len(case['research'])} Dillon headline(s)")
+        if cameron_provider:
+            try:
+                cam = cameron_provider(case["ticker"])
+                case["research"] = cameron_research(cam) + case["research"]
+                costs["Cameron"] += cam.get("cost_usd", 0.0)
+                log(f"  Cameron ({cam['provider']}): {len(cam['facts'])} fact(s), {len(cam['speculation'])} "
+                    f"speculation, ${cam.get('cost_usd', 0):.4f}")
+            except (cameron_x.SpendCapError, cameron_x.GrokError, ValueError) as e:
+                log(f"  Cameron skipped: {e}")
+        try:
+            rec = run_council_round(case, provider, state.ledger, emit, taylor=taylor, defer_outcome=True)
+        except (SpendCapError, ClaudeError) as e:
+            stopped = f"{case['ticker']}: stopped, {e}"
+            log(stopped)
+            break
+        rec["benchmark_close_usd"] = next((c for d, c in spy if d == case["as_of"]), None)
+        rec["decided_at"] = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+        state.save_pending(rec)
+        rounds.append(rec)
+        p, s = rec["proposal"], rec["stats"]
+        if not p:
+            log("  Taylor: no proposal.")
+        elif not rec["votes"]:
+            log(f"  Taylor proposed {p['side']} {p['qty']}; no vote (gate: "
+                + ", ".join(f"{n} {'yes' if g['worth_voting'] else 'pass'}" for n, g in rec["gate"].items()) + ")")
+        else:
+            log(f"  Taylor proposed {p['side']} {p['qty']}; votes "
+                + ", ".join(f"{n} {v['vote']}" for n, v in rec["votes"].items())
+                + ("; TRADE OPEN (simulated)" if rec["trade"] else "; no trade"))
+        log(f"  Clayton: {s['direction']} {s['expected_return_pct']:+.2f}% p={s['probability']:.2f}")
+    return rounds, costs, stopped
+
+
+def main(argv=None, data=None, now=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--state", default="data/daily", help="folder for pending/settled rounds, ledger and spend logs")
+    ap.add_argument("--scan", choices=["nasdaq100", "sp500", "both"], default="both")
+    ap.add_argument("--top", type=int, default=3, help="stocks to run full rounds on (default 3)")
+    ap.add_argument("--tickers", help="comma list instead of a scan")
+    ap.add_argument("--cameron", choices=["grok", "mock", "off"], default="mock")
+    ap.add_argument("--cameron-days", type=int, default=1, help="days of X posts (1-7)")
+    ap.add_argument("--patrick", choices=["claude", "mock"], default="mock")
+    ap.add_argument("--allow-spend", action="store_true")
+    ap.add_argument("--effort", default="high")
+    ap.add_argument("--max-tokens", type=int, default=5000)
+    ap.add_argument("--grok-per-stock", type=float, default=0.15, help="USD cap on Grok per stock")
+    ap.add_argument("--grok-total", type=float, default=15.0, help="USD cap on Grok across all daily runs")
+    ap.add_argument("--claude-limit", type=float, default=0.50, help="USD cap on Claude per run")
+    ap.add_argument("--claude-total", type=float, default=10.0, help="USD cap on Claude across all daily runs")
+    ap.add_argument("--settle-only", action="store_true")
+    ap.add_argument("--force", action="store_true", help="decide even if today already ran or it is the weekend")
+    ap.add_argument("--feed", default="iex")
+    ap.add_argument("--pace", type=float, default=1.0)
+    args = ap.parse_args(argv)
+
+    now = now or datetime.now(timezone.utc)
+    today = _ny_date(now)
+    state = State(args.state)
+    data = data or AlpacaData(feed=args.feed)
+    sender = TowersSender(pace=args.pace)
+    emit = sender if sender.urls else (lambda event: None)
+    provider, claude = make_providers(args, state, emit)
+    summary = {"day": today, "ran_at": now.replace(microsecond=0).isoformat(), "settled": [], "decided": []}
+    code = 0
+
+    # 1. Settle yesterday's (or older) rounds.
+    try:
+        settled = settle(state, data, provider, emit, now=now)
+    except (SpendCapError, ClaudeError) as e:
+        print(f"Settle stopped: {e}")
+        settled, code = [], 1
+    except MarketDataError as e:
+        print(f"Alpaca: {e}")
+        return 1
+    summary["settled"] = [{"ticker": r["ticker"], "run_id": r["run_id"], "trade": bool(r["trade"]),
+                           "outcome": r["outcome"], "scores": r["scores"]} for r in settled]
+    settle_claude = claude.cap.run_spent if claude else 0.0
+
+    # 2. Decide today's rounds (weekdays only, once a day).
+    weekday = datetime.fromisoformat(today).weekday() < 5
+    costs = {"Cameron": 0.0}
+    if args.settle_only or (not weekday and not args.force):
+        print("Decide: skipped (" + ("settle only" if args.settle_only else "weekend") + ").")
+    elif state.day_file(today).exists() and json.loads(state.day_file(today).read_text()).get("decided") and not args.force:
+        print(f"Decide: already ran today ({today}); use --force to run again.")
+    else:
+        cam = None
+        if args.cameron != "off":
+            def cam(ticker):
+                kw = {}
+                if args.cameron == "grok":
+                    kw = {"allow_spend": args.allow_spend,
+                          "cap": cameron_x.SpendCap(run_limit=args.grok_per_stock, total_limit=args.grok_total,
+                                                    reserve=min(0.08, args.grok_per_stock), log_path=str(state.grok_log))}
+                return cameron_x.get_x_provider(args.cameron, **kw).report(ticker, days=max(1, min(7, args.cameron_days)))
+        try:
+            rounds, costs, stopped = decide(args, state, data, provider, emit, cam)
+        except MarketDataError as e:
+            print(f"Alpaca: {e}")
+            return 1
+        if stopped:
+            code = 1
+        summary["decided"] = [{"ticker": r["case"]["ticker"], "run_id": r["run_id"], "as_of": r["case"]["as_of"],
+                               "proposal": r["proposal"], "gate": r["gate"], "votes": r["votes"],
+                               "trade_open": bool(r["trade"]),
+                               "clayton": {k: r["stats"][k] for k in ("direction", "expected_return_pct", "probability")}}
+                              for r in rounds]
+        summary["stopped"] = stopped
+
+    costs["Patrick"] = claude.cap.run_spent if claude else 0.0
+    state.add_costs(today, costs)
+    summary["costs_usd"] = {"Cameron": round(costs["Cameron"], 4), "Patrick": round(costs["Patrick"], 4),
+                            "Patrick_reviews_part": round(settle_claude, 4)}
+    if claude:
+        summary["claude_total_spent_usd"] = round(claude.cap.total_spent(), 4)
+    prev = json.loads(state.day_file(today).read_text()) if state.day_file(today).exists() else {}
+    if prev and not summary["decided"]:
+        summary["decided"] = prev.get("decided", [])
+    state.day_file(today).write_text(json.dumps(summary, indent=1))
+    state.ledger.verify()
+    print(f"\nSpend today: Cameron ${costs['Cameron']:.4f}, Patrick ${costs['Patrick']:.4f}. "
+          f"Pending rounds: {len(state.pending())}.")
+    if sender.urls:
+        print(f"Towers: {sender.accepted} of {sender.sent} events accepted")
+        for e in sorted(set(sender.errors)):
+            print(f"  {e}")
+        if sender.errors:
+            code = 1
+    return code
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -156,6 +156,33 @@ class AlpacaData:
             params["page_token"] = token
         return out
 
+    def sessions_after(self, symbols, after_day, now=None):
+        """{symbol: [(YYYY-MM-DD, open, close), ...]} for finished sessions after `after_day`, oldest first
+        (used to settle a decision made before the open: fill at the open, score on the close)."""
+        now = now or datetime.now(timezone.utc)
+        end = now - timedelta(minutes=16)
+        start = close_time_utc(after_day) + timedelta(hours=1)
+        out = {s: [] for s in symbols}
+        if start >= end:
+            return out
+        params = {"symbols": ",".join(symbols), "timeframe": "1Day", "start": start.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                  "end": end.strftime("%Y-%m-%dT%H:%M:%SZ"), "adjustment": "all", "feed": self.feed, "limit": 10000}
+        while True:
+            page = self._get(params)
+            for sym, bars in (page.get("bars") or {}).items():
+                out.setdefault(sym, []).extend((b["t"][:10], float(b["o"]), float(b["c"])) for b in bars)
+            token = page.get("next_page_token")
+            if not token:
+                break
+            params["page_token"] = token
+        today = _ny_date(now)
+        for sym in out:
+            bars = sorted(b for b in set(out[sym]) if b[0] > after_day)
+            if bars and bars[-1][0] == today and not _ny_closed(now):
+                bars = bars[:-1]
+            out[sym] = bars
+        return out
+
 
 def close_time_utc(day):
     """4 PM New York on YYYY-MM-DD, as a UTC datetime (the session close)."""

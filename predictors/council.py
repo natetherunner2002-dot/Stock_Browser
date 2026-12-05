@@ -267,9 +267,12 @@ def council_agents(provider, stats_forecast=None):
 # ------------------------------------------------------------------ the round
 
 def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=None, taylor=None,
-                      stats_forecast=None, agents=None):
+                      stats_forecast=None, agents=None, defer_outcome=False):
+    """One council round. A case without an 'outcome' needs defer_outcome=True: the round stops after the
+    trade decision and returns a pending record (status 'pending'); settle_council_round finishes it once
+    the session has closed."""
     from datetime import datetime, timezone
-    if "outcome" not in case:
+    if "outcome" not in case and not defer_outcome:
         raise ValueError("case needs an 'outcome' (kept hidden until the trade decision is recorded)")
     run_id = run_id or f"{case['case_id']}-{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}"
     bull, bear, clayton = agents or council_agents(provider, stats_forecast)
@@ -299,7 +302,7 @@ def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=No
     if proposal is None:
         emit({"type": "note", "agent": TAYLOR, "kind": "skip", "symbol": ticker, "ref": trade_id,
               "text": "No trade proposed: research is neutral and Clayton's stats are flat."})
-        return _finish(run_id, case, pub, stats, None, {}, {}, None, [], None, ledger, clayton, None, emit, taylor, {})
+        return _end(run_id, case, pub, stats, None, {}, {}, None, [], None, ledger, clayton, None, emit, taylor, {})
     emit({"type": "note", "agent": TAYLOR, "kind": "proposal", "symbol": ticker, "ref": trade_id,
           "text": f"Proposal: {proposal['side']} {proposal['qty']} {ticker} at ${entry:g}, stop -"
                   f"{proposal['stop_loss_pct']:g}%. Why: {proposal['why']}. Bull, bear and stats, please vote."})
@@ -338,8 +341,8 @@ def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=No
         ledger.append("trade", run_id, {"agent": TAYLOR, "skipped": why, "proposal": proposal}, agent=TAYLOR)
         emit({"type": "note", "agent": TAYLOR, "kind": "skip", "symbol": ticker, "ref": trade_id,
               "text": f"No vote, no trade: {why}."})
-        return _finish(run_id, case, pub, stats, proposal, arguments, {}, None, [], None, ledger, clayton,
-                       (bull, bear), emit, taylor, gate)
+        return _end(run_id, case, pub, stats, proposal, arguments, {}, None, [], None, ledger, clayton,
+                    (bull, bear), emit, taylor, gate)
 
     # 6. Votes: yes/no from each, from the locked records only.
     votes = {
@@ -379,8 +382,35 @@ def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=No
         ledger.append("trade", run_id, {"agent": TAYLOR, "skipped": why, "proposal": proposal}, agent=TAYLOR)
         emit({"type": "note", "agent": TAYLOR, "kind": "skip", "symbol": ticker, "ref": trade_id,
               "text": f"No trade: {why}."})
-    return _finish(run_id, case, pub, stats, proposal, arguments, votes, trade, checks, passed, ledger,
-                   clayton, (bull, bear), emit, taylor, gate)
+    return _end(run_id, case, pub, stats, proposal, arguments, votes, trade, checks, passed, ledger,
+                clayton, (bull, bear), emit, taylor, gate)
+
+
+def _end(run_id, case, pub, stats, proposal, arguments, votes, trade, checks, passed, ledger, clayton,
+         debaters, emit, taylor, gate):
+    """Finish now if the outcome is known; otherwise hand back everything settle_council_round needs."""
+    if "outcome" in case:
+        return _finish(run_id, case, pub, stats, proposal, arguments, votes, trade, checks, passed, ledger,
+                       clayton, debaters, emit, taylor, gate)
+    ledger.append("pending", run_id, {"waiting_for": "the next session close"}, agent=TAYLOR)
+    return {"status": "pending", "run_id": run_id, "case": case, "pub": pub, "stats": stats, "proposal": proposal,
+            "arguments": arguments, "gate": gate, "votes": votes, "passed": passed,
+            "risk_checks": [list(c) for c in checks], "trade": trade, "rules": asdict(taylor.rules)}
+
+
+def settle_council_round(pending, outcome, provider, ledger, emit=lambda event: None, stats_forecast=None,
+                         agents=None):
+    """Finish a pending round once its session has closed: reveal the outcome, score and review every call,
+    and close Taylor's simulated trade. outcome = {close_usd, date, [open_usd], [benchmark_return_pct]};
+    with open_usd the trade is filled at the open (the decision was made before the market opened)."""
+    case = {**pending["case"], "outcome": outcome}
+    bull, bear, clayton = agents or council_agents(provider, stats_forecast)
+    taylor = Taylor(rules=RiskRules(**pending["rules"]))
+    debaters = (bull, bear) if pending["proposal"] and pending["arguments"] else None
+    return _finish(pending["run_id"], case, pending["pub"], pending["stats"], pending["proposal"],
+                   pending["arguments"], pending["votes"], pending["trade"],
+                   [tuple(c) for c in pending["risk_checks"]], pending["passed"], ledger, clayton, debaters,
+                   emit, taylor, pending["gate"])
 
 
 def _finish(run_id, case, pub, stats, proposal, arguments, votes, trade, checks, passed, ledger, clayton,
@@ -398,9 +428,15 @@ def _finish(run_id, case, pub, stats, proposal, arguments, votes, trade, checks,
     pnl = None
     if proposal:
         # What the proposed trade would have made, taken or not: that is what the votes are judged on.
-        would_pnl = taylor.pnl(proposal, close)
+        # A decision made before the open is filled at the open, not at the prior close.
+        fill = case["outcome"].get("open_usd")
+        filled = {**proposal, "entry_usd": float(fill)} if fill else proposal
+        if fill:
+            outcome["open_usd"] = float(fill)
+        would_pnl = taylor.pnl(filled, close)
+        move_pct = (close - filled["entry_usd"]) / filled["entry_usd"] * 100
         outcome["proposed_trade_pnl_usd"] = would_pnl
-        outcome["trade_return_pct"] = round(actual_pct * (1 if proposal["side"] == "BUY" else -1), 2)
+        outcome["trade_return_pct"] = round(move_pct * (1 if proposal["side"] == "BUY" else -1), 2)
         if trade:
             pnl = outcome["taylor_pnl_usd"] = would_pnl
     ledger.append("outcome", run_id, outcome)
@@ -438,7 +474,8 @@ def _finish(run_id, case, pub, stats, proposal, arguments, votes, trade, checks,
               "text": f"{head}. {r['category'].replace('_', ' ').capitalize()}. Next: {r['improvement_hypothesis']}"})
 
     if trade:
-        feedback = (f"{ticker} closed ${close:g} ({actual_pct:+.2f}%). Taylor {'+' if pnl >= 0 else '-'}"
+        filled_at = f"Filled at the open ${outcome['open_usd']:g}. " if "open_usd" in outcome else ""
+        feedback = (f"{ticker} closed ${close:g} ({actual_pct:+.2f}%). {filled_at}Taylor {'+' if pnl >= 0 else '-'}"
                     f"${abs(pnl):.2f}. " + " ".join(
                         f"{n} voted {s['vote']} ({'right' if s['vote_correct'] else 'wrong'})."
                         for n, s in scores.items() if "vote" in s))

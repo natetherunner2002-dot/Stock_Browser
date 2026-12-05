@@ -1,0 +1,119 @@
+"""The daily pre-market round with fake market data: decide, stay pending, settle the next morning."""
+import contextlib
+import io
+import json
+import math
+import sys
+import tempfile
+import unittest
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "examples"))
+import daily_round  # noqa: E402
+
+
+def sessions(end, n):
+    days, d = [], date.fromisoformat(end)
+    while len(days) < n:
+        if d.weekday() < 5:
+            days.append(d.isoformat())
+        d -= timedelta(days=1)
+    return days[::-1]
+
+
+class FakeData:
+    """Steady uptrend for UPCO, downtrend for DNCO; SPY flat-ish. Sessions finished up to `last`."""
+
+    def __init__(self, last, next_day=None):
+        self.last, self.next_day = last, next_day
+
+    def _series(self, sym, days):
+        base = {"UPCO": 50.0, "DNCO": 80.0, "SPY": 600.0}[sym]
+        step = {"UPCO": 0.004, "DNCO": -0.004, "SPY": 0.0005}[sym]
+        return [(d, round(base * math.exp(step * i + 0.003 * math.sin(i)), 2)) for i, d in enumerate(days)]
+
+    def daily_closes(self, symbols, days=61, now=None):
+        ds = sessions(self.last, days)
+        return {s: self._series(s, ds) for s in symbols}
+
+    def news(self, symbols, start, end, max_pages=20):
+        return [{"headline": "UPCO beats estimates and raises guidance", "symbols": ["UPCO"],
+                 "created_at": "2026-12-07T12:00:00Z", "url": "https://example.com/upco", "source": "benzinga"}]
+
+    def sessions_after(self, symbols, after_day, now=None):
+        if not self.next_day:
+            return {s: [] for s in symbols}
+        out = {}
+        for s in symbols:
+            last = self._series(s, sessions(self.last, 61))[-1][1]
+            move = {"UPCO": 1.02, "DNCO": 0.97, "SPY": 1.001}[s]
+            out[s] = [(self.next_day, round(last * 1.005, 2), round(last * move, 2))]
+        return out
+
+
+class DailyRoundTest(unittest.TestCase):
+    def run_main(self, args, data, now):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            code = daily_round.main(args, data=data, now=now)
+        return code, buf.getvalue()
+
+    def test_decide_then_settle_next_morning(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state = Path(tmp)
+            # Monday 2026-12-07 at 7:40 AM New York: last finished session is Friday 12-04.
+            mon = datetime(2026, 12, 7, 12, 40, tzinfo=timezone.utc)
+            code, out = self.run_main(["--state", tmp, "--tickers", "UPCO,DNCO", "--pace", "0"],
+                                      FakeData("2026-12-04"), mon)
+            self.assertEqual(code, 0, out)
+            pending = sorted(state.glob("pending/*.json"))
+            self.assertEqual(len(pending), 2, out)
+            rec = json.loads(pending[0].read_text())
+            self.assertNotIn("outcome", rec["case"])
+            self.assertEqual(rec["status"], "pending")
+            self.assertIsNotNone(rec["benchmark_close_usd"])
+            day = json.loads((state / "days" / "2026-12-07.json").read_text())
+            self.assertEqual(len(day["decided"]), 2)
+
+            # Running again the same morning does not decide twice.
+            code, out = self.run_main(["--state", tmp, "--tickers", "UPCO,DNCO", "--pace", "0"],
+                                      FakeData("2026-12-04"), mon + timedelta(minutes=30))
+            self.assertIn("already ran today", out)
+            self.assertEqual(len(list(state.glob("pending/*.json"))), 2)
+
+            # Saturday: Monday's session closed; settle only, no new rounds.
+            sat = datetime(2026, 12, 12, 12, 10, tzinfo=timezone.utc)
+            code, out = self.run_main(["--state", tmp, "--pace", "0"], FakeData("2026-12-04", "2026-12-07"), sat)
+            self.assertEqual(code, 0, out)
+            self.assertIn("weekend", out)
+            self.assertEqual(list(state.glob("pending/*.json")), [])
+            settled = sorted(state.glob("settled/2026-12-07/*.json"))
+            self.assertEqual(len(settled), 2)
+            for f in settled:
+                r = json.loads(f.read_text())
+                if r["proposal"]:
+                    self.assertIn("open_usd", r["outcome"])
+                    self.assertIn("proposed_trade_pnl_usd", r["outcome"])
+            kinds = [json.loads(line)["kind"] for line in (state / "ledger.jsonl").read_text().splitlines()]
+            self.assertIn("pending", kinds)
+            self.assertIn("outcome", kinds)
+
+    def test_trade_filled_at_open(self):
+        from predictors.council import Taylor
+        t = Taylor()
+        p = {"side": "BUY", "qty": 1.0, "entry_usd": 100.0}
+        self.assertEqual(t.pnl({**p, "entry_usd": 102.0}, 103.0), 1.0)
+
+    def test_nothing_pending_waits(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tue = datetime(2026, 12, 8, 12, 40, tzinfo=timezone.utc)
+            code, out = self.run_main(["--state", tmp, "--tickers", "UPCO", "--pace", "0", "--settle-only"],
+                                      FakeData("2026-12-07"), tue)
+            self.assertEqual(code, 0, out)
+            self.assertIn("nothing pending", out)
+
+
+if __name__ == "__main__":
+    unittest.main()
