@@ -1,0 +1,119 @@
+# The daily pre-market round on real data (no orders anywhere; trades are simulated).
+# Each run: settle the rounds whose next session has closed (filled at that open, scored on that close),
+# then on weekdays scan the S&P 500 + Nasdaq-100 and run full council rounds on the top picks:
+# Dillon (Alpaca news, free), Cameron (X via Grok, paid), Clayton (stats, free), Patrick (Claude, paid),
+# Matthew (free mock stand-in), Taylor's fixed risk rules. Saturday's run only settles Friday's rounds.
+# Paid caps: Grok grok_per_stock per stock (default $0.15) and $15 across all daily runs;
+#            Claude $0.50 per run and $10 across all daily runs. Spend logs live on the daily-rounds branch.
+# Records: the daily-rounds branch holds pending/ and settled/ rounds, days/<date>.json, the ledger,
+# the spend logs and costs.json (per agent per day, for the weekly report card).
+# This copy lives on main so GitHub's schedule fires; it runs the code from the claude/daily-premarket
+# branch (input code_ref) until that branch is merged.
+name: Daily pre-market round
+on:
+  schedule:
+    - cron: "7 12 * * 1-6"    # 7:07 AM New York in winter (8:07 AM in summer), before the 9:30 open;
+                              # Saturday's run only settles Friday's rounds, before the 7:35 AM report card
+  workflow_dispatch:
+    inputs:
+      code_ref:
+        description: "Branch with the agents' code"
+        default: "claude/daily-premarket"
+      top:
+        description: "Stocks to run full rounds on"
+        default: "3"
+      tickers:
+        description: "Comma list instead of the scan (optional)"
+        default: ""
+      cameron:
+        type: choice
+        options: [grok, mock, off]
+        default: grok
+      patrick:
+        type: choice
+        options: [claude, mock]
+        default: claude
+      cameron_sources:
+        description: "Posts from small/unverified X accounts: downgrade (facts become unconfirmed speculation), strict (dropped) or off"
+        type: choice
+        options: [downgrade, strict, off]
+        default: downgrade
+      grok_per_stock:
+        default: "0.15"
+      settle_only:
+        type: boolean
+        default: false
+      force:
+        description: "Decide even if today already ran or it is the weekend"
+        type: boolean
+        default: false
+      send_to_towers:
+        type: boolean
+        default: true
+concurrency: daily-round
+permissions:
+  contents: write
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.code_ref || 'claude/daily-premarket' }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the Anthropic SDK
+        run: pip install "anthropic>=2.17,<3"
+      - name: Tests (no paid calls)
+        run: python3 -m unittest discover -s tests
+      - name: Load the records (daily-rounds branch)
+        if: true
+        run: |
+          if git ls-remote --exit-code --heads origin daily-rounds >/dev/null; then
+            git fetch --depth 1 origin daily-rounds
+            git worktree add data/daily FETCH_HEAD
+            git -C data/daily checkout -B daily-rounds
+          else
+            git worktree add --orphan -b daily-rounds data/daily
+          fi
+      - name: Daily round
+        if: true
+        env:
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY || secrets.GROK_API }}
+          TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
+          TOP: ${{ inputs.top || '3' }}
+          TICKERS: ${{ inputs.tickers || '' }}
+          CAMERON: ${{ inputs.cameron || 'grok' }}
+          CAMERON_SOURCE_MODE: ${{ inputs.cameron_sources || 'downgrade' }}
+          PATRICK: ${{ inputs.patrick || 'claude' }}
+          GROK_PER_STOCK: ${{ inputs.grok_per_stock || '0.15' }}
+          SETTLE_ONLY: ${{ inputs.settle_only || false }}
+          FORCE: ${{ inputs.force || false }}
+          SEND: ${{ github.event_name == 'schedule' || inputs.send_to_towers }}
+        run: |
+          set -o pipefail
+          if [ "$SEND" = "true" ] && [ -n "$TOWERS_KEY" ]; then export TOWERS_URL=https://agent-towers.onrender.com/events; fi
+          extra=()
+          [ -n "$TICKERS" ] && extra+=(--tickers "$TICKERS")
+          [ "$SETTLE_ONLY" = "true" ] && extra+=(--settle-only)
+          [ "$FORCE" = "true" ] && extra+=(--force)
+          python3 examples/daily_round.py --state data/daily --scan both --top "$TOP" --cameron "$CAMERON" \
+            --patrick "$PATRICK" --allow-spend --grok-per-stock "$GROK_PER_STOCK" "${extra[@]}" | tee runs-output.txt
+      - name: Save the records
+        if: always()
+        run: |
+          cd data/daily
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing new to save."; exit 0; fi
+          git -c user.name="daily-round bot" -c user.email="actions@users.noreply.github.com" \
+            commit -q -m "Daily round $(TZ=America/New_York date +%F' '%H:%M) ET"
+          git push origin daily-rounds
+      - name: Summary
+        if: always()
+        run: |
+          { echo '```'; cat runs-output.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
