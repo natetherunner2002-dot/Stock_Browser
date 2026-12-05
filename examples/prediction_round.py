@@ -86,6 +86,9 @@ def main(argv=None):
                   f"{c['thinking'][:600] or '(none returned)'}")
         print(f"\nClaude spend this run: ${claude.cap.run_spent:.4f} over {len(claude.calls)} call(s); "
               f"all logged runs: ${claude.cap.total_spent():.4f}")
+        for a in agents:
+            for task, problem in a.rejections:
+                print(f"  rejected {a.name} {task} reply: {problem[:300]}")
     if stopped:
         print(stopped)
     print(f"\nLedger: {args.ledger} ({len(ledger.records())} records, hash chain verified)")

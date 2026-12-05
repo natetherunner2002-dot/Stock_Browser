@@ -70,6 +70,24 @@ def estimate_cost(model, usage):
     return tokens_in * tin / 1e6 + (usage.get("output_tokens") or 0) * tout / 1e6
 
 
+def limits_hint(schema, path=""):
+    """The limits structured outputs cannot enforce, spelled out for the model."""
+    hints = []
+    for key, sub in (schema.get("properties") or {}).items():
+        name = f"{path}{key}"
+        if "maxLength" in sub:
+            hints.append(f"{name} at most {sub['maxLength']} characters")
+        if "maxItems" in sub or "minItems" in sub:
+            lo, hi = sub.get("minItems", 0), sub.get("maxItems")
+            hints.append(f"{name} {lo} to {hi} items" if hi else f"{name} at least {lo} item(s)")
+            if "maxLength" in sub.get("items", {}):
+                hints.append(f"each {name} item at most {sub['items']['maxLength']} characters")
+        for k, word in (("minimum", ">="), ("maximum", "<="), ("exclusiveMinimum", ">")):
+            if k in sub:
+                hints.append(f"{name} {word} {sub[k]}")
+    return "; ".join(hints)
+
+
 def api_schema(schema):
     """The schema without the keywords structured outputs cannot enforce (checked locally instead)."""
     if isinstance(schema, dict):
@@ -149,7 +167,8 @@ class ClaudeProvider(ModelProvider):
             response = self.client.beta.messages.create(
                 model=self.model,
                 max_tokens=self.max_tokens,
-                system=request.system,
+                system=f"{request.system}\nHard limits (replies over them are rejected): "
+                       f"{limits_hint(request.schema)}. Be concise.",
                 messages=[{"role": "user", "content": request.prompt}],
                 thinking={"type": "adaptive", "display": "summarized"},
                 output_config={"effort": self.effort,

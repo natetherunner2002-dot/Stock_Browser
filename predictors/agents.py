@@ -32,6 +32,7 @@ class PredictionAgent:
         self.provider = provider
         self.persona = persona or PERSONAS.get(name, f"You are {name}.")
         self.retries = retries
+        self.rejections = []  # (task, problem) for every reply that failed validation
 
     @property
     def system(self):
@@ -50,6 +51,7 @@ class PredictionAgent:
                 return reply
             except (ValueError, SchemaError) as e:  # json.JSONDecodeError is a ValueError
                 problems = str(e)
+                self.rejections.append((task, problems))
         raise AgentError(f"{self.name} gave no valid {task} reply after {self.retries + 1} tries: {problems}")
 
     # -- stage 1: independent prediction ----------------------------------------------
