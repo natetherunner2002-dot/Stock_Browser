@@ -38,8 +38,12 @@ def cameron_research(report):
               "uncertainty": report["uncertainty"][:450], "links": report.get("source_links", [])[:8]}]
     for kind, key in (("Fact", "facts"), ("Speculation", "speculation")):
         for i in report.get(key, [])[:4]:
-            items.append({"agent": "Cameron", "ticker": report["ticker"], "source": f"X post by @{i['author']}",
-                          "timestamp": i["posted_at"], "finding": f"{kind}: {i['claim']}"[:300], "links": [i["url"]]})
+            label = "Unconfirmed claim (small or unverified account)" if i.get("unconfirmed") else kind
+            tier = {"trusted": "trusted outlet/official", "established": "large verified account, not on trusted list",
+                    "unvetted": "small or unverified account"}.get(i.get("source_tier"))
+            items.append({"agent": "Cameron", "ticker": report["ticker"],
+                          "source": f"X post by @{i['author']}" + (f" ({tier})" if tier else ""),
+                          "timestamp": i["posted_at"], "finding": f"{label}: {i['claim']}"[:300], "links": [i["url"]]})
     return items
 
 

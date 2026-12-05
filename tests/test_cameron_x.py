@@ -68,7 +68,10 @@ class CameronXTests(unittest.TestCase):
         r = p.report("acme")
         self.assertEqual(r["ticker"], "ACME")
         self.assertEqual(r["agent"], "Cameron")
-        self.assertEqual(r["facts"][0]["author"], "acmecorp")
+        # @acmecorp is not on the trusted list, so its "fact" is downgraded to unconfirmed speculation
+        self.assertEqual(r["facts"], [])
+        self.assertEqual(r["speculation"][0]["author"], "acmecorp")
+        self.assertTrue(r["speculation"][0]["unconfirmed"])
         self.assertEqual(r["source_links"], [POST, POST2])
         self.assertTrue(r["citations_checked"])
         body = p.opener.requests[0]

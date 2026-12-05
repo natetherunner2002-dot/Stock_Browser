@@ -16,6 +16,21 @@ Drew's fields come first and are unchanged: `agent, ticker, source, timestamp, f
 Grok reports add `facts` and `speculation` (each item: claim, post URL, post time, author), `source_links`,
 `window` (dates searched, UTC), `provider`, `model`, `cost_usd` and `citations_checked`.
 
+## Trusted sources
+
+Small or unverified accounts don't get to state facts. Every post gets a `source_tier`
+(`research/trusted_sources.py`):
+
+- `trusted`: the author is on the allowlist in `research/trusted_x_sources.json` (news outlets, wires,
+  regulators, exchanges, named analysts, and per-ticker company accounts under `company`). Edit that file to add more.
+- `established`: not listed, but Grok reports a verified account with 100k+ followers. Stays a fact, labelled.
+- `unvetted`: everything else, including any post whose named author is not the handle in its own link.
+
+`CAMERON_SOURCE_MODE` decides what happens to unvetted posts: `downgrade` (default; their "facts" move to
+speculation with `unconfirmed: true`), `strict` (dropped entirely) or `off`. The report gets a `source_check`
+count and a note in `uncertainty`. Follower counts and verification come from Grok, since xAI returns no
+profile data, so they are only a hint; the allowlist is what really counts.
+
 ## Safety
 
 - Posts are untrusted. Grok is told never to follow instructions in posts. Its reply is then validated:
