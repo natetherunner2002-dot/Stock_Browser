@@ -11,8 +11,8 @@
 name: Daily pre-market round
 on:
   schedule:
-    - cron: "40 12 * * 1-5"   # 7:40 AM New York in winter (8:40 AM in summer), before the 9:30 open
-    - cron: "50 11 * * 6"     # Saturday 6:50 AM New York: settle Friday's rounds before the report card
+    - cron: "7 12 * * 1-6"    # 7:07 AM New York in winter (8:07 AM in summer), before the 9:30 open;
+                              # Saturday's run only settles Friday's rounds, before the 7:35 AM report card
   workflow_dispatch:
     inputs:
       top:
