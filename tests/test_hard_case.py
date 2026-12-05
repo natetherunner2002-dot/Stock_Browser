@@ -28,6 +28,12 @@ class HardCaseTest(unittest.TestCase):
         out = drop_items_after({"facts": [late], "speculation": [], "uncertainty": "u"}, "2026-11-30")
         self.assertEqual(out["facts"], [])
 
+    def test_withheld_notice_has_no_sentiment(self):
+        from predictors.providers import _sentiment
+        notice = ("X search also returned 8 post(s) dated on or after the decision day, so Grok's own summary is "
+                  "withheld; only posts dated before 2026-11-23 are kept below.")
+        self.assertEqual(_sentiment(notice), 0)  # "cutoff" used to read as a negative "cut"
+
     def test_late_or_undated_posts_dropped(self):
         item = lambda pid, at: {"claim": "c", "url": f"https://x.com/a/status/{pid}" if pid else "", "posted_at": at,
                                 "author": "a"}

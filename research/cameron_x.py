@@ -376,7 +376,7 @@ class GrokXProvider:
             if late:
                 # x_search does not always keep to to_date: Grok read posts from after the cutoff, so its own
                 # summary can't be trusted not to hint at them. Keep only the checked, dated posts.
-                report["finding"] = (f"X search also returned {len(late)} post(s) from after the cutoff, so Grok's own "
+                report["finding"] = (f"X search also returned {len(late)} post(s) dated on or after the decision day, so Grok's own "
                                      f"summary is withheld; only posts dated before {window['to']} are kept below.")
             report["timestamp"] = window["to"] + "T00:00:00Z"  # as of the window's end, not today
         return report
