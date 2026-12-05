@@ -19,6 +19,11 @@ on:
         type: choice
         options: [claude, mock]
         default: claude
+      cameron_sources:
+        description: "Posts from small/unverified X accounts: downgrade (facts become unconfirmed speculation), strict (dropped) or off"
+        type: choice
+        options: [downgrade, strict, off]
+        default: downgrade
       grok_limit:
         default: "0.10"
       claude_limit:
@@ -27,7 +32,7 @@ on:
         type: boolean
         default: true
   push:
-    branches: [claude/hard-case-test]
+    branches: [claude/hard-case-test, claude/cameron-trusted-sources]
     paths: [examples/hard_case.py, research/**, predictors/**, tests/**, .github/workflows/hard-case.yml]
 concurrency: hard-case
 jobs:
@@ -62,6 +67,7 @@ jobs:
           TICKER: ${{ inputs.ticker || 'RBRK' }}
           DECIDE_ON: ${{ inputs.decide_on || '2026-11-30' }}
           CAMERON: ${{ inputs.cameron || 'mock' }}
+          CAMERON_SOURCE_MODE: ${{ inputs.cameron_sources || 'downgrade' }}
           PATRICK: ${{ inputs.patrick || 'mock' }}
           GROK_LIMIT: ${{ inputs.grok_limit || '0.10' }}
           CLAUDE_LIMIT: ${{ inputs.claude_limit || '0.22' }}

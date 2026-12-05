@@ -1,0 +1,15 @@
+{
+  "_about": "X accounts whose posts Cameron may report as facts. Handles without @, any case. Edit freely; tests only check the file loads. 'company' maps a ticker to that company's official accounts (add as you confirm them on X).",
+  "outlets": [
+    "Reuters", "ReutersBiz", "Bloomberg", "business", "markets", "BloombergTV",
+    "WSJ", "WSJmarkets", "FT", "FinancialTimes", "CNBC", "CNBCnow", "MarketWatch",
+    "Barrons", "YahooFinance", "AP", "axios", "TheEconomist", "nytimesbusiness",
+    "Benzinga", "Investingcom", "SeekingAlpha", "TheStreet", "FortuneMagazine", "Forbes"
+  ],
+  "wires_and_official": [
+    "BusinessWire", "PRNewswire", "GlobeNewswire", "SECGov", "federalreserve",
+    "NYSE", "Nasdaq", "USTreasury", "BLS_gov", "CMEGroup"
+  ],
+  "analysts": [],
+  "company": {}
+}
