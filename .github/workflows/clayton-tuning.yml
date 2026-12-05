@@ -1,0 +1,39 @@
+# Free: downloads about 4 years of real daily closes from Alpaca (read-only, no orders) for the
+# S&P 500 and Nasdaq-100, then runs Clayton's walk-forward tuning test (no lookahead) and
+# saves the report. The price file and the report are kept as a run artifact for 7 days.
+name: Clayton tuning
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Trading days of history per stock"
+        default: "1000"
+  push:
+    branches: [claude/clayton-targets]
+    paths: [predictors/**, tests/**, examples/fetch_history.py, examples/tune_clayton.py, .github/workflows/clayton-tuning.yml]
+jobs:
+  tune:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+      ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tests
+        run: python3 -m unittest discover -s tests
+      - name: Download real daily closes (Alpaca, free)
+        run: python3 examples/fetch_history.py --scan both --days "${{ inputs.days || '1000' }}" --out runs/history.json.gz
+      - name: Walk-forward tuning report
+        run: |
+          if [ -f examples/tune_clayton.py ]; then
+            python3 examples/tune_clayton.py runs/history.json.gz --out runs/clayton-tuning.md | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clayton-tuning
+          path: runs/
+          retention-days: 7
