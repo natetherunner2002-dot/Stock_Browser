@@ -193,6 +193,45 @@ def mock_review(ctx):
     }
 
 
+def mock_argue(ctx):
+    """Bull or bear case for Taylor's proposal, from the research and Clayton's stats."""
+    case, prop, stats = ctx["case"], ctx["proposal"], ctx["stats"]
+    sign = 1 if prop["side"] == "BUY" else -1
+    scored = [(r, _sentiment(r["finding"]) * sign) for r in case["research"]]
+    aligned = sum(s for _, s in scored)
+    doubts = [f"{r['agent']}: {r['uncertainty']}" for r in case["research"] if r.get("uncertainty")]
+    stats_agree = (stats["direction"] == ("up" if sign > 0 else "down"))
+    pro = [f"{r['agent']}: {r['finding']}" for r, s in scored if s > 0]
+    con = [f"{r['agent']}: {r['finding']}" for r, s in scored if s < 0]
+    stats_line = f"Clayton's stats: {stats['summary']}"
+    if ctx["role"] == "bull":
+        p = 0.5 + 0.08 * aligned + (0.03 if stats_agree else -0.03)
+        points = pro + ([stats_line] if stats_agree else []) or ["No strong evidence against the trade."]
+        risks = doubts + con + ([] if stats_agree else [stats_line])
+        assumptions = ["The reported events are accurate and not yet fully priced in."]
+    else:
+        p = 0.5 + 0.05 * (aligned - len(doubts) - 0.5) + (0.02 if stats_agree else -0.04)
+        points = doubts + con + ([] if stats_agree else [stats_line]) or ["Little edge over market expectations."]
+        risks = pro + ([stats_line] if stats_agree else [])
+        assumptions = ["Much of the good news is already expected by the market."]
+    p = round(min(0.85, max(0.15, p)), 2)
+    exp = round((p - 0.5) * 6, 2)
+    side = "for" if ctx["role"] == "bull" else "against"
+    return {"stance": side, "points": points[:6], "risks": risks[:6], "assumptions": assumptions,
+            "probability": p, "expected_return_pct": exp,
+            "summary": f"{ctx['role'].capitalize()} case {side} {prop['side']} {prop['symbol']}: "
+                       f"{p:.0%} chance it profits, {len(points)} point(s), {len(risks)} risk(s) admitted."}
+
+
+def mock_ballot(ctx):
+    """Yes when the average of both sides' odds clears the bar (the bear's bar is higher)."""
+    avg = (ctx["own"]["probability"] + ctx["other"]["probability"]) / 2
+    bar = 0.5 if ctx["role"] == "bull" else 0.55
+    vote = "yes" if avg >= bar else "no"
+    return {"vote": vote, "reason": f"Both cases together give {avg:.0%} odds the trade profits, "
+                                    f"{'at or above' if vote == 'yes' else 'below'} my {bar:.0%} bar."}
+
+
 MOCK_PREDICTORS = {"Patrick": mock_patrick, "Matthew": mock_matthew, "Clayton": mock_clayton}
 
 
@@ -214,7 +253,8 @@ class MockProvider(ModelProvider):
         fn = self.overrides.get((request.agent, request.task))
         if fn is None:
             fn = {"predict": MOCK_PREDICTORS.get(request.agent, mock_patrick),
-                  "vote": mock_vote, "review": mock_review}[request.task]
+                  "vote": mock_vote, "review": mock_review,
+                  "argue": mock_argue, "ballot": mock_ballot}[request.task]
         reply = fn(request.context)
         return reply if isinstance(reply, str) else json.dumps(reply)
 

@@ -101,7 +101,7 @@ input[type=file]{font-size:14px;color:var(--muted)}
 <header class="band top">
   <div>
     <h1>Agent Towers</h1>
-    <p class="sub">Cameron and Dillon research, Patrick, Matthew and Clayton predict and vote, and Taylor places the trades. Click any window on Taylor's tower, or a row in the trade log, to see why that trade happened.</p>
+    <p class="sub">Cameron and Dillon research. Taylor proposes a trade, Patrick argues for it, Matthew argues against it, Clayton checks the numbers, and all three vote yes or no. Two yes votes and Taylor's risk checks place the trade. Click any window on Taylor's tower, or a row in the trade log, to see why that trade happened.</p>
   </div>
   <div class="legend" aria-label="Legend">
     <span><i class="lg res"></i>Research report</span><span><i class="lg pred"></i>Prediction</span><span><i class="lg pick"></i>Prediction that won the vote</span>
@@ -181,14 +181,16 @@ input[type=file]{font-size:14px;color:var(--muted)}
 //
 // type "trade" (default): { agent, id, status, pnl, symbol, side, qty, reason, research[], predictions[], winner, tiebreak, feedback }
 //   status: "open" (white), "win" (green), "loss" (red), "canceled" (light removed), or "closed" + pnl.
-// type "research":   { agent, id, summary, source, symbols[], to[] }      a research agent's finding
-// type "prediction": { agent, id, symbol, call, confidence, reasoning, vote }   a predictor's call and vote
+// type "research":   { agent, id, summary, source, symbols[], uncertainty, links[], to[] }   a research agent's finding
+// type "prediction": { agent, id, symbol, call, confidence, horizon, reasoning, evidence[], assumptions[], vote, vote_reason }
+// type "note":       { agent, id, kind, text, symbol, ref }   anything else an agent is thinking or posting
+//                    (kind e.g. "thought", "review", "vote", "skip"; ref = a trade id it is about)
 const OPEN = new Set(['open', 'pending', 'attempting', 'submitted', 'entered']);
 const WIN = new Set(['win', 'profit', 'won', 'gain']);
 const LOSS = new Set(['loss', 'lose', 'lost']);
 const CANCEL = new Set(['canceled', 'cancelled', 'cancel', 'rejected', 'expired']);
 const CLOSED = new Set(['closed', 'close', 'exit', 'filled_close', 'done']);
-const TYPES = new Set(['trade', 'research', 'prediction']);
+const TYPES = new Set(['trade', 'research', 'prediction', 'note']);
 
 const str = (v, n) => (v === undefined || v === null || v === '' ? null : String(v).slice(0, n));
 const strList = (v, maxItems, n) => (Array.isArray(v) ? v.slice(0, maxItems).map((x) => str(x, n)).filter(Boolean) : []);
@@ -204,20 +206,25 @@ function prediction(p) {
   const agent = str(p.agent, 64);
   if (!agent) return null;
   return { agent, symbol: str(p.symbol, 16), call: str(p.call, 240), confidence: conf(p.confidence),
-           reasoning: str(p.reasoning, 800), vote: str(p.vote, 64) };
+           horizon: str(p.horizon, 40), reasoning: str(p.reasoning, 1200), evidence: strList(p.evidence, 8, 300),
+           assumptions: strList(p.assumptions, 8, 300), vote: str(p.vote, 64), vote_reason: str(p.vote_reason, 600) };
 }
 function finding(r) {
   if (!r || typeof r !== 'object') return null;
   const agent = str(r.agent, 64);
   if (!agent) return null;
-  return { agent, source: str(r.source, 80), summary: str(r.summary, 500), symbols: strList(r.symbols, 10, 12) };
+  return { agent, source: str(r.source, 80), summary: str(r.summary, 900), symbols: strList(r.symbols, 10, 12),
+           uncertainty: str(r.uncertainty, 400), links: links(r.links) };
 }
+
+// only plain web links, so a page can safely show them as links
+const links = (v) => strList(v, 8, 300).filter((u) => /^https?:\/\/[^\s"'<>]+$/i.test(u));
 
 let autoId = 0;
 function normalizeEvent(raw) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { error: 'event must be a JSON object' };
   const type = String(raw.type || 'trade').toLowerCase();
-  if (!TYPES.has(type)) return { error: `unknown type "${type}" (use trade, research or prediction)` };
+  if (!TYPES.has(type)) return { error: `unknown type "${type}" (use trade, research, prediction or note)` };
   const agent = raw.agent ?? raw.agent_id ?? raw.agentId;
   if (agent === undefined || agent === null || agent === '') return { error: 'missing "agent"' };
   let id = raw.id ?? raw.trade_id ?? raw.tradeId;
@@ -228,6 +235,13 @@ function normalizeEvent(raw) {
     id = id ?? `r${ts}-${++autoId}`;
     return { event: { ...base, id: String(id).slice(0, 128), ...finding({ ...raw, agent: base.agent }), agent: base.agent,
                       to: strList(raw.to, 8, 64) } };
+  }
+  if (type === 'note') {
+    const text = str(raw.text ?? raw.summary ?? raw.message, 1500);
+    if (!text) return { error: 'note needs "text"' };
+    id = id ?? `n${ts}-${++autoId}`;
+    return { event: { ...base, id: String(id).slice(0, 128), kind: str(raw.kind, 24) || 'thought', text,
+                      symbol: str(raw.symbol, 16), ref: str(raw.ref, 128) } };
   }
   if (type === 'prediction') {
     id = id ?? `p${ts}-${++autoId}`;
@@ -274,13 +288,15 @@ if (typeof window !== 'undefined') window.normalizeEvent = normalizeEvent;
 </script>
 <script>
 {
+const yesNo=v=>/^(yes|no)$/i.test(v||'');
+const voteText=v=>yesNo(v)?'votes '+v.toUpperCase():'votes for '+v;
 const TEAM=[
   {name:'Cameron',role:'research',desc:'Watches X'},
   {name:'Dillon',role:'research',desc:'Reads news sites'},
-  {name:'Patrick',role:'predict',desc:'Predicts and votes'},
-  {name:'Matthew',role:'predict',desc:'Predicts and votes'},
-  {name:'Clayton',role:'predict',desc:'Market data, predicts and votes'},
-  {name:'Taylor',role:'manager',desc:'Master manager, places trades'}];
+  {name:'Patrick',role:'predict',desc:'Bull: argues for, votes'},
+  {name:'Matthew',role:'predict',desc:'Bear: argues against, votes'},
+  {name:'Clayton',role:'predict',desc:'Stats: price numbers, votes'},
+  {name:'Taylor',role:'manager',desc:'Manager: proposes, checks risk, trades'}];
 const MAXW=300;
 const towers=new Map(),trades=new Map();
 const sky=document.getElementById('sky'),flow=document.getElementById('flow'),ticker=document.getElementById('ticker');
@@ -358,9 +374,9 @@ function apply(ev,live=true){
   }
   if(ev.type==='prediction'){
     const t=tower(ev.agent,'prediction');t.preds++;
-    light(t,ev.id,'pred',[ev.call,ev.confidence!=null?pct(ev.confidence)+' confident':'',ev.vote?'votes for '+ev.vote:''].filter(Boolean).join(' · '));stats(t);
+    light(t,ev.id,'pred',[ev.call,ev.confidence!=null?pct(ev.confidence)+' confident':'',ev.vote?voteText(ev.vote):''].filter(Boolean).join(' · '));stats(t);
     if(live){managers().forEach(m=>pulse(ev.agent,m,'#ffc24d'));
-      say([[ev.agent,1],[' predicts: '],[ev.call||'a move'],[ev.confidence!=null?` (${pct(ev.confidence)})`:''],[ev.vote?`, votes for ${ev.vote}`:'']])}
+      say([[ev.agent,1],[' predicts: '],[ev.call||'a move'],[ev.confidence!=null?` (${pct(ev.confidence)})`:''],[ev.vote?`, ${voteText(ev.vote)}`:'']])}
     return;
   }
   // trade
@@ -430,9 +446,11 @@ function show(id,scroll=true){
       const it=el('div','item pred');
       it.append(el('div','who',`${p.agent}${won?' · won the vote':''}`),el('div',null,[p.call,p.confidence!=null?`(${pct(p.confidence)} confident)`:''].filter(Boolean).join(' ')));
       if(p.reasoning)it.append(el('div','meta',p.reasoning));
-      it.append(el('div','meta',`${p.vote?'Voted for '+p.vote:'No vote recorded'} · ${votes.length?'votes from '+votes.join(' and '):'no votes received'}`));
+      it.append(el('div','meta',yesNo(p.vote)?`Voted ${p.vote.toUpperCase()}`:`${p.vote?'Voted for '+p.vote:'No vote recorded'} · ${votes.length?'votes from '+votes.join(' and '):'no votes received'}`));
       s.append(it)}
-    s.append(el('p','note',tr.winner?(tr.tiebreak?`The vote was tied, so Taylor reviewed the cases and chose ${tr.winner}.`:`${tr.winner}'s prediction won the vote.`):'No winner was recorded.'));
+    const yes=tr.predictions.filter(q=>/^yes$/i.test(q.vote||'')).length;
+    if(tr.predictions.some(q=>yesNo(q.vote)))s.append(el('p','note',`The vote passed ${yes} to ${tr.predictions.length-yes}.`));
+    else s.append(el('p','note',tr.winner?(tr.tiebreak?`The vote was tied, so Taylor reviewed the cases and chose ${tr.winner}.`:`${tr.winner}'s prediction won the vote.`):'No winner was recorded.'));
   }else s.append(el('p','empty',tr.winner?`Went with ${tr.winner}'s prediction. No vote details were sent.`:'No prediction details were sent with this trade.'));
   s.append(el('h3',null,'Result and feedback'));
   const it=el('div','item '+(tr.status==='open'?'':tr.status));

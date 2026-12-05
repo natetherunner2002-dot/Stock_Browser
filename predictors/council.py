@@ -1,0 +1,392 @@
+"""The council round: Taylor proposes, Patrick argues for, Matthew argues against,
+Clayton checks the numbers, and all three vote yes or no.
+
+    research -> Clayton's stats forecast (locked) -> Taylor proposes a trade
+    -> Patrick (bull) argues FOR it, Matthew (bear) argues AGAINST it (both locked)
+    -> each sees the other's case and votes yes/no; Clayton votes from his stats
+    -> 2 of 3 yes passes -> Taylor's fixed risk checks -> simulated paper trade
+    -> outcome revealed -> everyone reviews their own call
+
+"Bull" and "bear" are relative to Taylor's proposed trade: Patrick makes the best
+honest case that the trade makes money, Matthew the best honest case that it
+doesn't. After reading each other's case they each vote honestly, so the vote is
+not fixed at 1-1 with Clayton always deciding.
+
+Taylor is plain code: fixed rules, no model. Clayton's forecast comes from a
+plug-in function (StatsAgent(forecast=fn)); fn(public_case) returns a dict that
+matches PREDICTION_SCHEMA. The default is predictors.clayton_stats.forecast.
+
+The outcome is read from the case only after every vote and the trade decision
+are recorded in the ledger. Nothing here talks to a broker.
+"""
+import json
+import math
+from dataclasses import asdict, dataclass
+
+from .agents import COMMON, PredictionAgent
+from .ledger import utc_now
+from .clayton_stats import forecast as clayton_forecast
+from .providers import _sentiment, mock_review, parse_json
+from .round import TAYLOR, call_text, evidence_lines, public_view, score
+from .schema import FAILURE_CATEGORIES, PREDICTION_SCHEMA, REVIEW_SCHEMA, validate
+
+_str = {"type": "string", "minLength": 1, "maxLength": 600}
+_str_list = {"type": "array", "items": _str, "maxItems": 6}
+
+ARGUMENT_SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["stance", "points", "risks", "assumptions", "probability", "expected_return_pct", "summary"],
+    "properties": {
+        "stance": {"type": "string", "enum": ["for", "against"]},
+        "points": {**_str_list, "minItems": 1},        # the case being argued
+        "risks": _str_list,                              # counterpoints the arguer admits
+        "assumptions": {**_str_list, "minItems": 1},
+        "probability": {"type": "number", "minimum": 0, "maximum": 1},   # that the trade makes money
+        "expected_return_pct": {"type": "number", "minimum": -100, "maximum": 1000},  # of the trade itself
+        "summary": {"type": "string", "minLength": 1, "maxLength": 300},
+    },
+}
+
+BALLOT_SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["vote", "reason"],
+    "properties": {
+        "vote": {"type": "string", "enum": ["yes", "no"]},
+        "reason": {"type": "string", "minLength": 1, "maxLength": 600},
+    },
+}
+
+BULL, BEAR, STATS = "Patrick", "Matthew", "Clayton"
+VOTERS = (BULL, BEAR, STATS)
+
+ROLES = {
+    BULL: ("bull", "for",
+           "You are Patrick, the bull. Make the strongest honest case that Taylor's proposed trade will make "
+           "money: the evidence for it, why the risks are manageable, and what the market may be missing. "
+           "Do not invent facts; if the case is weak, say so and give a low probability."),
+    BEAR: ("bear", "against",
+           "You are Matthew, the bear. Make the strongest honest case that Taylor's proposed trade will lose "
+           "money or is not worth the risk: downside risks, alternative explanations, what is already priced "
+           "in, and weak or unconfirmed evidence. Do not invent facts; if the trade looks sound, say so and give "
+           "a high probability."),
+}
+
+
+# ------------------------------------------------------------------ Taylor's rules
+
+@dataclass
+class RiskRules:
+    """Taylor's fixed risk rules. Plain numbers so Drew can read and change them."""
+    budget_usd: float = 200.0           # whole paper account
+    max_position_usd: float = 100.0     # most one trade may put at risk
+    max_trades_per_day: int = 5
+    min_price_usd: float = 1.0          # skip penny stocks
+    stop_loss_pct: float = 5.0          # a losing trade is closed at -5%
+    min_yes_votes: int = 2              # of 3
+
+
+class Taylor:
+    """The manager. Proposes the trade, counts votes, applies the risk rules, executes (simulated)."""
+
+    def __init__(self, rules=None, cash_usd=None, trades_today=0):
+        self.rules = rules or RiskRules()
+        self.cash_usd = self.rules.budget_usd if cash_usd is None else cash_usd
+        self.trades_today = trades_today
+
+    def propose(self, case, stats):
+        """Side from the research's net signal; if the research is neutral, from Clayton's stats.
+
+        Returns None when neither gives a direction. Size is the most whole shares under the
+        position limit."""
+        signal = sum(_sentiment(r["finding"]) for r in case["research"])
+        if signal > 0:
+            side, why = "BUY", f"research leans positive ({signal:+d} net signals)"
+        elif signal < 0:
+            side, why = "SELL", f"research leans negative ({signal:+d} net signals)"
+        elif stats["direction"] != "flat":
+            side = "BUY" if stats["direction"] == "up" else "SELL"
+            why = f"research is neutral, so following Clayton's stats ({stats['direction']})"
+        else:
+            return None
+        price = case["prior_closes_usd"][-1]
+        qty = max(0, math.floor(self.rules.max_position_usd / price)) if price > 0 else 0
+        return {"symbol": case["ticker"], "side": side, "qty": qty, "entry_usd": price,
+                "horizon": case["horizon"], "why": why, "stop_loss_pct": self.rules.stop_loss_pct}
+
+    def risk_checks(self, proposal):
+        """Every check, passed or not, so the tower log can show them all."""
+        r, cost = self.rules, proposal["qty"] * proposal["entry_usd"]
+        return [
+            ("at least 1 share fits the position limit", proposal["qty"] >= 1),
+            (f"position ${cost:g} <= ${r.max_position_usd:g} limit", cost <= r.max_position_usd),
+            (f"position ${cost:g} <= ${self.cash_usd:g} cash", cost <= self.cash_usd),
+            (f"price ${proposal['entry_usd']:g} >= ${r.min_price_usd:g}", proposal["entry_usd"] >= r.min_price_usd),
+            (f"trades today {self.trades_today} < {r.max_trades_per_day}", self.trades_today < r.max_trades_per_day),
+        ]
+
+    def pnl(self, proposal, close):
+        """Simulated P&L with the stop-loss applied."""
+        move = (close - proposal["entry_usd"]) * (1 if proposal["side"] == "BUY" else -1)
+        worst = -proposal["entry_usd"] * self.rules.stop_loss_pct / 100
+        return round(max(move, worst) * proposal["qty"], 2)
+
+
+# ------------------------------------------------------------------ the three voters
+
+class DebateAgent(PredictionAgent):
+    """Patrick (bull) or Matthew (bear): a model argues one side, then votes honestly."""
+
+    def __init__(self, name, provider, retries=1):
+        role, stance, persona = ROLES[name]
+        super().__init__(name, provider, persona=persona, retries=retries)
+        self.role, self.stance = role, stance
+
+    @property
+    def system(self):
+        return f"{self.persona} {COMMON.replace('one of three prediction agents', 'one of three voting agents')}"
+
+    def argue(self, case, proposal, stats):
+        prompt = (
+            f"Taylor proposes: {proposal['side']} {proposal['qty']} {proposal['symbol']} at about "
+            f"${proposal['entry_usd']:g}, held to the {proposal['horizon']}, stop-loss -{proposal['stop_loss_pct']:g}%. "
+            f"Reason: {proposal['why']}.\n"
+            f"Prior closes (oldest first, USD): {case['prior_closes_usd']}\n"
+            f"Benchmark ({case.get('benchmark', 'market')}) expected return: "
+            f"{case.get('benchmark_expected_return_pct', 0.0)}%\n"
+            f"Clayton's statistics forecast:\n{json.dumps(_stats_brief(stats), indent=2)}\n"
+            f"Research reports:\n{json.dumps(case['research'], indent=2)}\n\n"
+            f"Argue {self.stance.upper()} this trade. Set stance to \"{self.stance}\". Give your main points, the "
+            f"risks or counterpoints you see, your assumptions, the probability (0-1) that the trade makes money, "
+            f"the expected % return of the trade itself (positive means the trade profits), and a short summary."
+        )
+
+        def check(a):
+            if a["stance"] != self.stance:
+                raise ValueError(f"stance must be \"{self.stance}\"")
+
+        ctx = {"role": self.role, "case": case, "proposal": proposal, "stats": stats}
+        return self._ask("argue", prompt, ARGUMENT_SCHEMA, ctx, check)
+
+    def ballot(self, own, other_name, other, proposal, stats):
+        prompt = (
+            f"Your locked argument ({self.stance} the trade):\n{json.dumps(own, indent=2)}\n\n"
+            f"{other_name}'s locked argument:\n{json.dumps(other, indent=2)}\n\n"
+            f"Clayton's statistics forecast:\n{json.dumps(_stats_brief(stats), indent=2)}\n\n"
+            f"Now vote honestly on Taylor's trade ({proposal['side']} {proposal['qty']} {proposal['symbol']}): "
+            f"\"yes\" to place it, \"no\" to skip it. You argued one side by role; your vote should follow the "
+            f"stronger case, even if that is {other_name}'s."
+        )
+        ctx = {"role": self.role, "own": own, "other": other, "proposal": proposal, "stats": stats}
+        return self._ask("ballot", prompt, BALLOT_SCHEMA, ctx, lambda b: None)
+
+    def review_call(self, argument, vote, outcome):
+        prompt = (
+            "Review your own locked argument and vote now that the outcome is known.\n"
+            f"Your argument:\n{json.dumps(argument, indent=2)}\nYour vote: {json.dumps(vote)}\n"
+            f"Outcome:\n{json.dumps(outcome, indent=2)}\n\n"
+            "Was your vote right (yes on a winning trade, no on a losing one)? Which assumptions held or failed? "
+            "Was anything overlooked or already priced in? Was your probability justified? Pick one category from "
+            f"{FAILURE_CATEGORIES}. A right vote can be lucky and a wrong one can be normal uncertainty. Do not "
+            "invent causes: if you cannot tell, say 'undetermined'. Propose one falsifiable improvement hypothesis "
+            "and an experiment that could reject it. Do not change any strategy yourself."
+        )
+        return self._ask("review", prompt, REVIEW_SCHEMA,
+                         {"agent": self.name, "prediction": argument, "outcome": outcome}, lambda r: None)
+
+
+class StatsAgent:
+    """Clayton: a statistics forecaster, no model needed.
+
+    forecast(public_case) -> dict matching PREDICTION_SCHEMA. Plug in the real
+    statistics code here; the default is predictors.clayton_stats.forecast."""
+
+    def __init__(self, forecast=None, name=STATS, min_probability=0.55):
+        self.name, self.forecast_fn = name, forecast or clayton_forecast
+        self.min_probability = min_probability
+        self.rejections = []
+
+    def predict(self, case):
+        p = validate(parse_json(json.dumps(self.forecast_fn(case))), PREDICTION_SCHEMA)
+        p["ticker"] = case["ticker"]
+        return p
+
+    def ballot(self, stats, proposal):
+        """Yes only when the numbers point the same way as the trade with enough probability."""
+        want = "up" if proposal["side"] == "BUY" else "down"
+        if stats["direction"] == want and stats["action"] != "abstain" and stats["probability"] >= self.min_probability:
+            return {"vote": "yes", "reason": f"Stats agree: {stats['direction']} {stats['expected_return_pct']:+.2f}% "
+                                             f"at {stats['probability']:.0%}."}
+        if stats["direction"] == want:
+            return {"vote": "no", "reason": f"Stats lean {want} but only at {stats['probability']:.0%}, under "
+                                            f"the {self.min_probability:.0%} bar."}
+        return {"vote": "no", "reason": f"Stats point {stats['direction']} "
+                                        f"({stats['expected_return_pct']:+.2f}%), not {want}."}
+
+    def review_call(self, stats, outcome):
+        return mock_review({"agent": self.name, "prediction": stats, "outcome": outcome})
+
+
+def _stats_brief(s):
+    return {k: s[k] for k in ("direction", "forecast_usd", "expected_return_pct", "probability",
+                              "supporting_evidence", "summary")}
+
+
+def council_agents(provider, stats_forecast=None):
+    return DebateAgent(BULL, provider), DebateAgent(BEAR, provider), StatsAgent(stats_forecast)
+
+
+# ------------------------------------------------------------------ the round
+
+def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=None, taylor=None,
+                      stats_forecast=None, agents=None):
+    from datetime import datetime, timezone
+    if "outcome" not in case:
+        raise ValueError("case needs an 'outcome' (kept hidden until the trade decision is recorded)")
+    run_id = run_id or f"{case['case_id']}-{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}"
+    bull, bear, clayton = agents or council_agents(provider, stats_forecast)
+    taylor = taylor or Taylor()
+    pub = public_view(case)
+    ticker, entry = pub["ticker"], pub["prior_closes_usd"][-1]
+    trade_id = f"{run_id}-trade"
+    ledger.append("case", run_id, pub)
+
+    # 1. Research reaches the voters.
+    for i, r in enumerate(pub["research"]):
+        summary = r["finding"] + (f" Uncertainty: {r['uncertainty']}" if r.get("uncertainty") else "")
+        emit({"type": "research", "agent": r["agent"], "id": f"{run_id}-research-{i}", "source": r.get("source"),
+              "summary": summary, "symbols": [ticker], "to": list(VOTERS)})
+
+    # 2. Clayton's stats forecast, locked before anything else.
+    stats = clayton.predict(pub)
+    stats["made_at"] = utc_now()
+    ledger.append("prediction", run_id, stats, agent=STATS)
+    emit({"type": "prediction", "agent": STATS, "id": f"{run_id}-{STATS}", "symbol": ticker,
+          "call": f"Stats: {call_text(stats)}", "confidence": stats["probability"], "horizon": stats["horizon"],
+          "reasoning": stats["summary"], "evidence": evidence_lines(stats), "assumptions": stats["assumptions"]})
+
+    # 3. Taylor proposes.
+    proposal = taylor.propose(pub, stats)
+    ledger.append("proposal", run_id, proposal or {"skipped": "no direction from research or stats"}, agent=TAYLOR)
+    if proposal is None:
+        emit({"type": "note", "agent": TAYLOR, "kind": "skip", "symbol": ticker, "ref": trade_id,
+              "text": "No trade proposed: research is neutral and Clayton's stats are flat."})
+        return _finish(run_id, case, pub, stats, None, {}, {}, None, [], None, ledger, clayton, None, emit, taylor)
+    emit({"type": "note", "agent": TAYLOR, "kind": "proposal", "symbol": ticker, "ref": trade_id,
+          "text": f"Proposal: {proposal['side']} {proposal['qty']} {ticker} at ${entry:g}, stop -"
+                  f"{proposal['stop_loss_pct']:g}%. Why: {proposal['why']}. Bull, bear and stats, please vote."})
+
+    # 4. Bull and bear arguments, each locked before either sees the other.
+    arguments = {}
+    for agent in (bull, bear):
+        a = agent.argue(pub, proposal, stats)
+        a["made_at"] = utc_now()
+        arguments[agent.name] = a
+        ledger.append("argument", run_id, a, agent=agent.name)
+        emit({"type": "prediction", "agent": agent.name, "id": f"{run_id}-{agent.name}", "symbol": ticker,
+              "call": f"{agent.role.capitalize()} case {a['stance']} {proposal['side']} {ticker}",
+              "confidence": a["probability"], "horizon": proposal["horizon"], "reasoning": a["summary"],
+              "evidence": (a["points"] + [f"Risk: {x}" for x in a["risks"]])[:8], "assumptions": a["assumptions"]})
+
+    # 5. Votes: yes/no from each, from the locked records only.
+    votes = {
+        BULL: bull.ballot(arguments[BULL], BEAR, arguments[BEAR], proposal, stats),
+        BEAR: bear.ballot(arguments[BEAR], BULL, arguments[BULL], proposal, stats),
+        STATS: clayton.ballot(stats, proposal),
+    }
+    for name, v in votes.items():
+        ledger.append("vote", run_id, v, agent=name)
+        emit({"type": "prediction", "agent": name, "id": f"{run_id}-{name}", "vote": v["vote"],
+              "vote_reason": v["reason"]})
+    yes = [n for n, v in votes.items() if v["vote"] == "yes"]
+    passed = len(yes) >= taylor.rules.min_yes_votes
+    tally_text = f"Vote {len(yes)}-{len(VOTERS) - len(yes)} " + ", ".join(f"{n} {votes[n]['vote']}" for n in VOTERS)
+
+    # 6. Taylor's risk checks, then the simulated trade.
+    checks = taylor.risk_checks(proposal) if passed else []
+    trade = None
+    if passed and all(ok for _, ok in checks):
+        trade = {"id": trade_id, "agent": TAYLOR, **proposal, "mode": "simulated paper", "votes": votes}
+        taylor.trades_today += 1
+        ledger.append("trade", run_id, trade, agent=TAYLOR)
+        emit({"agent": TAYLOR, "id": trade_id, "status": "open", "symbol": ticker, "side": proposal["side"],
+              "qty": proposal["qty"],
+              "reason": f"{tally_text}. Risk checks passed. {proposal['why'].capitalize()}.",
+              "research": [{"agent": r["agent"], "source": r.get("source"), "summary": r["finding"]}
+                           for r in pub["research"]],
+              "predictions": [{"agent": BULL, "call": "Bull case for", "confidence": arguments[BULL]["probability"],
+                               "reasoning": arguments[BULL]["summary"], "vote": votes[BULL]["vote"]},
+                              {"agent": BEAR, "call": "Bear case against", "confidence": arguments[BEAR]["probability"],
+                               "reasoning": arguments[BEAR]["summary"], "vote": votes[BEAR]["vote"]},
+                              {"agent": STATS, "call": call_text(stats), "confidence": stats["probability"],
+                               "reasoning": stats["summary"], "vote": votes[STATS]["vote"]}]})
+    else:
+        why = (f"vote failed ({tally_text})" if not passed else
+               "risk check failed: " + "; ".join(name for name, ok in checks if not ok))
+        ledger.append("trade", run_id, {"agent": TAYLOR, "skipped": why, "proposal": proposal}, agent=TAYLOR)
+        emit({"type": "note", "agent": TAYLOR, "kind": "skip", "symbol": ticker, "ref": trade_id,
+              "text": f"No trade: {why}."})
+    return _finish(run_id, case, pub, stats, proposal, arguments, votes, trade, checks, passed, ledger,
+                   clayton, (bull, bear), emit, taylor)
+
+
+def _finish(run_id, case, pub, stats, proposal, arguments, votes, trade, checks, passed, ledger, clayton,
+            debaters, emit, taylor):
+    ticker, entry = pub["ticker"], pub["prior_closes_usd"][-1]
+    trade_id = f"{run_id}-trade"
+
+    # 7. Only now reveal the outcome.
+    close = float(case["outcome"]["close_usd"])
+    bench = case["outcome"].get("benchmark_return_pct", 0.0)
+    actual_pct = round((close - entry) / entry * 100, 2)
+    outcome = {"ticker": ticker, "entry_usd": entry, "close_usd": close, "return_pct": actual_pct,
+               "benchmark_return_pct": bench, "excess_return_pct": round(actual_pct - bench, 2),
+               "events_after": case["outcome"].get("events_after", [])}
+    pnl = None
+    if proposal:
+        # What the proposed trade would have made, taken or not: that is what the votes are judged on.
+        would_pnl = taylor.pnl(proposal, close)
+        outcome["proposed_trade_pnl_usd"] = would_pnl
+        outcome["trade_return_pct"] = round(actual_pct * (1 if proposal["side"] == "BUY" else -1), 2)
+        if trade:
+            pnl = outcome["taylor_pnl_usd"] = would_pnl
+    ledger.append("outcome", run_id, outcome)
+
+    # 8. Reviews: Clayton's forecast is scored like a prediction; the bull and bear on their votes.
+    scores, reviews = {}, {}
+    scores[STATS] = score(stats, entry, close)
+    reviews[STATS] = clayton.review_call(stats, {**outcome, **scores[STATS]})
+    if proposal:
+        profitable = outcome["proposed_trade_pnl_usd"] > 0
+        for agent in debaters:
+            a, v = arguments[agent.name], votes[agent.name]
+            hit = (v["vote"] == "yes") == profitable
+            scores[agent.name] = {"vote": v["vote"], "trade_profitable": profitable, "vote_correct": hit,
+                                  "brier": round((a["probability"] - (1.0 if profitable else 0.0)) ** 2, 4)}
+            reviews[agent.name] = agent.review_call(
+                a, v, {**outcome, **scores[agent.name], "direction_correct": hit,
+                       "return_pct": outcome["trade_return_pct"]})
+        scores[STATS]["vote"] = votes[STATS]["vote"]
+        scores[STATS]["vote_correct"] = (votes[STATS]["vote"] == "yes") == profitable
+    for name, r in reviews.items():
+        s = scores[name]
+        ledger.append("review", run_id, {"score": s, **r}, agent=name)
+        if name == STATS:
+            head = (f"{'Right' if s['direction_correct'] else 'Wrong'} direction, off ${abs(s['forecast_error_usd']):.2f}"
+                    + (f", vote {s['vote']} was {'right' if s['vote_correct'] else 'wrong'}" if "vote" in s else ""))
+        else:
+            head = f"Voted {s['vote']}, {'right' if s['vote_correct'] else 'wrong'} call"
+        emit({"type": "note", "agent": name, "kind": "review", "symbol": ticker, "ref": trade_id,
+              "text": f"{head}. {r['category'].replace('_', ' ').capitalize()}. Next: {r['improvement_hypothesis']}"})
+
+    if trade:
+        feedback = (f"{ticker} closed ${close:g} ({actual_pct:+.2f}%). Taylor {'+' if pnl >= 0 else '-'}"
+                    f"${abs(pnl):.2f}. " + " ".join(
+                        f"{n} voted {s['vote']} ({'right' if s['vote_correct'] else 'wrong'})."
+                        for n, s in scores.items() if "vote" in s))
+        emit({"agent": TAYLOR, "id": trade_id, "status": "closed", "pnl": pnl, "feedback": feedback})
+
+    return {"run_id": run_id, "case_id": case["case_id"], "ticker": ticker, "stats": stats, "proposal": proposal,
+            "arguments": arguments, "votes": votes, "passed": passed, "risk_checks": checks, "trade": trade,
+            "outcome": outcome, "scores": scores, "reviews": reviews, "rules": asdict(taylor.rules)}
