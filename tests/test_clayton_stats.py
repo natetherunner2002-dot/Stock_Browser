@@ -114,6 +114,12 @@ class ClaytonInRoundTests(unittest.TestCase):
         self.assertNotIn("close_usd", seen[0])
         self.assertNotIn("outcome", seen[0])
 
+    def test_forecast_function(self):
+        for case in practice_cases():
+            validate(cs.forecast(public_view(case)), PREDICTION_SCHEMA)
+        short = {k: v for k, v in public_view(practice_cases()[0]).items() if k != "price_history_usd"}
+        self.assertEqual(cs.forecast(short)["action"], "abstain")
+
     def test_validation_still_applies(self):
         agent = PredictionAgent("Clayton", cs.ClaytonStatsProvider())
         p = agent.predict(public_view(case_with(walk(80, 0.3, 1.0))))

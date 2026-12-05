@@ -262,6 +262,14 @@ def closes_for(ctx):
     return ctx.get("price_history_usd") or ctx["prior_closes_usd"]
 
 
+def forecast(public_case):
+    """Clayton's prediction for a public case (no outcome), as a PREDICTION_SCHEMA dict. Free.
+
+    Uses public_case["price_history_usd"] when present, else prior_closes_usd.
+    """
+    return prediction_from(analyze(closes_for(public_case)), public_case)
+
+
 def stats_note(stats):
     bt, s = stats["backtest"], stats["signals_pct"]
     test = (f"walk-forward {bt['days']} days: miss {bt['mae_model_pct']:.2f}% vs baseline "
