@@ -14,6 +14,7 @@ and nothing about the outcome is visible to the agents before they lock their ca
 """
 import json
 import os
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -91,19 +92,30 @@ class AlpacaData:
         self.key_id, self.secret, self.feed = key_id, secret, feed
         self.opener = opener or urllib.request.urlopen
 
-    def _get(self, params, url=DATA_URL):
+    def _get(self, params, url=DATA_URL, retries=4):
+        """One request; on HTTP 429 (the free plan allows 200 a minute) wait and try again."""
+        for attempt in range(retries + 1):
+            try:
+                return self._get_once(params, url)
+            except urllib.error.HTTPError as e:
+                if e.code != 429 or attempt == retries:
+                    raise self._error(e) from None
+                time.sleep(int(e.headers.get("Retry-After") or 0) or 15 * (attempt + 1))
+            except urllib.error.URLError as e:
+                raise MarketDataError(f"Alpaca data unreachable: {e.reason}") from None
+
+    def _get_once(self, params, url):
         req = urllib.request.Request(f"{url}?{urllib.parse.urlencode(params)}", headers={
             "APCA-API-KEY-ID": self.key_id, "APCA-API-SECRET-KEY": self.secret, "Accept": "application/json"})
-        try:
-            with self.opener(req, timeout=30) as r:
-                return json.loads(r.read().decode())
-        except urllib.error.HTTPError as e:
-            body = e.read().decode(errors="replace")[:300]
-            hint = {401: " (keys wrong or not paper keys?)", 403: " (this feed is not on your plan; try --feed iex)",
-                    429: " (rate limited; wait a minute)"}.get(e.code, "")
-            raise MarketDataError(f"Alpaca data HTTP {e.code}{hint}: {body}") from None
-        except urllib.error.URLError as e:
-            raise MarketDataError(f"Alpaca data unreachable: {e.reason}") from None
+        with self.opener(req, timeout=30) as r:
+            return json.loads(r.read().decode())
+
+    @staticmethod
+    def _error(e):
+        body = e.read().decode(errors="replace")[:300]
+        hint = {401: " (keys wrong or not paper keys?)", 403: " (this feed is not on your plan; try --feed iex)",
+                429: " (rate limited; wait a minute)"}.get(e.code, "")
+        return MarketDataError(f"Alpaca data HTTP {e.code}{hint}: {body}")
 
     def daily_closes(self, symbols, days=HISTORY_DAYS + 1, now=None):
         """{symbol: [(YYYY-MM-DD, close), ...]} oldest first, only finished sessions, last `days` of them."""

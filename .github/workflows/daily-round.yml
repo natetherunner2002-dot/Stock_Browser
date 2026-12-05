@@ -87,6 +87,7 @@ jobs:
           FORCE: ${{ inputs.force || false }}
           SEND: ${{ github.event_name == 'schedule' || inputs.send_to_towers }}
         run: |
+          set -o pipefail
           if [ "$SEND" = "true" ] && [ -n "$TOWERS_KEY" ]; then export TOWERS_URL=https://agent-towers.onrender.com/events; fi
           extra=()
           [ -n "$TICKERS" ] && extra+=(--tickers "$TICKERS")
