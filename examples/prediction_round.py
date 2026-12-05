@@ -31,6 +31,8 @@ def main(argv=None):
     ap.add_argument("--claude", action="append", default=[], metavar="AGENT",
                     help="put this agent on Claude (paid), e.g. --claude Patrick; repeatable")
     ap.add_argument("--allow-spend", action="store_true", help="required for --claude")
+    ap.add_argument("--check-key", action="store_true",
+                    help="only check that ANTHROPIC_API_KEY works, with a free token count; no round is run")
     ap.add_argument("--model", help="Claude model (default claude-opus-5-5)")
     ap.add_argument("--effort", help="Claude effort: low, medium, high (default), xhigh or max")
     ap.add_argument("--run-limit", type=float, default=1.00, help="USD cap on Claude for this run")
@@ -41,6 +43,8 @@ def main(argv=None):
     ap.add_argument("--json", action="store_true", help="print full results as JSON")
     args = ap.parse_args(argv)
 
+    if args.check_key:
+        return check_key(args.model)
     cases = [c for c in practice_cases() if not args.case or c["case_id"] in args.case]
     ledger = Ledger(args.ledger)
     sender = TowersSender(pace=args.pace)
@@ -92,6 +96,25 @@ def main(argv=None):
         return 1 if sender.errors or stopped else 0
     print("Towers: not sent (set TOWERS_URL to send)")
     return 1 if stopped else 0
+
+
+def check_key(model=None):
+    """Free: token counting is not billed. Proves the key is set and accepted."""
+    import anthropic
+    p = ClaudeProvider(model=model)
+    if not p.api_key:
+        print("ANTHROPIC_API_KEY is not set")
+        return 1
+    try:
+        n = p.client.messages.count_tokens(model=p.model, messages=[{"role": "user", "content": "Hello, Patrick."}])
+    except anthropic.AuthenticationError:
+        print("The key was rejected (401). Re-copy it from the Anthropic Console and save the secret again.")
+        return 1
+    except anthropic.APIStatusError as e:
+        print(f"Key check failed: HTTP {e.status_code} {str(e)[:200]}")
+        return 1
+    print(f"Key works: {p.model} is reachable ({n.input_tokens} tokens counted, nothing billed).")
+    return 0
 
 
 if __name__ == "__main__":

@@ -6,6 +6,10 @@ name: Patrick with Claude
 on:
   workflow_dispatch:
     inputs:
+      check_key_only:
+        description: "Only check the API key (free, no round)"
+        type: boolean
+        default: false
       cases:
         description: "Practice cases, space separated (ACME ELM ORIN)"
         default: "ACME"
@@ -43,15 +47,20 @@ jobs:
         run: pip install "anthropic>=2.17,<3"
       - name: Tests (no paid calls)
         run: python3 -m unittest discover -s tests -v
+      - name: Check the API key (free)
+        if: github.event_name == 'workflow_dispatch' && inputs.check_key_only
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python3 examples/prediction_round.py --check-key
       - name: Restore spend log
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' && !inputs.check_key_only
         uses: actions/cache/restore@v4
         with:
           path: runs/claude_spend.jsonl
           key: claude-spend-${{ github.run_id }}
           restore-keys: claude-spend-
       - name: Practice round with Patrick on Claude
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' && !inputs.check_key_only
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
@@ -67,13 +76,13 @@ jobs:
           python3 examples/prediction_round.py --claude Patrick --allow-spend --effort "$EFFORT" \
             --run-limit "$RUN_LIMIT" --total-limit 10 --pace 1.5 --ledger runs/patrick_ledger.jsonl $args
       - name: Save spend log
-        if: always() && github.event_name == 'workflow_dispatch'
+        if: always() && github.event_name == 'workflow_dispatch' && !inputs.check_key_only
         uses: actions/cache/save@v4
         with:
           path: runs/claude_spend.jsonl
           key: claude-spend-${{ github.run_id }}
       - name: Upload ledger
-        if: always() && github.event_name == 'workflow_dispatch'
+        if: always() && github.event_name == 'workflow_dispatch' && !inputs.check_key_only
         uses: actions/upload-artifact@v4
         with:
           name: patrick-claude-ledger
