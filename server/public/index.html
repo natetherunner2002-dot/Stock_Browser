@@ -110,6 +110,7 @@ input[type=file]{font-size:14px;color:var(--muted)}
 .kind.open{background:var(--open)}.kind.review{background:#c9a7ff}.kind.skip,.kind.canceled{background:#8b93a7}
 .entry ul{margin:4px 0 0;padding-left:18px}.entry li{margin:2px 0}
 .entry .sub2{color:var(--muted);font-size:13px;margin-top:4px}
+.entry .sources a{color:#7cc4ff;text-decoration:underline;word-break:break-all}
 .entry a{color:var(--res)}
 .entry button.link{min-height:32px;padding:0 10px;font-size:13px;margin-top:6px}
 @media(max-width:600px){.entry{grid-template-columns:minmax(0,1fr)}}
@@ -482,7 +483,7 @@ function show(id,scroll=true){
   s.append(el('h3',null,'Why it was placed'));
   s.append(el('p',null,tr.reason||'No reason was sent with this trade.'));
   s.append(el('h3',null,'What prompted it'));
-  if(tr.research&&tr.research.length)for(const r of tr.research){const it=el('div','item res');it.append(el('div','who',`${r.agent}${r.source?' · '+r.source:''}`),el('div',null,r.summary||''));if(r.uncertainty)it.append(el('div','meta','Uncertainty: '+r.uncertainty));if(r.symbols&&r.symbols.length)it.append(el('div','meta',r.symbols.join(', ')));s.append(it)}
+  if(tr.research&&tr.research.length)for(const r of tr.research){const it=el('div','item res');it.append(el('div','who',`${r.agent}${r.source?' · '+r.source:''}`),el('div',null,r.summary||''));if(r.uncertainty)it.append(el('div','meta','Uncertainty: '+r.uncertainty));if(r.links&&r.links.length){const sl=sourceList(r.links);sl.className='meta sources';it.append(sl)}if(r.symbols&&r.symbols.length)it.append(el('div','meta',r.symbols.join(', ')));s.append(it)}
   else s.append(el('p','empty','No research findings were sent with this trade.'));
   s.append(el('h3',null,'Predictions and the vote'));
   if(tr.predictions&&tr.predictions.length){
@@ -545,6 +546,11 @@ function renderLog(){
 }
 qEl.addEventListener('input',renderLog);
 function bullets(title,items){const d=el('div','sub2');d.append(el('span',null,title));const ul=el('ul');for(const x of items)ul.appendChild(el('li',null,x));d.appendChild(ul);return d}
+function linkLabel(u){try{const x=new URL(u),h=x.host.replace(/^www\./,''),m=x.pathname.match(/\/status\/(\d+)/);
+  if(/(^|\.)(x|twitter)\.com$/.test(h)&&m){const who=x.pathname.split('/')[1];return 'X post'+(who&&who!=='i'?' by @'+who:'')+' …'+m[1].slice(-6)}
+  const p=decodeURIComponent(x.pathname).replace(/\/$/,'');return h+(p.length>48?p.slice(0,47)+'…':p)}catch{return u.slice(0,60)}}
+function sourceList(list){const d=el('div','sub2 sources');d.append(el('span',null,list.length===1?'Source':'Sources ('+list.length+')'));const ul=el('ul');
+  for(const u of list){const li=el('li'),a=el('a',null,linkLabel(u));a.href=u;a.target='_blank';a.rel='noopener noreferrer';a.title=u;li.append(a);ul.append(li)}d.append(ul);return d}
 function entry(ev){
   const row=el('div','entry'),body=el('div');
   row.append(el('div','when',new Date(ev.ts).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})),body);
@@ -558,7 +564,7 @@ function entry(ev){
     head.append(document.createTextNode([ev.source,ev.symbols&&ev.symbols.join(', ')].filter(Boolean).join(' · ')));
     body.append(el('div',null,ev.summary||''));
     if(ev.uncertainty)body.append(el('div','sub2','Uncertainty: '+ev.uncertainty));
-    if(ev.links&&ev.links.length){const d=el('div','sub2','Sources: ');ev.links.forEach((u,i)=>{const a=el('a',null,(()=>{try{return new URL(u).host}catch{return 'link'}})());a.href=u;a.target='_blank';a.rel='noopener noreferrer';if(i)d.append(', ');d.append(a)});body.append(d)}
+    if(ev.links&&ev.links.length)body.append(sourceList(ev.links));
   }else if(ev.type==='prediction'){
     head.append(document.createTextNode([ev.symbol,ev.confidence!=null?pct(ev.confidence)+' confident':'',ev.horizon].filter(Boolean).join(' · ')));
     body.append(el('div',null,ev.call||''));
@@ -583,7 +589,7 @@ function entry(ev){
   if(ev.ref||(ev.type==='trade'&&ev.status!=='canceled')){const id=ev.ref||ev.id;const b=el('button','link','Why this trade');b.type='button';b.addEventListener('click',()=>{if(trades.has(id))show(id);document.getElementById('story').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});body.append(b)}
   return row;
 }
-addEventListener('hashchange',()=>{const n=[...tabsEl.children].find(b=>'#'+slug(b.dataset.agent)===location.hash);if(n)openLog(n.dataset.agent,true)});
+addEventListener('hashchange',()=>{const n=[...tabsEl.children].find(b=>'#'+slug(b.dataset.agent)===location.hash.toLowerCase());if(n)openLog(n.dataset.agent,true)});
 
 function clearAll(){
   for(const t of towers.values())t.e.remove();towers.clear();trades.clear();logs.clear();tabsEl.innerHTML='';tbody.innerHTML='';selected=null;flow.innerHTML='';
@@ -663,7 +669,7 @@ document.getElementById('file').addEventListener('change',e=>{const f=e.target.f
 
 for(const m of TEAM)tower(m.name);
 refreshEmpty();
-{const n=[...tabsEl.children].find(b=>'#'+slug(b.dataset.agent)===location.hash);openLog(n?n.dataset.agent:'Taylor',!!n)}
+{const n=[...tabsEl.children].find(b=>'#'+slug(b.dataset.agent)===location.hash.toLowerCase());openLog(n?n.dataset.agent:'Taylor',!!n)}
 
 if(window.TOWERS_LIVE){
   for(const id of['demo','tools'])document.getElementById(id).style.display='none';

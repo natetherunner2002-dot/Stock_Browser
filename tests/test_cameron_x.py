@@ -144,7 +144,8 @@ class CameronXTests(unittest.TestCase):
         r = provider(grok_response(reply()), self.tmp).report("ACME")
         e = to_event(r)
         self.assertEqual((e["type"], e["agent"], e["symbols"]), ("research", "Cameron", ["ACME"]))
-        self.assertIn(POST, e["summary"])
+        self.assertIn(POST, e["links"])
+        self.assertNotIn("Sources:", e["summary"])
 
 
 if __name__ == "__main__":
