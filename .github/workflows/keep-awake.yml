@@ -1,0 +1,15 @@
+# Keeps the free Render server awake so the live towers load instantly.
+# GitHub runs scheduled jobs on a best-effort basis: they can start several minutes late
+# (more at busy times), so the server may still occasionally fall asleep.
+name: Keep live towers awake
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ping the server
+        run: curl -fsS --max-time 90 https://agent-towers.onrender.com/health || echo "::warning::Server did not answer"
