@@ -1,12 +1,21 @@
 # Free: tests, then real stock prices from Alpaca (paper account keys, read-only, no orders),
-# Clayton's next-session forecast, and a council round on real closes sent to the live towers.
+# Dillon's real headlines (Alpaca news), a scan of the S&P 500 and Nasdaq-100 for the most
+# promising stocks, Clayton's forecast, and a council round on real closes sent to the live towers.
 # Needs repository secrets ALPACA_API_KEY_ID and ALPACA_API_SECRET_KEY (and TOWERS_KEY to send).
 name: Real prices (Alpaca)
 on:
   workflow_dispatch:
     inputs:
+      scan:
+        description: "Stocks to scan"
+        type: choice
+        options: [both, sp500, nasdaq100, tickers]
+        default: both
+      top:
+        description: "How many of the most promising stocks get a council round"
+        default: "10"
       tickers:
-        description: "Tickers, comma separated"
+        description: "Tickers, comma separated (used when scan = tickers)"
         default: "AAPL,MSFT,NVDA,AMZN,GOOGL"
       send_to_towers:
         description: "Light up the live towers"
@@ -23,6 +32,8 @@ jobs:
       ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
       ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
       TICKERS: ${{ inputs.tickers || 'AAPL,MSFT,NVDA,AMZN,GOOGL' }}
+      SCAN: ${{ inputs.scan || 'both' }}
+      TOP: ${{ inputs.top || '10' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,7 +47,9 @@ jobs:
             echo "::warning::Alpaca secrets not set yet (ALPACA_API_KEY_ID, ALPACA_API_SECRET_KEY). Skipping real prices."
             echo "SKIP=1" >> "$GITHUB_ENV"; exit 0
           fi
-          python3 examples/alpaca_prices.py --tickers "$TICKERS"
+          if [ "$SCAN" = "tickers" ]; then PICK="--tickers $TICKERS"; else PICK="--scan $SCAN --top $TOP"; fi
+          echo "PICK=$PICK" >> "$GITHUB_ENV"
+          python3 examples/alpaca_prices.py $PICK --news
       - name: Council round on real closes (free) to the live towers
         if: env.SKIP != '1'
         env:
@@ -45,4 +58,4 @@ jobs:
           SEND: ${{ github.event_name != 'workflow_dispatch' || inputs.send_to_towers }}
         run: |
           if [ -z "$TOWERS_KEY" ] || [ "$SEND" = "false" ]; then unset TOWERS_URL; fi
-          python3 examples/council_round.py --source alpaca --tickers "$TICKERS" --pace 1.5
+          python3 examples/council_round.py --source alpaca $PICK --news --pace 1.5

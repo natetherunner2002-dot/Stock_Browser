@@ -283,7 +283,7 @@ def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=No
     for i, r in enumerate(pub["research"]):
         summary = r["finding"] + (f" Uncertainty: {r['uncertainty']}" if r.get("uncertainty") else "")
         emit({"type": "research", "agent": r["agent"], "id": f"{run_id}-research-{i}", "source": r.get("source"),
-              "summary": summary, "symbols": [ticker], "to": list(VOTERS)})
+              "summary": summary, "links": r.get("links") or [], "symbols": [ticker], "to": list(VOTERS)})
 
     # 2. Clayton's stats forecast, locked before anything else.
     stats = clayton.predict(pub)

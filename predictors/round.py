@@ -61,7 +61,7 @@ def run_round(case, agents, ledger, emit=lambda event: None, run_id=None, shares
     for i, r in enumerate(pub["research"]):
         summary = r["finding"] + (f" Uncertainty: {r['uncertainty']}" if r.get("uncertainty") else "")
         emit({"type": "research", "agent": r["agent"], "id": f"{run_id}-research-{i}", "source": r.get("source"),
-              "summary": summary, "symbols": [ticker], "to": names})
+              "summary": summary, "links": r.get("links") or [], "symbols": [ticker], "to": names})
 
     # 2. Independent predictions. Each agent sees only the public case, and each is
     #    locked in the ledger as soon as it is made, before anyone votes.

@@ -20,9 +20,48 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 
 DATA_URL = "https://data.alpaca.markets/v2/stocks/bars"
+NEWS_URL = "https://data.alpaca.markets/v1beta1/news"
 DEFAULT_TICKERS = ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL"]  # large S&P 500 / Nasdaq-100 names
 BENCHMARK = "SPY"  # S&P 500 ETF
 HISTORY_DAYS = 60
+
+# Nasdaq-100 members (approximate; the index changes every December, so edit freely).
+# Symbols Alpaca returns no prices for are skipped by the scan.
+NASDAQ100 = """AAPL ABNB ADBE ADI ADP ADSK AEP AMAT AMD AMGN AMZN APP ARM ASML AVGO AXON AZN BIIB BKNG BKR
+CCEP CDNS CDW CEG CHTR CMCSA COST CPRT CRWD CSCO CSGP CSX CTAS CTSH DASH DDOG DXCM EA EXC FANG FAST FTNT
+GEHC GFS GILD GOOG GOOGL HON IDXX INTC INTU ISRG KDP KHC KLAC LIN LRCX LULU MAR MCHP MDLZ MELI META MNST
+MRVL MSFT MSTR MU NFLX NVDA NXPI ODFL ON ORLY PANW PAYX PCAR PDD PEP PLTR PYPL QCOM REGN ROP ROST SBUX
+SHOP SNPS TEAM TMUS TRI TSLA TTD TTWO TXN VRSK VRTX WBD WDAY XEL ZS""".split()
+SP500_FILE = os.path.join(os.path.dirname(__file__), "data", "sp500.txt")
+SP500_SOURCE = "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv"
+
+
+def sp500():
+    with open(SP500_FILE) as f:
+        return [ln.strip() for ln in f if ln.strip() and not ln.startswith("#")]
+
+
+def universe(name):
+    """Tickers for a scan: nasdaq100, sp500, or both (deduplicated)."""
+    lists = {"nasdaq100": NASDAQ100, "sp500": sp500()}
+    names = list(lists) if name == "both" else [name]
+    return list(dict.fromkeys(t for n in names for t in lists[n]))
+
+
+def refresh_sp500():
+    """Rewrite data/sp500.txt from the public constituents list."""
+    import csv
+    import io
+    with urllib.request.urlopen(SP500_SOURCE, timeout=30) as r:
+        rows = list(csv.DictReader(io.StringIO(r.read().decode())))
+    syms = [r["Symbol"].strip().replace("-", ".") for r in rows if r.get("Symbol")]
+    if len(syms) < 450:
+        raise MarketDataError(f"refusing to save a short S&P 500 list ({len(syms)} symbols)")
+    with open(SP500_FILE, "w") as f:
+        f.write(f"# S&P 500 symbols, from github.com/datasets/s-and-p-500-companies (snapshot "
+                f"{datetime.now(timezone.utc):%Y-%m-%d}).\n# Refresh: python3 -m predictors.market_data --refresh-sp500\n")
+        f.write("\n".join(syms) + "\n")
+    return syms
 
 KEY_NAMES = [("ALPACA_API_KEY_ID", "ALPACA_API_SECRET_KEY"), ("APCA_API_KEY_ID", "APCA_API_SECRET_KEY"),
              ("ALPACA_API_KEY", "ALPACA_SECRET_KEY")]
@@ -52,8 +91,8 @@ class AlpacaData:
         self.key_id, self.secret, self.feed = key_id, secret, feed
         self.opener = opener or urllib.request.urlopen
 
-    def _get(self, params):
-        req = urllib.request.Request(f"{DATA_URL}?{urllib.parse.urlencode(params)}", headers={
+    def _get(self, params, url=DATA_URL):
+        req = urllib.request.Request(f"{url}?{urllib.parse.urlencode(params)}", headers={
             "APCA-API-KEY-ID": self.key_id, "APCA-API-SECRET-KEY": self.secret, "Accept": "application/json"})
         try:
             with self.opener(req, timeout=30) as r:
@@ -74,14 +113,17 @@ class AlpacaData:
         params = {"symbols": ",".join(symbols), "timeframe": "1Day", "start": start.strftime("%Y-%m-%dT%H:%M:%SZ"),
                   "end": end.strftime("%Y-%m-%dT%H:%M:%SZ"), "adjustment": "all", "feed": self.feed, "limit": 10000}
         out = {s: [] for s in symbols}
-        while True:
-            page = self._get(params)
-            for sym, bars in (page.get("bars") or {}).items():
-                out.setdefault(sym, []).extend((b["t"][:10], float(b["c"])) for b in bars)
-            token = page.get("next_page_token")
-            if not token:
-                break
-            params["page_token"] = token
+        for i in range(0, len(symbols), 100):  # 100 symbols per request keeps URLs short
+            params["symbols"] = ",".join(symbols[i:i + 100])
+            params.pop("page_token", None)
+            while True:
+                page = self._get(params)
+                for sym, bars in (page.get("bars") or {}).items():
+                    out.setdefault(sym, []).extend((b["t"][:10], float(b["c"])) for b in bars)
+                token = page.get("next_page_token")
+                if not token:
+                    break
+                params["page_token"] = token
         today = _ny_date(now)
         for sym in out:
             bars = sorted(set(out[sym]))
@@ -89,6 +131,36 @@ class AlpacaData:
                 bars = bars[:-1]  # today's bar is still moving
             out[sym] = bars[-days:]
         return out
+
+
+    def news(self, symbols, start, end, max_pages=20):
+        """Alpaca news articles (Benzinga) for these symbols between two UTC datetimes, newest first."""
+        if len(symbols) > 100:
+            seen, out = set(), []
+            for i in range(0, len(symbols), 100):
+                for a in self.news(symbols[i:i + 100], start, end, max_pages):
+                    if a.get("id") not in seen:
+                        seen.add(a.get("id"))
+                        out.append(a)
+            return out
+        params = {"symbols": ",".join(symbols), "start": start.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                  "end": end.strftime("%Y-%m-%dT%H:%M:%SZ"), "limit": 50, "sort": "desc",
+                  "include_content": "false"}
+        out = []
+        for _ in range(max_pages):
+            page = self._get(params, url=NEWS_URL)
+            out.extend(page.get("news") or [])
+            token = page.get("next_page_token")
+            if not token:
+                break
+            params["page_token"] = token
+        return out
+
+
+def close_time_utc(day):
+    """4 PM New York on YYYY-MM-DD, as a UTC datetime (the session close)."""
+    noon = datetime.strptime(day, "%Y-%m-%d").replace(hour=12, tzinfo=timezone.utc)
+    return datetime.strptime(day, "%Y-%m-%d").replace(hour=16, tzinfo=timezone.utc) - _ny_offset(noon)
 
 
 def _ny_offset(now):
@@ -120,6 +192,7 @@ def replay_case(symbol, bars, bench_bars=None, history=HISTORY_DAYS):
         raise MarketDataError(f"{symbol}: only {len(bars)} daily closes came back; need at least 25")
     past, (out_date, out_close) = bars[:-1][-history:], bars[-1]
     decide_date = past[-1][0]
+    window = (close_time_utc(past[-2][0]), close_time_utc(decide_date))
     closes = [round(c, 2) for _, c in past]
     outcome = {"close_usd": round(out_close, 2), "date": out_date}
     bench = dict(bench_bars or [])
@@ -128,28 +201,60 @@ def replay_case(symbol, bars, bench_bars=None, history=HISTORY_DAYS):
     return {"case_id": f"{symbol}-{decide_date}", "ticker": symbol, "source": "Alpaca market data (real)",
             "as_of": decide_date, "horizon": "next session close", "benchmark": "S&P 500",
             "benchmark_expected_return_pct": 0.05, "prior_closes_usd": closes[-3:], "price_history_usd": closes,
-            "research": [], "outcome": outcome}
+            "research": [], "outcome": outcome, "_news_window": window}
 
 
-def live_case(symbol, bars, history=HISTORY_DAYS):
+def live_case(symbol, bars, history=HISTORY_DAYS, now=None):
     """Latest real closes, no outcome yet: for Clayton's forecast of the next session."""
     closes = [round(c, 2) for _, c in bars[-history:]]
+    window = (close_time_utc(bars[-1][0]), now or datetime.now(timezone.utc))
     return {"case_id": f"{symbol}-{bars[-1][0]}", "ticker": symbol, "source": "Alpaca market data (real)",
             "as_of": bars[-1][0], "horizon": "next session close", "benchmark": "S&P 500",
             "benchmark_expected_return_pct": 0.05, "prior_closes_usd": closes[-3:], "price_history_usd": closes,
-            "research": []}
+            "research": [], "_news_window": window}
 
 
-def alpaca_cases(tickers=None, mode="replay", data=None, feed="iex"):
-    tickers = [t.upper() for t in (tickers or DEFAULT_TICKERS)]
+def scan_score(case, stats):
+    """How promising a case looks before any vote: a confident Clayton counts most, then
+    how much single-stock news there is and how one-sided it is."""
+    from .providers import _sentiment
+    confident = stats["trust"] > 0 and stats["direction"] != "flat" and \
+        stats["probabilities"][stats["direction"]] >= 0.55
+    net = sum(_sentiment(r["finding"]) for r in case["research"])
+    return round(2.0 * confident + 0.2 * min(len(case["research"]), 5) + 0.3 * min(abs(net), 3)
+                 + stats["trust"] * 0.5, 3)
+
+
+def alpaca_cases(tickers=None, mode="replay", data=None, feed="iex", news=False, scan=None, top=5, log=None):
+    """Real cases. scan='nasdaq100', 'sp500' or 'both' looks at every stock in the index and keeps the `top` most
+    promising (scan_score); news=True has Dillon attach the session's headlines from Alpaca."""
+    from .clayton_stats import analyze
+    log = log or (lambda msg: None)
     data = data or AlpacaData(feed=feed)
+    if scan:
+        tickers = universe(scan)
+    tickers = [t.upper() for t in (tickers or DEFAULT_TICKERS)]
     bars = data.daily_closes(sorted(set(tickers + [BENCHMARK])))
-    missing = [t for t in tickers if not bars.get(t)]
-    if missing:
+    missing = [t for t in tickers if len(bars.get(t) or []) < 25]
+    if missing and not scan:
         raise MarketDataError(f"no prices for {', '.join(missing)} (check the ticker symbols)")
+    tickers = [t for t in tickers if t not in missing]
     if mode == "live":
-        return [live_case(t, bars[t]) for t in tickers]
-    return [replay_case(t, bars[t], bars.get(BENCHMARK)) for t in tickers]
+        cases = [live_case(t, bars[t]) for t in tickers]
+    else:
+        cases = [replay_case(t, bars[t], bars.get(BENCHMARK)) for t in tickers]
+    if news:
+        from .dillon_news import attach_news
+        attach_news(cases, data)
+    if scan:
+        scored = sorted(((scan_score(c, analyze(c["price_history_usd"])), c) for c in cases),
+                        key=lambda x: -x[0])
+        log(f"Scanned {len(cases)} stocks ({scan})" + (f" ({len(missing)} had no prices)" if missing else "")
+            + "; most promising: " + ", ".join(f"{c['ticker']} {sc:g}" for sc, c in scored[:top]))
+        cases = [c for _, c in scored[:top]]
+    for c in cases:
+        c.pop("_news_window", None)
+    return cases
 
 
 def add_source_args(ap):
@@ -157,7 +262,16 @@ def add_source_args(ap):
                     help="practice (fictional, default) or alpaca (real prices; needs Alpaca paper keys)")
     ap.add_argument("--tickers", help=f"comma list for --source alpaca (default {','.join(DEFAULT_TICKERS)})")
     ap.add_argument("--feed", choices=["iex", "sip"], default="iex", help="Alpaca data feed (default iex, free)")
+    ap.add_argument("--news", action="store_true", help="Dillon attaches real headlines from Alpaca news (free)")
+    ap.add_argument("--scan", choices=["nasdaq100", "sp500", "both"], help="scan the index and keep the --top most promising")
+    ap.add_argument("--top", type=int, default=5, help="how many stocks a --scan keeps (default 5)")
 
 
 def tickers_arg(s):
     return [t.strip().upper() for t in s.split(",") if t.strip()] if s else None
+
+
+if __name__ == "__main__":
+    import sys
+    if "--refresh-sp500" in sys.argv:
+        print(f"Saved {len(refresh_sp500())} S&P 500 symbols to {SP500_FILE}")

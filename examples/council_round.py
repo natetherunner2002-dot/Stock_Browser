@@ -58,13 +58,14 @@ def main(argv=None):
 
     if args.source == "alpaca":
         try:
-            pool = alpaca_cases(tickers_arg(args.tickers), feed=args.feed)
+            pool = alpaca_cases(tickers_arg(args.tickers), feed=args.feed, news=args.news, scan=args.scan,
+                                top=args.top, log=lambda m: print(m, file=sys.stderr))
         except MarketDataError as e:
             print(f"Alpaca: {e}")
             return 1
         for c in pool:
             print(f"{c['ticker']}: real closes from Alpaca, decided at the {c['as_of']} close, "
-                  f"scored on the {c['outcome']['date']} close", file=sys.stderr)
+                  f"scored on the {c['outcome']['date']} close, {len(c['research'])} headline(s)", file=sys.stderr)
     else:
         pool = practice_cases() + [thin_case()]
     cases = [c for c in pool if not args.case or c["case_id"] in args.case or c["ticker"] in args.case]

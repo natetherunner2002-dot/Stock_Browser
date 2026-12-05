@@ -48,6 +48,17 @@ class FakeOpener:
             raise urllib.error.HTTPError(req.full_url, self.status, "err", {}, io.BytesIO(b'{"message":"forbidden"}'))
         q = urllib.parse.parse_qs(urllib.parse.urlparse(req.full_url).query)
         syms = q["symbols"][0].split(",")
+        if "/news" in req.full_url:
+            self.news_params = q
+            return io.BytesIO(json.dumps({"news": [
+                {"id": 1, "headline": "AAPL beat estimates with record growth", "summary": "", "source": "benzinga",
+                 "created_at": "2026-12-03T15:00:00Z", "url": "https://example.com/a", "symbols": ["AAPL"]},
+                {"id": 2, "headline": "AAPL partnership approved", "summary": "Regulators approved it.",
+                 "source": "benzinga", "created_at": "2026-12-03T14:00:00Z", "url": "https://example.com/b",
+                 "symbols": ["AAPL"]},
+                {"id": 3, "headline": "Market wrap", "summary": "", "source": "benzinga",
+                 "created_at": "2026-12-03T13:00:00Z", "url": "https://example.com/c",
+                 "symbols": ["AAPL", "MSFT", "NVDA", "AMZN"]}], "next_page_token": None}).encode())
         if "page_token" not in q:
             body = {"bars": {s: fake_bars(s)[:40] for s in syms}, "next_page_token": "p2"}
         else:
@@ -118,16 +129,45 @@ class MarketDataTests(unittest.TestCase):
             self.assertEqual(p["ticker"], "AAPL")
             self.assertEqual(("outcome" in c), mode == "replay")
 
+    def bound(self):
+        d = self.data()
+        d.daily_closes = lambda syms, f=d.daily_closes: f(syms, now=NOW)
+        return d
+
+    def test_dillon_news_before_the_decision_only(self):
+        d = self.bound()
+        (c,) = alpaca_cases(["AAPL"], data=d, news=True)
+        q = d.opener.news_params
+        self.assertEqual(q["start"][0], "2026-12-02T21:00:00Z")  # Dec 2 close, 4 PM New York
+        self.assertEqual(q["end"][0], "2026-12-03T21:00:00Z")    # decision: Dec 3 close
+        self.assertEqual([r["agent"] for r in c["research"]], ["Dillon", "Dillon"])  # market wrap skipped
+        self.assertEqual(c["research"][0]["links"], ["https://example.com/a"])
+        self.assertIn("Regulators approved it.", c["research"][1]["finding"])
+        self.assertNotIn("_news_window", c)
+
+    def test_scan_keeps_top_from_both_indexes(self):
+        from predictors.market_data import universe
+        both = universe("both")
+        self.assertGreater(len(both), 480)
+        self.assertEqual(len(both), len(set(both)))
+        self.assertIn("BRK.B", both)
+        cases = alpaca_cases(data=self.bound(), scan="nasdaq100", top=3, news=True)
+        self.assertEqual(len(cases), 3)
+        self.assertEqual(cases[0]["ticker"], "AAPL")  # the only one with news in the fake feed
+
     def test_rounds_run_on_alpaca_cases(self):
         import council_round
         import prediction_round
         d = self.data()
         orig = market_data.AlpacaData
-        market_data.AlpacaData = lambda feed="iex": type("D", (), {"daily_closes": lambda s, syms: d.daily_closes(syms, now=NOW)})()
+        market_data.AlpacaData = lambda feed="iex": self.bound()
         try:
             with tempfile.TemporaryDirectory() as tmp:
                 for mod in (prediction_round, council_round):
                     rc = mod.main(["--source", "alpaca", "--tickers", "AAPL,MSFT", "--ledger", f"{tmp}/{mod.__name__}.jsonl"])
+                    self.assertEqual(rc, 0, mod.__name__)
+                    rc = mod.main(["--source", "alpaca", "--scan", "both", "--top", "2", "--news",
+                                   "--ledger", f"{tmp}/{mod.__name__}-scan.jsonl"])
                     self.assertEqual(rc, 0, mod.__name__)
         finally:
             market_data.AlpacaData = orig

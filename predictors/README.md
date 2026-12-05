@@ -129,3 +129,9 @@ then, and are scored on the last close, which has already happened and stays hid
 Benchmark is SPY. Real cases have no research yet (Cameron and Dillon are not wired to real sources), so the
 mock bull and bear usually pass at the gate and Clayton's stats carry the call. Feed `iex` is the default;
 `--feed sip` uses all US exchanges. The GitHub workflow **Real prices (Alpaca)** runs all this for free.
+
+`--scan sp500|nasdaq100|both --top 10` looks at every stock in the index (S&P 500 list in `data/sp500.txt`,
+refresh with `python3 -m predictors.market_data --refresh-sp500`) and keeps the most promising by
+`scan_score`: a confident Clayton counts most, then the amount and one-sidedness of single-stock news.
+`--news` has Dillon (`dillon_news.py`, Drew's agent) attach real Benzinga headlines from Alpaca's free news
+feed, only those published before the decision close, skipping market wraps that name more than 3 tickers.
