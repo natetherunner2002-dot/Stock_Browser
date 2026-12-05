@@ -25,6 +25,29 @@ vote, review), usually a few cents each. The GitHub workflow **Patrick with Clau
 Set `TOWERS_URL` and `TOWERS_KEY` to send the round to Agent Towers (`--pace 2` spaces the events out).
 The GitHub workflow `Prediction agents` runs the tests and sends a mock round to the live towers on each push to this branch.
 
+## Clayton on statistics (free)
+
+Clayton runs on plain Python statistics by default (`clayton_stats.py`); no model is called, so his rounds
+cost nothing. From the case's daily price history (`price_history_usd`, 60 fictional closes in the practice
+cases) he computes daily returns, volatility, a shrunk average return (drift), 5-day momentum, a 20-day
+least-squares trend line with its t-statistic, and 5/20-day moving averages. The three signals are averaged
+into one expected return. He then replays the same method day by day over his history (each day forecast only
+from the days before it) and compares its average miss with the **no-change baseline** that always predicts 0%.
+If he has not beaten the baseline he shrinks to it and abstains; 5% lower error earns full trust. His
+probability is what a normal distribution with that expected return and the measured volatility gives for the
+direction, so it is honest about noise (usually 40 to 60%). He trades only at 55% or more and only after beating
+the baseline.
+
+He votes for the other call that is most plausible under his own distribution (penalizing probabilities the
+prices do not support), and reviews his own call by how many standard deviations the outcome was from his
+forecast. Before each prediction his tower gets a note with the numbers.
+
+`--explain-clayton --allow-spend` adds a 2 to 3 sentence plain-language note written by `claude-haiku-5-5`
+($0.10 / $0.50 per million tokens, about $0.0002 a case). It never changes the forecast, shares Patrick's spend
+caps and log, and is skipped if it fails. `--clayton provider` puts Clayton back on `--provider` (mock or ollama).
+The workflow **Clayton stats** runs the tests and a free round to the live towers on each push to
+`claude/clayton-stats`, and by hand with an optional `explain` switch (off by default).
+
 ## What happens in a round (`predictors/round.py`)
 
 1. **Research.** Cameron's and Dillon's reports go to the three predictors (blue windows).
@@ -45,6 +68,7 @@ The GitHub workflow `Prediction agents` runs the tests and sends a mock round to
 | `ledger.py` | Append-only, hash-chained JSONL record. Editing an earlier prediction breaks `verify()`. Default file `runs/ledger.jsonl` (git-ignored). |
 | `cases.py` | Fictional practice cases: ACME (Drew's fixture, +$3), ELM (delay, short wins), ORIN (mixed news, short loses). |
 | `claude_provider.py` | `ClaudeProvider` (paid, spend caps, thinking notes) and `RoutedProvider` (some agents on one provider, the rest on another). |
+| `clayton_stats.py` | Clayton's price statistics, walk-forward test against the no-change baseline, vote and review rules, and the optional Haiku explainer. |
 | `towers.py` | Sends events to Agent Towers in order and reports how many were accepted. |
 
 The mock results are scripted reasoning on fictional cases. They show the pipeline works; they say nothing about predictive skill.
@@ -53,4 +77,5 @@ The mock results are scripted reasoning on fictional cases. They show the pipeli
 
 - Peer review of each other's reviews, the proposed vs validated lesson stores, calibration statistics and champion vs challenger (Steps 13, 16, 17).
 - Real research input (Drew's Cameron and Dillon still use fixtures) and historical cases with hidden outcomes.
-- Claude for Matthew and Clayton (same flag: `--claude Matthew`), and real cases instead of fictional ones.
+- Claude for Matthew (same flag: `--claude Matthew`), and real cases instead of fictional ones.
+- Real price history for Clayton (e.g. Alpaca's free market data) instead of the fictional 60-day series.

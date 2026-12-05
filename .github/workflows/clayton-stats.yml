@@ -1,0 +1,65 @@
+# Clayton on plain Python statistics. Free: runs the tests, then a practice round
+# (Clayton on price statistics, Patrick and Matthew on the free mock) and sends it to the live towers.
+# The optional plain-language explainer uses claude-haiku-5-5 (paid, about $0.001 a case) and is off by default.
+name: Clayton stats
+on:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: "Practice cases, space separated (ACME ELM ORIN)"
+        default: "ACME ELM ORIN"
+      explain:
+        description: "Add a plain-language note with Claude Haiku (paid, ~$0.001 a case)"
+        type: boolean
+        default: false
+      send_to_towers:
+        description: "Show the round on the live site"
+        type: boolean
+        default: true
+  push:
+    branches: [claude/clayton-stats]
+    paths: [predictors/**, tests/**, examples/prediction_round.py, .github/workflows/clayton-stats.yml]
+concurrency: patrick-claude   # shares the Claude spend log with "Patrick with Claude"
+jobs:
+  clayton:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install the Anthropic SDK (only used when explain is on)
+        if: github.event_name == 'workflow_dispatch' && inputs.explain
+        run: pip install "anthropic>=2.17,<3"
+      - name: Tests (no paid calls)
+        run: python3 -m unittest discover -s tests -v
+      - name: Restore spend log
+        if: github.event_name == 'workflow_dispatch' && inputs.explain
+        uses: actions/cache/restore@v4
+        with:
+          path: runs/claude_spend.jsonl
+          key: claude-spend-${{ github.run_id }}
+          restore-keys: claude-spend-
+      - name: Practice round with Clayton on statistics
+        env:
+          TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
+          ANTHROPIC_API_KEY: ${{ (github.event_name == 'workflow_dispatch' && inputs.explain) && secrets.ANTHROPIC_API_KEY || '' }}
+          CASES: ${{ inputs.cases || 'ACME ELM ORIN' }}
+          EXPLAIN: ${{ github.event_name == 'workflow_dispatch' && inputs.explain }}
+          SEND: ${{ github.event_name != 'workflow_dispatch' || inputs.send_to_towers }}
+        run: |
+          if [ "$SEND" = "true" ] && [ -n "$TOWERS_KEY" ]; then export TOWERS_URL=https://agent-towers.onrender.com/events; fi
+          args=""
+          for c in $CASES; do case "$c" in ACME|ELM|ORIN) args="$args --case $c";; *) echo "::error::Unknown case $c"; exit 1;; esac; done
+          if [ "$EXPLAIN" = "true" ]; then args="$args --explain-clayton --allow-spend --run-limit 0.05 --total-limit 10"; fi
+          python3 examples/prediction_round.py --pace 1.5 --ledger runs/clayton_ledger.jsonl $args
+      - name: Save spend log
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.explain
+        uses: actions/cache/save@v4
+        with:
+          path: runs/claude_spend.jsonl
+          key: claude-spend-${{ github.run_id }}

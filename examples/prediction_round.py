@@ -2,6 +2,9 @@
 
     python3 examples/prediction_round.py                      # free mock model, prints results
     python3 examples/prediction_round.py --provider ollama    # local Ollama model (free)
+    python3 examples/prediction_round.py --clayton mock       # Clayton back on the mock rules (default: stats)
+    ANTHROPIC_API_KEY=... python3 examples/prediction_round.py --explain-clayton --allow-spend
+                                                              # adds a plain-language note to Clayton (paid, tiny)
     ANTHROPIC_API_KEY=... python3 examples/prediction_round.py --claude Patrick --allow-spend --case ACME
                                                               # Patrick on Claude (paid), the others on --provider
     TOWERS_URL=https://agent-towers.onrender.com/events TOWERS_KEY=<WRITE_KEY> \\
@@ -20,6 +23,7 @@ from predictors.agents import default_agents  # noqa: E402
 from predictors.cases import practice_cases  # noqa: E402
 from predictors.ledger import Ledger  # noqa: E402
 from predictors.claude_provider import ClaudeError, ClaudeProvider, RoutedProvider, SpendCap, SpendCapError  # noqa: E402
+from predictors.clayton_stats import EXPLAIN_MODEL, ClaudeExplainer, ClaytonStatsProvider  # noqa: E402
 from predictors.providers import get_provider  # noqa: E402
 from predictors.round import run_round  # noqa: E402
 from predictors.towers import TowersSender  # noqa: E402
@@ -30,7 +34,12 @@ def main(argv=None):
     ap.add_argument("--provider", default="mock", help="mock (default) or ollama")
     ap.add_argument("--claude", action="append", default=[], metavar="AGENT",
                     help="put this agent on Claude (paid), e.g. --claude Patrick; repeatable")
-    ap.add_argument("--allow-spend", action="store_true", help="required for --claude")
+    ap.add_argument("--allow-spend", action="store_true", help="required for --claude and --explain-clayton")
+    ap.add_argument("--clayton", choices=["stats", "provider"], default="stats",
+                    help="stats (default): Clayton forecasts with free price statistics; "
+                         "provider: Clayton uses --provider like the others")
+    ap.add_argument("--explain-clayton", action="store_true",
+                    help=f"have {EXPLAIN_MODEL} add a short plain-language note to Clayton's numbers (paid, ~$0.001)")
     ap.add_argument("--check-key", action="store_true",
                     help="only check that ANTHROPIC_API_KEY works, with a free token count; no round is run")
     ap.add_argument("--model", help="Claude model (default claude-opus-5-5)")
@@ -50,10 +59,18 @@ def main(argv=None):
     sender = TowersSender(pace=args.pace)
     emit = sender if sender.urls else (lambda event: None)
     provider = claude = get_provider(args.provider)
+    cap = SpendCap(run_limit=args.run_limit, total_limit=args.total_limit)
+    routes = {}
+    stats = explainer = None
+    if args.clayton == "stats" and "Clayton" not in args.claude:
+        if args.explain_clayton:
+            explainer = ClaudeExplainer(cap, allow_spend=args.allow_spend)
+        stats = routes["Clayton"] = ClaytonStatsProvider(emit=emit, explainer=explainer)
     if args.claude:
-        claude = ClaudeProvider(model=args.model, effort=args.effort, allow_spend=args.allow_spend, emit=emit,
-                                cap=SpendCap(run_limit=args.run_limit, total_limit=args.total_limit))
-        provider = RoutedProvider({name: claude for name in args.claude}, default=provider)
+        claude = ClaudeProvider(model=args.model, effort=args.effort, allow_spend=args.allow_spend, emit=emit, cap=cap)
+        routes.update({name: claude for name in args.claude})
+    if routes:
+        provider = RoutedProvider(routes, default=provider)
     agents = default_agents(provider)
 
     results, stopped = [], None
@@ -80,6 +97,18 @@ def main(argv=None):
             head = f"  Taylor follows {r['winner']}{' (tie-break)' if r['tiebreak'] else ''}: "
             print(head + (f"{t['side']} {t['qty']} @ ${t['entry_usd']:g} -> ${r['outcome']['close_usd']:g}, "
                           f"P&L ${r['outcome']['taylor_pnl_usd']:+.2f}" if t else "no trade (winning call abstained)"))
+    if stats:
+        for ticker, st in stats.stats.items():
+            bt = st["backtest"]
+            print(f"\n  Clayton {ticker}: {st['days']} closes, vol {st['volatility_pct']:.2f}%/day, "
+                  f"walk-forward {bt['days']} days, error vs no-change baseline {bt['improvement'] * 100:+.1f}%, "
+                  f"trust {st['trust']:.0%}")
+    if explainer:
+        spent = sum(c["cost_usd"] for c in explainer.calls)
+        print(f"\nClayton explainer ({explainer.model}): {len(explainer.calls)} call(s), ${spent:.4f}"
+              + ("" if args.allow_spend else " (off: pass --allow-spend)"))
+        for e in sorted(set(explainer.errors)):
+            print(f"  explainer skipped: {e}")
     if args.claude:
         for c in claude.calls:
             print(f"\n  [{c['agent']} {c['task']} on {c['model']}, ${c['cost_usd']:.4f}] thinking: "
