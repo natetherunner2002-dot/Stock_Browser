@@ -1,0 +1,137 @@
+"""Tests for the Alpaca market-data source, with a fake HTTP opener (no network, no keys)."""
+import io
+import json
+import math
+import sys
+import tempfile
+import unittest
+import urllib.error
+import urllib.parse
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "examples"))
+
+from predictors import market_data  # noqa: E402
+from predictors.clayton_stats import forecast  # noqa: E402
+from predictors.market_data import AlpacaData, MarketDataError, alpaca_cases, keys_from_env, replay_case  # noqa: E402
+
+NOW = datetime(2026, 12, 4, 23, 0, tzinfo=timezone.utc)  # Friday 6 PM New York, market closed
+
+
+def weekdays(n, end=date(2026, 12, 4)):
+    out, d = [], end
+    while len(out) < n:
+        if d.weekday() < 5:
+            out.append(d.isoformat())
+        d -= timedelta(days=1)
+    return list(reversed(out))
+
+
+def fake_bars(symbol, n=70):
+    base = {"SPY": 600.0, "AAPL": 200.0}.get(symbol, 100.0)
+    return [{"t": f"{d}T05:00:00Z", "o": 1, "h": 1, "l": 1, "v": 1,
+             "c": round(base * math.exp(0.002 * i + 0.01 * math.sin(i)), 2)} for i, d in enumerate(weekdays(n))]
+
+
+class FakeOpener:
+    """Serves bars in two pages so pagination is exercised."""
+
+    def __init__(self, status=200):
+        self.requests, self.status = [], status
+
+    def __call__(self, req, timeout=None):
+        self.requests.append(req)
+        if self.status != 200:
+            raise urllib.error.HTTPError(req.full_url, self.status, "err", {}, io.BytesIO(b'{"message":"forbidden"}'))
+        q = urllib.parse.parse_qs(urllib.parse.urlparse(req.full_url).query)
+        syms = q["symbols"][0].split(",")
+        if "page_token" not in q:
+            body = {"bars": {s: fake_bars(s)[:40] for s in syms}, "next_page_token": "p2"}
+        else:
+            body = {"bars": {s: fake_bars(s)[40:] for s in syms}, "next_page_token": None}
+        return io.BytesIO(json.dumps(body).encode())
+
+
+class MarketDataTests(unittest.TestCase):
+    def data(self, **kw):
+        return AlpacaData("kid", "sec", opener=FakeOpener(**kw))
+
+    def test_keys_from_env_accepts_all_names(self):
+        self.assertEqual(keys_from_env({"ALPACA_API_KEY_ID": "a", "ALPACA_API_SECRET_KEY": "b"}), ("a", "b"))
+        self.assertEqual(keys_from_env({"APCA_API_KEY_ID": "a", "APCA_API_SECRET_KEY": "b"}), ("a", "b"))
+        self.assertEqual(keys_from_env({"ALPACA_API_KEY": "a", "ALPACA_SECRET_KEY": "b"}), ("a", "b"))
+        self.assertEqual(keys_from_env({}), (None, None))
+
+    def test_headers_pages_and_trim(self):
+        d = self.data()
+        bars = d.daily_closes(["AAPL", "SPY"], days=61, now=NOW)
+        self.assertEqual(len(d.opener.requests), 2)
+        r = d.opener.requests[0]
+        self.assertEqual(r.get_header("Apca-api-key-id"), "kid")
+        self.assertIn("feed=iex", r.full_url)
+        self.assertIn("timeframe=1Day", r.full_url)
+        self.assertEqual(len(bars["AAPL"]), 61)
+        self.assertEqual(bars["AAPL"][-1][0], "2026-12-04")
+
+    def test_drops_todays_unfinished_bar(self):
+        midday = datetime(2026, 12, 4, 17, 0, tzinfo=timezone.utc)  # noon New York
+        bars = self.data().daily_closes(["AAPL"], now=midday)
+        self.assertEqual(bars["AAPL"][-1][0], "2026-12-03")
+
+    def test_http_error_has_hint(self):
+        with self.assertRaisesRegex(MarketDataError, "403.*feed"):
+            self.data(status=403).daily_closes(["AAPL"], now=NOW)
+
+    def test_replay_case_hides_last_close_in_outcome(self):
+        bars = [(d, float(i + 100)) for i, d in enumerate(weekdays(61))]
+        spy = [(d, 500.0 + i) for i, d in enumerate(weekdays(61))]
+        c = replay_case("AAPL", bars, spy)
+        self.assertEqual(len(c["price_history_usd"]), 60)
+        self.assertEqual(c["price_history_usd"][-1], 159.0)
+        self.assertEqual(c["prior_closes_usd"], [157.0, 158.0, 159.0])
+        self.assertEqual(c["outcome"]["close_usd"], 160.0)
+        self.assertNotIn(160.0, c["price_history_usd"])
+        self.assertEqual(c["outcome"]["date"], "2026-12-04")
+        self.assertAlmostEqual(c["outcome"]["benchmark_return_pct"], round((560 / 559 - 1) * 100, 3))
+        self.assertEqual(c["case_id"], "AAPL-2026-12-03")
+
+    def test_short_history_refused(self):
+        with self.assertRaises(MarketDataError):
+            replay_case("X", [("2026-12-01", 1.0)] * 5)
+
+    def test_missing_ticker_refused(self):
+        with self.assertRaisesRegex(MarketDataError, "ZZZZ"):
+            class Empty:
+                def daily_closes(self, symbols):
+                    return {"SPY": [("2026-12-04", 1.0)]}
+            alpaca_cases(["ZZZZ"], data=Empty())
+
+    def test_clayton_runs_on_real_shaped_case(self):
+        d = self.data()
+        d.daily_closes = lambda syms, f=d.daily_closes: f(syms, now=NOW)
+        for mode in ("replay", "live"):
+            (c,) = alpaca_cases(["AAPL"], mode=mode, data=d)
+            p = forecast({k: v for k, v in c.items() if k != "outcome"})
+            self.assertEqual(p["ticker"], "AAPL")
+            self.assertEqual(("outcome" in c), mode == "replay")
+
+    def test_rounds_run_on_alpaca_cases(self):
+        import council_round
+        import prediction_round
+        d = self.data()
+        orig = market_data.AlpacaData
+        market_data.AlpacaData = lambda feed="iex": type("D", (), {"daily_closes": lambda s, syms: d.daily_closes(syms, now=NOW)})()
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                for mod in (prediction_round, council_round):
+                    rc = mod.main(["--source", "alpaca", "--tickers", "AAPL,MSFT", "--ledger", f"{tmp}/{mod.__name__}.jsonl"])
+                    self.assertEqual(rc, 0, mod.__name__)
+        finally:
+            market_data.AlpacaData = orig
+
+
+if __name__ == "__main__":
+    unittest.main()

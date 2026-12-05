@@ -112,3 +112,20 @@ The mock results are scripted reasoning on fictional cases. They show the pipeli
 - Real research input (Drew's Cameron and Dillon still use fixtures) and historical cases with hidden outcomes.
 - Claude for Matthew (same flag: `--claude Matthew`), and real cases instead of fictional ones.
 - Real price history for Clayton (e.g. Alpaca's free market data) instead of the fictional 60-day series.
+
+## Real prices from Alpaca (read-only)
+
+`market_data.py` pulls real daily closes from Alpaca's free market data API with paper-account keys
+(`ALPACA_API_KEY_ID`, `ALPACA_API_SECRET_KEY`). It places no orders.
+
+```
+python3 examples/alpaca_prices.py                                   # keys check + Clayton's next-session call
+python3 examples/council_round.py --source alpaca --tickers AAPL,MSFT
+python3 examples/prediction_round.py --source alpaca                # default AAPL,MSFT,NVDA,AMZN,GOOGL
+```
+
+Rounds use replay cases: the agents decide at the second-to-last session's close with the 60 closes up to
+then, and are scored on the last close, which has already happened and stays hidden until the calls are locked.
+Benchmark is SPY. Real cases have no research yet (Cameron and Dillon are not wired to real sources), so the
+mock bull and bear usually pass at the gate and Clayton's stats carry the call. Feed `iex` is the default;
+`--feed sip` uses all US exchanges. The GitHub workflow **Real prices (Alpaca)** runs all this for free.

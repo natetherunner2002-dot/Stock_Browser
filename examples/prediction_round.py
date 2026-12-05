@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from predictors.agents import default_agents  # noqa: E402
 from predictors.cases import practice_cases  # noqa: E402
 from predictors.ledger import Ledger  # noqa: E402
+from predictors.market_data import MarketDataError, add_source_args, alpaca_cases, tickers_arg  # noqa: E402
 from predictors.claude_provider import ClaudeError, ClaudeProvider, RoutedProvider, SpendCap, SpendCapError  # noqa: E402
 from predictors.clayton_stats import EXPLAIN_MODEL, ClaudeExplainer, ClaytonStatsProvider  # noqa: E402
 from predictors.providers import get_provider  # noqa: E402
@@ -46,7 +47,8 @@ def main(argv=None):
     ap.add_argument("--effort", help="Claude effort: low, medium, high (default), xhigh or max")
     ap.add_argument("--run-limit", type=float, default=1.00, help="USD cap on Claude for this run")
     ap.add_argument("--total-limit", type=float, default=10.00, help="USD cap on Claude across logged runs")
-    ap.add_argument("--case", action="append", help="case id to run (default: all)")
+    ap.add_argument("--case", action="append", help="case id or ticker to run (default: all)")
+    add_source_args(ap)
     ap.add_argument("--ledger", default="runs/ledger.jsonl")
     ap.add_argument("--pace", type=float, default=0.0, help="seconds between events sent to the towers")
     ap.add_argument("--json", action="store_true", help="print full results as JSON")
@@ -54,7 +56,18 @@ def main(argv=None):
 
     if args.check_key:
         return check_key(args.model)
-    cases = [c for c in practice_cases() if not args.case or c["case_id"] in args.case]
+    if args.source == "alpaca":
+        try:
+            pool = alpaca_cases(tickers_arg(args.tickers), feed=args.feed)
+        except MarketDataError as e:
+            print(f"Alpaca: {e}")
+            return 1
+        for c in pool:
+            print(f"{c['ticker']}: real closes from Alpaca, decided at the {c['as_of']} close, "
+                  f"scored on the {c['outcome']['date']} close", file=sys.stderr)
+    else:
+        pool = practice_cases()
+    cases = [c for c in pool if not args.case or c["case_id"] in args.case or c["ticker"] in args.case]
     ledger = Ledger(args.ledger)
     sender = TowersSender(pace=args.pace)
     emit = sender if sender.urls else (lambda event: None)
