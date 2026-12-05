@@ -33,14 +33,13 @@ def main(argv=None):
         return 1
     print(f"Alpaca keys work. Real daily closes, feed {args.feed}.\n")
     for c in cases:
-        s = analyze(c["price_history_usd"])
-        bt = s["backtest"]
-        call = "no call (stats not better than guessing no change)" if s["trust"] == 0 or s["direction"] == "flat" \
-            else f"{s['direction']} {s['expected_return_pct']:+.2f}%, p={s['probabilities'][s['direction']]:.2f}"
+        s = analyze(c["price_history_usd"], c.get("benchmark_history_usd"))
+        call = (f"{'buy' if s['expected_return_pct'] > 0 else 'sell'} {s['expected_return_pct']:+.2f}%" if s["call"]
+                else f"no call ({s['expected_return_pct']:+.2f}% is under the call bar)")
         print(f"{c['ticker']:6} last close ${s['last_usd']:<9g} ({c['as_of']}), {s['days']} days, "
               f"5d {s['return_5d_pct']:+.1f}%, 20d {s['return_20d_pct']:+.1f}%, vol {s['volatility_pct']:.2f}%/day")
-        print(f"       Clayton next session: {call}; backtest vs no-change {bt['improvement'] * 100:+.1f}%, "
-              f"trust {s['trust']:.0%}")
+        print(f"       Clayton next session: {call}, {abs(s['z']):.3f} vols; 50% range "
+              f"${s['range50_usd'][0]:g}-${s['range50_usd'][1]:g}")
         for r in c["research"]:
             print(f"       Dillon: {r['finding'][:140]}")
     return 0

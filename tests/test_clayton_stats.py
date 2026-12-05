@@ -53,37 +53,61 @@ class StatisticsTests(unittest.TestCase):
         slope, t = cs.trend(closes)
         self.assertAlmostEqual(slope, math.log(1.01) * 100, places=6)
 
-    def test_too_little_history_means_baseline_and_abstain(self):
+    def test_too_little_history_means_no_change_and_abstain(self):
         st = cs.analyze([100, 101, 102])
-        self.assertEqual(st["backtest"]["days"], 0)
-        self.assertEqual(st["trust"], 0)
         self.assertEqual(st["expected_return_pct"], 0)
+        self.assertFalse(st["call"])
         p = cs.prediction_from(st, case_with([100, 101, 102]))
         self.assertEqual((p["direction"], p["action"]), ("flat", "abstain"))
         validate(p, PREDICTION_SCHEMA)
 
-    def test_pure_noise_does_not_get_trusted(self):
-        trusted = sum(cs.analyze(walk(120, 0.0, 1.5, seed=s))["trust"] > 0.5 for s in range(20))
-        self.assertLessEqual(trusted, 4)
+    def test_less_than_a_year_never_calls(self):
+        for seed in range(10):
+            st = cs.analyze(walk(200, 0.6, 0.5, seed=seed))
+            self.assertFalse(st["call"])
+            self.assertEqual(cs.prediction_from(st, case_with(walk(200, 0.6, 0.5, seed=seed)))["action"], "abstain")
 
-    def test_steady_trend_is_found_and_traded(self):
-        st = cs.analyze(walk(120, 0.6, 0.5, seed=3))
-        self.assertGreater(st["backtest"]["improvement"], 0)
-        self.assertEqual(st["direction"], "up")
-        p = cs.prediction_from(st, case_with(walk(120, 0.6, 0.5, seed=3)))
-        self.assertEqual(p["action"], "buy")
-        self.assertGreater(p["probability"], 0.55)
-        self.assertLess(p["probability"], 0.95)
+    def test_pure_noise_rarely_calls(self):
+        calls = sum(cs.analyze(walk(300, 0.0, 1.5, seed=s))["call"] for s in range(40))
+        self.assertLessEqual(calls, 10)
+
+    def test_strong_year_after_a_dip_is_a_buy_call(self):
+        closes = walk(280, 0.25, 1.0, seed=3)
+        closes += [closes[-1] * f for f in (0.99, 0.98, 0.975, 0.97, 0.965)]
+        st = cs.analyze(closes)
+        self.assertGreater(st["expected_return_pct"], 0)
+        self.assertTrue(st["call"], st)
+        p = cs.prediction_from(st, case_with(closes))
+        self.assertEqual((p["direction"], p["action"]), ("up", "buy"))
+        self.assertLess(p["probability"], 0.7)
+        validate(p, PREDICTION_SCHEMA)
+
+    def test_ranges_hold_the_target(self):
+        st = cs.analyze(walk(300, 0.0, 1.5, seed=5))
+        lo50, hi50 = st["range50_usd"]
+        lo80, hi80 = st["range80_usd"]
+        target = round(st["last_usd"] * (1 + st["expected_return_pct"] / 100), 2)
+        self.assertTrue(lo80 < lo50 <= target <= hi50 < hi80)
+
+    def test_contributions_add_up_to_the_forecast(self):
+        f = cs.model_features(walk(300, 0.1, 1.2, seed=7), walk(10, 0.0, 1.0, seed=8))
+        self.assertAlmostEqual(sum(cs.model_contributions(f).values()), cs.model_forecast(f), places=9)
 
     def test_probabilities_are_a_distribution(self):
         for mu in (-1.0, 0.0, 0.3, 2.0):
             ps = cs.band_probabilities(mu, 1.5)
             self.assertAlmostEqual(sum(ps.values()), 1.0, places=9)
 
-    def test_backtest_uses_only_past_prices(self):
-        closes = walk(80, 0.1, 1.0)
-        changed = closes[:-1] + [closes[-1] * 1.5]  # a different final day must not change earlier forecasts
-        self.assertEqual(cs.raw_forecast(closes[:-1]), cs.raw_forecast(changed[:-1]))
+    def test_features_use_only_past_prices(self):
+        closes = walk(300, 0.1, 1.0)
+        changed = closes[:-1] + [closes[-1] * 1.5]  # a different final day must not change the day before
+        self.assertEqual(cs.model_features(closes[:-1]), cs.model_features(changed[:-1]))
+
+    def test_model_file_is_the_tuned_one(self):
+        m = cs.MODEL
+        self.assertEqual(m["version"], 2)
+        self.assertEqual(sorted(m["weights"]), sorted(["intercept"] + m["features"]))
+        self.assertLess(m["fitted"][:10], m["holdout"]["from"])   # fitted only on days before the holdout
 
 
 class ClaytonInRoundTests(unittest.TestCase):

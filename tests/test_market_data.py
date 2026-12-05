@@ -108,6 +108,14 @@ class MarketDataTests(unittest.TestCase):
         self.assertEqual(c["outcome"]["date"], "2026-12-04")
         self.assertAlmostEqual(c["outcome"]["benchmark_return_pct"], round((560 / 559 - 1) * 100, 3))
         self.assertEqual(c["case_id"], "AAPL-2026-12-03")
+        # Clayton's SPY closes stop at the decision day too: the outcome day's 560 must not be there
+        self.assertEqual(c["benchmark_history_usd"], [554.0, 555.0, 556.0, 557.0, 558.0, 559.0])
+
+    def test_replay_case_keeps_a_year_for_clayton(self):
+        bars = [(d, 100.0 + i * 0.1) for i, d in enumerate(weekdays(300))]
+        c = replay_case("AAPL", bars, bars)
+        self.assertEqual(len(c["price_history_usd"]), 260)
+        self.assertEqual(c["prior_closes_usd"], c["price_history_usd"][-3:])
 
     def test_short_history_refused(self):
         with self.assertRaises(MarketDataError):

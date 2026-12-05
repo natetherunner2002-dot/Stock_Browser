@@ -61,15 +61,30 @@ The GitHub workflow `Council round` runs the tests and sends a free council roun
 ## Clayton on statistics (free)
 
 Clayton runs on plain Python statistics by default (`clayton_stats.py`); no model is called, so his rounds
-cost nothing. From the case's daily price history (`price_history_usd`, 60 fictional closes in the practice
-cases) he computes daily returns, volatility, a shrunk average return (drift), 5-day momentum, a 20-day
-least-squares trend line with its t-statistic, and 5/20-day moving averages. The three signals are averaged
-into one expected return. He then replays the same method day by day over his history (each day forecast only
-from the days before it) and compares its average miss with the **no-change baseline** that always predicts 0%.
-If he has not beaten the baseline he shrinks to it and abstains; 5% lower error earns full trust. His
-probability is what a normal distribution with that expected return and the measured volatility gives for the
-direction, so it is honest about noise (usually 40 to 60%). He trades only at 55% or more and only after beating
-the baseline.
+cost nothing. **Version 2** (2026-12-05) uses a small model fitted once on years of real closes
+(`data/clayton_model.json`): his expected return is a weighted sum of yesterday's move, the 5/20/60/250-day
+average moves, the 20-day trend line, and SPY's last 1 and 5 days, all in units of the stock's 60-day
+volatility. He gives 50% and 80% ranges for the next close from a volatility that blends the last year with a
+fast moving average. He calls buy or sell only when the expected return is at least `z_call` (0.1) volatilities
+from zero, and only with a year of closes (251+); otherwise he abstains. In the council, his call is what
+counts: a buy/sell call passes the gate and is a yes for a trade on the same side (no extra 55% bar). His probability is what a normal
+distribution gives for the scored direction band, so it is honest about noise (usually 40 to 55%).
+
+How it was chosen (`clayton_tuning.py`, workflow **Clayton tuning**): about 75,000 stock-days from 514 S&P 500
+and Nasdaq-100 stocks (Alpaca, Aug 2023 to Dec 2026). Each forecast sees only closes up to its decision day.
+Every setting was picked on the older two thirds; the newest year was scored once at the end:
+
+| Holdout year (Nov 2025 to Dec 2026) | Avg target miss | Buy/sell calls right |
+|---|---|---|
+| No change | 1.709% | (no calls) |
+| Clayton v1 (momentum/trend/drift, 60 closes) | 1.711% | 47.5% of 99 |
+| Clayton v2 | 1.709% | 54.5% of 1,634 |
+
+On one day, prices alone cannot beat "no change" on the size of the miss: the typical stock moves about 1.7%
+a day and nothing in the price history foresees it. What v2 fixes is the direction calls (v1's were worse than a
+coin) and honest ranges. Re-run the tuning workflow now and then; `python3 examples/tune_clayton.py
+history.json.gz --save-model predictors/data/clayton_model.json` refits. Version 1 is kept in `clayton_v1.py`
+for comparison only.
 
 He votes for the other call that is most plausible under his own distribution (penalizing probabilities the
 prices do not support), and reviews his own call by how many standard deviations the outcome was from his
@@ -101,7 +116,9 @@ The workflow **Clayton stats** runs the tests and a free round to the live tower
 | `ledger.py` | Append-only, hash-chained JSONL record. Editing an earlier prediction breaks `verify()`. Default file `runs/ledger.jsonl` (git-ignored). |
 | `cases.py` | Fictional practice cases: ACME (Drew's fixture, +$3), ELM (delay, short wins), ORIN (mixed news, short loses). |
 | `claude_provider.py` | `ClaudeProvider` (paid, spend caps, thinking notes) and `RoutedProvider` (some agents on one provider, the rest on another). |
-| `clayton_stats.py` | Clayton's price statistics, walk-forward test against the no-change baseline, vote and review rules, and the optional Haiku explainer. |
+| `clayton_stats.py` | Clayton's price model (v2), ranges, call rule, vote and review rules, and the optional Haiku explainer. |
+| `clayton_tuning.py` | Walk-forward tuning test on real closes (development/holdout by date); writes `data/clayton_model.json`. |
+| `clayton_v1.py` | Clayton version 1, frozen, for before/after comparison only. |
 | `towers.py` | Sends events to Agent Towers in order and reports how many were accepted. |
 
 The mock results are scripted reasoning on fictional cases. They show the pipeline works; they say nothing about predictive skill.
@@ -111,7 +128,6 @@ The mock results are scripted reasoning on fictional cases. They show the pipeli
 - Peer review of each other's reviews, the proposed vs validated lesson stores, calibration statistics and champion vs challenger (Steps 13, 16, 17).
 - Real research input (Drew's Cameron and Dillon still use fixtures) and historical cases with hidden outcomes.
 - Claude for Matthew (same flag: `--claude Matthew`), and real cases instead of fictional ones.
-- Real price history for Clayton (e.g. Alpaca's free market data) instead of the fictional 60-day series.
 
 ## Real prices from Alpaca (read-only)
 
@@ -124,8 +140,8 @@ python3 examples/council_round.py --source alpaca --tickers AAPL,MSFT
 python3 examples/prediction_round.py --source alpaca                # default AAPL,MSFT,NVDA,AMZN,GOOGL
 ```
 
-Rounds use replay cases: the agents decide at the second-to-last session's close with the 60 closes up to
-then, and are scored on the last close, which has already happened and stays hidden until the calls are locked.
+Rounds use replay cases: the agents decide at the second-to-last session's close with the 260 closes up to
+then (only Clayton reads more than the last 3), and are scored on the last close, which has already happened and stays hidden until the calls are locked.
 Benchmark is SPY. Real cases have no research yet (Cameron and Dillon are not wired to real sources), so the
 mock bull and bear usually pass at the gate and Clayton's stats carry the call. Feed `iex` is the default;
 `--feed sip` uses all US exchanges. The GitHub workflow **Real prices (Alpaca)** runs all this for free.

@@ -113,10 +113,9 @@ def main(argv=None):
                           f"P&L ${r['outcome']['taylor_pnl_usd']:+.2f}" if t else "no trade (winning call abstained)"))
     if stats:
         for ticker, st in stats.stats.items():
-            bt = st["backtest"]
             print(f"\n  Clayton {ticker}: {st['days']} closes, vol {st['volatility_pct']:.2f}%/day, "
-                  f"walk-forward {bt['days']} days, error vs no-change baseline {bt['improvement'] * 100:+.1f}%, "
-                  f"trust {st['trust']:.0%}")
+                  f"expected {st['expected_return_pct']:+.2f}% ({abs(st['z']):.3f} vols), "
+                  f"{'call' if st['call'] else 'abstain'}; 50% range ${st['range50_usd'][0]:g}-${st['range50_usd'][1]:g}")
     if explainer:
         spent = sum(c["cost_usd"] for c in explainer.calls)
         print(f"\nClayton explainer ({explainer.model}): {len(explainer.calls)} call(s), ${spent:.4f}"
