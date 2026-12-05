@@ -66,7 +66,8 @@ cost nothing. **Version 2** (2026-12-05) uses a small model fitted once on years
 average moves, the 20-day trend line, and SPY's last 1 and 5 days, all in units of the stock's 60-day
 volatility. He gives 50% and 80% ranges for the next close from a volatility that blends the last year with a
 fast moving average. He calls buy or sell only when the expected return is at least `z_call` (0.1) volatilities
-from zero, and only with a year of closes (251+); otherwise he abstains. His probability is what a normal
+from zero, and only with a year of closes (251+); otherwise he abstains. In the council, his call is what
+counts: a buy/sell call passes the gate and is a yes for a trade on the same side (no extra 55% bar). His probability is what a normal
 distribution gives for the scored direction band, so it is honest about noise (usually 40 to 55%).
 
 How it was chosen (`clayton_tuning.py`, workflow **Clayton tuning**): about 75,000 stock-days from 514 S&P 500

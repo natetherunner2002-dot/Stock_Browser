@@ -194,3 +194,22 @@ class CouncilTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ClaytonCallCountsTests(unittest.TestCase):
+    """Nathaniel 2026-12-05: Clayton's buy/sell call counts as confident and as a yes, at his honest odds."""
+
+    def stats(self, action, direction="up", p=0.42):
+        return {"action": action, "direction": direction, "probability": p, "expected_return_pct": 0.3,
+                "summary": "s"}
+
+    def test_call_passes_gate_and_votes_yes(self):
+        c = StatsAgent()
+        self.assertTrue(c.screen(self.stats("buy"))[0])
+        self.assertEqual(c.ballot(self.stats("buy"), {"side": "BUY"})["vote"], "yes")
+
+    def test_abstain_or_other_side_is_no(self):
+        c = StatsAgent()
+        self.assertFalse(c.screen(self.stats("abstain"))[0])
+        self.assertEqual(c.ballot(self.stats("abstain"), {"side": "BUY"})["vote"], "no")
+        self.assertEqual(c.ballot(self.stats("buy"), {"side": "SELL"})["vote"], "no")

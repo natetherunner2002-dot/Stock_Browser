@@ -223,7 +223,9 @@ class StatsAgent:
     forecast(public_case) -> dict matching PREDICTION_SCHEMA. Plug in the real
     statistics code here; the default is predictors.clayton_stats.forecast."""
 
-    def __init__(self, forecast=None, name=STATS, min_probability=0.55):
+    def __init__(self, forecast=None, name=STATS, min_probability=0.0):
+        # Clayton's own call rule (clayton_stats.Z_CALL) decides when he is confident; his probabilities
+        # are honest band odds (usually 40-50%), so no extra probability bar by default (Nathaniel, 2026-12-05).
         self.name, self.forecast_fn = name, forecast or clayton_forecast
         self.min_probability = min_probability
         self.rejections = []
@@ -234,21 +236,21 @@ class StatsAgent:
         return p
 
     def ballot(self, stats, proposal):
-        """Yes only when the numbers point the same way as the trade with enough probability."""
+        """Yes when Clayton made a call (buy/sell) in the same direction as the trade."""
         want = "up" if proposal["side"] == "BUY" else "down"
         if stats["direction"] == want and stats["action"] != "abstain" and stats["probability"] >= self.min_probability:
-            return {"vote": "yes", "reason": f"Stats agree: {stats['direction']} {stats['expected_return_pct']:+.2f}% "
-                                             f"at {stats['probability']:.0%}."}
+            return {"vote": "yes", "reason": f"Stats call it: {stats['action']} ({stats['direction']} "
+                                             f"{stats['expected_return_pct']:+.2f}%, p={stats['probability']:.0%})."}
         if stats["direction"] == want:
-            return {"vote": "no", "reason": f"Stats lean {want} but only at {stats['probability']:.0%}, under "
-                                            f"the {self.min_probability:.0%} bar."}
+            return {"vote": "no", "reason": f"Stats lean {want} ({stats['expected_return_pct']:+.2f}%) but too weakly "
+                                            "to make a call."}
         return {"vote": "no", "reason": f"Stats point {stats['direction']} "
                                         f"({stats['expected_return_pct']:+.2f}%), not {want}."}
 
     def screen(self, stats):
-        """The gate: Clayton is confident only when his method beat the no-change baseline and cleared 55%."""
+        """The gate: Clayton is confident when his stats make a buy/sell call (not abstain)."""
         if stats["action"] != "abstain" and stats["probability"] >= self.min_probability:
-            return True, f"Stats beat the baseline: {stats['direction']} at {stats['probability']:.0%}."
+            return True, f"Stats make a call: {stats['action']} ({stats['direction']}, p={stats['probability']:.0%})."
         return False, f"Sitting out: {stats['summary']}"
 
     def review_call(self, stats, outcome):
