@@ -6,6 +6,12 @@ name: Hard case test
 on:
   workflow_dispatch:
     inputs:
+      cases:
+        description: "Several hard cases, space separated TICKER:YYYY-MM-DD (overrides ticker/decide_on)"
+        default: ""
+      cameron_days:
+        description: "Days of X posts before each decision day (1-7)"
+        default: "3"
       ticker:
         default: "RBRK"
       decide_on:
@@ -33,7 +39,7 @@ on:
         default: true
   push:
     branches: [claude/hard-case-test, claude/cameron-trusted-sources]
-    paths: [examples/hard_case.py, research/**, predictors/**, tests/**, .github/workflows/hard-case.yml]
+    paths: [examples/hard_case.py, reports/grade_hard_cases.py, research/**, predictors/**, tests/**, .github/workflows/hard-case.yml]
 concurrency: hard-case
 jobs:
   hard-case:
@@ -64,6 +70,8 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           XAI_API_KEY: ${{ secrets.XAI_API_KEY || secrets.GROK_API }}
           TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
+          CASES: ${{ inputs.cases }}
+          CAMERON_DAYS: ${{ inputs.cameron_days || '3' }}
           TICKER: ${{ inputs.ticker || 'RBRK' }}
           DECIDE_ON: ${{ inputs.decide_on || '2026-11-30' }}
           CAMERON: ${{ inputs.cameron || 'mock' }}
@@ -74,8 +82,19 @@ jobs:
           SEND: ${{ github.event_name == 'workflow_dispatch' && inputs.send_to_towers }}
         run: |
           if [ "$SEND" = "true" ] && [ -n "$TOWERS_KEY" ]; then export TOWERS_URL=https://agent-towers.onrender.com/events; fi
-          python3 examples/hard_case.py --ticker "$TICKER" --decide-on "$DECIDE_ON" --cameron "$CAMERON" \
+          if [ -n "$CASES" ]; then PICK=""; for c in $CASES; do PICK="$PICK --case $c"; done
+          else PICK="--ticker $TICKER --decide-on $DECIDE_ON"; fi
+          MAXTOK=5000; if [ -n "$CASES" ]; then MAXTOK=4000; fi  # smaller per-call reserve so several cases fit the cap
+          python3 examples/hard_case.py $PICK --cameron "$CAMERON" --cameron-days "$CAMERON_DAYS" --max-tokens "$MAXTOK" \
             --patrick "$PATRICK" --allow-spend --grok-limit "$GROK_LIMIT" --claude-limit "$CLAUDE_LIMIT"
+      - name: Grade with the report-card rubric (free)
+        if: always()
+        run: |
+          if [ -f runs/hard_case_report.json ]; then
+            python3 reports/grade_hard_cases.py runs/hard_case_report.json
+            echo "---- grades as JSON"; python3 reports/grade_hard_cases.py runs/hard_case_report.json --json
+            echo "---- full report"; cat runs/hard_case_report.json
+          fi
       - name: Save spend logs
         if: always() && github.event_name == 'workflow_dispatch'
         uses: actions/cache/save@v4

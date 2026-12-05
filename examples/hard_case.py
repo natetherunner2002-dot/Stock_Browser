@@ -24,7 +24,7 @@ from predictors.claude_provider import ClaudeError, ClaudeProvider, RoutedProvid
 from predictors.council import BULL, BEAR, STATS, Taylor, run_council_round  # noqa: E402
 from predictors.ledger import Ledger  # noqa: E402
 from predictors.market_data import MarketDataError, alpaca_cases, close_time_utc  # noqa: E402
-from predictors.providers import get_provider  # noqa: E402
+from predictors.providers import _sentiment, get_provider  # noqa: E402
 from predictors.round import public_view  # noqa: E402
 from predictors.towers import TowersSender  # noqa: E402
 from research import cameron_x  # noqa: E402
@@ -67,52 +67,28 @@ def leak_audit(case):
     return problems, cutoff
 
 
-def main(argv=None):
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--ticker", required=True)
-    ap.add_argument("--decide-on", required=True, metavar="YYYY-MM-DD")
-    ap.add_argument("--cameron", choices=["mock", "grok", "off"], default="mock")
-    ap.add_argument("--cameron-days", type=int, default=3, help="days of X posts before the decision day (1-7)")
-    ap.add_argument("--patrick", choices=["mock", "claude"], default="mock")
-    ap.add_argument("--allow-spend", action="store_true")
-    ap.add_argument("--effort", default="high")
-    ap.add_argument("--grok-limit", type=float, default=0.10, help="USD cap on Grok for this run")
-    ap.add_argument("--claude-limit", type=float, default=0.22, help="USD cap on Claude for this run")
-    ap.add_argument("--max-tokens", type=int, default=5000, help="Patrick's output cap per call (keeps the cap's reserve low)")
-    ap.add_argument("--feed", default="iex")
-    ap.add_argument("--ledger", default="runs/hard_case_ledger.jsonl")
-    ap.add_argument("--out", default="runs/hard_case_report.json")
-    ap.add_argument("--pace", type=float, default=1.5)
-    args = ap.parse_args(argv)
-    ticker = args.ticker.upper()
-
+def run_case(ticker, decide_on, args, shared):
+    """One hard case end to end. Returns its summary dict, or a dict with 'error'."""
     # 1. Prices and Dillon's headlines, cut at the decision close.
     try:
-        case = alpaca_cases([ticker], news=True, feed=args.feed, decide_on=args.decide_on)[0]
+        case = alpaca_cases([ticker], news=True, feed=args.feed, decide_on=decide_on)[0]
     except MarketDataError as e:
-        print(f"Alpaca: {e}")
-        return 1
-    print(f"{ticker}: decide at the {case['as_of']} close (${case['prior_closes_usd'][-1]:g}), "
+        return {"ticker": ticker, "decide_on": decide_on, "error": f"Alpaca: {e}"}
+    print(f"\n===== {ticker}: decide at the {case['as_of']} close (${case['prior_closes_usd'][-1]:g}), "
           f"{len(case['price_history_usd'])} closes, {len(case['research'])} Dillon headline(s)")
 
     # 2. Cameron on X, bounded to before the decision day.
     cam = None
     if args.cameron != "off":
-        kwargs = {}
-        if args.cameron == "grok":
-            kwargs = {"allow_spend": args.allow_spend,
-                      "cap": cameron_x.SpendCap(run_limit=args.grok_limit, reserve=min(0.08, args.grok_limit))}
         try:
-            cam = cameron_x.get_x_provider(args.cameron, **kwargs).report(
-                ticker, days=max(1, min(7, args.cameron_days)), until=args.decide_on)
+            cam = shared["cameron"].report(ticker, days=max(1, min(7, args.cameron_days)), until=decide_on)
         except (cameron_x.SpendCapError, cameron_x.GrokError, ValueError) as e:
-            print(f"Cameron failed: {e}")
-            return 1
+            return {"ticker": ticker, "decide_on": decide_on, "error": f"Cameron failed: {e}"}
         if args.cameron == "mock":
-            cam["timestamp"] = f"{args.decide_on}T00:00:00Z"
+            cam["timestamp"] = f"{decide_on}T00:00:00Z"
         print("Cameron's full report:\n" + json.dumps(cam, indent=2))
         Path("runs").mkdir(exist_ok=True)
-        Path("runs/hard_case_cameron.json").write_text(json.dumps(cam, indent=2))
+        Path(f"runs/hard_case_cameron_{ticker}.json").write_text(json.dumps(cam, indent=2))
         case["research"] = cameron_research(cam) + case["research"]
         print(f"Cameron ({cam['provider']}): window {cam.get('window')}, {len(cam['facts'])} fact(s), "
               f"{len(cam['speculation'])} speculation, ${cam['cost_usd']:.4f}")
@@ -123,52 +99,102 @@ def main(argv=None):
     for r in case["research"]:
         print(f"  {r['agent']:8} {r.get('timestamp', '')[:19]}  {r['finding'][:110]}")
     if problems:
-        return 2
+        return {"ticker": ticker, "decide_on": decide_on, "error": "leak audit: " + "; ".join(problems)}
 
     # 4. The council round: Patrick bull, Matthew bear (mock stand-in), Clayton stats, Taylor rules.
-    sender = TowersSender(pace=args.pace)
-    emit = sender if sender.urls else (lambda event: None)
-    provider = get_provider("mock")
-    claude = None
-    if args.patrick == "claude":
-        claude = ClaudeProvider(effort=args.effort, allow_spend=args.allow_spend, emit=emit, max_tokens=args.max_tokens,
-                                cap=SpendCap(run_limit=args.claude_limit, total_limit=10.0))
-        provider = RoutedProvider({BULL: claude}, default=provider)
+    claude = shared["claude"]
+    spent_before = claude.cap.run_spent if claude else 0.0
+    calls_before = len(claude.calls) if claude else 0
     try:
-        r = run_council_round(case, provider, Ledger(args.ledger), emit, taylor=Taylor())
+        r = run_council_round(case, shared["provider"], shared["ledger"], shared["emit"], taylor=shared["taylor"])
     except (SpendCapError, ClaudeError) as e:
-        print(f"Round stopped: {e}")
-        return 1
+        return {"ticker": ticker, "decide_on": decide_on, "error": f"Round stopped: {e}",
+                "cameron_cost_usd": cam["cost_usd"] if cam else 0.0}
 
-    # 5. Report.
-    o = r["outcome"]
-    s = r["stats"]
+    # 5. Summary.
+    o, s = r["outcome"], r["stats"]
+    cam_items = [x for x in case["research"] if x["agent"] == "Cameron"]
     summary = {
         "ticker": ticker, "decided_at_close": case["as_of"], "entry_usd": o["entry_usd"],
         "outcome_date": case["outcome"]["date"], "outcome_close_usd": o["close_usd"], "actual_return_pct": o["return_pct"],
         "benchmark_return_pct": case["outcome"].get("benchmark_return_pct"),
         "cameron": cam and {"provider": cam["provider"], "window": cam.get("window"), "finding": cam["finding"],
                             "facts": len(cam["facts"]), "speculation": len(cam["speculation"]),
+                            "late_posts_seen": cam.get("late_posts_seen"), "items": len(cam_items),
+                            "items_with_link": sum(1 for x in cam_items if x.get("links")),
+                            "items_with_uncertainty": sum(1 for x in cam_items if x.get("uncertainty")),
+                            "lean": sum(_sentiment(x["finding"]) for x in cam_items),
                             "cost_usd": cam["cost_usd"]},
-        "clayton": {"direction": s["direction"], "expected_return_pct": s["expected_return_pct"],
-                    "probability": s["probability"], "action": s.get("action"), "summary": s.get("summary")},
-        "proposal": r["proposal"], "gate": r.get("gate"), "votes": r.get("votes"),
+        "dillon_headlines": sum(1 for x in case["research"] if x["agent"] == "Dillon"),
+        "clayton": {k: s.get(k) for k in ("direction", "forecast_usd", "expected_return_pct", "probability",
+                                          "action", "summary")},
+        "proposal": r["proposal"], "gate": r.get("gate"), "votes": r.get("votes"), "passed": r.get("passed"),
         "patrick": r["arguments"].get(BULL), "matthew_standin": r["arguments"].get(BEAR),
         "trade": bool(r["trade"]), "scores": r["scores"], "reviews": r["reviews"],
-        "claude_cost_usd": round(claude.cap.run_spent, 4) if claude else 0.0,
-        "claude_calls": len(claude.calls) if claude else 0,
-        "towers": {"sent": sender.sent, "accepted": sender.accepted, "errors": sorted(set(sender.errors))}
-        if sender.urls else None,
+        "claude_cost_usd": round((claude.cap.run_spent if claude else 0.0) - spent_before, 4),
+        "claude_calls": (len(claude.calls) if claude else 0) - calls_before,
     }
+    print(json.dumps(summary, indent=2))
+    return summary
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--case", action="append", default=[], metavar="TICKER:YYYY-MM-DD",
+                    help="a hard case (repeatable); the agents decide at that day's close")
+    ap.add_argument("--ticker")
+    ap.add_argument("--decide-on", metavar="YYYY-MM-DD")
+    ap.add_argument("--cameron", choices=["mock", "grok", "off"], default="mock")
+    ap.add_argument("--cameron-days", type=int, default=3, help="days of X posts before the decision day (1-7)")
+    ap.add_argument("--patrick", choices=["mock", "claude"], default="mock")
+    ap.add_argument("--allow-spend", action="store_true")
+    ap.add_argument("--effort", default="high")
+    ap.add_argument("--grok-limit", type=float, default=0.10, help="USD cap on Grok for this run (all cases)")
+    ap.add_argument("--claude-limit", type=float, default=0.22, help="USD cap on Claude for this run (all cases)")
+    ap.add_argument("--max-tokens", type=int, default=5000, help="Patrick's output cap per call (keeps the cap's reserve low)")
+    ap.add_argument("--feed", default="iex")
+    ap.add_argument("--ledger", default="runs/hard_case_ledger.jsonl")
+    ap.add_argument("--out", default="runs/hard_case_report.json")
+    ap.add_argument("--pace", type=float, default=1.5)
+    args = ap.parse_args(argv)
+    specs = [c.split(":", 1) for c in args.case]
+    if args.ticker and args.decide_on:
+        specs.append([args.ticker, args.decide_on])
+    if not specs or any(len(x) != 2 for x in specs):
+        ap.error("give --case TICKER:YYYY-MM-DD (repeatable), or --ticker and --decide-on")
+
+    sender = TowersSender(pace=args.pace)
+    emit = sender if sender.urls else (lambda event: None)
+    kwargs = {}
+    if args.cameron == "grok":
+        kwargs = {"allow_spend": args.allow_spend,
+                  "cap": cameron_x.SpendCap(run_limit=args.grok_limit, reserve=min(0.08, args.grok_limit))}
+    provider, claude = get_provider("mock"), None
+    if args.patrick == "claude":
+        claude = ClaudeProvider(effort=args.effort, allow_spend=args.allow_spend, emit=emit, max_tokens=args.max_tokens,
+                                cap=SpendCap(run_limit=args.claude_limit, total_limit=10.0))
+        provider = RoutedProvider({BULL: claude}, default=provider)
+    shared = {"cameron": cameron_x.get_x_provider(args.cameron, **kwargs) if args.cameron != "off" else None,
+              "claude": claude, "provider": provider, "emit": emit, "ledger": Ledger(args.ledger),
+              "taylor": Taylor()}  # one Taylor, so cash and the daily trade count carry across cases
+
+    results = [run_case(t.upper(), d, args, shared) for t, d in specs]
+    grok = sum((r.get("cameron") or {}).get("cost_usd", 0) + r.get("cameron_cost_usd", 0) for r in results)
+    claude_spent = claude.cap.run_spent if claude else 0.0
+    report = {"cases": results, "spend": {"grok_usd": round(grok, 4), "claude_usd": round(claude_spent, 4),
+                                          "claude_calls": len(claude.calls) if claude else 0,
+                                          "total_usd": round(grok + claude_spent, 4)},
+              "towers": {"sent": sender.sent, "accepted": sender.accepted, "errors": sorted(set(sender.errors))}
+              if sender.urls else None}
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.out).write_text(json.dumps(summary, indent=2))
-    print("\n" + json.dumps(summary, indent=2))
-    total = (cam["cost_usd"] if cam else 0) + summary["claude_cost_usd"]
-    print(f"\nSpend: Grok ${cam['cost_usd'] if cam else 0:.4f} + Claude ${summary['claude_cost_usd']:.4f} = ${total:.4f}")
+    Path(args.out).write_text(json.dumps(report, indent=2))
+    for r in results:
+        if r.get("error"):
+            print(f"{r['ticker']}: {r['error']}")
+    print(f"\nSpend: Grok ${grok:.4f} + Claude ${claude_spent:.4f} = ${grok + claude_spent:.4f}")
     if sender.urls:
         print(f"Towers: {sender.accepted} of {sender.sent} events accepted")
-        return 1 if sender.errors else 0
-    return 0
+    return 1 if any(r.get("error") for r in results) or (sender.urls and sender.errors) else 0
 
 
 if __name__ == "__main__":
