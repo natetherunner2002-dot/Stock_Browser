@@ -199,7 +199,10 @@ class ClaudeProvider(ModelProvider):
             raise ValueError(f"reply was cut off at max_tokens={self.max_tokens}")  # the agent retries once
         if thinking and self.emit:
             ticker = (request.context.get("ticker") or request.context.get("own", {}).get("ticker")
-                      or request.context.get("prediction", {}).get("ticker"))
+                      or request.context.get("prediction", {}).get("ticker")
+                      or request.context.get("case", {}).get("ticker")
+                      or request.context.get("proposal", {}).get("symbol")
+                      or request.context.get("outcome", {}).get("ticker"))
             self.emit({"type": "note", "agent": request.agent, "kind": "thought", "symbol": ticker,
                        "text": f"Thinking ({request.task}, {served_by}): {thinking}"})
         return text

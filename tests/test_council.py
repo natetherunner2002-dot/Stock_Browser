@@ -1,0 +1,190 @@
+"""Tests for the council round (bull, bear, stats, yes/no vote, Taylor's risk rules). No model calls:
+    python3 -m unittest discover -s tests
+"""
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from predictors import providers  # noqa: E402
+from predictors.agents import AgentError  # noqa: E402
+from predictors.cases import practice_cases  # noqa: E402
+from predictors.council import (ARGUMENT_SCHEMA, BALLOT_SCHEMA, RiskRules, StatsAgent, Taylor,  # noqa: E402
+                                council_agents, run_council_round)
+from predictors.ledger import Ledger  # noqa: E402
+from predictors.providers import MockProvider  # noqa: E402
+from predictors.schema import validate  # noqa: E402
+
+SECRET_CLOSE = 123.4567
+
+
+def case(cid="ACME", **outcome):
+    c = next(x for x in practice_cases() if x["case_id"] == cid)
+    c["outcome"] = {**c["outcome"], **outcome}
+    return c
+
+
+def stats_says(direction, probability=0.6, action=None):
+    def fn(pub):
+        last = pub["prior_closes_usd"][-1]
+        r = {"up": 1.0, "down": -1.0, "flat": 0.0}[direction]
+        return {"ticker": pub["ticker"], "horizon": pub["horizon"], "direction": direction,
+                "forecast_usd": round(last * (1 + r / 100), 2), "expected_return_pct": r,
+                "probability": probability, "expected_excess_return_pct": r, "supporting_evidence": ["test"],
+                "contradicting_evidence": [], "assumptions": ["test"], "invalidation_conditions": ["test"],
+                "action": action or ("abstain" if direction == "flat" else "buy" if r > 0 else "sell"),
+                "summary": f"test {direction}"}
+    return fn
+
+
+def ballots(bull, bear):
+    return {("Patrick", "ballot"): lambda ctx: {"vote": bull, "reason": "t"},
+            ("Matthew", "ballot"): lambda ctx: {"vote": bear, "reason": "t"}}
+
+
+def run(c=None, provider=None, stats=None, taylor=None):
+    provider = provider or MockProvider()
+    ledger, events = Ledger(), []
+    r = run_council_round(c or case(), provider, ledger, events.append, run_id="t", taylor=taylor,
+                          stats_forecast=stats)
+    return r, ledger, events, provider
+
+
+class CouncilTests(unittest.TestCase):
+    def test_full_round_is_recorded_and_ordered(self):
+        r, ledger, events, _ = run()
+        kinds = [x["kind"] for x in ledger.records()]
+        for kind, n in (("prediction", 1), ("proposal", 1), ("argument", 2), ("gate", 1), ("vote", 3), ("trade", 1),
+                        ("outcome", 1), ("review", 3)):
+            self.assertEqual(kinds.count(kind), n, kind)
+        self.assertTrue(ledger.verify())
+        seq = {k: [x["seq"] for x in ledger.records(k)] for k in ("prediction", "proposal", "argument", "vote",
+                                                                  "trade", "outcome")}
+        self.assertLess(seq["prediction"][0], seq["proposal"][0])
+        self.assertLess(seq["proposal"][0], min(seq["argument"]))
+        self.assertLess(max(seq["argument"]), min(seq["vote"]))
+        self.assertLess(max(seq["vote"]), seq["trade"][0])
+        self.assertLess(seq["trade"][0], seq["outcome"][0])
+        for a in r["arguments"].values():
+            validate({k: v for k, v in a.items() if k != "made_at"}, ARGUMENT_SCHEMA)
+        for v in r["votes"].values():
+            validate(v, BALLOT_SCHEMA)
+        self.assertEqual(r["arguments"]["Patrick"]["stance"], "for")
+        self.assertEqual(r["arguments"]["Matthew"]["stance"], "against")
+
+    def test_outcome_never_reaches_a_model_before_the_decision(self):
+        _, _, _, provider = run(case(close_usd=SECRET_CLOSE))
+        for req in provider.calls:
+            if req.task in ("argue", "ballot"):
+                self.assertNotIn(str(SECRET_CLOSE), req.prompt + json.dumps(req.context))
+
+    def test_bear_sees_bull_only_at_the_vote(self):
+        _, _, _, provider = run()
+        argue = [r for r in provider.calls if r.task == "argue"]
+        self.assertNotIn("other", argue[1].context)
+        ballot = next(r for r in provider.calls if r.task == "ballot" and r.agent == "Matthew")
+        self.assertEqual(ballot.context["other"]["stance"], "for")
+
+    def test_two_of_three_passes(self):
+        r, _, _, _ = run(provider=MockProvider(ballots("yes", "no")), stats=stats_says("up"))
+        self.assertTrue(r["passed"])
+        self.assertEqual(r["votes"]["Clayton"]["vote"], "yes")
+        self.assertEqual(r["trade"]["side"], "BUY")
+        self.assertEqual(r["outcome"]["taylor_pnl_usd"], 3.0)
+
+    def test_one_of_three_fails(self):
+        r, ledger, events, _ = run(provider=MockProvider(ballots("yes", "no")), stats=stats_says("down"))
+        self.assertFalse(r["passed"])
+        self.assertIsNone(r["trade"])
+        self.assertIn("vote failed", ledger.records("trade")[0]["data"]["skipped"])
+        self.assertTrue(any(e.get("kind") == "skip" and "Vote 1-2" in e["text"] for e in events))
+        self.assertFalse(any(e.get("status") == "open" for e in events))
+        # Votes are still judged against what the trade would have made.
+        self.assertFalse(r["scores"]["Matthew"]["vote_correct"])
+
+    def test_clayton_votes_no_when_stats_abstain(self):
+        v = StatsAgent(stats_says("up", 0.6, action="abstain")).ballot(
+            stats_says("up", 0.6, action="abstain")(case()), {"side": "BUY"})
+        self.assertEqual(v["vote"], "no")
+
+    def test_risk_check_blocks_a_passed_vote(self):
+        taylor = Taylor(RiskRules(max_position_usd=50))  # ACME is $100, so 0 shares fit
+        r, ledger, _, _ = run(provider=MockProvider(ballots("yes", "yes")), taylor=taylor)
+        self.assertTrue(r["passed"])
+        self.assertIsNone(r["trade"])
+        self.assertIn("risk check failed", ledger.records("trade")[0]["data"]["skipped"])
+
+    def test_daily_trade_limit(self):
+        taylor = Taylor(RiskRules(max_trades_per_day=1))
+        p = MockProvider(ballots("yes", "yes"))
+        self.assertIsNotNone(run(provider=p, taylor=taylor)[0]["trade"])
+        self.assertIsNone(run(provider=p, taylor=taylor)[0]["trade"])
+
+    def test_stop_loss_caps_the_loss(self):
+        t = Taylor()
+        prop = {"side": "BUY", "qty": 1, "entry_usd": 100.0}
+        self.assertEqual(t.pnl(prop, 80.0), -5.0)
+        self.assertEqual(t.pnl({**prop, "side": "SELL"}, 80.0), 20.0)
+
+    def test_no_proposal_when_research_neutral_and_stats_flat(self):
+        r, ledger, events, _ = run(case("ORIN"), stats=stats_says("flat", 0.4))
+        self.assertIsNone(r["proposal"])
+        self.assertEqual(ledger.records("argument"), [])
+        self.assertTrue(any(e.get("kind") == "skip" for e in events))
+
+    def test_neutral_research_follows_stats(self):
+        r, _, _, _ = run(case("ORIN"), stats=stats_says("down"))
+        self.assertEqual(r["proposal"]["side"], "SELL")
+
+    def test_wrong_stance_is_rejected(self):
+        def flipped(ctx):
+            return {**providers.mock_argue(ctx), "stance": "for"}
+        bull, bear, _ = council_agents(MockProvider({("Matthew", "argue"): flipped}))
+        pub = {k: v for k, v in case().items() if k != "outcome"}
+        stats = stats_says("up")(pub)
+        prop = Taylor().propose(pub, stats)
+        with self.assertRaisesRegex(AgentError, "stance"):
+            bear.argue(pub, prop, stats)
+
+    def test_tower_events_show_arguments_and_votes(self):
+        _, _, events, _ = run()
+        for name in ("Patrick", "Matthew", "Clayton"):
+            self.assertTrue(any(e.get("agent") == name and e.get("vote") in ("yes", "no") for e in events), name)
+            self.assertTrue(any(e.get("agent") == name and e.get("kind") == "review" for e in events), name)
+        self.assertTrue(any(e.get("agent") == "Patrick" and "Bull case" in (e.get("call") or "") for e in events))
+        self.assertTrue(any(e.get("agent") == "Taylor" and e.get("kind") == "proposal" for e in events))
+
+
+    def test_gate_stops_the_vote_when_too_few_are_confident(self):
+        unsure = {("Patrick", "argue"): lambda ctx: {**providers.mock_argue(ctx), "worth_voting": False,
+                                                     "pass_reason": "rumor only"},
+                  **ballots("yes", "yes")}
+        r, ledger, events, provider = run(provider=MockProvider(unsure), stats=stats_says("up", 0.4, "abstain"))
+        self.assertEqual(r["votes"], {})
+        self.assertIsNone(r["trade"])
+        self.assertFalse(any(c.task == "ballot" for c in provider.calls))
+        self.assertIn("not enough confidence", ledger.records("trade")[0]["data"]["skipped"])
+        self.assertTrue(any(e.get("agent") == "Patrick" and e.get("kind") == "pass" and "rumor only" in e["text"]
+                            for e in events))
+        self.assertTrue(any(e.get("agent") == "Taylor" and "No vote, no trade" in e.get("text", "") for e in events))
+        self.assertIn("vote_correct", r["scores"]["Patrick"])  # still reviewed on the gate call
+
+    def test_low_confidence_counts_as_a_pass(self):
+        low = {("Matthew", "argue"): lambda ctx: {**providers.mock_argue(ctx), "confidence": 0.2}}
+        r, _, _, _ = run(provider=MockProvider(low), stats=stats_says("up"))
+        self.assertFalse(r["gate"]["Matthew"]["worth_voting"])
+        self.assertTrue(r["gate"]["Clayton"]["worth_voting"])
+        self.assertTrue(r["votes"])  # Patrick + Clayton are 2 of 3, so it still goes to a vote
+
+    def test_thin_case_is_stopped_by_the_gate(self):
+        sys.path.insert(0, str(ROOT / "examples"))
+        from council_round import thin_case
+        r, _, _, _ = run(thin_case())
+        self.assertEqual(r["votes"], {})
+
+
+if __name__ == "__main__":
+    unittest.main()

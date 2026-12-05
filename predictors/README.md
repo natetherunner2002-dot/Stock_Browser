@@ -25,6 +25,39 @@ vote, review), usually a few cents each. The GitHub workflow **Patrick with Clau
 Set `TOWERS_URL` and `TOWERS_KEY` to send the round to Agent Towers (`--pace 2` spaces the events out).
 The GitHub workflow `Prediction agents` runs the tests and sends a mock round to the live towers on each push to this branch.
 
+## Council round: bull, bear and stats vote (new flow)
+
+```
+python3 examples/council_round.py                       # free: mock bull/bear, Clayton on stats
+python3 examples/council_round.py --claude Patrick --allow-spend --case ACME   # paid, same caps as above
+```
+
+`council.py` runs the flow agreed on 2026-12-05:
+
+1. Cameron and Dillon's research goes to all three voters.
+2. **Clayton** (neutral stats, `clayton_stats.forecast`) makes his forecast first; it is locked in the ledger.
+3. **Taylor** (plain code, no model) proposes a trade: the side the research leans, or Clayton's direction
+   when the research is neutral, sized to the most whole shares under the position limit. No direction, no proposal.
+4. **Patrick** (bull) argues for the trade and **Matthew** (bear) argues against it. Both are locked before
+   either sees the other. Each gives points, admitted risks, assumptions and the probability the trade profits.
+5. **The gate.** Each of the three says whether the idea is worth a vote at all. Patrick and Matthew rate their
+   confidence in their own analysis (enough reliable information, makes sense) and pass with a reason if it is
+   thin; under 50% counts as a pass. Clayton passes whenever his stats abstain (no edge over the no-change
+   baseline, or under 55%). Fewer than 2 of 3 confident means no vote and no trade. Each pass and its reason
+   is posted to that agent's tower. (`examples/council_round.py` adds a THIN case, one unverified rumor, to show it.)
+6. Patrick and Matthew read each other's case and vote yes/no honestly (arguing a side is a role; the vote
+   follows the stronger case). Clayton votes yes only when his stats point the trade's way, he isn't abstaining,
+   and his probability is at least 55%.
+7. 2 of 3 yes passes. Taylor then runs fixed risk checks (`RiskRules`: $200 budget, $100 per trade, 5 trades a
+   day, $1 minimum price, 5% stop-loss) and places a simulated paper trade only if every check passes.
+8. After the outcome, each voter reviews their own call: Clayton on his forecast, Patrick and Matthew on whether
+   their vote (or gate call, when there was no vote) was right, judged on what the trade made or would have made.
+
+Arguments, votes (yes/no with reasons), Taylor's proposal or skip reason, and reviews all appear in the tower logs.
+Clayton's plug-in point is `StatsAgent(forecast=fn)`: `fn(public_case)` returns a `PREDICTION_SCHEMA` dict.
+The older "everyone predicts, vote for the best" round (`round.py`, `prediction_round.py`) is unchanged.
+The GitHub workflow `Council round` runs the tests and sends a free council round to the live towers.
+
 ## Clayton on statistics (free)
 
 Clayton runs on plain Python statistics by default (`clayton_stats.py`); no model is called, so his rounds

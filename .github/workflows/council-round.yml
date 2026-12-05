@@ -1,0 +1,26 @@
+# Tests, then a free council practice round (bull, bear, stats, yes/no vote) sent to the live towers.
+# Sending needs the repository secret TOWERS_KEY (the server's WRITE_KEY). No paid model is called.
+name: Council round
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/bull-bear-vote]
+    paths: [predictors/**, tests/**, examples/council_round.py, .github/workflows/council-round.yml]
+jobs:
+  test-and-send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Council practice round (free) to the live towers
+        env:
+          TOWERS_URL: https://agent-towers.onrender.com/events
+          TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
+        run: |
+          if [ -z "$TOWERS_KEY" ]; then unset TOWERS_URL; echo "::notice::TOWERS_KEY not set; running without sending."; fi
+          python3 examples/council_round.py --pace 1.5
