@@ -225,8 +225,22 @@ def scan_score(case, stats):
                  + stats["trust"] * 0.5, 3)
 
 
-def alpaca_cases(tickers=None, mode="replay", data=None, feed="iex", news=False, scan=None, top=5, log=None):
-    """Real cases. scan='nasdaq100', 'sp500' or 'both' looks at every stock in the index and keeps the `top` most
+def bars_through(bars, decide_on):
+    """Cut a stock's bars so the decision close is `decide_on` (YYYY-MM-DD) and the outcome is the next session."""
+    days = [d for d, _ in bars]
+    if decide_on not in days:
+        raise MarketDataError(f"{decide_on} is not a trading day in the data (closes near it: "
+                              f"{', '.join(d for d in days if abs((datetime.fromisoformat(d) - datetime.fromisoformat(decide_on)).days) <= 4)})")
+    i = days.index(decide_on)
+    if i + 1 >= len(bars):
+        raise MarketDataError(f"no session after {decide_on} has closed yet, so there is no outcome to score")
+    return bars[:i + 2]
+
+
+def alpaca_cases(tickers=None, mode="replay", data=None, feed="iex", news=False, scan=None, top=5, log=None,
+                 decide_on=None):
+    """Real cases. decide_on='YYYY-MM-DD' replays a past day: the agents decide at that close and the
+    outcome is the next session's close (nothing after the decision close is put in the case). scan='nasdaq100', 'sp500' or 'both' looks at every stock in the index and keeps the `top` most
     promising (scan_score); news=True has Dillon attach the session's headlines from Alpaca."""
     from .clayton_stats import analyze
     log = log or (lambda msg: None)
@@ -234,7 +248,14 @@ def alpaca_cases(tickers=None, mode="replay", data=None, feed="iex", news=False,
     if scan:
         tickers = universe(scan)
     tickers = [t.upper() for t in (tickers or DEFAULT_TICKERS)]
-    bars = data.daily_closes(sorted(set(tickers + [BENCHMARK])))
+    if decide_on and mode == "replay":
+        # Fetch a little past the decision day, then cut each series at the day after it.
+        until = min(datetime.now(timezone.utc), close_time_utc(decide_on) + timedelta(days=10))
+        bars = data.daily_closes(sorted(set(tickers + [BENCHMARK])), days=HISTORY_DAYS + 12, now=until)
+        bars = {s: bars_through(b, decide_on) if s in tickers or s == BENCHMARK else b for s, b in bars.items()
+                if len(b) >= 25}
+    else:
+        bars = data.daily_closes(sorted(set(tickers + [BENCHMARK])))
     missing = [t for t in tickers if len(bars.get(t) or []) < 25]
     if missing and not scan:
         raise MarketDataError(f"no prices for {', '.join(missing)} (check the ticker symbols)")
@@ -265,6 +286,8 @@ def add_source_args(ap):
     ap.add_argument("--news", action="store_true", help="Dillon attaches real headlines from Alpaca news (free)")
     ap.add_argument("--scan", choices=["nasdaq100", "sp500", "both"], help="scan the index and keep the --top most promising")
     ap.add_argument("--top", type=int, default=5, help="how many stocks a --scan keeps (default 5)")
+    ap.add_argument("--decide-on", metavar="YYYY-MM-DD",
+                    help="replay a past day: decide at that close, scored on the next session's close")
 
 
 def tickers_arg(s):
