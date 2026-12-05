@@ -11,6 +11,8 @@ on:
   push:
     branches: [claude/clayton-targets]
     paths: [predictors/**, tests/**, examples/fetch_history.py, examples/tune_clayton.py, .github/workflows/clayton-tuning.yml]
+permissions:
+  contents: write   # only to save the price file on the clayton-data branch
 jobs:
   tune:
     runs-on: ubuntu-latest
@@ -32,6 +34,13 @@ jobs:
           if [ -f examples/tune_clayton.py ]; then
             python3 examples/tune_clayton.py runs/history.json.gz --out runs/clayton-tuning.md | tee -a "$GITHUB_STEP_SUMMARY"
           fi
+      - name: Save the price file and report on the clayton-data branch (so the test can be re-run offline)
+        run: |
+          mkdir /tmp/data && cp runs/* /tmp/data/ && cd /tmp/data
+          git init -q -b clayton-data && git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" \
+            commit -qm "Real daily closes for Clayton's tuning test (Alpaca, $(date -u +%F))"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" clayton-data
       - uses: actions/upload-artifact@v4
         with:
           name: clayton-tuning
