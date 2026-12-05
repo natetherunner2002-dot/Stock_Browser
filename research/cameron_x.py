@@ -343,9 +343,8 @@ def get_x_provider(name, **kwargs):
 
 
 def to_event(report):
-    """A towers 'research' event (blue window on Cameron's tower)."""
-    summary = report["finding"] + (f" Uncertainty: {report['uncertainty']}" if report.get("uncertainty") else "")
-    if report.get("source_links"):
-        summary += f" Sources: {', '.join(report['source_links'][:3])}"
+    """A towers 'research' event (blue window on Cameron's tower). links[] show as clickable sources in his log."""
     return {"type": "research", "agent": "Cameron", "id": f"Cameron-{report['ticker']}-{report['timestamp']}",
-            "source": report["source"], "summary": clean_text(summary, 900), "symbols": [report["ticker"]]}
+            "source": report["source"], "summary": clean_text(report["finding"], 900),
+            "uncertainty": clean_text(report.get("uncertainty") or "", 400) or None,
+            "links": list(report.get("source_links") or [])[:8], "symbols": [report["ticker"]]}
