@@ -11,6 +11,7 @@ fictional practice tickers (ACME, ELM, ORIN, THIN) or with mock research are
 reported in a separate "practice" column and never count toward a grade.
 """
 import argparse
+import os
 import datetime as dt
 import json
 import re
@@ -438,6 +439,42 @@ def load_costs(path, start_ms, end_ms):
     return dict(out)
 
 
+def learning_section(lessons_path, start_ms, end_ms):
+    """Markdown 'Learning' section from the daily-rounds lessons.json (+ lessons_log.jsonl beside it).
+    Informational only: it does not change any grade."""
+    with open(lessons_path) as f:
+        store = json.load(f)
+    log_path = os.path.join(os.path.dirname(lessons_path) or ".", "lessons_log.jsonl")
+    lo, hi = fmt_ms(start_ms), fmt_ms(end_ms - 1)
+    changes = []
+    if os.path.exists(log_path):
+        with open(log_path) as f:
+            changes = [c for c in (json.loads(x) for x in f if x.strip()) if lo <= c.get("at", "") <= hi]
+    lines = [f"## Learning (lessons v{store.get('version', 0)})",
+             "Right calls per week on real rounds (votes for Patrick/Matthew, direction for Clayton), oldest first. "
+             "Growth, not perfection: the trend matters more than one week."]
+    for agent, weeks in sorted(store.get("record", {}).items()):
+        last = sorted(weeks.items())[-4:]
+        trend = " → ".join(f"{w[-3:]} {v['right']}/{v['n']} ({v['right'] / v['n']:.0%})" for w, v in last if v["n"])
+        lines.append(f"- {agent}: {trend or 'no scored calls yet'}")
+    live = [l for l in store.get("lessons", {}).values() if l.get("status") == "active"]
+    lines.append("")
+    lines.append("Live lessons:" if live else "Live lessons: none yet (a lesson needs 3+ cases on 2+ days).")
+    for l in sorted(live, key=lambda l: (l["agent"], -l.get("weight", 0))):
+        fed = "" if l["agent"] in ("Patrick", "Cameron") else " (shown only; Drew's agent is not fed lessons)"
+        lines.append(f"- {l['agent']}{fed}: {l['text']} ({l.get('cases', '?')} cases)")
+    cs = store.get("settings", {}).get("Clayton", {})
+    if cs:
+        rec = cs.get("live_record") or {}
+        lines.append(f"- Clayton's call threshold: {cs.get('z_call')} volatilities"
+                     + (f"; live buy/sell calls right {rec['right']} of {rec['calls']}" if rec.get("calls") else ""))
+    lines.append("")
+    lines.append("Changes this week:" if changes else "Changes this week: none.")
+    for c in changes:
+        lines.append(f"- {c['at']}: {c['change']} {c['lesson']} ({c['why']})")
+    return "\n".join(lines)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("history")
@@ -446,6 +483,7 @@ def main(argv=None):
     ap.add_argument("--costs", help="JSON {agent: usd spent in the window}")
     ap.add_argument("--placeholder", default="", help="comma list of agents still on placeholder logic (no letter)")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--lessons", help="daily-rounds lessons.json: adds a Learning section (trend, live lessons, changes)")
     a = ap.parse_args(argv)
     end = dt.datetime.fromisoformat(a.end.replace("Z", "+00:00")) if a.end else dt.datetime.now(dt.timezone.utc)
     end_ms = int(end.timestamp() * 1000)
@@ -453,7 +491,12 @@ def main(argv=None):
     costs = load_costs(a.costs, start_ms, end_ms) if a.costs else {}
     placeholder = [x.strip() for x in a.placeholder.split(",") if x.strip()]
     rep = grade(load_events(a.history), start_ms, end_ms, costs, placeholder)
-    print(json.dumps(rep, indent=1) if a.json else to_markdown(rep))
+    if a.json:
+        if a.lessons:
+            rep["learning"] = learning_section(a.lessons, start_ms, end_ms)
+        print(json.dumps(rep, indent=1))
+    else:
+        print(to_markdown(rep) + ("\n\n" + learning_section(a.lessons, start_ms, end_ms) if a.lessons else ""))
 
 
 if __name__ == "__main__":
