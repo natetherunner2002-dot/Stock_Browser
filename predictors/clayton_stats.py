@@ -225,7 +225,7 @@ def prediction_from(stats, ctx):
     if not stats["enough_history"]:
         contradicting.append(f"Only {stats['days']} closes: a call needs a year ({YEAR + 1}), so this is a lean, not a call.")
     elif not stats["call"]:
-        contradicting.append(f"Expected move is {abs(stats['z']):.2f} volatilities, under the {Z_CALL:g} needed to call "
+        contradicting.append(f"Expected move is {abs(stats['z']):.3f} volatilities, under the {Z_CALL:g} needed to call "
                              "a side, so Clayton abstains.")
     contradicting.append(f"Daily volatility is {vol:.2f}%, so a one-day move of that size is ordinary noise.")
     if stats["return_20d_pct"] is not None:
@@ -247,8 +247,8 @@ def prediction_from(stats, ctx):
         "action": action,
         "summary": (f"{ctx['ticker']} {_pct(mu)} expected ({direction}, p={p:.2f}), 50% range "
                     f"{_usd(stats['range50_usd'])}; vol {vol:.2f}%/day; "
-                    + (f"{action} ({abs(stats['z']):.2f} vols)." if action != "abstain"
-                       else f"abstain ({abs(stats['z']):.2f} vols, needs {Z_CALL:g})."))[:300],
+                    + (f"{action} ({abs(stats['z']):.3f} vols)." if action != "abstain"
+                       else f"abstain ({abs(stats['z']):.3f} vols, needs {Z_CALL:g})."))[:300],
     }
 
 
@@ -324,7 +324,7 @@ def stats_note(stats):
     verdict = (f"call {'buy' if stats['expected_return_pct'] > 0 else 'sell'}" if stats["call"] else
                "abstain" + ("" if stats["enough_history"] else f" (needs {YEAR + 1} closes)"))
     return (f"Numbers ({stats['days']} closes, model v{stats['model_version']}): vol {stats['volatility_pct']:.2f}%/day; "
-            f"inputs {parts} -> expected {stats['expected_return_pct']:+.2f}% ({abs(stats['z']):.2f} vols, "
+            f"inputs {parts} -> expected {stats['expected_return_pct']:+.2f}% ({abs(stats['z']):.3f} vols, "
             f"call needs {Z_CALL:g}): {verdict}. 50% range ${stats['range50_usd'][0]:g}-${stats['range50_usd'][1]:g}, "
             f"80% ${stats['range80_usd'][0]:g}-${stats['range80_usd'][1]:g}; "
             f"P(up/flat/down) {p['up']:.2f}/{p['flat']:.2f}/{p['down']:.2f}; 20-day trend "

@@ -114,7 +114,7 @@ def main(argv=None):
     if stats:
         for ticker, st in stats.stats.items():
             print(f"\n  Clayton {ticker}: {st['days']} closes, vol {st['volatility_pct']:.2f}%/day, "
-                  f"expected {st['expected_return_pct']:+.2f}% ({abs(st['z']):.2f} vols), "
+                  f"expected {st['expected_return_pct']:+.2f}% ({abs(st['z']):.3f} vols), "
                   f"{'call' if st['call'] else 'abstain'}; 50% range ${st['range50_usd'][0]:g}-${st['range50_usd'][1]:g}")
     if explainer:
         spent = sum(c["cost_usd"] for c in explainer.calls)

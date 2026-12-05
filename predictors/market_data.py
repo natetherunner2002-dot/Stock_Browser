@@ -258,6 +258,12 @@ def alpaca_cases(tickers=None, mode="replay", data=None, feed="iex", news=False,
                 if len(b) >= 25}
     else:
         bars = data.daily_closes(sorted(set(tickers + [BENCHMARK])))
+    latest = (bars.get(BENCHMARK) or [("", 0)])[-1][0]
+    stale = [t for t in tickers if bars.get(t) and latest and bars[t][-1][0] < latest]
+    if stale and scan:
+        log(f"Skipped {len(stale)} stock(s) with no close on {latest} (delisted, merged or halted): "
+            + ", ".join(stale[:10]) + (" ..." if len(stale) > 10 else ""))
+        tickers = [t for t in tickers if t not in stale]
     missing = [t for t in tickers if len(bars.get(t) or []) < 25]
     if missing and not scan:
         raise MarketDataError(f"no prices for {', '.join(missing)} (check the ticker symbols)")

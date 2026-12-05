@@ -38,7 +38,7 @@ def main(argv=None):
                 else f"no call ({s['expected_return_pct']:+.2f}% is under the call bar)")
         print(f"{c['ticker']:6} last close ${s['last_usd']:<9g} ({c['as_of']}), {s['days']} days, "
               f"5d {s['return_5d_pct']:+.1f}%, 20d {s['return_20d_pct']:+.1f}%, vol {s['volatility_pct']:.2f}%/day")
-        print(f"       Clayton next session: {call}, {abs(s['z']):.2f} vols; 50% range "
+        print(f"       Clayton next session: {call}, {abs(s['z']):.3f} vols; 50% range "
               f"${s['range50_usd'][0]:g}-${s['range50_usd'][1]:g}")
         for r in c["research"]:
             print(f"       Dillon: {r['finding'][:140]}")
