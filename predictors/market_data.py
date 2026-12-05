@@ -23,7 +23,8 @@ DATA_URL = "https://data.alpaca.markets/v2/stocks/bars"
 NEWS_URL = "https://data.alpaca.markets/v1beta1/news"
 DEFAULT_TICKERS = ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL"]  # large S&P 500 / Nasdaq-100 names
 BENCHMARK = "SPY"  # S&P 500 ETF
-HISTORY_DAYS = 60
+HISTORY_DAYS = 260   # Clayton needs a year of closes (251+) to make a call; only he reads the long history
+BENCH_DAYS = 6       # SPY closes given to Clayton (his model uses SPY's last 1 and 5 days)
 
 # Nasdaq-100 members (approximate; the index changes every December, so edit freely).
 # Symbols Alpaca returns no prices for are skipped by the scan.
@@ -196,33 +197,34 @@ def replay_case(symbol, bars, bench_bars=None, history=HISTORY_DAYS):
     closes = [round(c, 2) for _, c in past]
     outcome = {"close_usd": round(out_close, 2), "date": out_date}
     bench = dict(bench_bars or [])
+    bench_hist = [round(c, 2) for d, c in (bench_bars or []) if d <= decide_date][-BENCH_DAYS:]
     if decide_date in bench and out_date in bench:
         outcome["benchmark_return_pct"] = _pct(bench[decide_date], bench[out_date])
     return {"case_id": f"{symbol}-{decide_date}", "ticker": symbol, "source": "Alpaca market data (real)",
             "as_of": decide_date, "horizon": "next session close", "benchmark": "S&P 500",
             "benchmark_expected_return_pct": 0.05, "prior_closes_usd": closes[-3:], "price_history_usd": closes,
-            "research": [], "outcome": outcome, "_news_window": window}
+            "benchmark_history_usd": bench_hist, "research": [], "outcome": outcome, "_news_window": window}
 
 
-def live_case(symbol, bars, history=HISTORY_DAYS, now=None):
+def live_case(symbol, bars, history=HISTORY_DAYS, now=None, bench_bars=None):
     """Latest real closes, no outcome yet: for Clayton's forecast of the next session."""
     closes = [round(c, 2) for _, c in bars[-history:]]
+    bench_hist = [round(c, 2) for d, c in (bench_bars or []) if d <= bars[-1][0]][-BENCH_DAYS:]
     window = (close_time_utc(bars[-1][0]), now or datetime.now(timezone.utc))
     return {"case_id": f"{symbol}-{bars[-1][0]}", "ticker": symbol, "source": "Alpaca market data (real)",
             "as_of": bars[-1][0], "horizon": "next session close", "benchmark": "S&P 500",
             "benchmark_expected_return_pct": 0.05, "prior_closes_usd": closes[-3:], "price_history_usd": closes,
-            "research": [], "_news_window": window}
+            "benchmark_history_usd": bench_hist, "research": [], "_news_window": window}
 
 
 def scan_score(case, stats):
-    """How promising a case looks before any vote: a confident Clayton counts most, then
+    """How promising a case looks before any vote: a Clayton call counts most, then
     how much single-stock news there is and how one-sided it is."""
     from .providers import _sentiment
-    confident = stats["trust"] > 0 and stats["direction"] != "flat" and \
-        stats["probabilities"][stats["direction"]] >= 0.55
+    confident = stats["call"]
     net = sum(_sentiment(r["finding"]) for r in case["research"])
     return round(2.0 * confident + 0.2 * min(len(case["research"]), 5) + 0.3 * min(abs(net), 3)
-                 + stats["trust"] * 0.5, 3)
+                 + min(abs(stats["z"]), 0.2) * 2.5, 3)
 
 
 def bars_through(bars, decide_on):
@@ -261,14 +263,14 @@ def alpaca_cases(tickers=None, mode="replay", data=None, feed="iex", news=False,
         raise MarketDataError(f"no prices for {', '.join(missing)} (check the ticker symbols)")
     tickers = [t for t in tickers if t not in missing]
     if mode == "live":
-        cases = [live_case(t, bars[t]) for t in tickers]
+        cases = [live_case(t, bars[t], bench_bars=bars.get(BENCHMARK)) for t in tickers]
     else:
         cases = [replay_case(t, bars[t], bars.get(BENCHMARK)) for t in tickers]
     if news:
         from .dillon_news import attach_news
         attach_news(cases, data)
     if scan:
-        scored = sorted(((scan_score(c, analyze(c["price_history_usd"])), c) for c in cases),
+        scored = sorted(((scan_score(c, analyze(c["price_history_usd"], c.get("benchmark_history_usd"))), c) for c in cases),
                         key=lambda x: -x[0])
         log(f"Scanned {len(cases)} stocks ({scan})" + (f" ({len(missing)} had no prices)" if missing else "")
             + "; most promising: " + ", ".join(f"{c['ticker']} {sc:g}" for sc, c in scored[:top]))

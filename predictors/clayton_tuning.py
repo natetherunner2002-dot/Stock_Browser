@@ -21,6 +21,7 @@ import os
 from concurrent.futures import ProcessPoolExecutor
 
 from . import clayton_stats as cs
+from . import clayton_v1 as v1
 
 MIN_DAYS = 260          # a year of closes before the first decision day (for the 250-day features)
 BENCH = "SPY"
@@ -43,31 +44,12 @@ def _sd(xs):
     return cs._sd(xs)
 
 
-def ewma_sd(r, lam=0.94):
-    """RiskMetrics exponentially weighted volatility, started from the first 20 days' variance."""
-    v = _mean([x * x for x in r[:20]]) or 1.0
-    for x in r[20:]:
-        v = lam * v + (1 - lam) * x * x
-    return math.sqrt(v)
-
-
 def features(closes, spy):
     """Everything a forecaster may use, from closes up to the decision day only (oldest first)."""
-    r = cs.daily_returns(closes)
-    sr = cs.daily_returns(spy) if spy and len(spy) > 6 else [0.0] * 6
-    w60 = closes[-60:]
-    sig = cs.signals(w60)
-    st = cs.analyze(w60)                         # Clayton as he runs today: 60 closes
-    slope, t = cs.trend(closes)
-    return {
-        "r1": r[-1], "m5": _mean(r[-5:]), "m20": _mean(r[-20:]), "m60": _mean(r[-60:]), "m250": _mean(r[-250:]),
-        "trend": slope * t * t / (t * t + 4),
-        "sd20": _sd(r[-20:]), "sd60": _sd(r[-60:]), "sd250": _sd(r[-250:]), "ewma": ewma_sd(r[-250:]),
-        "spy_r1": sr[-1], "spy_m5": _mean(sr[-5:]),
-        "v1_mu": st["expected_return_pct"], "v1_raw": _mean(list(sig.values())), "v1_trust": st["trust"],
-        "v1_vol": st["volatility_pct"], "v1_action": cs.prediction_from(st, {
-            "ticker": "X", "horizon": "next session close", "benchmark_expected_return_pct": 0.0})["action"],
-    }
+    f = cs.model_features(closes, spy)
+    st = v1.analyze(closes[-60:])                 # Clayton version 1 as he ran: 60 closes
+    f.update(v1_mu=st["expected_return_pct"], v1_raw=v1.raw_forecast(closes[-60:]), v1_action=v1.v1_action(st))
+    return f
 
 
 def _symbol_samples(args):
@@ -181,11 +163,15 @@ def best_k(samples, mu_fn, grid=(0, .05, .1, .15, .2, .25, .3, .4, .5, .6, .8, 1
     return min(grid, key=lambda k: score(samples, lambda s: k * mu_fn(s))["mae"])
 
 
-def abstain_table(samples, mu_fn, vol_key, thresholds=(0.0, 0.05, 0.1, 0.15, 0.2, 0.3)):
+Z_GRID = (0.0, 0.05, 0.08, 0.1, 0.11, 0.12, 0.13, 0.15, 0.2)
+MIN_CALL_SHARE = 0.05   # a call threshold must leave calls on at least 5% of days
+
+
+def abstain_table(samples, mu_fn, vol_key, thresholds=Z_GRID):
     """Direction hit rate on the days a call is made, for each |mu|/vol threshold."""
     rows = []
     for z in thresholds:
-        sel = [s for s in samples if abs(mu_fn(s)) > 1e-9 and abs(mu_fn(s)) / max(s[vol_key], 0.05) > z
+        sel = [s for s in samples if abs(mu_fn(s)) > 1e-9 and abs(mu_fn(s)) / max(_vol(s, vol_key), 0.05) > z
                and s["actual"] != 0]
         hit = _mean([(mu_fn(s) > 0) == (s["actual"] > 0) for s in sel]) if sel else None
         up = _mean([s["actual"] > 0 for s in sel]) if sel else None
@@ -217,9 +203,7 @@ def vol_scores(samples, keys=("sd20", "sd60", "sd250", "ewma", "blend")):
 
 
 def _vol(s, k):
-    if k == "blend":
-        return math.sqrt(0.5 * s["ewma"] ** 2 + 0.5 * s["sd250"] ** 2)
-    return s[k]
+    return cs.model_volatility(s) if k == "blend" else s[k]
 
 
 # ------------------------------------------------------------------ the whole test
@@ -237,18 +221,36 @@ def run(samples, log=print):
     models = {
         "No change (baseline)": lambda s: 0.0,
         f"Always up {k_const:g}% (market drift)": lambda s: k_const,
-        "Clayton today (60 closes, trust gate)": lambda s: s["v1_mu"],
-        "Clayton's raw signals, no gate": lambda s: s["v1_raw"],
-        f"Raw signals x {k_raw:g} (shrunk)": lambda s: k_raw * s["v1_raw"],
+        "Clayton v1, before (60 closes, trust gate)": lambda s: s["v1_mu"],
+        "v1 raw signals, no gate": lambda s: s["v1_raw"],
+        f"v1 raw signals x {k_raw:g} (shrunk)": lambda s: k_raw * s["v1_raw"],
         f"1-year average return x {k_drift:g}": lambda s: k_drift * s["m250"],
         f"Next-day reversal ({k_rev:g} x yesterday)": lambda s: -k_rev * s["r1"],
-        "Pooled fitted model (dev-fitted)": lambda s: k_lad * lad_mu(s, beta),
+        "Clayton v2, after (fitted on development)": lambda s: k_lad * lad_mu(s, beta),
     }
     table = {name: {"dev": score(dev, fn), "hold": score(hold, fn)} for name, fn in models.items()}
     vols_dev, vols_hold = vol_scores(dev), vol_scores(hold)
     best_vol = min(vols_dev, key=lambda k: vols_dev[k]["nll"])
     lad_fn = lambda s: k_lad * lad_mu(s, beta)  # noqa: E731
+    ab_dev = abstain_table(dev, lad_fn, best_vol)
+    ok = [r for r in ab_dev if r["share"] >= MIN_CALL_SHARE and r["z"] > 0 and r["hit"] is not None]
+    z_call = max(ok, key=lambda r: r["hit"])["z"] if ok else 0.0
+    ab_hold = abstain_table(hold, lad_fn, best_vol)
+    v2 = table["Clayton v2, after (fitted on development)"]["hold"]
+    zh = next(r for r in ab_hold if r["z"] == z_call)
+    model = {
+        "version": 2,
+        "fitted": f"{min(s['date'] for s in dev)} to {max(s['date'] for s in dev)} (development), "
+                  f"{len({s['sym'] for s in dev})} stocks",
+        "features": RIDGE_FEATURES, "weights": dict(zip(["intercept"] + RIDGE_FEATURES, [b * k_lad for b in beta])),
+        "volatility": best_vol, "z_call": z_call,
+        "holdout": {"from": cut, "to": max(s["date"] for s in hold), "stock_days": v2["n"],
+                    "mae_pct": round(v2["mae"], 3), "no_change_mae_pct": round(_mean([abs(s["actual"]) for s in hold]), 3),
+                    "vs_no_change_pct": round(v2["vs_zero_pct"], 2), "calls": zh["calls"],
+                    "call_hit_rate": round(zh["hit"], 3) if zh["hit"] is not None else 0.5},
+    }
     return {
+        "model": model,
         "cut": cut, "n_dev": len(dev), "n_hold": len(hold), "stocks": len({s["sym"] for s in samples}),
         "first": min(s["date"] for s in samples), "last": max(s["date"] for s in samples),
         "params": {"k_const": k_const, "k_raw": k_raw, "k_rev": k_rev, "k_drift": k_drift, "k_lad": k_lad, "lad_beta": beta,
@@ -256,7 +258,7 @@ def run(samples, log=print):
         "models": table,
         "vol": {"dev": vols_dev, "hold": vols_hold},
         "abstain_v1": {"dev": v1_trade_hits(dev), "hold": v1_trade_hits(hold)},
-        "abstain_lad": {"dev": abstain_table(dev, lad_fn, best_vol), "hold": abstain_table(hold, lad_fn, best_vol)},
+        "abstain_lad": {"dev": ab_dev, "hold": ab_hold},
         "abstain_raw": {"dev": abstain_table(dev, lambda s: s["v1_raw"], best_vol),
                         "hold": abstain_table(hold, lambda s: s["v1_raw"], best_vol)},
     }
@@ -291,9 +293,12 @@ def report(res, feed=None):
                  f"{res['vol']['dev'][k]['nll']:.3f} |")
     a = res["abstain_v1"]
     L += ["", "## When to call a direction", "",
-          f"Clayton today calls buy/sell on {a['hold']['calls']} holdout stock-days, right {_f(a['hold']['hit'] and a['hold']['hit'] * 100, 1)}% "
+          f"Clayton v1 called buy/sell on {a['hold']['calls']} holdout stock-days, right {_f(a['hold']['hit'] and a['hold']['hit'] * 100, 1)}% "
           f"(dev: {a['dev']['calls']} calls, {_f(a['dev']['hit'] and a['dev']['hit'] * 100, 1)}%).", ""]
-    for label, key in (("Pooled fitted model", "abstain_lad"), ("Raw signals", "abstain_raw")):
+    L.append(f"Clayton v2 calls when |expected| / volatility >= {res['model']['z_call']:g} (the development "
+             f"threshold with the best hit rate that still calls at least {MIN_CALL_SHARE:.0%} of days).")
+    L.append("")
+    for label, key in (("Clayton v2", "abstain_lad"), ("v1 raw signals", "abstain_raw")):
         L += [f"{label}: call only when |expected| / volatility > z", "",
               "| z | Holdout calls | share of days | right | share of those days that went up | Dev calls | Dev right |",
               "|---|---|---|---|---|---|---|"]
@@ -302,5 +307,6 @@ def report(res, feed=None):
                      f"{_f(h['base_up'] and h['base_up'] * 100, 1)}% | {d['calls']} | {_f(d['hit'] and d['hit'] * 100, 1)}% |")
         L.append("")
     p = res["params"]
-    L += ["## Settings chosen on development data", "", "```", json.dumps(p, indent=1), "```"]
+    L += ["## Settings chosen on development data", "", "```", json.dumps(p, indent=1), "```",
+          "", "## Saved model (predictors/data/clayton_model.json)", "", "```", json.dumps(res["model"], indent=1), "```"]
     return "\n".join(L)

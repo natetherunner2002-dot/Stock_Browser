@@ -1,22 +1,25 @@
 """Clayton as plain Python statistics: no model needed, so his runs are free.
 
-Clayton forecasts the next close from price history alone:
+Version 2 (2026-12-05). Clayton forecasts the next close from price history alone, with a
+small model fitted once on years of real closes and checked on a later year it never saw
+(predictors/clayton_tuning.py, settings in predictors/data/clayton_model.json):
 
-    returns     daily % changes (log returns)
-    drift       the average daily return, shrunk toward zero because averages of
-                noisy returns are unreliable
-    momentum    the average of the last 5 daily returns, cut to a quarter (short averages are noisier)
-    regression  a least-squares trend line through the last 20 log prices, kept
-                only in proportion to how clearly it stands out from the noise
-    volatility  the standard deviation of daily returns, which sets how sure he can be
+    expected return  a weighted sum of: yesterday's move, the 5-, 20-, 60- and 250-day average
+                     moves, the 20-day trend line, and the S&P 500's (SPY) last 1 and 5 days, each
+                     measured in units of the stock's own 60-day volatility. The weights were fitted
+                     to minimise the average price-target miss, so they are small: on a single day
+                     prices alone barely beat "no change", and the target stays close to the last close.
+    range            50% and 80% ranges from a volatility that blends the last year with a fast
+                     moving average (recent days count more). Most of the miss is ordinary noise.
+    a call           buy or sell only when the expected return is at least Z_CALL volatilities from
+                     zero (about 1 day in 16). Otherwise he abstains.
 
-The three signals are averaged into one expected return. Before trusting it,
-Clayton replays the same method over his own history (walk-forward: each day is
-forecast using only the days before it) and compares it with the no-change
-baseline that always predicts 0%. If his method has not beaten that baseline,
-he shrinks his forecast to it and abstains. His probability is what a normal
-distribution with his expected return and the measured volatility gives for the
-chosen direction band, so it is honest about noise and rarely far above 50%.
+Version 1 (momentum, trend and drift averaged per stock, see clayton_v1.py) called directions that
+were right 48% of the time on real data, worse than a coin, so it was replaced.
+
+His probability is what a normal distribution with his expected return and volatility gives for
+the chosen direction band (the same +/-0.25% "flat" band the rounds score with), so it is honest
+about noise and rarely far above 50%.
 
 ClaytonStatsProvider answers predict, vote and review requests with these
 numbers, through the same interface (and the same validation) as a model.
@@ -25,17 +28,23 @@ to his tower; it is off by default and is the only part that costs anything.
 """
 import json
 import math
+import os
 
 from .providers import ModelProvider
 
 FLAT_BAND = 0.25          # % move counted as "flat"; the same band round.score() uses
 TREND_WINDOW = 20         # days in the regression line
-MOMENTUM_WINDOW = 5       # days in the momentum average
-SHRINK_DAYS = 60          # a mean of n returns is trusted n / (n + SHRINK_DAYS)
-MOMENTUM_WEIGHT = 0.25    # the 5-day average is kept at a quarter of its size
-MIN_BACKTEST = 10         # fewest replayed days before the method can be trusted at all
-MIN_HISTORY = TREND_WINDOW + 1
-TRADE_PROBABILITY = 0.55  # below this, abstain
+YEAR = 250                # trading days in the long average; calls need this much history
+MODEL_FILE = os.path.join(os.path.dirname(__file__), "data", "clayton_model.json")
+
+
+def _load_model(path=MODEL_FILE):
+    with open(path) as f:
+        return json.load(f)
+
+
+MODEL = _load_model()
+Z_CALL = MODEL["z_call"]  # |expected return| / volatility needed to call buy or sell
 
 
 def _phi(x):
@@ -73,44 +82,47 @@ def trend(closes, window=TREND_WINDOW):
     return slope, (slope / se if se > 0 else 0.0)
 
 
-def signals(closes):
-    """The three forecasts of tomorrow's % return, each already shrunk for noise."""
-    r = daily_returns(closes)
-    n = len(r)
-    drift = _mean(r) * n / (n + SHRINK_DAYS) if n else 0.0
-    recent = r[-MOMENTUM_WINDOW:]
-    momentum = _mean(recent) * MOMENTUM_WEIGHT
-    slope, t = trend(closes)
-    regression = slope * t * t / (t * t + 4)  # a slope with |t| = 2 keeps half its weight
-    return {"drift": drift, "momentum": momentum, "regression": regression}
-
-
-def raw_forecast(closes):
-    return _mean(list(signals(closes).values()))
-
-
-def backtest(closes, min_history=MIN_HISTORY):
-    """Walk-forward: forecast each day from the days before it; compare with always predicting 0%."""
-    r = daily_returns(closes)
-    errs_model, errs_base, hits = [], [], 0
-    for i in range(min_history, len(closes)):
-        f = raw_forecast(closes[:i])
-        actual = r[i - 1]
-        errs_model.append(abs(actual - f))
-        errs_base.append(abs(actual))
-        hits += (f > 0) == (actual > 0)
-    days = len(errs_model)
-    mae_model, mae_base = _mean(errs_model), _mean(errs_base)
-    improvement = (mae_base - mae_model) / mae_base if days and mae_base > 0 else 0.0
-    return {"days": days, "mae_model_pct": round(mae_model, 3), "mae_baseline_pct": round(mae_base, 3),
-            "improvement": round(improvement, 4), "hit_rate": round(hits / days, 3) if days else None}
-
-
-def trust(bt):
-    """0 (use the no-change baseline) to 1 (use the method in full). 5% lower error earns full trust."""
-    if bt["days"] < MIN_BACKTEST:
+def ewma_sd(r, lam=0.94):
+    """Exponentially weighted volatility (recent days count more), started from the first 20 days."""
+    if not r:
         return 0.0
-    return max(0.0, min(1.0, bt["improvement"] / 0.05))
+    v = _mean([x * x for x in r[:20]])
+    for x in r[20:]:
+        v = lam * v + (1 - lam) * x * x
+    return math.sqrt(v)
+
+
+def model_features(closes, bench=None):
+    """The inputs of Clayton's model, from closes up to the decision day only (oldest first).
+    bench: SPY closes up to the same day (optional; treated as flat when missing).
+    The tuning test computes its features with this same function."""
+    r = daily_returns(closes)
+    br = daily_returns(bench) if bench and len(bench) > 1 else [0.0]
+    slope, t = trend(closes)
+    return {
+        "r1": r[-1] if r else 0.0, "m5": _mean(r[-5:]), "m20": _mean(r[-20:]), "m60": _mean(r[-60:]),
+        "m250": _mean(r[-YEAR:]), "trend": slope * t * t / (t * t + 4),
+        "spy_r1": br[-1], "spy_m5": _mean(br[-5:]),
+        "sd20": _sd(r[-20:]), "sd60": _sd(r[-60:]), "sd250": _sd(r[-YEAR:]), "ewma": ewma_sd(r[-YEAR:]),
+    }
+
+
+def model_volatility(f):
+    """Range volatility: half last year's, half the fast moving average (best log score in the tuning test)."""
+    return math.sqrt(0.5 * f["ewma"] ** 2 + 0.5 * f["sd250"] ** 2)
+
+
+def model_contributions(f, model=MODEL):
+    """Each input's share of the expected return, in % (they add up to the forecast)."""
+    scale = max(f["sd60"], 0.05)
+    out = {"base": model["weights"]["intercept"] * scale}
+    for k in model["features"]:
+        out[k] = model["weights"][k] * f[k]   # fitted on f / scale, predicting return / scale
+    return out
+
+
+def model_forecast(f, model=MODEL):
+    return sum(model_contributions(f, model).values())
 
 
 def band_probabilities(mu, sd):
@@ -120,41 +132,69 @@ def band_probabilities(mu, sd):
     return {"up": up, "down": down, "flat": max(0.0, 1 - up - down)}
 
 
-def analyze(closes):
-    """Everything Clayton knows about one price series."""
+FEATURE_NAMES = {"base": "long-run market drift", "r1": "yesterday's move", "m5": "5-day average move",
+                 "m20": "20-day average move", "m60": "60-day average move", "m250": "1-year average move",
+                 "trend": "20-day trend line", "spy_r1": "S&P 500 yesterday", "spy_m5": "S&P 500 last 5 days"}
+
+
+def analyze(closes, bench=None):
+    """Everything Clayton knows about one price series (and optionally SPY's closes to the same day)."""
     closes = [float(c) for c in closes]
-    r = daily_returns(closes)
-    sd = _sd(r)
-    sig = signals(closes)
-    raw = _mean(list(sig.values()))
-    bt = backtest(closes)
-    w = trust(bt)
-    mu = raw * w
-    probs = band_probabilities(mu, sd if sd > 0 else 1.0)
+    last = closes[-1]
+    if len(closes) < 3:
+        f = model_features(closes + [last] * (3 - len(closes)), bench)
+    else:
+        f = model_features(closes, bench)
+    enough = len(closes) > YEAR
+    vol = model_volatility(f) if len(closes) > 20 else (f["sd60"] or 1.0)
+    vol = max(vol, 0.05)
+    contrib = model_contributions(f) if len(closes) > 20 else {}
+    mu = sum(contrib.values())
+    z = mu / vol
+    call = enough and abs(z) >= Z_CALL
+    probs = band_probabilities(mu, vol)
     if mu == 0:
         direction = "flat"
     else:
         direction = max(probs, key=probs.get)
         if (direction == "up" and mu <= 0) or (direction == "down" and mu >= 0):
             direction = "flat"
-    sma5 = _mean(closes[-5:])
-    sma20 = _mean(closes[-20:])
+    if call and direction == "flat":
+        direction = "up" if mu > 0 else "down"   # a call names a side even when "flat" is the likeliest band
+    sma5, sma20 = _mean(closes[-5:]), _mean(closes[-20:])
     slope, t = trend(closes)
+    rec = MODEL["holdout"]
+
+    def price(x):
+        return round(last * (1 + x / 100), 2)
+
     return {
-        "days": len(closes), "last_usd": closes[-1], "volatility_pct": round(sd, 3),
-        "signals_pct": {k: round(v, 3) for k, v in sig.items()}, "raw_forecast_pct": round(raw, 3),
+        "days": len(closes), "last_usd": last, "volatility_pct": round(vol, 3),
+        "signals_pct": {k: round(v, 3) for k, v in contrib.items()},
+        "z": round(z, 3), "call": call, "enough_history": enough,
         "trend_slope_pct": round(slope, 3), "trend_t": round(t, 2),
         "sma5_usd": round(sma5, 2), "sma20_usd": round(sma20, 2),
-        "above_sma20_pct": round((closes[-1] / sma20 - 1) * 100, 2) if sma20 else 0.0,
-        "return_5d_pct": round((closes[-1] / closes[-6] - 1) * 100, 2) if len(closes) > 5 else None,
-        "return_20d_pct": round((closes[-1] / closes[-21] - 1) * 100, 2) if len(closes) > 20 else None,
-        "backtest": bt, "trust": round(w, 2), "expected_return_pct": round(mu, 3),
+        "above_sma20_pct": round((last / sma20 - 1) * 100, 2) if sma20 else 0.0,
+        "return_5d_pct": round((last / closes[-6] - 1) * 100, 2) if len(closes) > 5 else None,
+        "return_20d_pct": round((last / closes[-21] - 1) * 100, 2) if len(closes) > 20 else None,
+        "return_1y_pct": round((last / closes[-YEAR - 1] - 1) * 100, 2) if enough else None,
+        "range50_usd": [price(mu - 0.674 * vol), price(mu + 0.674 * vol)],
+        "range80_usd": [price(mu - 1.2816 * vol), price(mu + 1.2816 * vol)],
+        # the model's walk-forward record on the holdout year (same shape version 1 used for its own test)
+        "backtest": {"days": rec["stock_days"], "mae_model_pct": rec["mae_pct"], "mae_baseline_pct": rec["no_change_mae_pct"],
+                     "improvement": rec["vs_no_change_pct"] / 100, "hit_rate": rec["call_hit_rate"]},
+        "trust": 1.0 if call else 0.0, "expected_return_pct": round(mu, 3),
         "probabilities": {k: round(v, 3) for k, v in probs.items()}, "direction": direction,
+        "model_version": MODEL["version"],
     }
 
 
 def _pct(x):
     return f"{x:+.2f}%"
+
+
+def _usd(r):
+    return f"${r[0]:g} to ${r[1]:g}"
 
 
 def prediction_from(stats, ctx):
@@ -165,29 +205,33 @@ def prediction_from(stats, ctx):
         direction = "flat"
     p = round(stats["probabilities"][direction], 2)
     bt, sig, vol = stats["backtest"], stats["signals_pct"], stats["volatility_pct"]
-    beats = bt["days"] >= MIN_BACKTEST and bt["improvement"] > 0
     action = "abstain"
-    if direction != "flat" and p >= TRADE_PROBABILITY and beats:
+    if stats["call"] and direction != "flat":
         action = "buy" if direction == "up" else "sell"
     bench = ctx.get("benchmark_expected_return_pct", 0.0)
     last = stats["last_usd"]
 
     supporting, contradicting = [], []
-    for name, v in sig.items():
-        line = f"{name.capitalize()} signal {_pct(v)} a day."
+    for name, v in sorted(sig.items(), key=lambda kv: -abs(kv[1])):
+        if abs(v) < 0.005:
+            continue
+        line = f"{FEATURE_NAMES.get(name, name).capitalize()} adds {_pct(v)}."
         (supporting if (v > 0) == (mu > 0) and mu != 0 else contradicting).append(line)
-    if bt["days"]:
-        supporting.append(f"Walk-forward test over {bt['days']} days: average miss {bt['mae_model_pct']:.2f}% "
-                          f"vs {bt['mae_baseline_pct']:.2f}% for the no-change baseline "
-                          f"({bt['improvement'] * 100:+.1f}%), right direction {bt['hit_rate'] * 100:.0f}% of days.")
-    else:
-        contradicting.append(f"Only {stats['days']} closes: too few to test the method against the baseline.")
-    if not beats and bt["days"]:
-        contradicting.append("The method has not beaten the no-change baseline, so the forecast is shrunk to it.")
+    supporting.append(f"Likely range for the next close: 50% {_usd(stats['range50_usd'])}, "
+                      f"80% {_usd(stats['range80_usd'])}.")
+    supporting.append(f"Method tested on a later year it never saw ({bt['days']} stock-days): average miss "
+                      f"{bt['mae_model_pct']:.2f}% vs {bt['mae_baseline_pct']:.2f}% for no change; its buy/sell "
+                      f"calls were right {bt['hit_rate'] * 100:.0f}% of the time.")
+    if not stats["enough_history"]:
+        contradicting.append(f"Only {stats['days']} closes: a call needs a year ({YEAR + 1}), so this is a lean, not a call.")
+    elif not stats["call"]:
+        contradicting.append(f"Expected move is {abs(stats['z']):.2f} volatilities, under the {Z_CALL:g} needed to call "
+                             "a side, so Clayton abstains.")
     contradicting.append(f"Daily volatility is {vol:.2f}%, so a one-day move of that size is ordinary noise.")
     if stats["return_20d_pct"] is not None:
         supporting.append(f"Price {stats['above_sma20_pct']:+.2f}% vs its 20-day average; "
-                          f"{stats['return_20d_pct']:+.2f}% over 20 days, {stats['return_5d_pct']:+.2f}% over 5.")
+                          f"{stats['return_20d_pct']:+.2f}% over 20 days, {stats['return_5d_pct']:+.2f}% over 5"
+                          + (f", {stats['return_1y_pct']:+.2f}% over a year." if stats["return_1y_pct"] is not None else "."))
 
     return {
         "ticker": ctx["ticker"], "horizon": ctx["horizon"], "direction": direction,
@@ -197,15 +241,14 @@ def prediction_from(stats, ctx):
         "contradicting_evidence": contradicting[:8],
         "assumptions": ["Tomorrow's return comes from the same distribution as recent daily returns.",
                         "News and research are not used; only prices."],
-        "invalidation_conditions": [f"A move beyond {2 * vol:.1f}% (two standard deviations) would show the "
+        "invalidation_conditions": [f"A close outside {_usd(stats['range80_usd'])} (the 80% range) would show the "
                                     "volatility estimate is too low.",
                                     "The trend line breaks: price closes back through its 20-day average."],
         "action": action,
-        "summary": (f"{ctx['ticker']} {_pct(mu)} expected ({direction}, p={p:.2f}); vol {vol:.2f}%/day; "
-                    f"method trust {stats['trust']:.0%} after {bt['days']} test days."
-                    if stats["trust"] > 0 else
-                    f"{ctx['ticker']}: prices show no edge over the no-change baseline "
-                    f"({bt['days']} test days), so ~0% expected; vol {vol:.2f}%/day. Abstain.")[:300],
+        "summary": (f"{ctx['ticker']} {_pct(mu)} expected ({direction}, p={p:.2f}), 50% range "
+                    f"{_usd(stats['range50_usd'])}; vol {vol:.2f}%/day; "
+                    + (f"{action} ({abs(stats['z']):.2f} vols)." if action != "abstain"
+                       else f"abstain ({abs(stats['z']):.2f} vols, needs {Z_CALL:g})."))[:300],
     }
 
 
@@ -233,7 +276,7 @@ def review_from(stats, ctx):
     sd = max(stats["volatility_pct"], 0.05) if stats else 1.0
     z = (o["return_pct"] - p["expected_return_pct"]) / sd
     right = o["direction_correct"]
-    shrunk = stats is not None and stats["trust"] == 0
+    shrunk = stats is not None and not stats["call"]
     if right:
         category = "lucky_outcome" if shrunk or abs(z) > 2 else "sound_reasoning"
     elif p["probability"] >= 0.7:
@@ -249,11 +292,11 @@ def review_from(stats, ctx):
         "what_was_missed": "" if abs(z) <= 2 else
         f"The move was {z:+.1f} standard deviations from the forecast; prices alone did not foresee it.",
         "confidence_justified": abs(z) <= 2 and p["probability"] <= 0.65,
-        "improvement_hypothesis": (f"Outcome was {z:+.1f} sd from the forecast. If the momentum and trend signals "
-                                   "carry skill, their walk-forward error will stay below the no-change baseline "
-                                   "on the next 20 cases.")[:600],
-        "proposed_experiment": ("Track Clayton's error against the no-change baseline over the next 20 rounds; if he "
-                                "does not beat it, drop the signal with the weakest backtest."),
+        "improvement_hypothesis": (f"Outcome was {z:+.1f} sd from the forecast. If the fitted model carries skill, "
+                                   "its average miss will stay at or below the no-change baseline and its calls "
+                                   "will be right more than half the time over the next 20 cases.")[:600],
+        "proposed_experiment": ("Re-run the Clayton tuning workflow monthly; if the newest months' calls fall "
+                                "under 50% right, raise the call threshold or refit the model."),
         "diagnosis_confidence": 0.6 if abs(z) <= 2 else 0.3,
     }
 
@@ -262,25 +305,30 @@ def closes_for(ctx):
     return ctx.get("price_history_usd") or ctx["prior_closes_usd"]
 
 
+def bench_for(ctx):
+    return ctx.get("benchmark_history_usd")
+
+
 def forecast(public_case):
     """Clayton's prediction for a public case (no outcome), as a PREDICTION_SCHEMA dict. Free.
 
-    Uses public_case["price_history_usd"] when present, else prior_closes_usd.
+    Uses public_case["price_history_usd"] when present, else prior_closes_usd, and
+    public_case["benchmark_history_usd"] (SPY closes) when present.
     """
-    return prediction_from(analyze(closes_for(public_case)), public_case)
+    return prediction_from(analyze(closes_for(public_case), bench_for(public_case)), public_case)
 
 
 def stats_note(stats):
-    bt, s = stats["backtest"], stats["signals_pct"]
-    test = (f"walk-forward {bt['days']} days: miss {bt['mae_model_pct']:.2f}% vs baseline "
-            f"{bt['mae_baseline_pct']:.2f}% ({bt['improvement'] * 100:+.1f}%), direction right "
-            f"{bt['hit_rate'] * 100:.0f}%" if bt["days"] else "too little history to test")
-    p = stats["probabilities"]
-    return (f"Numbers ({stats['days']} closes): vol {stats['volatility_pct']:.2f}%/day; drift {s['drift']:+.2f}%, "
-            f"momentum {s['momentum']:+.2f}%, trend {s['regression']:+.2f}% (slope {stats['trend_slope_pct']:+.2f}%/day, "
-            f"t={stats['trend_t']:.1f}); 5/20-day avg ${stats['sma5_usd']:g}/${stats['sma20_usd']:g}; {test}; "
-            f"trust {stats['trust']:.0%} -> expected {stats['expected_return_pct']:+.2f}%; "
-            f"P(up/flat/down) {p['up']:.2f}/{p['flat']:.2f}/{p['down']:.2f}.")
+    s, p = stats["signals_pct"], stats["probabilities"]
+    parts = ", ".join(f"{k} {v:+.2f}%" for k, v in s.items() if abs(v) >= 0.005) or "none"
+    verdict = (f"call {'buy' if stats['expected_return_pct'] > 0 else 'sell'}" if stats["call"] else
+               "abstain" + ("" if stats["enough_history"] else f" (needs {YEAR + 1} closes)"))
+    return (f"Numbers ({stats['days']} closes, model v{stats['model_version']}): vol {stats['volatility_pct']:.2f}%/day; "
+            f"inputs {parts} -> expected {stats['expected_return_pct']:+.2f}% ({abs(stats['z']):.2f} vols, "
+            f"call needs {Z_CALL:g}): {verdict}. 50% range ${stats['range50_usd'][0]:g}-${stats['range50_usd'][1]:g}, "
+            f"80% ${stats['range80_usd'][0]:g}-${stats['range80_usd'][1]:g}; "
+            f"P(up/flat/down) {p['up']:.2f}/{p['flat']:.2f}/{p['down']:.2f}; 20-day trend "
+            f"{stats['trend_slope_pct']:+.2f}%/day (t={stats['trend_t']:.1f}).")
 
 
 class ClaytonStatsProvider(ModelProvider):
@@ -304,7 +352,7 @@ class ClaytonStatsProvider(ModelProvider):
         ctx = request.context
         self.calls.append((request.agent, request.task))
         if request.task == "predict":
-            stats = analyze(closes_for(ctx))
+            stats = analyze(closes_for(ctx), bench_for(ctx))
             self.stats[ctx["ticker"]] = stats
             self._note(request.agent, ctx["ticker"], stats_note(stats))
             if self.explainer:

@@ -18,6 +18,8 @@ def main():
     ap.add_argument("history")
     ap.add_argument("--stride", type=int, default=5, help="use every Nth decision day per stock (default 5)")
     ap.add_argument("--out", default="runs/clayton-tuning.md")
+    ap.add_argument("--save-model", metavar="PATH",
+                    help="write the fitted model (e.g. predictors/data/clayton_model.json) for Clayton to use")
     a = ap.parse_args()
     t0 = time.time()
     closes, feed = ct.load(a.history)
@@ -30,6 +32,11 @@ def main():
         f.write(text + "\n")
     with open(os.path.splitext(a.out)[0] + ".json", "w") as f:
         json.dump(res, f, indent=1)
+    if a.save_model:
+        with open(a.save_model, "w") as f:
+            json.dump(res["model"], f, indent=1)
+            f.write("\n")
+        print(f"Saved the model to {a.save_model}", file=sys.stderr)
     print(text)
 
 
