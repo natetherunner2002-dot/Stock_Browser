@@ -111,11 +111,17 @@ class CouncilTests(unittest.TestCase):
         self.assertEqual(v["vote"], "no")
 
     def test_risk_check_blocks_a_passed_vote(self):
-        taylor = Taylor(RiskRules(max_position_usd=50))  # ACME is $100, so 0 shares fit
+        taylor = Taylor(RiskRules(max_position_usd=50, fractional_buys=False))  # ACME is $100, so 0 shares fit
         r, ledger, _, _ = run(provider=MockProvider(ballots("yes", "yes")), taylor=taylor)
         self.assertTrue(r["passed"])
         self.assertIsNone(r["trade"])
         self.assertIn("risk check failed", ledger.records("trade")[0]["data"]["skipped"])
+
+    def test_fractional_buy_fits_expensive_stock(self):
+        taylor = Taylor(RiskRules(max_position_usd=50))  # ACME is $100: buys half a share
+        r, _, _, _ = run(provider=MockProvider(ballots("yes", "yes")), taylor=taylor)
+        self.assertEqual(r["trade"]["qty"], 0.5)
+        self.assertEqual(taylor.propose({**case(), "research": []}, stats_says("down")(case()))["qty"], 0)
 
     def test_daily_trade_limit(self):
         taylor = Taylor(RiskRules(max_trades_per_day=1))

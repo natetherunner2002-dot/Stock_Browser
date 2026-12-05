@@ -94,6 +94,7 @@ class RiskRules:
     min_yes_votes: int = 2              # of 3
     min_confident: int = 2              # of 3 must think the idea is worth a vote, or there is no vote
     min_confidence: float = 0.5         # bull/bear self-rated confidence needed to count as "worth voting"
+    fractional_buys: bool = True        # buy part of a share (Alpaca allows it); short sells stay whole shares
 
 
 class Taylor:
@@ -107,8 +108,8 @@ class Taylor:
     def propose(self, case, stats):
         """Side from the research's net signal; if the research is neutral, from Clayton's stats.
 
-        Returns None when neither gives a direction. Size is the most whole shares under the
-        position limit."""
+        Returns None when neither gives a direction. Size fills the position limit: fractional
+        shares for buys when fractional_buys is on, whole shares for short sells."""
         signal = sum(_sentiment(r["finding"]) for r in case["research"])
         if signal > 0:
             side, why = "BUY", f"research leans positive ({signal:+d} net signals)"
@@ -120,15 +121,22 @@ class Taylor:
         else:
             return None
         price = case["prior_closes_usd"][-1]
-        qty = max(0, math.floor(self.rules.max_position_usd / price)) if price > 0 else 0
+        if price <= 0:
+            qty = 0
+        elif side == "BUY" and self.rules.fractional_buys:
+            qty = math.floor(self.rules.max_position_usd / price * 10000) / 10000
+        else:
+            qty = max(0, math.floor(self.rules.max_position_usd / price))
         return {"symbol": case["ticker"], "side": side, "qty": qty, "entry_usd": price,
                 "horizon": case["horizon"], "why": why, "stop_loss_pct": self.rules.stop_loss_pct}
 
     def risk_checks(self, proposal):
         """Every check, passed or not, so the tower log can show them all."""
-        r, cost = self.rules, proposal["qty"] * proposal["entry_usd"]
+        r, cost = self.rules, round(proposal["qty"] * proposal["entry_usd"], 2)
         return [
-            ("at least 1 share fits the position limit", proposal["qty"] >= 1),
+            ("size fits the position limit" if proposal["qty"] < 1 and proposal["side"] == "BUY"
+             else "at least 1 share fits the position limit",
+             proposal["qty"] >= 1 or (proposal["side"] == "BUY" and proposal["qty"] > 0 and r.fractional_buys)),
             (f"position ${cost:g} <= ${r.max_position_usd:g} limit", cost <= r.max_position_usd),
             (f"position ${cost:g} <= ${self.cash_usd:g} cash", cost <= self.cash_usd),
             (f"price ${proposal['entry_usd']:g} >= ${r.min_price_usd:g}", proposal["entry_usd"] >= r.min_price_usd),
