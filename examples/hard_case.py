@@ -31,13 +31,16 @@ from research import cameron_x  # noqa: E402
 
 
 def cameron_research(report):
-    """Cameron's X report as a research item for the council (same shape as Dillon's)."""
-    lines = [report["finding"]]
-    lines += [f"Fact (@{i['author']}): {i['claim']}" for i in report.get("facts", [])[:4]]
-    lines += [f"Speculation (@{i['author']}): {i['claim']}" for i in report.get("speculation", [])[:3]]
-    return {"agent": "Cameron", "ticker": report["ticker"], "source": report["source"],
-            "timestamp": report["timestamp"], "finding": " ".join(lines)[:1200],
-            "uncertainty": report["uncertainty"], "links": report.get("source_links", [])[:8]}
+    """Cameron's X report as research items for the council (same shape as Dillon's): a summary item,
+    then one item per post, each dated by the post (so the leak audit checks every one)."""
+    items = [{"agent": "Cameron", "ticker": report["ticker"], "source": report["source"],
+              "timestamp": report["timestamp"], "finding": report["finding"][:400],
+              "uncertainty": report["uncertainty"][:450], "links": report.get("source_links", [])[:8]}]
+    for kind, key in (("Fact", "facts"), ("Speculation", "speculation")):
+        for i in report.get(key, [])[:4]:
+            items.append({"agent": "Cameron", "ticker": report["ticker"], "source": f"X post by @{i['author']}",
+                          "timestamp": i["posted_at"], "finding": f"{kind}: {i['claim']}"[:300], "links": [i["url"]]})
+    return items
 
 
 def leak_audit(case):
@@ -65,12 +68,13 @@ def main(argv=None):
     ap.add_argument("--ticker", required=True)
     ap.add_argument("--decide-on", required=True, metavar="YYYY-MM-DD")
     ap.add_argument("--cameron", choices=["mock", "grok", "off"], default="mock")
-    ap.add_argument("--cameron-days", type=int, default=5, help="days of X posts before the decision day (1-7)")
+    ap.add_argument("--cameron-days", type=int, default=3, help="days of X posts before the decision day (1-7)")
     ap.add_argument("--patrick", choices=["mock", "claude"], default="mock")
     ap.add_argument("--allow-spend", action="store_true")
     ap.add_argument("--effort", default="high")
-    ap.add_argument("--grok-limit", type=float, default=0.15, help="USD cap on Grok for this run")
-    ap.add_argument("--claude-limit", type=float, default=0.33, help="USD cap on Claude for this run")
+    ap.add_argument("--grok-limit", type=float, default=0.10, help="USD cap on Grok for this run")
+    ap.add_argument("--claude-limit", type=float, default=0.22, help="USD cap on Claude for this run")
+    ap.add_argument("--max-tokens", type=int, default=5000, help="Patrick's output cap per call (keeps the cap's reserve low)")
     ap.add_argument("--feed", default="iex")
     ap.add_argument("--ledger", default="runs/hard_case_ledger.jsonl")
     ap.add_argument("--out", default="runs/hard_case_report.json")
@@ -93,7 +97,7 @@ def main(argv=None):
         kwargs = {}
         if args.cameron == "grok":
             kwargs = {"allow_spend": args.allow_spend,
-                      "cap": cameron_x.SpendCap(run_limit=args.grok_limit, reserve=min(0.12, args.grok_limit))}
+                      "cap": cameron_x.SpendCap(run_limit=args.grok_limit, reserve=min(0.08, args.grok_limit))}
         try:
             cam = cameron_x.get_x_provider(args.cameron, **kwargs).report(
                 ticker, days=max(1, min(7, args.cameron_days)), until=args.decide_on)
@@ -102,7 +106,10 @@ def main(argv=None):
             return 1
         if args.cameron == "mock":
             cam["timestamp"] = f"{args.decide_on}T00:00:00Z"
-        case["research"] = [cameron_research(cam)] + case["research"]
+        print("Cameron's full report:\n" + json.dumps(cam, indent=2))
+        Path("runs").mkdir(exist_ok=True)
+        Path("runs/hard_case_cameron.json").write_text(json.dumps(cam, indent=2))
+        case["research"] = cameron_research(cam) + case["research"]
         print(f"Cameron ({cam['provider']}): window {cam.get('window')}, {len(cam['facts'])} fact(s), "
               f"{len(cam['speculation'])} speculation, ${cam['cost_usd']:.4f}")
 
@@ -120,7 +127,7 @@ def main(argv=None):
     provider = get_provider("mock")
     claude = None
     if args.patrick == "claude":
-        claude = ClaudeProvider(effort=args.effort, allow_spend=args.allow_spend, emit=emit,
+        claude = ClaudeProvider(effort=args.effort, allow_spend=args.allow_spend, emit=emit, max_tokens=args.max_tokens,
                                 cap=SpendCap(run_limit=args.claude_limit, total_limit=10.0))
         provider = RoutedProvider({BULL: claude}, default=provider)
     try:

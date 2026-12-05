@@ -1,6 +1,6 @@
 # A hard real-stock replay for Nate's agents: Cameron (X via Grok), Patrick (Claude), Clayton (stats).
 # Manual: the agents decide at the decide_on close and are scored on the next close, which they never see.
-# Paid when cameron=grok or patrick=claude: caps grok_limit + claude_limit per run (defaults $0.15 + $0.33).
+# Paid when cameron=grok or patrick=claude: caps grok_limit + claude_limit per run (defaults $0.10 + $0.22).
 # Pushes to the branch only run the tests and a free mock round (no paid calls, nothing sent to the towers).
 name: Hard case test
 on:
@@ -20,9 +20,9 @@ on:
         options: [claude, mock]
         default: claude
       grok_limit:
-        default: "0.15"
+        default: "0.10"
       claude_limit:
-        default: "0.33"
+        default: "0.22"
       send_to_towers:
         type: boolean
         default: true
@@ -63,8 +63,8 @@ jobs:
           DECIDE_ON: ${{ inputs.decide_on || '2026-11-30' }}
           CAMERON: ${{ inputs.cameron || 'mock' }}
           PATRICK: ${{ inputs.patrick || 'mock' }}
-          GROK_LIMIT: ${{ inputs.grok_limit || '0.15' }}
-          CLAUDE_LIMIT: ${{ inputs.claude_limit || '0.33' }}
+          GROK_LIMIT: ${{ inputs.grok_limit || '0.10' }}
+          CLAUDE_LIMIT: ${{ inputs.claude_limit || '0.22' }}
           SEND: ${{ github.event_name == 'workflow_dispatch' && inputs.send_to_towers }}
         run: |
           if [ "$SEND" = "true" ] && [ -n "$TOWERS_KEY" ]; then export TOWERS_URL=https://agent-towers.onrender.com/events; fi
