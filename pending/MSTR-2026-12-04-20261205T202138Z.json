@@ -1,0 +1,290 @@
+{
+ "status": "pending",
+ "run_id": "MSTR-2026-12-04-20261205T202138Z",
+ "case": {
+  "case_id": "MSTR-2026-12-04",
+  "ticker": "MSTR",
+  "source": "Alpaca market data (real)",
+  "as_of": "2026-12-04",
+  "horizon": "next session close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.05,
+  "prior_closes_usd": [
+   83.98,
+   70.93,
+   64.36
+  ],
+  "price_history_usd": [
+   130.96,
+   136.94,
+   129.62,
+   126.25,
+   132.26,
+   153.91,
+   168.44,
+   167.31,
+   162.31,
+   161.62,
+   158.63,
+   157.1,
+   154.67,
+   153.27,
+   160.52,
+   159.98,
+   164.38,
+   164.54,
+   153.42,
+   151.48,
+   154.34,
+   152.75,
+   152.16,
+   143.32,
+   151.28,
+   136.76,
+   135.86,
+   142.67,
+   153.37,
+   145.87,
+   146.05,
+   139.86,
+   141.36,
+   145.23,
+   141.61,
+   130.53,
+   130.73,
+   135.58,
+   142.45,
+   129.51,
+   128.97,
+   125.64,
+   121.02,
+   122.33,
+   114.39,
+   111.56,
+   103.03,
+   96.5,
+   90.32,
+   86.13,
+   77.85,
+   84.44,
+   77.6,
+   80.09,
+   81.65,
+   79.59,
+   85.44,
+   83.98,
+   70.93,
+   64.36
+  ],
+  "research": [
+   {
+    "agent": "Cameron",
+    "ticker": "MSTR",
+    "source": "Mock Twitter (X)",
+    "timestamp": "2026-12-04T14:00:00Z",
+    "finding": "Several retailers posted that MSTR's new product sold out in its first weekend.",
+    "uncertainty": "The reports are anecdotal.",
+    "links": []
+   }
+  ]
+ },
+ "pub": {
+  "case_id": "MSTR-2026-12-04",
+  "ticker": "MSTR",
+  "source": "Alpaca market data (real)",
+  "as_of": "2026-12-04",
+  "horizon": "next session close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.05,
+  "prior_closes_usd": [
+   83.98,
+   70.93,
+   64.36
+  ],
+  "price_history_usd": [
+   130.96,
+   136.94,
+   129.62,
+   126.25,
+   132.26,
+   153.91,
+   168.44,
+   167.31,
+   162.31,
+   161.62,
+   158.63,
+   157.1,
+   154.67,
+   153.27,
+   160.52,
+   159.98,
+   164.38,
+   164.54,
+   153.42,
+   151.48,
+   154.34,
+   152.75,
+   152.16,
+   143.32,
+   151.28,
+   136.76,
+   135.86,
+   142.67,
+   153.37,
+   145.87,
+   146.05,
+   139.86,
+   141.36,
+   145.23,
+   141.61,
+   130.53,
+   130.73,
+   135.58,
+   142.45,
+   129.51,
+   128.97,
+   125.64,
+   121.02,
+   122.33,
+   114.39,
+   111.56,
+   103.03,
+   96.5,
+   90.32,
+   86.13,
+   77.85,
+   84.44,
+   77.6,
+   80.09,
+   81.65,
+   79.59,
+   85.44,
+   83.98,
+   70.93,
+   64.36
+  ],
+  "research": [
+   {
+    "agent": "Cameron",
+    "ticker": "MSTR",
+    "source": "Mock Twitter (X)",
+    "timestamp": "2026-12-04T14:00:00Z",
+    "finding": "Several retailers posted that MSTR's new product sold out in its first weekend.",
+    "uncertainty": "The reports are anecdotal.",
+    "links": []
+   }
+  ]
+ },
+ "stats": {
+  "ticker": "MSTR",
+  "horizon": "next session close",
+  "direction": "down",
+  "forecast_usd": 63.7,
+  "expected_return_pct": -1.02,
+  "probability": 0.56,
+  "expected_excess_return_pct": -1.07,
+  "supporting_evidence": [
+   "Drift signal -0.60% a day.",
+   "Momentum signal -1.19% a day.",
+   "Regression signal -3.13% a day.",
+   "Walk-forward test over 39 days: average miss 4.73% vs 4.89% for the no-change baseline (+3.1%), right direction 59% of days.",
+   "Price -31.74% vs its 20-day average; -50.30% over 20 days, -21.18% over 5."
+  ],
+  "contradicting_evidence": [
+   "Daily volatility is 5.63%, so a one-day move of that size is ordinary noise."
+  ],
+  "assumptions": [
+   "Tomorrow's return comes from the same distribution as recent daily returns.",
+   "News and research are not used; only prices."
+  ],
+  "invalidation_conditions": [
+   "A move beyond 11.3% (two standard deviations) would show the volatility estimate is too low.",
+   "The trend line breaks: price closes back through its 20-day average."
+  ],
+  "action": "sell",
+  "summary": "MSTR -1.02% expected (down, p=0.56); vol 5.63%/day; method trust 62% after 39 test days.",
+  "made_at": "2026-12-05T20:21:39Z"
+ },
+ "proposal": {
+  "symbol": "MSTR",
+  "side": "BUY",
+  "qty": 1.5537,
+  "entry_usd": 64.36,
+  "horizon": "next session close",
+  "why": "research leans positive (+1 net signals)",
+  "stop_loss_pct": 5.0
+ },
+ "arguments": {
+  "Patrick": {
+   "stance": "for",
+   "confidence": 0.45,
+   "worth_voting": false,
+   "pass_reason": "Too little confirmed information to judge this trade.",
+   "points": [
+    "Cameron: Several retailers posted that MSTR's new product sold out in its first weekend."
+   ],
+   "risks": [
+    "Cameron: The reports are anecdotal.",
+    "Clayton's stats: MSTR -1.02% expected (down, p=0.56); vol 5.63%/day; method trust 62% after 39 test days."
+   ],
+   "assumptions": [
+    "The reported events are accurate and not yet fully priced in."
+   ],
+   "probability": 0.55,
+   "expected_return_pct": 0.3,
+   "summary": "Bull case for BUY MSTR: 55% chance it profits, 1 point(s), 2 risk(s) admitted.",
+   "made_at": "2026-12-05T20:21:41Z"
+  },
+  "Matthew": {
+   "stance": "against",
+   "confidence": 0.45,
+   "worth_voting": false,
+   "pass_reason": "Too little confirmed information to judge this trade.",
+   "points": [
+    "Cameron: The reports are anecdotal.",
+    "Clayton's stats: MSTR -1.02% expected (down, p=0.56); vol 5.63%/day; method trust 62% after 39 test days."
+   ],
+   "risks": [
+    "Cameron: Several retailers posted that MSTR's new product sold out in its first weekend."
+   ],
+   "assumptions": [
+    "Much of the good news is already expected by the market."
+   ],
+   "probability": 0.43,
+   "expected_return_pct": -0.42,
+   "summary": "Bear case against BUY MSTR: 43% chance it profits, 2 point(s), 1 risk(s) admitted.",
+   "made_at": "2026-12-05T20:21:42Z"
+  }
+ },
+ "gate": {
+  "Patrick": {
+   "worth_voting": false,
+   "reason": "Pass (45% confident): Too little confirmed information to judge this trade."
+  },
+  "Matthew": {
+   "worth_voting": false,
+   "reason": "Pass (45% confident): Too little confirmed information to judge this trade."
+  },
+  "Clayton": {
+   "worth_voting": true,
+   "reason": "Stats beat the baseline: down at 56%."
+  }
+ },
+ "votes": {},
+ "passed": null,
+ "risk_checks": [],
+ "trade": null,
+ "rules": {
+  "budget_usd": 200.0,
+  "max_position_usd": 100.0,
+  "max_trades_per_day": 5,
+  "min_price_usd": 1.0,
+  "stop_loss_pct": 5.0,
+  "min_yes_votes": 2,
+  "min_confident": 2,
+  "min_confidence": 0.5,
+  "fractional_buys": true
+ },
+ "benchmark_close_usd": 728.16,
+ "decided_at": "2026-12-05T20:21:47+00:00"
+}

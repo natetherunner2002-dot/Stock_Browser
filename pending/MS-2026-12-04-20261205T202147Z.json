@@ -1,0 +1,424 @@
+{
+ "status": "pending",
+ "run_id": "MS-2026-12-04-20261205T202147Z",
+ "case": {
+  "case_id": "MS-2026-12-04",
+  "ticker": "MS",
+  "source": "Alpaca market data (real)",
+  "as_of": "2026-12-04",
+  "horizon": "next session close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.05,
+  "prior_closes_usd": [
+   174.82,
+   173.7,
+   169.81
+  ],
+  "price_history_usd": [
+   213.16,
+   205.31,
+   204.91,
+   201.27,
+   202.4,
+   201.33,
+   204.86,
+   198.96,
+   197.23,
+   195.1,
+   195.13,
+   192.54,
+   191.56,
+   186.99,
+   186.91,
+   189.1,
+   189.01,
+   189.89,
+   188.56,
+   186.31,
+   188.82,
+   188.86,
+   185.49,
+   180.48,
+   180.99,
+   179.48,
+   177.34,
+   179.29,
+   185.98,
+   182.82,
+   178.4,
+   182.4,
+   185.84,
+   189.16,
+   188.86,
+   184.34,
+   185.75,
+   186.1,
+   193.97,
+   182.45,
+   181.41,
+   187.13,
+   187.56,
+   190.5,
+   189.2,
+   190.65,
+   185.56,
+   183.46,
+   181.12,
+   175.05,
+   165.74,
+   172.65,
+   168.72,
+   167.49,
+   171.04,
+   172.14,
+   174.84,
+   174.82,
+   173.7,
+   169.81
+  ],
+  "research": [
+   {
+    "agent": "Cameron",
+    "ticker": "MS",
+    "source": "Mock Twitter (X)",
+    "timestamp": "2026-12-04T14:00:00Z",
+    "finding": "Several retailers posted that MS's new product sold out in its first weekend.",
+    "uncertainty": "The reports are anecdotal.",
+    "links": []
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "MS",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-05T14:01:25Z",
+    "finding": "Morgan Stanley Downgrades Bank of America to Hold. Morgan Stanley has downgraded the rating of Bank of America Corp (BAC) from 'Overweight' to 'Hold', setting a price target of $58.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.moomoo.com/hans/news/post/1006697171/morgan-stanley-downgrades-bank-of-america-to-equalweight-from-overweight"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "MS",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-05T08:03:36Z",
+    "finding": "Borsa Italiana Suspends Trading of Misitano & Stracuzzi Shares. Borsa Italiana has suspended trading of Misitano & Stracuzzi S.p.A. shares pending an upcoming company announcement.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/stock-exchange-suspends-misitano-stracuzzi-shares-from-trading-ce7851d2dd81f321"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "MS",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-05T01:02:13Z",
+    "finding": "Morgan Stanley Adjusts Price Targets for JPMorgan Chase and Citigroup. Morgan Stanley analysts updated their price targets for major financial institutions JPMorgan Chase and Citigroup.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/morgan-stanley-adjusts-price-target-on-jpmorgan-chase-to-367-from-377-ce7851d2db8ef023"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "MS",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-04T21:33:14Z",
+    "finding": "Morgan Stanley Adjusts Price Target on Goldman Sachs. Morgan Stanley revised its price target for The Goldman Sachs Group, Inc. to $966 from $1,145.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/morgan-stanley-adjusts-price-target-on-goldman-sachs-to-966-from-1-145-ce7851d2db8efe2c"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "MS",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-04T21:33:14Z",
+    "finding": "Morgan Stanley Adjusts Price Target on JPMorgan Chase. Morgan Stanley lowered its price target for JPMorgan Chase to $367 from $377.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.moomoo.com/news/post/1006699756/morgan-stanley-adjusts-price-target-on-jpmorgan-chase-to-367"
+    ]
+   }
+  ]
+ },
+ "pub": {
+  "case_id": "MS-2026-12-04",
+  "ticker": "MS",
+  "source": "Alpaca market data (real)",
+  "as_of": "2026-12-04",
+  "horizon": "next session close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.05,
+  "prior_closes_usd": [
+   174.82,
+   173.7,
+   169.81
+  ],
+  "price_history_usd": [
+   213.16,
+   205.31,
+   204.91,
+   201.27,
+   202.4,
+   201.33,
+   204.86,
+   198.96,
+   197.23,
+   195.1,
+   195.13,
+   192.54,
+   191.56,
+   186.99,
+   186.91,
+   189.1,
+   189.01,
+   189.89,
+   188.56,
+   186.31,
+   188.82,
+   188.86,
+   185.49,
+   180.48,
+   180.99,
+   179.48,
+   177.34,
+   179.29,
+   185.98,
+   182.82,
+   178.4,
+   182.4,
+   185.84,
+   189.16,
+   188.86,
+   184.34,
+   185.75,
+   186.1,
+   193.97,
+   182.45,
+   181.41,
+   187.13,
+   187.56,
+   190.5,
+   189.2,
+   190.65,
+   185.56,
+   183.46,
+   181.12,
+   175.05,
+   165.74,
+   172.65,
+   168.72,
+   167.49,
+   171.04,
+   172.14,
+   174.84,
+   174.82,
+   173.7,
+   169.81
+  ],
+  "research": [
+   {
+    "agent": "Cameron",
+    "ticker": "MS",
+    "source": "Mock Twitter (X)",
+    "timestamp": "2026-12-04T14:00:00Z",
+    "finding": "Several retailers posted that MS's new product sold out in its first weekend.",
+    "uncertainty": "The reports are anecdotal.",
+    "links": []
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "MS",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-05T14:01:25Z",
+    "finding": "Morgan Stanley Downgrades Bank of America to Hold. Morgan Stanley has downgraded the rating of Bank of America Corp (BAC) from 'Overweight' to 'Hold', setting a price target of $58.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.moomoo.com/hans/news/post/1006697171/morgan-stanley-downgrades-bank-of-america-to-equalweight-from-overweight"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "MS",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-05T08:03:36Z",
+    "finding": "Borsa Italiana Suspends Trading of Misitano & Stracuzzi Shares. Borsa Italiana has suspended trading of Misitano & Stracuzzi S.p.A. shares pending an upcoming company announcement.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/stock-exchange-suspends-misitano-stracuzzi-shares-from-trading-ce7851d2dd81f321"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "MS",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-05T01:02:13Z",
+    "finding": "Morgan Stanley Adjusts Price Targets for JPMorgan Chase and Citigroup. Morgan Stanley analysts updated their price targets for major financial institutions JPMorgan Chase and Citigroup.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/morgan-stanley-adjusts-price-target-on-jpmorgan-chase-to-367-from-377-ce7851d2db8ef023"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "MS",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-04T21:33:14Z",
+    "finding": "Morgan Stanley Adjusts Price Target on Goldman Sachs. Morgan Stanley revised its price target for The Goldman Sachs Group, Inc. to $966 from $1,145.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/morgan-stanley-adjusts-price-target-on-goldman-sachs-to-966-from-1-145-ce7851d2db8efe2c"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "MS",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-04T21:33:14Z",
+    "finding": "Morgan Stanley Adjusts Price Target on JPMorgan Chase. Morgan Stanley lowered its price target for JPMorgan Chase to $367 from $377.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.moomoo.com/news/post/1006699756/morgan-stanley-adjusts-price-target-on-jpmorgan-chase-to-367"
+    ]
+   }
+  ]
+ },
+ "stats": {
+  "ticker": "MS",
+  "horizon": "next session close",
+  "direction": "flat",
+  "forecast_usd": 169.81,
+  "expected_return_pct": -0.0,
+  "probability": 0.1,
+  "expected_excess_return_pct": -0.05,
+  "supporting_evidence": [
+   "Walk-forward test over 39 days: average miss 1.82% vs 1.81% for the no-change baseline (-0.2%), right direction 56% of days.",
+   "Price -4.67% vs its 20-day average; -6.93% over 20 days, -0.72% over 5."
+  ],
+  "contradicting_evidence": [
+   "Drift signal -0.19% a day.",
+   "Momentum signal -0.04% a day.",
+   "Regression signal -0.53% a day.",
+   "The method has not beaten the no-change baseline, so the forecast is shrunk to it.",
+   "Daily volatility is 2.06%, so a one-day move of that size is ordinary noise."
+  ],
+  "assumptions": [
+   "Tomorrow's return comes from the same distribution as recent daily returns.",
+   "News and research are not used; only prices."
+  ],
+  "invalidation_conditions": [
+   "A move beyond 4.1% (two standard deviations) would show the volatility estimate is too low.",
+   "The trend line breaks: price closes back through its 20-day average."
+  ],
+  "action": "abstain",
+  "summary": "MS: prices show no edge over the no-change baseline (39 test days), so ~0% expected; vol 2.06%/day. Abstain.",
+  "made_at": "2026-12-05T20:21:54Z"
+ },
+ "proposal": {
+  "symbol": "MS",
+  "side": "SELL",
+  "qty": 0,
+  "entry_usd": 169.81,
+  "horizon": "next session close",
+  "why": "research leans negative (-1 net signals)",
+  "stop_loss_pct": 5.0
+ },
+ "arguments": {
+  "Patrick": {
+   "stance": "for",
+   "confidence": 0.7,
+   "worth_voting": true,
+   "pass_reason": "",
+   "points": [
+    "Dillon: Morgan Stanley Downgrades Bank of America to Hold. Morgan Stanley has downgraded the rating of Bank of America Corp (BAC) from 'Overweight' to 'Hold', setting a price target of $58.",
+    "Dillon: Morgan Stanley Adjusts Price Target on JPMorgan Chase. Morgan Stanley lowered its price target for JPMorgan Chase to $367 from $377."
+   ],
+   "risks": [
+    "Cameron: The reports are anecdotal.",
+    "Dillon: Headline only; Dillon has not checked it against other sources.",
+    "Dillon: Headline only; Dillon has not checked it against other sources.",
+    "Dillon: Headline only; Dillon has not checked it against other sources.",
+    "Dillon: Headline only; Dillon has not checked it against other sources.",
+    "Dillon: Headline only; Dillon has not checked it against other sources."
+   ],
+   "assumptions": [
+    "The reported events are accurate and not yet fully priced in."
+   ],
+   "probability": 0.55,
+   "expected_return_pct": 0.3,
+   "summary": "Bull case for SELL MS: 55% chance it profits, 2 point(s), 8 risk(s) admitted.",
+   "made_at": "2026-12-05T20:21:56Z"
+  },
+  "Matthew": {
+   "stance": "against",
+   "confidence": 0.7,
+   "worth_voting": true,
+   "pass_reason": "",
+   "points": [
+    "Cameron: The reports are anecdotal.",
+    "Dillon: Headline only; Dillon has not checked it against other sources.",
+    "Dillon: Headline only; Dillon has not checked it against other sources.",
+    "Dillon: Headline only; Dillon has not checked it against other sources.",
+    "Dillon: Headline only; Dillon has not checked it against other sources.",
+    "Dillon: Headline only; Dillon has not checked it against other sources."
+   ],
+   "risks": [
+    "Dillon: Morgan Stanley Downgrades Bank of America to Hold. Morgan Stanley has downgraded the rating of Bank of America Corp (BAC) from 'Overweight' to 'Hold', setting a price target of $58.",
+    "Dillon: Morgan Stanley Adjusts Price Target on JPMorgan Chase. Morgan Stanley lowered its price target for JPMorgan Chase to $367 from $377."
+   ],
+   "assumptions": [
+    "Much of the good news is already expected by the market."
+   ],
+   "probability": 0.18,
+   "expected_return_pct": -1.92,
+   "summary": "Bear case against SELL MS: 18% chance it profits, 8 point(s), 2 risk(s) admitted.",
+   "made_at": "2026-12-05T20:21:57Z"
+  }
+ },
+ "gate": {
+  "Patrick": {
+   "worth_voting": true,
+   "reason": "Confident enough (70%)."
+  },
+  "Matthew": {
+   "worth_voting": true,
+   "reason": "Confident enough (70%)."
+  },
+  "Clayton": {
+   "worth_voting": false,
+   "reason": "Sitting out: MS: prices show no edge over the no-change baseline (39 test days), so ~0% expected; vol 2.06%/day. Abstain."
+  }
+ },
+ "votes": {
+  "Patrick": {
+   "vote": "no",
+   "reason": "Both cases together give 36% odds the trade profits, below my 50% bar."
+  },
+  "Matthew": {
+   "vote": "no",
+   "reason": "Both cases together give 36% odds the trade profits, below my 55% bar."
+  },
+  "Clayton": {
+   "vote": "no",
+   "reason": "Stats point flat (-0.00%), not down."
+  }
+ },
+ "passed": false,
+ "risk_checks": [],
+ "trade": null,
+ "rules": {
+  "budget_usd": 200.0,
+  "max_position_usd": 100.0,
+  "max_trades_per_day": 5,
+  "min_price_usd": 1.0,
+  "stop_loss_pct": 5.0,
+  "min_yes_votes": 2,
+  "min_confident": 2,
+  "min_confidence": 0.5,
+  "fractional_buys": true
+ },
+ "benchmark_close_usd": 728.16,
+ "decided_at": "2026-12-05T20:22:05+00:00"
+}

@@ -1,0 +1,144 @@
+{
+ "day": "2026-12-05",
+ "ran_at": "2026-12-05T20:19:37+00:00",
+ "settled": [],
+ "decided": [
+  {
+   "ticker": "COIN",
+   "run_id": "COIN-2026-12-04-20261205T202123Z",
+   "as_of": "2026-12-04",
+   "proposal": {
+    "symbol": "COIN",
+    "side": "BUY",
+    "qty": 1.095,
+    "entry_usd": 91.32,
+    "horizon": "next session close",
+    "why": "research leans positive (+3 net signals)",
+    "stop_loss_pct": 5.0
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": true,
+     "reason": "Confident enough (65%)."
+    },
+    "Matthew": {
+     "worth_voting": true,
+     "reason": "Confident enough (65%)."
+    },
+    "Clayton": {
+     "worth_voting": true,
+     "reason": "Stats beat the baseline: down at 55%."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "yes",
+     "reason": "Both cases together give 57% odds the trade profits, at or above my 50% bar."
+    },
+    "Matthew": {
+     "vote": "yes",
+     "reason": "Both cases together give 57% odds the trade profits, at or above my 55% bar."
+    },
+    "Clayton": {
+     "vote": "no",
+     "reason": "Stats point down (-0.87%), not up."
+    }
+   },
+   "trade_open": true,
+   "clayton": {
+    "direction": "down",
+    "expected_return_pct": -0.87,
+    "probability": 0.55
+   }
+  },
+  {
+   "ticker": "MSTR",
+   "run_id": "MSTR-2026-12-04-20261205T202138Z",
+   "as_of": "2026-12-04",
+   "proposal": {
+    "symbol": "MSTR",
+    "side": "BUY",
+    "qty": 1.5537,
+    "entry_usd": 64.36,
+    "horizon": "next session close",
+    "why": "research leans positive (+1 net signals)",
+    "stop_loss_pct": 5.0
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (45% confident): Too little confirmed information to judge this trade."
+    },
+    "Matthew": {
+     "worth_voting": false,
+     "reason": "Pass (45% confident): Too little confirmed information to judge this trade."
+    },
+    "Clayton": {
+     "worth_voting": true,
+     "reason": "Stats beat the baseline: down at 56%."
+    }
+   },
+   "votes": {},
+   "trade_open": false,
+   "clayton": {
+    "direction": "down",
+    "expected_return_pct": -1.02,
+    "probability": 0.56
+   }
+  },
+  {
+   "ticker": "MS",
+   "run_id": "MS-2026-12-04-20261205T202147Z",
+   "as_of": "2026-12-04",
+   "proposal": {
+    "symbol": "MS",
+    "side": "SELL",
+    "qty": 0,
+    "entry_usd": 169.81,
+    "horizon": "next session close",
+    "why": "research leans negative (-1 net signals)",
+    "stop_loss_pct": 5.0
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": true,
+     "reason": "Confident enough (70%)."
+    },
+    "Matthew": {
+     "worth_voting": true,
+     "reason": "Confident enough (70%)."
+    },
+    "Clayton": {
+     "worth_voting": false,
+     "reason": "Sitting out: MS: prices show no edge over the no-change baseline (39 test days), so ~0% expected; vol 2.06%/day. Abstain."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "no",
+     "reason": "Both cases together give 36% odds the trade profits, below my 50% bar."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "Both cases together give 36% odds the trade profits, below my 55% bar."
+    },
+    "Clayton": {
+     "vote": "no",
+     "reason": "Stats point flat (-0.00%), not down."
+    }
+   },
+   "trade_open": false,
+   "clayton": {
+    "direction": "flat",
+    "expected_return_pct": -0.0,
+    "probability": 0.1
+   }
+  }
+ ],
+ "stopped": null,
+ "costs_usd": {
+  "Cameron": 0.0,
+  "Patrick": 0.0,
+  "Patrick_reviews_part": 0.0
+ }
+}
