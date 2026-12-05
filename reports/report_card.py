@@ -423,6 +423,21 @@ def to_markdown(rep):
     return "\n".join(lines)
 
 
+def load_costs(path, start_ms, end_ms):
+    """{agent: usd}, or the daily-rounds costs.json {"by_day": {"YYYY-MM-DD": {agent: usd}}} summed over the window."""
+    with open(path) as f:
+        data = json.load(f)
+    if "by_day" not in data:
+        return data
+    lo, hi = fmt_ms(start_ms), fmt_ms(end_ms - 1)
+    out = defaultdict(float)
+    for day, per in data["by_day"].items():
+        if lo <= day <= hi:
+            for agent, usd in per.items():
+                out[agent] += usd
+    return dict(out)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("history")
@@ -435,7 +450,7 @@ def main(argv=None):
     end = dt.datetime.fromisoformat(a.end.replace("Z", "+00:00")) if a.end else dt.datetime.now(dt.timezone.utc)
     end_ms = int(end.timestamp() * 1000)
     start_ms = end_ms - a.days * 86400_000
-    costs = json.load(open(a.costs)) if a.costs else {}
+    costs = load_costs(a.costs, start_ms, end_ms) if a.costs else {}
     placeholder = [x.strip() for x in a.placeholder.split(",") if x.strip()]
     rep = grade(load_events(a.history), start_ms, end_ms, costs, placeholder)
     print(json.dumps(rep, indent=1) if a.json else to_markdown(rep))
