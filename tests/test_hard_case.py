@@ -1,7 +1,7 @@
 import unittest
 
 from predictors.market_data import MarketDataError, bars_through
-from research.cameron_x import GrokXProvider, drop_items_after
+from research.cameron_x import GrokXProvider, drop_items_after, post_time
 
 
 class HardCaseTest(unittest.TestCase):
@@ -18,12 +18,23 @@ class HardCaseTest(unittest.TestCase):
         self.assertEqual(window, {"from": "2026-11-25", "to": "2026-11-30"})
         self.assertEqual(body["tools"][0]["to_date"], "2026-11-30")
 
+    def test_post_time_from_id(self):
+        self.assertEqual(post_time("2127597218869702812").strftime("%Y-%m-%d %H:%M"), "2026-12-01 02:54")
+        self.assertIsNone(post_time(None))
+
+    def test_real_post_time_beats_grok_claim(self):
+        late = {"claim": "c", "url": "https://x.com/a/status/2127597218869702812", "posted_at": "2026-11-29T10:00:00Z",
+                "author": "a"}
+        out = drop_items_after({"facts": [late], "speculation": [], "uncertainty": "u"}, "2026-11-30")
+        self.assertEqual(out["facts"], [])
+
     def test_late_or_undated_posts_dropped(self):
-        item = lambda at: {"claim": "c", "url": f"https://x.com/a/status/{len(at) + 10000}", "posted_at": at, "author": "a"}
-        rep = {"facts": [item("2026-11-29T20:00:00Z"), item("2026-11-30T22:00:00Z")], "speculation": [item("")],
-               "uncertainty": "u"}
+        item = lambda pid, at: {"claim": "c", "url": f"https://x.com/a/status/{pid}" if pid else "", "posted_at": at,
+                                "author": "a"}
+        rep = {"facts": [item(2127047428331471298, "2026-11-29T20:00:00Z"), item(2127597218869702812, "2026-11-30T22:00:00Z")],
+               "speculation": [item(None, "")], "uncertainty": "u"}
         out = drop_items_after(rep, "2026-11-30")
-        self.assertEqual([i["posted_at"] for i in out["facts"]], ["2026-11-29T20:00:00Z"])
+        self.assertEqual([i["posted_at"] for i in out["facts"]], ["2026-11-29T14:30:00Z"])  # the id's time
         self.assertEqual(out["speculation"], [])
         self.assertIn("2 post(s) dropped", out["uncertainty"])
 

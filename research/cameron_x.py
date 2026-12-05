@@ -197,6 +197,17 @@ def collect_citations(response):
     return {i for i in (post_id(normalize_post_url(u)) for u in urls) if i}
 
 
+def citation_ids(response):
+    """Post ids of every citation Grok's search returned (before any matching)."""
+    urls = [u for u in response.get("citations") or [] if isinstance(u, str)]
+    for item in response.get("output") or []:
+        for part in (item.get("content") or []) if isinstance(item, dict) else []:
+            for a in part.get("annotations") or [] if isinstance(part, dict) else []:
+                if isinstance(a, dict) and isinstance(a.get("url"), str):
+                    urls.append(a["url"])
+    return {i for i in (post_id(normalize_post_url(u)) for u in urls) if i}
+
+
 def citation_sample(response, n=5):
     """A few raw citation URLs, kept in the report to diagnose dropped items."""
     seen = []
@@ -342,8 +353,25 @@ class GrokXProvider:
         report["citation_sample"] = citation_sample(response)
         if until:
             report = drop_items_after(report, window["to"])
+            late = sorted({u for u in citation_ids(response)
+                           if (post_time(u) or datetime.max.replace(tzinfo=timezone.utc)).date().isoformat() >= window["to"]})
+            report["late_posts_seen"] = len(late)
+            if late:
+                # x_search does not always keep to to_date: Grok read posts from after the cutoff, so its own
+                # summary can't be trusted not to hint at them. Keep only the checked, dated posts.
+                report["finding"] = (f"X search also returned {len(late)} post(s) from after the cutoff, so Grok's own "
+                                     f"summary is withheld; only posts dated before {window['to']} are kept below.")
             report["timestamp"] = window["to"] + "T00:00:00Z"  # as of the window's end, not today
         return report
+
+
+def post_time(post_id_str):
+    """A post's real UTC time from its X id (snowflake), or None."""
+    try:
+        ms = (int(post_id_str) >> 22) + 1288834974657
+    except (TypeError, ValueError):
+        return None
+    return datetime.fromtimestamp(ms / 1000, timezone.utc)
 
 
 def drop_items_after(report, cutoff_day):
@@ -352,8 +380,10 @@ def drop_items_after(report, cutoff_day):
     for key in ("facts", "speculation"):
         kept = []
         for it in report.get(key) or []:
-            at = it.get("posted_at") or ""
+            real = post_time(post_id(it.get("url")))
+            at = real.strftime("%Y-%m-%dT%H:%M:%SZ") if real else (it.get("posted_at") or "")
             if re.match(r"\d{4}-\d{2}-\d{2}", at) and at[:10] < cutoff_day:
+                it["posted_at"] = at  # the id's time, not Grok's claim
                 kept.append(it)
             else:
                 dropped += 1
