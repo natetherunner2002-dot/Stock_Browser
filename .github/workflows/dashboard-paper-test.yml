@@ -1,0 +1,78 @@
+name: Agent Towers paper test
+on: workflow_dispatch
+permissions:
+  contents: write
+concurrency:
+  group: daily-round
+  cancel-in-progress: false
+jobs:
+  test:
+    if: vars.TAYLOR_PAPER_VERIFIED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '72436efa0b4777cd2206bca5a596a21dbdeafb8f'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Confirm the paper market session before spending credits
+        env:
+          ALPACA_PAPER_KEY_ID: ${{ secrets.ALPACA_PAPER_KEY_ID || secrets.ALPACA_API_KEY_ID }}
+          ALPACA_PAPER_SECRET_KEY: ${{ secrets.ALPACA_PAPER_SECRET_KEY || secrets.ALPACA_API_SECRET_KEY }}
+        run: |
+          python - <<'PY'
+          from datetime import datetime, timedelta, timezone
+          from examples.taylor_paper import PaperAlpaca
+          api = PaperAlpaca()
+          clock = api.request("/clock")
+          if not clock["is_open"] or datetime.fromisoformat(clock["next_close"]) - datetime.now(timezone.utc) < timedelta(minutes=45):
+              raise SystemExit("Paper tests require an open session with at least 45 minutes remaining.")
+          PY
+      - name: Install Patrick's Claude client
+        run: pip install 'anthropic>=2.17,<3'
+      - name: Load council state and run one candidate
+        env:
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY || secrets.GROK_API }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          MATTHEW_BUDGET_TOKEN: ${{ github.token }}
+          MATTHEW_OPENAI_MODEL: gpt-5-mini
+          MATTHEW_INPUT_USD_PER_MILLION: '0.25'
+          MATTHEW_OUTPUT_USD_PER_MILLION: '2.00'
+          CAMERON_SOURCE_MODE: downgrade
+          TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
+          TOWERS_URL: https://agent-towers.onrender.com/events
+        run: |
+          git fetch --depth=1 origin daily-rounds
+          git worktree add -b daily-rounds data/daily FETCH_HEAD
+          python examples/daily_round.py --state data/daily --top 1 --cameron grok --patrick claude \
+            --matthew openai --on-demand-id "$GITHUB_RUN_ID" --allow-spend
+      - name: Publish the decisions and spending records before any order
+        if: always()
+        run: |
+          if [ ! -d data/daily ]; then exit 0; fi
+          cd data/daily
+          git add -A
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name="Taylor paper bot" -c user.email="actions@users.noreply.github.com" commit -m "Record dashboard paper test"
+          git push origin daily-rounds
+      - name: Submit or reconcile an approved Alpaca Paper order
+        env:
+          ALPACA_PAPER_KEY_ID: ${{ secrets.ALPACA_PAPER_KEY_ID || secrets.ALPACA_API_KEY_ID }}
+          ALPACA_PAPER_SECRET_KEY: ${{ secrets.ALPACA_PAPER_SECRET_KEY || secrets.ALPACA_API_SECRET_KEY }}
+          TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
+          TOWERS_URL: https://agent-towers.onrender.com/events
+        run: python -m examples.taylor_auto --state data/daily --execute --batch "$GITHUB_RUN_ID"
+      - name: Save any confirmed broker outcome
+        if: always()
+        run: |
+          if [ ! -d data/daily/paper ]; then exit 0; fi
+          cd data/daily
+          git add -- paper
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name="Taylor paper bot" -c user.email="actions@users.noreply.github.com" commit -m "Record dashboard paper fills"
+          git push origin daily-rounds

@@ -60,7 +60,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.code_ref || 'claude/daily-premarket' }}
+          ref: ${{ inputs.code_ref || (vars.TAYLOR_PAPER_VERIFIED == 'true' && '72436efa0b4777cd2206bca5a596a21dbdeafb8f') || 'claude/daily-premarket' }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -84,6 +84,11 @@ jobs:
           ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
           ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          MATTHEW_BUDGET_TOKEN: ${{ github.token }}
+          MATTHEW_OPENAI_MODEL: gpt-5-mini
+          MATTHEW_INPUT_USD_PER_MILLION: '0.25'
+          MATTHEW_OUTPUT_USD_PER_MILLION: '2.00'
           XAI_API_KEY: ${{ secrets.XAI_API_KEY || secrets.GROK_API }}
           TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
           TOP: ${{ inputs.top || '3' }}
@@ -95,6 +100,8 @@ jobs:
           SETTLE_ONLY: ${{ inputs.settle_only || false }}
           FORCE: ${{ inputs.force || false }}
           SEND: ${{ github.event_name == 'schedule' || inputs.send_to_towers }}
+          MANAGED_SCHEDULE: ${{ github.event_name == 'schedule' && vars.TAYLOR_PAPER_VERIFIED == 'true' }}
+          PAPER_SCHEDULE: ${{ vars.TAYLOR_PAPER_AUTO == 'true' }}
         run: |
           set -o pipefail
           if [ "$SEND" = "true" ] && [ -n "$TOWERS_KEY" ]; then export TOWERS_URL=https://agent-towers.onrender.com/events; fi
@@ -102,6 +109,10 @@ jobs:
           [ -n "$TICKERS" ] && extra+=(--tickers "$TICKERS")
           [ "$SETTLE_ONLY" = "true" ] && extra+=(--settle-only)
           [ "$FORCE" = "true" ] && extra+=(--force)
+          if [ "$MANAGED_SCHEDULE" = "true" ]; then
+            extra+=(--matthew openai)
+            if [ "$PAPER_SCHEDULE" != "true" ]; then extra+=(--settle-only); fi
+          fi
           python3 examples/daily_round.py --state data/daily --scan both --top "$TOP" --cameron "$CAMERON" \
             --patrick "$PATRICK" --allow-spend --grok-per-stock "$GROK_PER_STOCK" "${extra[@]}" | tee runs-output.txt
       - name: Save the records

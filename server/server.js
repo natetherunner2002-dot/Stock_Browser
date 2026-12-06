@@ -7,11 +7,15 @@ const path = require('path');
 const crypto = require('crypto');
 const { normalizeEvent } = require('./events');
 const store = require('./store');
+const {operatorClient} = require('./operator');
 
 const PORT = Number(process.env.PORT) || 8080;
 const WRITE_KEY = process.env.WRITE_KEY || '';
 const VIEW_KEY = process.env.VIEW_KEY || ''; // optional: if set, viewers need ?key=VIEW_KEY in the link
 const PAPER_VIEW_KEY = process.env.PAPER_VIEW_KEY || '';
+const OPERATOR_KEY = process.env.TOWERS_OPERATOR_KEY || '';
+const operator = OPERATOR_KEY.length >= 24 && ![WRITE_KEY, VIEW_KEY, PAPER_VIEW_KEY].includes(OPERATOR_KEY) &&
+  process.env.TOWERS_GITHUB_TOKEN ? operatorClient(process.env.TOWERS_GITHUB_TOKEN) : null;
 const paperEnabled = PAPER_VIEW_KEY.length >= 24 && PAPER_VIEW_KEY !== VIEW_KEY && PAPER_VIEW_KEY !== WRITE_KEY;
 let paperSnapshot = null;
 const MAX_PER_AGENT = 800; // events kept per agent
@@ -24,7 +28,7 @@ if (WRITE_KEY.length < 16) {
 }
 
 const page = fs.readFileSync(path.join(__dirname, 'public', 'index.html'), 'utf8')
-  .replace('<!--LIVE-->', `<script>window.TOWERS_LIVE=true;window.TOWERS_PAPER=${paperEnabled}</script>`);
+  .replace('<!--LIVE-->', `<script>window.TOWERS_LIVE=true;window.TOWERS_PAPER=${paperEnabled};window.TOWERS_OPERATOR=${Boolean(operator)}</script>`);
 
 // Everything agents have posted, oldest first, so a viewer who joins late (or after a restart)
 // sees the towers and every agent's log.
@@ -72,6 +76,31 @@ const server = http.createServer(async (req, res) => {
   const viewOk = !VIEW_KEY || safeEqual(url.searchParams.get('key') || '', VIEW_KEY);
 
   if (req.method === 'GET' && url.pathname === '/health') return json(res, 200, { ok: true, viewers: viewers.size, agents: agentCounts.size, events: history.length, history: store.describe() });
+
+  if (url.pathname === '/operator' && ['GET', 'POST'].includes(req.method)) {
+    if (!operator) return json(res, 404, {error: 'Operator controls are unavailable'});
+    if (!safeEqual(req.headers.authorization || '', 'Bearer ' + OPERATOR_KEY)) {
+      return json(res, 401, {error: 'Operator key required'});
+    }
+    try {
+      if (req.method === 'GET') return json(res, 200, await operator.status());
+      if (!(req.headers['content-type'] || '').startsWith('application/json')) {
+        return json(res, 415, {error: 'Expected JSON'});
+      }
+      let body = '';
+      for await (const chunk of req) {
+        body += chunk;
+        if (body.length > 1024) return json(res, 413, {error: 'Request too large'});
+      }
+      const data = JSON.parse(body);
+      if (data?.action === 'paper_test') return json(res, 202, await operator.runPaperTest());
+      if (data?.action === 'paper_schedule') return json(res, 200, await operator.setSchedule(data.enabled));
+      return json(res, 400, {error: 'Unknown operator action'});
+    } catch (error) {
+      if (error instanceof SyntaxError) return json(res, 400, {error: 'Invalid JSON'});
+      return json(res, error.status || 502, {error: error.status ? error.message : 'Operator service unavailable'});
+    }
+  }
 
   if (req.method === 'GET' && url.pathname === '/paper-account') {
     if (!paperEnabled) return json(res, 404, {error: 'Paper panel is unavailable'});

@@ -130,6 +130,15 @@ input[type=file]{font-size:14px;color:var(--muted)}
 .paper-list{padding:0;margin:0;list-style:none;max-height:24rem;overflow-y:auto}
 .paper-list li{border-top:1px solid var(--line);padding:9px 0}
 .paper-list strong{display:block}.paper-list span{font-size:.875rem;color:var(--muted)}
+.run-panel{padding-top:0;padding-bottom:0}
+.run-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.run-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;border:1px solid var(--line);background:#0d1428;border-radius:10px;padding:12px}
+.run-card button{width:100%;text-align:left}.run-card .note{margin:0}
+.run-card button:disabled{color:var(--muted);opacity:.68;cursor:default}
+.switch-row{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0}
+.switch{min-height:44px;display:flex;align-items:center;gap:9px;font-size:.9rem}
+.switch input{width:20px;height:20px;accent-color:var(--win)}
+.run-message a{color:var(--res)}
 @media(max-width:720px){
   .band{padding:16px}.top{gap:10px}.top .sub{font-size:.9rem}
   .legend{gap:4px 12px;font-size:.8rem}.legend span{white-space:normal}
@@ -140,6 +149,8 @@ input[type=file]{font-size:14px;color:var(--muted)}
   .tlog{overflow-x:auto}.tlog table{min-width:320px}.tabs .tab{min-height:44px}
   .logbar input{width:100%}.paper-lists{grid-template-columns:1fr;gap:4px}
   .paper-metrics{gap:6px}.paper-metric{padding:8px 6px}.paper-metric span{font-size:.8rem}
+  .run-grid{grid-template-columns:1fr;gap:6px}.run-card{padding:8px 10px;gap:4px}
+  .switch-row{gap:0 14px}
 }
 </style>
 <!--LIVE-->
@@ -156,19 +167,42 @@ input[type=file]{font-size:14px;color:var(--muted)}
   </div>
 </header>
 <nav class="band jump" aria-label="Dashboard sections">
-  <a href="#sky">Towers</a><a href="#trades">Trades</a><a href="#logs">Agent logs</a>
+  <a href="#run-controls">Run</a><a href="#sky">Towers</a><a href="#trades">Trades</a><a href="#logs">Agent logs</a>
   <a href="#paper" id="paper-jump" hidden>Paper account</a>
 </nav>
-<div class="band" style="padding-top:0;padding-bottom:0">
+<section class="band run-panel" id="run-controls" aria-label="Run controls">
+  <div class="card">
+    <h2>Run controls</h2>
+    <div class="run-grid">
+      <div class="run-card"><button id="demo" class="primary">Run demo</button><p class="note">Animation only. No AI calls or orders.</p></div>
+      <div class="run-card"><button id="run-paper" type="button" disabled>Run paper test</button><p class="note">Uses AI credits. Sends an Alpaca Paper order only if the council approves.</p></div>
+      <div class="run-card"><button id="run-actual" type="button" disabled>Run live trade</button><p class="note">Inactive. Live-market orders are unavailable.</p></div>
+    </div>
+    <div class="switch-row">
+      <label class="switch"><input type="checkbox" id="paper-schedule" role="switch" disabled> Morning paper trading</label>
+      <label class="switch"><input type="checkbox" id="live-schedule" role="switch" disabled> Morning live trading</label>
+    </div>
+    <form id="operator-login" class="row" hidden>
+      <label for="operator-key">Operator passcode</label>
+      <input id="operator-key" class="paper-key" type="password" required autocomplete="off">
+      <button type="submit">Unlock paper controls</button>
+    </form>
+    <div class="row" id="operator-confirm" hidden>
+      <span>This test may spend AI credits and submit an eligible Alpaca Paper order.</span>
+      <button id="confirm-paper" type="button">Start paper test</button>
+      <button id="cancel-paper" type="button">Cancel</button>
+    </div>
+    <button type="button" id="operator-lock" hidden>Lock operator controls</button>
+    <p id="operator-status" class="note run-message" role="status">Paper actions require the hosted operator panel.</p>
+  </div>
   <div class="controls">
-    <button id="demo" class="primary">Pause demo</button>
-    <label class="inline" for="speed">Speed
+    <label class="inline" for="speed" id="demo-speed">Speed
       <select id="speed"><option value="2.2">Slow</option><option value="1" selected>Normal</option><option value="0.35">Fast</option></select>
     </label>
     <button id="clear">Clear towers</button>
   </div>
-  <p class="note" id="mode">Showing a simulated team with made-up trades, not real ones.</p>
-</div>
+  <p class="note" id="mode">Ready to play the demo locally.</p>
+</section>
 <div class="wrap">
   <main class="skyline" id="sky">
     <div class="group" style="--f:2"><span class="glabel">Research</span><div class="slot" id="g-research" style="display:contents"></div></div>
@@ -663,7 +697,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const X=['Posts about {n} supply shortages are spreading fast, mostly unverified','Analysts on X are split on {n} after a viral earnings-preview thread','Sharp rise in positive mentions of {n} after a product demo clip','Rumor of a {n} executive departure is trending; no credible source yet','Retail traders are piling into {n} options, sentiment very bullish'];
 const NEWS=[['Reuters','{n} raises full-year guidance on stronger demand'],['AP News','Regulators open an inquiry into {n} pricing'],['NYT','{n} signs a multi-year cloud contract'],['CNN','{n} shares slide as a key supplier warns on margins'],['Fox Business','{n} beats on revenue but trims outlook']];
 const WHY=['strong revenue trend in the last 4 quarters','price already near its 52-week high, so upside may be priced in','two independent sources agree','social buzz without a credible source, so lower weight','volume spike supports the move'];
-let timer=null,cycleNo=0,speed=1,demoOn=false,closeAt=0;const pending=new Set();
+let timer=null,cycleNo=0,speed=1,demoOn=false,closeAt=0,liveStream=null;const pending=new Set();
 function later(fn,ms){const h=setTimeout(()=>{pending.delete(h);if(demoOn)fn()},ms*speed);pending.add(h)}
 function cycle(){
   cycleNo++;const s=pick(Object.keys(SYM)),n=SYM[s];
@@ -694,9 +728,13 @@ function cycle(){
     text:(p.dir===w.dir)===right?pick([`My ${s} call held up. ${p.evidence.length>1?'Both sources pointed the same way.':'The volume signal was useful.'}`,`Right direction on ${s}. I'll keep weighting confirmed news over buzz.`]):pick([`I missed on ${s}. I assumed "${p.assumptions[0].toLowerCase()}" without checking.`,`Wrong on ${s}. Next time I'll lower confidence when only social posts support the call.`,`${s} went against me; timing, not direction, looks like the problem.`])}).event),3400+closeAt+600+i*400));
 }
 const demoBtn=document.getElementById('demo'),modeEl=document.getElementById('mode');
-function startDemo(){stopReplay();demoOn=true;clearInterval(timer);cycle();timer=setInterval(cycle,4200*speed);demoBtn.textContent='Pause demo';modeEl.textContent='Showing a simulated team with made-up trades, not real ones.'}
+function startDemo(){stopReplay();liveStream?.close();liveStream=null;demoOn=true;clearInterval(timer);cycle();timer=setInterval(cycle,4200*speed);demoBtn.textContent=window.TOWERS_LIVE?'Return to live view':'Pause demo';document.getElementById('demo-speed').hidden=false;modeEl.textContent='Showing a simulated team with made-up trades, not real ones.'}
 function stopDemo(){demoOn=false;clearInterval(timer);timer=null;pending.forEach(clearTimeout);pending.clear();demoBtn.textContent='Run demo'}
-demoBtn.addEventListener('click',()=>{if(timer)stopDemo();else{if(modeEl.dataset.replay){clearAll();delete modeEl.dataset.replay}startDemo()}});
+demoBtn.addEventListener('click',()=>{
+  if(timer){stopDemo();if(window.TOWERS_LIVE)startLive();else modeEl.textContent='Demo paused.';return}
+  if(window.TOWERS_LIVE||modeEl.dataset.replay){clearAll();delete modeEl.dataset.replay}
+  startDemo();
+});
 document.getElementById('speed').addEventListener('change',e=>{speed=+e.target.value;if(timer){clearInterval(timer);timer=setInterval(cycle,4200*speed)}});
 document.getElementById('clear').addEventListener('click',clearAll);
 
@@ -825,19 +863,84 @@ function initPaperPanel(livePaper){
   window.addEventListener('pagehide',()=>lock());
 }
 
-initPaperPanel(Boolean(window.TOWERS_PAPER));
-if(window.TOWERS_LIVE){
-  for(const id of['demo','tools'])document.getElementById(id).style.display='none';
-  document.getElementById('speed').closest('label').style.display='none';
+function initOperator(){
+  const byId=id=>document.getElementById(id),login=byId('operator-login'),input=byId('operator-key');
+  const lock=byId('operator-lock'),status=byId('operator-status'),schedule=byId('paper-schedule');
+  const paper=byId('run-paper'),confirm=byId('operator-confirm'),start=byId('confirm-paper');
+  if(!window.TOWERS_OPERATOR)return;
+  login.hidden=false;status.textContent='Unlock to run paper tests or change the morning paper schedule.';
+  let key='',state=null,busy=false,request;
+  function render(){
+    schedule.checked=Boolean(state?.paperScheduled);
+    schedule.disabled=busy||!state||(!state.paperVerified&&!state.paperScheduled);
+    paper.disabled=busy||!state?.paperVerified;
+    start.disabled=paper.disabled;
+    login.hidden=Boolean(state);
+    lock.hidden=!state;
+  }
+  function reset(message){
+    request?.abort();key='';input.value='';state=null;busy=false;confirm.hidden=true;
+    status.textContent=message;render();
+  }
+  async function send(payload){
+    if(busy)return;
+    busy=true;render();
+    const controller=new AbortController();request=controller;
+    status.textContent=payload?'Sending request to GitHub…':'Checking paper controls…';
+    try{
+      const response=await fetch('/operator',{
+        method:payload?'POST':'GET',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},
+        body:payload?JSON.stringify(payload):undefined,signal:controller.signal,cache:'no-store'
+      });
+      const result=await response.json();
+      if(controller.signal.aborted)return;
+      if(response.status===401){reset('That operator passcode was not accepted.');return}
+      if(!response.ok)throw new Error(result.error||'Operator request failed.');
+      if(result.queued){
+        status.textContent='Paper test queued. ';
+        const a=document.createElement('a');a.href=result.url;a.textContent='View in GitHub Actions';
+        a.target='_blank';a.rel='noopener noreferrer';status.append(a);
+      }else{
+        state=result;
+        status.textContent=state.paperVerified
+          ? (state.paperScheduled?'Morning paper trading is on.':'New scheduled paper entries are paused. Existing orders are still managed.')
+          : 'Paper orders are locked until the supervised round trip is verified.';
+      }
+    }catch(error){
+      if(!controller.signal.aborted)status.textContent=error.message||'Operator request failed.';
+    }finally{
+      if(!controller.signal.aborted){busy=false;render()}
+    }
+  }
+  login.addEventListener('submit',e=>{e.preventDefault();key=input.value;input.value='';send()});
+  schedule.addEventListener('change',()=>send({action:'paper_schedule',enabled:schedule.checked}));
+  paper.addEventListener('click',()=>{confirm.hidden=false;start.focus()});
+  byId('cancel-paper').addEventListener('click',()=>{confirm.hidden=true;paper.focus()});
+  start.addEventListener('click',()=>{confirm.hidden=true;send({action:'paper_test'})});
+  lock.addEventListener('click',()=>{reset('Operator controls locked.');input.focus()});
+  window.addEventListener('pagehide',()=>reset('Operator controls locked.'));
+}
+
+function startLive(){
+  if(liveStream)liveStream.close();
+  document.getElementById('demo-speed').hidden=true;
   document.getElementById('clear').textContent='Clear my view';
   const key=new URLSearchParams(location.search).get('key');
   modeEl.textContent='Connecting to live activity…';
   const es=new EventSource('stream'+(key?'?key='+encodeURIComponent(key):''));
+  liveStream=es;
   es.addEventListener('snapshot',e=>{clearAll();const evs=JSON.parse(e.data).sort((a,b)=>(a.ts||0)-(b.ts||0));for(const ev of evs)apply(ev,false);modeEl.textContent='Live: showing your agents as they work.'});
   es.addEventListener('clear',()=>clearAll());
   es.onmessage=e=>{for(const ev of JSON.parse(e.data))apply(ev)};
   es.onerror=()=>{modeEl.textContent='Connection lost. Reconnecting…'};
-}else startDemo();
+}
+
+initPaperPanel(Boolean(window.TOWERS_PAPER));
+initOperator();
+if(window.TOWERS_LIVE){
+  document.getElementById('tools').style.display='none';
+  startLive();
+}
 }
 </script>
 </body>
