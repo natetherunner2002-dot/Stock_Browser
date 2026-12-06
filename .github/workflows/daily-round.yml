@@ -87,6 +87,7 @@ jobs:
           ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          MATTHEW_BUDGET_TOKEN: ${{ github.token }}
           MATTHEW_OPENAI_MODEL: gpt-5-mini
           MATTHEW_INPUT_USD_PER_MILLION: "0.25"
           MATTHEW_OUTPUT_USD_PER_MILLION: "2.00"
