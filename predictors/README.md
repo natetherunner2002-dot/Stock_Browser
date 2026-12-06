@@ -96,6 +96,15 @@ caps and log, and is skipped if it fails. `--clayton provider` puts Clayton back
 The workflow **Clayton stats** runs the tests and a free round to the live towers on each push to
 `claude/clayton-stats`, and by hand with an optional `explain` switch (off by default).
 
+## Clayton + Taylor baseline
+
+Every daily council candidate also gets a shadow decision from Clayton and a separate Taylor.
+It uses Clayton's existing forecast and Taylor's risk checks with its own daily trade counter.
+It ignores the news and debate and submits no orders. The daily JSON, ledger, and Taylor's tower log
+show the decision and reason. Once the session settles, the report shows council P&L, baseline P&L
+and their difference. Both use the same simulated open-to-close assumptions, before fees and API
+costs. Skips contribute zero. Older rounds without a baseline stay outside the comparison.
+
 ## Learning from mistakes (`predictors/lessons.py`, free)
 
 Every daily run rebuilds a shared, versioned lessons memory from all settled real rounds and the agents' own

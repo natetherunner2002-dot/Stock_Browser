@@ -75,6 +75,8 @@ class DailyRoundTest(unittest.TestCase):
             self.assertNotIn("outcome", rec["case"])
             self.assertEqual(rec["status"], "pending")
             self.assertIsNotNone(rec["benchmark_close_usd"])
+            self.assertIn("baseline", rec)
+            self.assertNotIn("baseline_pnl_usd", rec["baseline"])
             day = json.loads((state / "days" / "2026-12-07.json").read_text())
             self.assertEqual(len(day["decided"]), 2)
 
@@ -94,12 +96,15 @@ class DailyRoundTest(unittest.TestCase):
             self.assertEqual(len(settled), 2)
             for f in settled:
                 r = json.loads(f.read_text())
+                self.assertIn("council_minus_baseline_usd", r["baseline"])
                 if r["proposal"]:
                     self.assertIn("open_usd", r["outcome"])
                     self.assertIn("proposed_trade_pnl_usd", r["outcome"])
             kinds = [json.loads(line)["kind"] for line in (state / "ledger.jsonl").read_text().splitlines()]
             self.assertIn("pending", kinds)
             self.assertIn("outcome", kinds)
+            self.assertEqual(kinds.count("baseline_decision"), 2)
+            self.assertEqual(kinds.count("baseline_outcome"), 2)
             # The settled rounds carry what the lessons memory needs, and the memory was rebuilt (free).
             r = json.loads(settled[0].read_text())
             self.assertIn("clayton_z", r["learning"])
