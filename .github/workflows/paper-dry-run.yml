@@ -1,0 +1,139 @@
+# Paper trading dry run (Nate's ask, 2026-12-06): the whole pipeline on real stocks, watched on the live towers,
+# with NO order sent anywhere. Runs Drew's Taylor code (codex/taylor-paper at 72436ef) without merging it.
+#   MODE=decide: Alpaca read-only paper account check, then scan + full council rounds
+#     (Dillon news, Cameron Grok, Clayton stats, Patrick Claude, Matthew OpenAI, Taylor's risk rules),
+#     then Taylor previews the exact Alpaca Paper order he would place (preview only, no --execute).
+#   MODE=settle: score the dry-run rounds on the next session (simulated fill at the open, close at the close)
+#     so the towers turn green or red.
+# Records go to the paper-dry-run-records branch, never to daily-rounds.
+name: Paper dry run
+on:
+  push:
+    branches: [claude/paper-dry-run]
+    paths: [dry-run.env]
+permissions:
+  contents: write
+concurrency:
+  group: daily-round
+  cancel-in-progress: false
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'anthropic>=2.17,<3'
+      - name: Tests (no paid calls)
+        run: python3 -m unittest discover -s tests
+      - name: Load records
+        run: |
+          set -a; . ./dry-run.env; set +a
+          if git ls-remote --exit-code --heads origin paper-dry-run-records >/dev/null; then
+            git fetch --depth=1 origin paper-dry-run-records
+          else
+            git fetch --depth=1 origin daily-rounds   # start from the real records so spend totals carry over
+          fi
+          git worktree add data/daily FETCH_HEAD
+          git -C data/daily checkout -B paper-dry-run-records
+      - name: Alpaca Paper account check (read-only, no order)
+        continue-on-error: true
+        env:
+          ALPACA_PAPER_KEY_ID: ${{ secrets.ALPACA_PAPER_KEY_ID || secrets.ALPACA_API_KEY_ID }}
+          ALPACA_PAPER_SECRET_KEY: ${{ secrets.ALPACA_PAPER_SECRET_KEY || secrets.ALPACA_API_SECRET_KEY }}
+        run: |
+          python examples/taylor_paper.py account
+          python - <<'PY'
+          from examples.taylor_paper import PaperAlpaca
+          api = PaperAlpaca()
+          a, c = api.request("/account"), api.request("/clock")
+          print(f"Paper account: cash ${float(a['cash']):,.2f}, buying power ${float(a['buying_power']):,.2f}, "
+                f"positions {len(api.request('/positions'))}, open orders {len(api.request('/orders?status=open'))}")
+          print(f"Market open now: {c['is_open']}; next open {c['next_open']}; next close {c['next_close']}")
+          PY
+      - name: Council rounds (decide)
+        env:
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY || secrets.GROK_API }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          MATTHEW_BUDGET_TOKEN: ${{ github.token }}
+          MATTHEW_OPENAI_MODEL: gpt-5-mini
+          MATTHEW_INPUT_USD_PER_MILLION: '0.25'
+          MATTHEW_OUTPUT_USD_PER_MILLION: '2.00'
+          CAMERON_SOURCE_MODE: downgrade
+          TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
+          TOWERS_URL: https://agent-towers.onrender.com/events
+        run: |
+          set -o pipefail
+          set -a; . ./dry-run.env; set +a
+          if [ "$MODE" != "decide" ]; then echo "MODE=$MODE, skipping decide"; exit 0; fi
+          extra=()
+          [ -n "$TICKERS" ] && extra+=(--tickers "$TICKERS")
+          python3 examples/daily_round.py --state data/daily --scan both --top "$TOP" --cameron "$CAMERON" \
+            --patrick "$PATRICK" --matthew "$MATTHEW" --allow-spend --force --on-demand-id "$GITHUB_RUN_ID" \
+            --grok-per-stock 0.15 --claude-limit "$CLAUDE_LIMIT" "${extra[@]}" | tee -a out.txt
+      - name: Taylor dry run (order preview only, nothing sent to Alpaca)
+        env:
+          TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
+          TOWERS_URL: https://agent-towers.onrender.com/events
+        run: |
+          set -a; . ./dry-run.env; set +a
+          if [ "$MODE" != "decide" ]; then exit 0; fi
+          python - "$GITHUB_RUN_ID" <<'PY' | tee -a out.txt
+          import json, sys
+          from pathlib import Path
+          from examples.taylor_paper import plan, PaperError
+          from predictors.towers import TowersSender
+          batch, send = sys.argv[1], TowersSender()
+          recs = [json.loads(p.read_text()) for p in sorted(Path("data/daily/pending").glob("*.json"))]
+          recs = [r for r in recs if r.get("manual_batch") == batch]
+          for r in recs:
+              t = r["case"]["ticker"]
+              try:
+                  o = plan(r)
+              except PaperError as e:
+                  print(f"{t}: Taylor would place NO paper order ({e})")
+                  continue
+              stop = r["trade"].get("stop_loss_pct")
+              text = (f"DRY RUN, no order sent: at Monday's open Taylor would send Alpaca Paper a {o['type']} "
+                      f"{o['side']} of {o['qty']} {o['symbol']} at up to ${o['limit_price']} (day order), "
+                      f"then a {stop}% stop, and sell 25 minutes before the close.")
+              print(f"{t}: {text}\n  {json.dumps(o)}")
+              if send.urls:
+                  send({"agent": "Taylor", "type": "note", "kind": "paper-dry-run", "symbol": t, "text": text,
+                        "ref": r["run_id"]})
+          PY
+      - name: Settle the dry-run rounds (simulated fill at next open, scored at its close)
+        env:
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          MATTHEW_BUDGET_TOKEN: ${{ github.token }}
+          MATTHEW_OPENAI_MODEL: gpt-5-mini
+          MATTHEW_INPUT_USD_PER_MILLION: '0.25'
+          MATTHEW_OUTPUT_USD_PER_MILLION: '2.00'
+          TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
+          TOWERS_URL: https://agent-towers.onrender.com/events
+        run: |
+          set -o pipefail
+          set -a; . ./dry-run.env; set +a
+          if [ "$MODE" != "settle" ]; then exit 0; fi
+          python3 examples/daily_round.py --state data/daily --settle-only --patrick "$PATRICK" --matthew "$MATTHEW" \
+            --allow-spend --claude-limit "$CLAUDE_LIMIT" | tee -a out.txt
+      - name: Save records (paper-dry-run-records branch)
+        if: always()
+        run: |
+          cd data/daily
+          git add -A
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name="paper dry run bot" -c user.email="actions@users.noreply.github.com" commit -q -m "Paper dry run $GITHUB_RUN_ID"
+          git push origin paper-dry-run-records
+      - name: Summary
+        if: always()
+        run: |
+          { echo '```'; cat out.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
