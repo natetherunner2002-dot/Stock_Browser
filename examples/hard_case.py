@@ -31,6 +31,20 @@ from predictors.towers import TowersSender  # noqa: E402
 from research import cameron_x  # noqa: E402
 
 
+class EvaluationTaylor(Taylor):
+    """Supply a hypothetical buy for debate while leaving execution disabled."""
+
+    def propose(self, case, stats):
+        proposal = super().propose(case, stats)
+        if proposal is None:
+            proposal = super().propose(case, {**stats, "direction": "up"})
+            proposal["why"] = "hypothetical buy for historical evaluation; no trade will be placed"
+        return proposal
+
+    def risk_checks(self, proposal):
+        return [*super().risk_checks(proposal), ("evaluation only", False)]
+
+
 def cameron_research(report):
     """Cameron's X report as research items for the council (same shape as Dillon's): a summary item,
     then one item per post, each dated by the post (so the leak audit checks every one)."""
@@ -73,6 +87,7 @@ def main(argv=None):
     ap.add_argument("--patrick", choices=["mock", "claude"], default="mock")
     ap.add_argument("--matthew", choices=["mock", "openai"], default="mock")
     ap.add_argument("--allow-spend", action="store_true")
+    ap.add_argument("--debate-only", action="store_true", help="Always test a proposal and block simulated execution")
     ap.add_argument("--effort", default="high")
     ap.add_argument("--grok-limit", type=float, default=0.10, help="USD cap on Grok for this run")
     ap.add_argument("--claude-limit", type=float, default=0.22, help="USD cap on Claude for this run")
@@ -143,7 +158,7 @@ def main(argv=None):
     provider = RoutedProvider(routes, default=default_provider)
     try:
         ledger = Ledger(args.ledger)
-        r = run_council_round(case, provider, ledger, emit, taylor=Taylor(),
+        r = run_council_round(case, provider, ledger, emit, taylor=EvaluationTaylor() if args.debate_only else Taylor(),
                               matthew_rebuttal=matthew is not None)
     except (SpendCapError, ClaudeError, OpenAIError) as e:
         print(f"Round stopped: {e}")
