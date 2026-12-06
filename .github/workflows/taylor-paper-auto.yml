@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   paper-tick:
-    if: github.event_name == 'workflow_dispatch' || vars.TAYLOR_PAPER_AUTO == 'true'
+    if: github.event_name == 'workflow_dispatch' || vars.TAYLOR_PAPER_VERIFIED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -32,11 +32,13 @@ jobs:
           ALPACA_PAPER_KEY_ID: ${{ secrets.ALPACA_PAPER_KEY_ID || secrets.ALPACA_API_KEY_ID }}
           ALPACA_PAPER_SECRET_KEY: ${{ secrets.ALPACA_PAPER_SECRET_KEY || secrets.ALPACA_API_SECRET_KEY }}
           TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
-          EXECUTE: ${{ vars.TAYLOR_PAPER_AUTO == 'true' && (github.event_name == 'schedule' || inputs.execute) }}
+          EXECUTE: ${{ vars.TAYLOR_PAPER_VERIFIED == 'true' && (github.event_name == 'schedule' || inputs.execute) }}
+          ALLOW_ENTRIES: ${{ vars.TAYLOR_PAPER_AUTO == 'true' }}
         run: |
           args=()
           if [ "$EXECUTE" = "true" ]; then
             args+=(--execute)
+            if [ "$ALLOW_ENTRIES" != "true" ]; then args+=(--reconcile-only); fi
             if [ -n "$TOWERS_KEY" ]; then export TOWERS_URL=https://agent-towers.onrender.com/events; fi
           fi
           python -m examples.taylor_auto --state data/daily "${args[@]}"
