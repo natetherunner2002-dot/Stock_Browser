@@ -32,7 +32,7 @@ on:
         default: true
   push:
     branches: [claude/hard-case-test]
-    tags: [matthew-rbrk-test-04]
+    tags: [matthew-rbrk-test-05]
     paths: [examples/hard_case.py, research/**, predictors/**, tests/**, .github/workflows/hard-case.yml]
 concurrency: hard-case
 jobs:
@@ -49,7 +49,7 @@ jobs:
       - name: Tests (no paid calls)
         run: python3 -m unittest discover -s tests
       - name: Restore spend logs
-        if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/tags/matthew-rbrk-test-04'
+        if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/tags/matthew-rbrk-test-05'
         uses: actions/cache/restore@v4
         with:
           path: |
@@ -71,21 +71,21 @@ jobs:
           TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
           TICKER: ${{ inputs.ticker || 'RBRK' }}
           DECIDE_ON: ${{ inputs.decide_on || '2026-11-30' }}
-          CAMERON: ${{ inputs.cameron || (github.ref == 'refs/tags/matthew-rbrk-test-04' && 'grok') || 'mock' }}
-          PATRICK: ${{ inputs.patrick || (github.ref == 'refs/tags/matthew-rbrk-test-04' && 'claude') || 'mock' }}
-          MATTHEW: ${{ inputs.matthew || (github.ref == 'refs/tags/matthew-rbrk-test-04' && 'openai') || 'mock' }}
+          CAMERON: ${{ inputs.cameron || (github.ref == 'refs/tags/matthew-rbrk-test-05' && 'grok') || 'mock' }}
+          PATRICK: ${{ inputs.patrick || (github.ref == 'refs/tags/matthew-rbrk-test-05' && 'claude') || 'mock' }}
+          MATTHEW: ${{ inputs.matthew || (github.ref == 'refs/tags/matthew-rbrk-test-05' && 'openai') || 'mock' }}
           GROK_LIMIT: ${{ inputs.grok_limit || '0.10' }}
           CLAUDE_LIMIT: ${{ inputs.claude_limit || '0.22' }}
-          SEND: ${{ (github.event_name == 'workflow_dispatch' && inputs.send_to_towers) || github.ref == 'refs/tags/matthew-rbrk-test-04' }}
+          SEND: ${{ (github.event_name == 'workflow_dispatch' && inputs.send_to_towers) || github.ref == 'refs/tags/matthew-rbrk-test-05' }}
         run: |
           if [ "$SEND" = "true" ] && [ -n "$TOWERS_KEY" ]; then export TOWERS_URL=https://agent-towers.onrender.com/events; fi
           debate=()
-          if [ "$GITHUB_REF" = "refs/tags/matthew-rbrk-test-04" ]; then debate=(--debate-only); fi
+          if [ "$GITHUB_REF" = "refs/tags/matthew-rbrk-test-05" ]; then debate=(--debate-only); fi
           python3 examples/hard_case.py --ticker "$TICKER" --decide-on "$DECIDE_ON" --cameron "$CAMERON" \
             --patrick "$PATRICK" --matthew "$MATTHEW" --allow-spend "${debate[@]}" \
             --grok-limit "$GROK_LIMIT" --claude-limit "$CLAUDE_LIMIT"
       - name: Save spend logs
-        if: always() && (github.event_name == 'workflow_dispatch' || github.ref == 'refs/tags/matthew-rbrk-test-04')
+        if: always() && (github.event_name == 'workflow_dispatch' || github.ref == 'refs/tags/matthew-rbrk-test-05')
         uses: actions/cache/save@v4
         with:
           path: |

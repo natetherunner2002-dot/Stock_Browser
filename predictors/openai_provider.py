@@ -49,15 +49,17 @@ class OpenAIProvider:
             "input": "Reply with a JSON object.\n\n" + request.prompt,
         }
         count = self.post("/input_tokens", payload)["input_tokens"]
-        output_limit = 1500
+        output_limit = 4000
         reserve = (count * self.input_rate + output_limit * self.output_rate) / 1_000_000
         self.cap.check(reserve)
         # Reserve before sending, including requests that fail after reaching OpenAI.
         self.cap.record(reserve, agent=request.agent, task=request.task, model=self.model)
         response = self.post("", {**payload, "store": False, "max_output_tokens": output_limit,
+                                  "reasoning": {"effort": "low"},
                                   "text": {"format": {"type": "json_object"}}})
         if response.get("status") != "completed":
-            raise OpenAIError("Matthew's OpenAI response was incomplete.")
+            reason = (response.get("incomplete_details") or {}).get("reason")
+            raise OpenAIError(f"Matthew's OpenAI response was incomplete ({reason or 'unknown reason'}).")
         for item in response.get("output", []):
             for part in item.get("content", []):
                 if part.get("type") == "output_text":
