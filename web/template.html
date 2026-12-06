@@ -246,6 +246,12 @@ input[type=file]{font-size:14px;color:var(--muted)}
     <p id="paper-status" class="note" role="status"></p>
     <div id="paper-results" hidden>
       <div class="paper-metrics" id="paper-metrics"></div>
+      <div id="paper-chart-today" hidden>
+        <h3>Equity today <span class="note" id="paper-today-change"></span></h3>
+        <svg class="paper-chart" viewBox="0 0 480 80" preserveAspectRatio="none" role="img"
+             aria-label="Alpaca paper account equity today, every 5 minutes"><polyline fill="none" stroke="currentColor"
+             stroke-width="2" vector-effect="non-scaling-stroke"></polyline></svg>
+      </div>
       <div id="paper-chart" hidden>
         <h3>Equity over the last month</h3>
         <svg class="paper-chart" viewBox="0 0 480 80" preserveAspectRatio="none" role="img"
@@ -664,7 +670,7 @@ function initPaperPanel(livePaper){
   const byId=id=>document.getElementById(id);
   const login=byId('paper-login'), input=byId('paper-key'), status=byId('paper-status');
   const actions=byId('paper-actions'), results=byId('paper-results');
-  let viewKey='', request;
+  let viewKey='', request, autoRefresh=null;
   const money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
   const usd=value=>typeof value==='number'?money.format(value):'—';
   function node(tag,text,className){
@@ -688,12 +694,20 @@ function initPaperPanel(livePaper){
       item.append(node('span',label),node('strong',usd(value)));
       return item;
     }));
-    const chart=byId('paper-chart'), points=(data.equityHistory||[]).filter(Number.isFinite);
-    chart.hidden=points.length<2;
-    if(!chart.hidden){
+    const draw=(id,values)=>{
+      const chart=byId(id), points=(values||[]).filter(Number.isFinite);
+      chart.hidden=points.length<2;
+      if(chart.hidden)return points;
       const low=Math.min(...points),high=Math.max(...points);
       chart.querySelector('polyline').setAttribute('points',points.map((value,index)=>
         [4+472*index/(points.length-1),high===low?40:76-72*(value-low)/(high-low)].join(',')).join(' '));
+      return points;
+    };
+    draw('paper-chart',data.equityHistory);
+    const today=draw('paper-chart-today',data.equityToday);
+    if(today.length>1){
+      const change=today[today.length-1]-today[0];
+      byId('paper-today-change').textContent=(change>=0?'+':'−')+usd(Math.abs(change))+' since the open';
     }
     list('paper-positions',data.positions,p=>p.symbol,p=>
       [String(p.qty??'—')+' shares','Avg '+usd(p.average),'Value '+usd(p.marketValue),'Unrealized '+usd(p.unrealized)].join(' · '),
@@ -707,7 +721,8 @@ function initPaperPanel(livePaper){
     request?.abort();viewKey='';input.value='';
     results.hidden=true;actions.hidden=true;login.hidden=false;
     for(const id of ['paper-metrics','paper-positions','paper-orders'])byId(id).replaceChildren();
-    byId('paper-chart').querySelector('polyline').removeAttribute('points');
+    for(const id of ['paper-chart','paper-chart-today'])byId(id).querySelector('polyline').removeAttribute('points');
+    clearInterval(autoRefresh);autoRefresh=null;
     status.textContent=message;
   }
   async function refresh(){
@@ -726,6 +741,8 @@ function initPaperPanel(livePaper){
       const data=await response.json();
       if(controller.signal.aborted)return;
       render(data);login.hidden=true;actions.hidden=false;
+      // Keep the panel current while it is unlocked; the server gets a new broker snapshot every few minutes.
+      if(!autoRefresh)autoRefresh=setInterval(()=>{if(viewKey&&!document.hidden)refresh()},60000);
       const asOf=new Date(data.asOf);
       const stale=Date.now()-asOf.getTime()>30*60*1000?' · Snapshot may be out of date.':'';
       status.textContent='Broker snapshot: '+asOf.toLocaleString()+stale;
@@ -742,6 +759,7 @@ function initPaperPanel(livePaper){
     render({
       account:{equity:10024.5,cash:9924,buyingPower:9924},
       equityHistory:[10000,10008,9996,10012,10006,10024.5],
+      equityToday:[10006,10004,10010,10015,10012,10019,10024.5],
       positions:[{symbol:'DEMO',qty:0.5,average:200,marketValue:100.5,unrealized:0.5}],
       orders:[
         {symbol:'DEMO',side:'sell',type:'stop',status:'accepted',qty:0.5,filled:0,average:null,taylor:true},
