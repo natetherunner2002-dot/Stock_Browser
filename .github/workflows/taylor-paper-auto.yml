@@ -1,0 +1,51 @@
+name: Taylor automatic paper pilot
+on:
+  workflow_dispatch:
+    inputs:
+      execute:
+        description: "Allow orders on Alpaca Paper"
+        type: boolean
+        default: false
+  schedule:
+    - cron: '3,8,13,18,23,28,33,38,43,48,53,58 13-21 * * 1-5'
+permissions:
+  contents: write
+concurrency:
+  group: daily-round
+  cancel-in-progress: false
+jobs:
+  paper-tick:
+    if: github.event_name == 'workflow_dispatch' || vars.TAYLOR_PAPER_VERIFIED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Load the council records
+        run: |
+          git fetch --depth=1 origin daily-rounds
+          git worktree add -b daily-rounds data/daily FETCH_HEAD
+      - name: Reconcile Alpaca Paper
+        env:
+          ALPACA_PAPER_KEY_ID: ${{ secrets.ALPACA_PAPER_KEY_ID || secrets.ALPACA_API_KEY_ID }}
+          ALPACA_PAPER_SECRET_KEY: ${{ secrets.ALPACA_PAPER_SECRET_KEY || secrets.ALPACA_API_SECRET_KEY }}
+          TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
+          EXECUTE: ${{ vars.TAYLOR_PAPER_VERIFIED == 'true' && (github.event_name == 'schedule' || inputs.execute) }}
+          ALLOW_ENTRIES: ${{ vars.TAYLOR_PAPER_AUTO == 'true' }}
+        run: |
+          args=()
+          if [ "$EXECUTE" = "true" ]; then
+            args+=(--execute)
+            if [ "$ALLOW_ENTRIES" != "true" ]; then args+=(--reconcile-only); fi
+            if [ -n "$TOWERS_KEY" ]; then export TOWERS_URL=https://agent-towers.onrender.com/events; fi
+          fi
+          python -m examples.taylor_auto --state data/daily "${args[@]}"
+      - name: Save confirmed broker fills
+        run: |
+          cd data/daily
+          if [ -d paper ]; then git add -- paper; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name="Taylor paper bot" -c user.email="actions@users.noreply.github.com" commit -m "Record Alpaca Paper outcome"
+          git push origin daily-rounds

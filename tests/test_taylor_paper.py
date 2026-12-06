@@ -1,0 +1,122 @@
+import unittest
+from datetime import datetime
+from unittest.mock import Mock, patch
+
+from examples.taylor_paper import PaperError, execute, plan
+from examples.taylor_auto import choose_record, reconcile
+
+
+def approved_round():
+    return {
+        "status": "pending", "passed": True, "run_id": "XYZ-test",
+        "decided_at": "2026-12-07T12:07:00+00:00",
+        "votes": {"Patrick": {"vote": "yes"}, "Clayton": {"vote": "yes"}},
+        "risk_checks": [["size", True]],
+        "rules": {"max_position_usd": 100},
+        "trade": {"symbol": "XYZ", "qty": 0.5, "side": "BUY", "entry_usd": 195, "stop_loss_pct": 5},
+    }
+
+
+class TaylorPaperTests(unittest.TestCase):
+    def test_limit_plan_refuses_shorts_and_failed_checks(self):
+        record = approved_round()
+        self.assertEqual(plan(record)["limit_price"], "195.00")
+        record["trade"]["side"] = "SELL"
+        with self.assertRaises(PaperError):
+            plan(record)
+        record["trade"]["side"] = "BUY"
+        record["risk_checks"] = [["size", False]]
+        with self.assertRaises(PaperError):
+            plan(record)
+
+    def test_same_order_is_never_resubmitted(self):
+        api = Mock()
+        api.request.return_value = {"status": "accepted"}
+        self.assertEqual(execute(api, approved_round(), "enter")["status"], "accepted")
+        self.assertEqual(api.request.call_count, 1)
+
+    def test_submits_same_day_capped_order(self):
+        api = Mock()
+        api.request.side_effect = [None, {"status": "ACTIVE", "trading_blocked": False, "buying_power": "100"},
+                                   {"next_close": "2026-12-07T16:00:00-05:00"}, None, [],
+                                   {"tradable": True, "fractionable": True}, {"status": "accepted"}]
+        now = datetime.fromisoformat("2026-12-07T09:50:00-05:00")
+        self.assertEqual(execute(api, approved_round(), "enter", now=now)["status"], "accepted")
+        self.assertEqual(api.request.call_args.args, ("/orders", plan(approved_round())))
+
+    def test_exit_blocks_unrelated_holdings(self):
+        api = Mock()
+        api.request.side_effect = [None, {"status": "ACTIVE", "trading_blocked": False}, {"is_open": True},
+                                   {"status": "filled", "filled_qty": "0.5"}, {"side": "long", "qty": "1"}]
+        with self.assertRaisesRegex(PaperError, "does not match"):
+            execute(api, approved_round(), "exit")
+
+    def test_auto_protects_final_partial_fill(self):
+        api = Mock()
+        now = datetime.fromisoformat("2026-12-07T10:00:00-05:00")
+        cutoff = datetime.fromisoformat("2026-12-07T15:35:00-05:00")
+        partial = {"status": "partially_filled", "filled_qty": "0.2"}
+        entry = {"status": "canceled", "filled_qty": "0.3", "filled_avg_price": "190.00"}
+        with patch("examples.taylor_auto.order_by_id", side_effect=[partial, None, None]), \
+                patch("examples.taylor_auto.cancel", return_value=entry) as cancel, \
+                patch("examples.taylor_auto.sell", return_value={"status": "accepted"}) as sell:
+            report = reconcile(api, approved_round(), now, cutoff)
+        self.assertEqual(report["status"], "protected")
+        cancel.assert_called_once()
+        self.assertEqual(str(sell.call_args.args[2]), "0.3")
+        self.assertEqual(sell.call_args.kwargs, {"type": "stop", "stop_price": "180.50"})
+
+    def test_close_reconciles_stop_fill_during_cancellation(self):
+        api = Mock()
+        cutoff = datetime.fromisoformat("2026-12-07T15:35:00-05:00")
+        entry = {"status": "filled", "filled_qty": "0.5", "filled_avg_price": "190.00"}
+        stop = {"status": "accepted", "filled_qty": "0"}
+        final_stop = {"status": "canceled", "filled_qty": "0.1"}
+        with patch("examples.taylor_auto.order_by_id", side_effect=[entry, stop, None]), \
+                patch("examples.taylor_auto.cancel", return_value=final_stop), \
+                patch("examples.taylor_auto.sell") as sell:
+            report = reconcile(api, approved_round(), cutoff, cutoff)
+        self.assertEqual(report["status"], "exit_working")
+        self.assertEqual(str(sell.call_args.args[2]), "0.4")
+        self.assertEqual(sell.call_args.kwargs, {"type": "market"})
+
+    def test_exit_combines_broker_fills(self):
+        api = Mock()
+        api.request.return_value = None
+        cutoff = datetime.fromisoformat("2026-12-07T15:35:00-05:00")
+        buy = {"status": "filled", "filled_qty": "0.5", "filled_avg_price": "190.00"}
+        stop = {"status": "canceled", "filled_qty": "0.1", "filled_avg_price": "180.00"}
+        exit_order = {"status": "filled", "filled_qty": "0.4", "filled_avg_price": "187.50"}
+        with patch("examples.taylor_auto.order_by_id", side_effect=[buy, stop, exit_order]):
+            report = reconcile(api, approved_round(), cutoff, cutoff)
+        self.assertEqual(report["status"], "closed")
+        self.assertEqual(report["pnl_usd"], -2)
+
+    def test_rejected_stop_triggers_emergency_exit(self):
+        api = Mock()
+        now = datetime.fromisoformat("2026-12-07T10:00:00-05:00")
+        cutoff = datetime.fromisoformat("2026-12-07T15:35:00-05:00")
+        buy = {"status": "filled", "filled_qty": "0.5", "filled_avg_price": "190.00"}
+        with patch("examples.taylor_auto.order_by_id", side_effect=[buy, None, None, None]), \
+                patch("examples.taylor_auto.sell", side_effect=[PaperError("stop rejected"), {}]) as sell:
+            report = reconcile(api, approved_round(), now, cutoff)
+        self.assertEqual(report["status"], "emergency_exit")
+        self.assertEqual([call.kwargs["type"] for call in sell.call_args_list], ["stop", "market"])
+
+    def test_paused_schedule_can_only_reconcile_existing_order(self):
+        api = Mock()
+        now = datetime.fromisoformat("2026-12-07T11:00:00-05:00")
+        rec = approved_round()
+        api.request.return_value = []
+        self.assertIsNone(choose_record(api, [rec], now, allow_entry=False))
+        api.request.return_value = [{"client_order_id": plan(rec)["client_order_id"]}]
+        self.assertIs(choose_record(api, [rec], now, allow_entry=False), rec)
+
+    def test_manual_batch_does_not_open_a_scheduled_candidate(self):
+        api = Mock()
+        api.request.return_value = []
+        now = datetime.fromisoformat("2026-12-07T11:00:00-05:00")
+        scheduled = approved_round()
+        manual = {**scheduled, "run_id": "manual", "manual_batch": "1234"}
+        self.assertIs(choose_record(api, [scheduled, manual], now), scheduled)
+        self.assertIs(choose_record(api, [scheduled, manual], now, batch="1234"), manual)

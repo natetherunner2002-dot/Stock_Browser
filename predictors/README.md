@@ -96,6 +96,35 @@ caps and log, and is skipped if it fails. `--clayton provider` puts Clayton back
 The workflow **Clayton stats** runs the tests and a free round to the live towers on each push to
 `claude/clayton-stats`, and by hand with an optional `explain` switch (off by default).
 
+## Taylor's Alpaca Paper pilot
+
+Use the paper account keys in `ALPACA_PAPER_KEY_ID` and `ALPACA_PAPER_SECRET_KEY`. The script uses
+Alpaca's paper endpoint exclusively. Select a same-day pending JSON from `daily-rounds:pending/`
+with two yes votes and passing Taylor risk checks. Keep a copy of the JSON until the position is closed.
+
+```powershell
+python examples/taylor_paper.py account
+python examples/taylor_paper.py preview ROUND.json
+python examples/taylor_paper.py enter ROUND.json
+python examples/taylor_paper.py status ROUND.json
+python examples/taylor_paper.py exit ROUND.json
+```
+
+The entry is a day buy limit at the reference price, capped at $100 or Taylor's lower approved cap.
+An order may go unfilled. Check its status before the close and cancel any open remainder in Alpaca
+before exiting a partial fill. Exit submits a regular-hours market sell for the exact verified filled
+quantity, and status reports whether it filled. The pilot has manual exits and no broker-side stop.
+The internal simulator's P&L is separate from Alpaca's fills.
+
+The automatic pilot is in `.github/workflows/taylor-paper-auto.yml`. After it is on the default
+branch, it previews by default. Keep `TAYLOR_PAPER_AUTO` disabled until a supervised round trip
+has verified the fractional broker stop and exit on this account. The pilot allows one long entry
+per session and uses the existing paper keys if dedicated keys are absent. It gives the limit entry
+a short fill window, cancels the remainder, protects the confirmed quantity with a day sell stop,
+and starts exit reconciliation 25 minutes before Alpaca's session close. Stop rejection triggers an
+emergency exit attempt. A late or failed GitHub run can still require manual intervention in Alpaca.
+Confirmed broker results go to Taylor's tower and to the settled outcome seen by the review agents.
+
 ## Learning from mistakes (`predictors/lessons.py`, free)
 
 Every daily run rebuilds a shared, versioned lessons memory from all settled real rounds and the agents' own

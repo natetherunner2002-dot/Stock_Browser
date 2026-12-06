@@ -443,6 +443,8 @@ def _finish(run_id, case, pub, stats, proposal, arguments, votes, trade, checks,
     outcome = {"ticker": ticker, "entry_usd": entry, "close_usd": close, "return_pct": actual_pct,
                "benchmark_return_pct": bench, "excess_return_pct": round(actual_pct - bench, 2),
                "events_after": case["outcome"].get("events_after", [])}
+    if "alpaca_paper" in case["outcome"]:
+        outcome["alpaca_paper"] = case["outcome"]["alpaca_paper"]
     pnl = None
     if proposal:
         # What the proposed trade would have made, taken or not: that is what the votes are judged on.
