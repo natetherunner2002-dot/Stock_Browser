@@ -4,11 +4,10 @@ Built automatically, for free (plain Python, no model calls), every time the dai
 
     settled rounds (+ each agent's own post-trade review)  ->  evidence  ->  lessons  ->  prompts / settings
 
-* Patrick and Cameron read their active lessons in their prompts (a few short lines, ~100-200 tokens).
+* Patrick, Cameron and OpenAI Matthew read their active lessons in their prompts.
 * Clayton learns in numbers, not words: his buy/sell threshold (z_call) is re-tuned walk-forward on his
   own live record, a small step at a time, only when the newer, unseen rounds agree.
-* Matthew, Dillon and Taylor belong to Drew. Their lessons are worked out and shown on the towers and
-  in the report card, but nothing is fed into them (see INJECT).
+* Dillon and Taylor's lessons are shown on the towers and in the report card.
 
 Guards against learning the wrong thing from one bad day:
 * A lesson needs at least MIN_CASES cases on at least MIN_DAYS different days before it goes live.
@@ -43,8 +42,7 @@ Z_MIN_ROUNDS = 40        # live real rounds (with a year of history) before any 
 Z_MIN_CALLS = 8          # calls under a candidate threshold, in each half, for it to count
 Z_COOLDOWN_DAYS = 7      # at most one change a week
 
-INJECT = {"Patrick", "Cameron"}       # agents whose prompts get their lessons (Nate's agents)
-DREW_AGENTS = ("Matthew", "Dillon", "Taylor")
+INJECT = {"Patrick", "Cameron", "Matthew"}  # agents whose prompts get their lessons
 PRACTICE_TICKERS = {"ACME", "ELM", "ORIN", "THIN"}
 WRONG_CATEGORIES = ("overlooked_information", "already_priced_in", "flawed_assumption")
 

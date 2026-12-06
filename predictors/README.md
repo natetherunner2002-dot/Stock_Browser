@@ -109,8 +109,15 @@ and the numbers behind it in `lessons_log.jsonl`.
 - **Clayton** learns in numbers: his buy/sell threshold (z_call) is re-tuned walk-forward on his live record
   (needs 40+ real rounds; one step of 0.05 at a time, between 0.05 and 0.40, at most once a week, and only when
   the newest third of rounds, unseen by the choice, agrees).
-- **Matthew, Dillon, Taylor** (Drew's): lessons are worked out and shown, never fed in. Drew can opt in by adding
-  the name to `lessons.INJECT`.
+- **Matthew** reads his own active lessons before forming his independent case when a daily run selects
+  `--matthew openai`. His settled-round reviews contribute to his future lessons. **Dillon and Taylor** keep
+  their display-only lessons.
+
+Matthew's paid calls reserve their estimated maximum cost in the shared `matthew-budget` branch
+before generation. Each GitHub run, including its retries, has a $0.50 ceiling. All runs share a
+$1.50 allowance per New York calendar day. The ledger counts reservations even when a request later
+fails. A workflow needs a repository-scoped `MATTHEW_BUDGET_TOKEN` with Contents write access
+(GitHub Actions uses its job token). Matthew stops if the reservation cannot be confirmed.
 - Guards: a lesson needs 3+ cases on 2+ different days; evidence fades with a 14-day half-life and a faded lesson
   retires; practice tickers and mock agents never count; each round records the lessons version it used.
 - Visible: a "lessons" note on each tower every morning, `lessons` in `days/<date>.json`, and

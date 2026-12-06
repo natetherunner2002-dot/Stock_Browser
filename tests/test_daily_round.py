@@ -6,6 +6,7 @@ import math
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -140,6 +141,49 @@ class DailyRoundTest(unittest.TestCase):
             rec = json.loads(sorted(state.glob("pending/*.json"))[0].read_text())
             self.assertEqual(rec["lessons_version"], 1)
             self.assertIn("activated Patrick:review:already_priced_in", out)
+
+    def test_openai_matthew_uses_own_live_lessons_before_rebuttal(self):
+        from predictors.providers import MockProvider
+        from types import SimpleNamespace
+        from test_lessons import result
+
+        calls = []
+
+        class RecordingMatthew(MockProvider):
+            cap = SimpleNamespace(run_spent=0, total_spent=lambda: 0)
+            completed_calls = 0
+
+            def __init__(self, *args, **kwargs):
+                super().__init__()
+
+            def check_access(self):
+                pass
+
+            def generate(self, request):
+                calls.append(request)
+                return super().generate(request)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for day in ("2026-12-01", "2026-12-02", "2026-12-03"):
+                rec = result(day, correct=False, category="already_priced_in", hyp="MATTHEW-MARKER")
+                for field in ("arguments", "scores", "reviews"):
+                    rec[field]["Matthew"] = rec[field].pop("Patrick")
+                rec["learning"]["modes"]["Matthew"] = "openai"
+                path = root / "settled" / day / "r.json"
+                path.parent.mkdir(parents=True)
+                path.write_text(json.dumps(rec))
+            mon = datetime(2026, 12, 7, 12, 40, tzinfo=timezone.utc)
+            with patch.object(daily_round, "OpenAIProvider", RecordingMatthew):
+                code, out = self.run_main(["--state", tmp, "--tickers", "UPCO", "--pace", "0",
+                                           "--matthew", "openai", "--allow-spend"], FakeData("2026-12-04"), mon)
+            self.assertEqual(code, 0, out)
+            self.assertEqual([r.task for r in calls], ["argue", "ballot"])
+            self.assertIn("MATTHEW-MARKER", calls[0].prompt)
+            self.assertNotIn("Patrick's locked argument", calls[0].prompt)
+            self.assertIn("Patrick's locked argument", calls[1].prompt)
+            pending = json.loads(next(root.glob("pending/*.json")).read_text())
+            self.assertEqual(pending["modes"]["Matthew"], "openai")
 
     def test_trade_filled_at_open(self):
         from predictors.council import Taylor

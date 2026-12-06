@@ -34,6 +34,11 @@ on:
         type: choice
         options: [downgrade, strict, off]
         default: downgrade
+      matthew:
+        description: "Matthew's prediction and review provider"
+        type: choice
+        options: [mock, openai]
+        default: mock
       grok_per_stock:
         default: "0.15"
       settle_only:
@@ -81,6 +86,11 @@ jobs:
           ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
           ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          MATTHEW_BUDGET_TOKEN: ${{ github.token }}
+          MATTHEW_OPENAI_MODEL: gpt-5-mini
+          MATTHEW_INPUT_USD_PER_MILLION: "0.25"
+          MATTHEW_OUTPUT_USD_PER_MILLION: "2.00"
           XAI_API_KEY: ${{ secrets.XAI_API_KEY || secrets.GROK_API }}
           TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
           TOP: ${{ inputs.top || '3' }}
@@ -88,6 +98,7 @@ jobs:
           CAMERON: ${{ inputs.cameron || 'grok' }}
           CAMERON_SOURCE_MODE: ${{ inputs.cameron_sources || 'downgrade' }}
           PATRICK: ${{ inputs.patrick || 'claude' }}
+          MATTHEW: ${{ inputs.matthew || 'mock' }}
           GROK_PER_STOCK: ${{ inputs.grok_per_stock || '0.15' }}
           SETTLE_ONLY: ${{ inputs.settle_only || false }}
           FORCE: ${{ inputs.force || false }}
@@ -100,7 +111,7 @@ jobs:
           [ "$SETTLE_ONLY" = "true" ] && extra+=(--settle-only)
           [ "$FORCE" = "true" ] && extra+=(--force)
           python3 examples/daily_round.py --state data/daily --scan both --top "$TOP" --cameron "$CAMERON" \
-            --patrick "$PATRICK" --allow-spend --grok-per-stock "$GROK_PER_STOCK" "${extra[@]}" | tee runs-output.txt
+            --patrick "$PATRICK" --matthew "$MATTHEW" --allow-spend --grok-per-stock "$GROK_PER_STOCK" "${extra[@]}" | tee runs-output.txt
       - name: Save the records
         if: always() && github.event_name != 'push'
         run: |
