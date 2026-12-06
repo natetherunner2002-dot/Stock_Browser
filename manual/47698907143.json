@@ -1,0 +1,102 @@
+{
+ "day": "2026-12-06",
+ "ran_at": "2026-12-06T20:39:01+00:00",
+ "settled": [],
+ "decided": [
+  {
+   "ticker": "COIN",
+   "run_id": "COIN-2026-12-04-20261206T203903Z",
+   "as_of": "2026-12-04",
+   "proposal": {
+    "symbol": "COIN",
+    "side": "BUY",
+    "qty": 1.095,
+    "entry_usd": 91.32,
+    "horizon": "next session close",
+    "why": "research leans positive (+3 net signals)",
+    "stop_loss_pct": 5.0
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": true,
+     "reason": "Confident enough (70%)."
+    },
+    "Matthew": {
+     "worth_voting": true,
+     "reason": "Confident enough (70%)."
+    },
+    "Clayton": {
+     "worth_voting": false,
+     "reason": "Sitting out: COIN +0.38% expected (up, p=0.51), 50% range $88.68 to $94.66; vol 4.86%/day; abstain (0.079 vols, needs 0.1)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "yes",
+     "reason": "Both cases together give 61% odds the trade profits, at or above my 50% bar."
+    },
+    "Matthew": {
+     "vote": "yes",
+     "reason": "Both cases together give 61% odds the trade profits, at or above my 55% bar."
+    },
+    "Clayton": {
+     "vote": "no",
+     "reason": "Stats lean up (+0.38%) but too weakly to make a call."
+    }
+   },
+   "trade_open": true,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.38,
+    "probability": 0.51
+   }
+  },
+  {
+   "ticker": "MSTR",
+   "run_id": "MSTR-2026-12-04-20261206T203919Z",
+   "as_of": "2026-12-04",
+   "proposal": {
+    "symbol": "MSTR",
+    "side": "BUY",
+    "qty": 1.5537,
+    "entry_usd": 64.36,
+    "horizon": "next session close",
+    "why": "research leans positive (+1 net signals)",
+    "stop_loss_pct": 5.0
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (45% confident): Too little confirmed information to judge this trade."
+    },
+    "Matthew": {
+     "worth_voting": false,
+     "reason": "Pass (45% confident): Too little confirmed information to judge this trade."
+    },
+    "Clayton": {
+     "worth_voting": false,
+     "reason": "Sitting out: MSTR +0.59% expected (up, p=0.52), 50% range $62.06 to $67.42; vol 6.18%/day; abstain (0.096 vols, needs 0.1)."
+    }
+   },
+   "votes": {},
+   "trade_open": false,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.59,
+    "probability": 0.52
+   }
+  }
+ ],
+ "lessons": {
+  "version": 0,
+  "active": {},
+  "clayton_z_call": 0.1,
+  "changes": []
+ },
+ "stopped": null,
+ "costs_usd": {
+  "Cameron": 0.0,
+  "Patrick": 0.0,
+  "Patrick_reviews_part": 0.0
+ }
+}
