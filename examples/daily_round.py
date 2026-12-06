@@ -30,6 +30,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from predictors.claude_provider import ClaudeError, ClaudeProvider, RoutedProvider, SpendCap, SpendCapError  # noqa: E402
 from predictors import lessons  # noqa: E402
+from predictors.baseline import decide_baseline, settle_baseline  # noqa: E402
 from predictors.openai_provider import OpenAIError, OpenAIProvider  # noqa: E402
 from predictors.clayton_stats import forecast as clayton_forecast  # noqa: E402
 from predictors.council import BEAR, BULL, STATS, Taylor, council_agents, run_council_round, settle_council_round  # noqa: E402
@@ -135,6 +136,15 @@ def settle(state, data, provider, emit, log=print, now=None, matthew=None):
             if matthew is not None and not is_openai_round:
                 review_provider = RoutedProvider({BEAR: get_provider("mock")}, default=provider)
             result = settle_council_round(rec, outcome, review_provider, state.ledger, emit)
+            if "baseline" in rec:
+                comparison = settle_baseline(rec["baseline"], rec["rules"], outcome | result["outcome"],
+                                             bool(result["trade"]))
+                result["baseline"] = comparison
+                state.ledger.append("baseline_outcome", rec["run_id"], comparison, agent="Taylor")
+                emit({"type": "note", "kind": "baseline", "agent": "Taylor", "symbol": result["ticker"],
+                      "id": f"{rec['run_id']}-baseline-close",
+                      "text": f"Simulated comparison before fees: council ${comparison['council_pnl_usd']:+.2f}; "
+                              f"Clayton + Taylor ${comparison['baseline_pnl_usd']:+.2f}."})
             result["learning"] = lessons.digest(rec)
             result["outcome"]["date"] = day
             state.settle_file(f, result, day)
@@ -161,6 +171,7 @@ def decide(args, state, data, provider, emit, cameron_provider=None, log=print, 
                          top=args.top, log=log)
     spy = data.daily_closes([BENCHMARK], days=3).get(BENCHMARK) or []
     taylor = Taylor()  # one Taylor for the day: the trade limit and cash carry across the picks
+    shadow_taylor = Taylor(rules=taylor.rules)
     rounds, costs, stopped = [], {"Cameron": 0.0}, None
     for case in cases:
         log(f"{case['ticker']}: decide before the open, last close {case['as_of']} ${case['prior_closes_usd'][-1]:g}, "
@@ -191,7 +202,14 @@ def decide(args, state, data, provider, emit, cameron_provider=None, log=print, 
         rec["modes"] = lessons.modes_for(getattr(args, "patrick", "mock"), getattr(args, "cameron", "mock")
                                          if cameron_provider else "off", getattr(args, "matthew", "mock"))
         rec["lessons_version"] = store.get("version", 0)
+        baseline = decide_baseline(rec["pub"], rec["stats"], clayton, shadow_taylor)
+        rec["baseline"] = baseline
         state.save_pending(rec)
+        state.ledger.append("baseline_decision", rec["run_id"], baseline, agent="Taylor")
+        choice = baseline["proposal"]["side"] if baseline["trade"] else "skip"
+        emit({"type": "note", "kind": "baseline", "agent": "Taylor", "symbol": case["ticker"],
+              "id": f"{rec['run_id']}-baseline-decision",
+              "text": f"Simulated Clayton + Taylor baseline: {choice}. {baseline['reason']}"})
         rounds.append(rec)
         p, s = rec["proposal"], rec["stats"]
         if not p:
@@ -269,7 +287,8 @@ def main(argv=None, data=None, now=None):
         print(f"Lessons v{store['version']}: {c['change']} {c['lesson']} ({c['why']})")
 
     summary["settled"] = [{"ticker": r["ticker"], "run_id": r["run_id"], "trade": bool(r["trade"]),
-                           "outcome": r["outcome"], "scores": r["scores"]} for r in settled]
+                           "outcome": r["outcome"], "scores": r["scores"],
+                           **({"baseline": r["baseline"]} if "baseline" in r else {})} for r in settled]
     settle_claude = claude.cap.run_spent if claude else 0.0
 
     # 2. Decide today's rounds (weekdays only, once a day).
@@ -300,6 +319,7 @@ def main(argv=None, data=None, now=None):
             code = 1
         summary["decided"] = [{"ticker": r["case"]["ticker"], "run_id": r["run_id"], "as_of": r["case"]["as_of"],
                                "proposal": r["proposal"], "gate": r["gate"], "votes": r["votes"],
+                               "baseline": r["baseline"],
                                "trade_open": bool(r["trade"]),
                                "clayton": {k: r["stats"][k] for k in ("direction", "expected_return_pct", "probability")}}
                               for r in rounds]
