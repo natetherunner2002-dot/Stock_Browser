@@ -116,7 +116,31 @@ input[type=file]{font-size:14px;color:var(--muted)}
 @media(max-width:600px){.entry{grid-template-columns:minmax(0,1fr)}}
 @keyframes flick{50%{opacity:.5}}@keyframes beacon{50%{opacity:.15}}
 @media(prefers-reduced-motion:reduce){.w.open,.roof::after{animation:none}}
-@media(max-width:600px){.skyline{height:460px}}
+.jump{display:flex;gap:8px;flex-wrap:wrap;padding-top:12px;padding-bottom:0}
+.jump a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font-size:.9rem;text-decoration:none}
+.jump a:hover{border-color:var(--muted)}
+[hidden]{display:none!important}
+.paper-key{font:inherit;color:var(--ink);background:#0d1428;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:min(100%,23rem)}
+.paper-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.paper-metric{background:#0d1428;border:1px solid var(--line);border-radius:10px;padding:12px}
+.paper-metric span{display:block;color:var(--muted);font-size:.875rem}
+.paper-metric strong{font:700 clamp(1rem,3vw,1.5rem)/1.3 Archivo,system-ui,sans-serif;overflow-wrap:anywhere}
+.paper-chart{width:100%;max-width:480px;height:80px;color:var(--res);display:block;margin:8px 0 16px}
+.paper-lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.paper-list{padding:0;margin:0;list-style:none;max-height:24rem;overflow-y:auto}
+.paper-list li{border-top:1px solid var(--line);padding:9px 0}
+.paper-list strong{display:block}.paper-list span{font-size:.875rem;color:var(--muted)}
+@media(max-width:720px){
+  .band{padding:16px}.top{gap:10px}.top .sub{font-size:.9rem}
+  .legend{gap:4px 12px;font-size:.8rem}.legend span{white-space:normal}
+  .wrap{margin:10px 12px 0}.skyline{height:285px;padding:37px 10px 0}
+  .glabel{top:-29px}.group{flex:0 0 auto}.group+.group{margin-left:8px}
+  .tower{min-width:94px;flex-basis:94px}.tower.manager{min-width:142px;flex-basis:142px}
+  .base{padding:6px 8px}.card{padding:14px}.grid{gap:12px}
+  .tlog{overflow-x:auto}.tlog table{min-width:320px}.tabs .tab{min-height:44px}
+  .logbar input{width:100%}.paper-lists{grid-template-columns:1fr;gap:4px}
+  .paper-metrics{gap:6px}.paper-metric{padding:8px 6px}.paper-metric span{font-size:.8rem}
+}
 </style>
 <!--LIVE-->
 </head>
@@ -131,6 +155,10 @@ input[type=file]{font-size:14px;color:var(--muted)}
     <span><i class="lg open"></i>Trade attempting</span><span><i class="lg win"></i>Made money</span><span><i class="lg loss"></i>Lost money</span>
   </div>
 </header>
+<nav class="band jump" aria-label="Dashboard sections">
+  <a href="#sky">Towers</a><a href="#trades">Trades</a><a href="#logs">Agent logs</a>
+  <a href="#paper" id="paper-jump" hidden>Paper account</a>
+</nav>
 <div class="band" style="padding-top:0;padding-bottom:0">
   <div class="controls">
     <button id="demo" class="primary">Pause demo</button>
@@ -152,7 +180,7 @@ input[type=file]{font-size:14px;color:var(--muted)}
   <div class="ticker" id="ticker" aria-live="polite">Waiting for the next research run…</div>
 </div>
 
-<section class="band grid">
+<section class="band grid" id="trades">
   <div class="card">
     <h2>Trade log</h2>
     <div class="tlog"><table>
@@ -165,6 +193,36 @@ input[type=file]{font-size:14px;color:var(--muted)}
     <h2>Why this trade</h2>
     <p class="empty" id="sempty">Pick a trade to see what prompted it, how the predictors voted, and how much it made or lost.</p>
     <div id="sbody" hidden></div>
+  </div>
+</section>
+
+<section class="band" id="paper" hidden>
+  <div class="card">
+    <h2>Alpaca Paper</h2>
+    <p class="note">Private, read-only broker balances, positions, and order fills.</p>
+    <form id="paper-login" class="row">
+      <label for="paper-key">Paper viewing key</label>
+      <input id="paper-key" class="paper-key" type="password" required autocomplete="off">
+      <button type="submit">View paper account</button>
+    </form>
+    <div id="paper-actions" class="row" hidden>
+      <button id="paper-refresh" type="button">Refresh</button>
+      <button id="paper-lock" type="button">Lock</button>
+    </div>
+    <p id="paper-status" class="note" role="status"></p>
+    <div id="paper-results" hidden>
+      <div class="paper-metrics" id="paper-metrics"></div>
+      <div id="paper-chart" hidden>
+        <h3>Equity over the last month</h3>
+        <svg class="paper-chart" viewBox="0 0 480 80" preserveAspectRatio="none" role="img"
+             aria-label="Alpaca paper account equity history"><polyline fill="none" stroke="currentColor"
+             stroke-width="2" vector-effect="non-scaling-stroke"></polyline></svg>
+      </div>
+      <div class="paper-lists">
+        <div><h3>Open positions</h3><ul id="paper-positions" class="paper-list"></ul></div>
+        <div><h3>Recent orders</h3><ul id="paper-orders" class="paper-list"></ul></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -564,7 +622,88 @@ for(const m of TEAM)tower(m.name);
 refreshEmpty();
 {const n=[...tabsEl.children].find(b=>'#'+slug(b.dataset.agent)===location.hash.toLowerCase());openLog(n?n.dataset.agent:'Taylor',!!n)}
 
+function initPaperPanel(){
+  const byId=id=>document.getElementById(id);
+  const login=byId('paper-login'), input=byId('paper-key'), status=byId('paper-status');
+  const actions=byId('paper-actions'), results=byId('paper-results');
+  let viewKey='', request;
+  const money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+  const usd=value=>typeof value==='number'?money.format(value):'—';
+  function node(tag,text,className){
+    const el=document.createElement(tag);
+    el.textContent=text;
+    if(className)el.className=className;
+    return el;
+  }
+  function list(id,items,heading,detail,empty){
+    byId(id).replaceChildren(...(items.length?items.map(item=>{
+      const li=node('li','');
+      li.append(node('strong',heading(item)),node('span',detail(item)));
+      return li;
+    }):[node('li',empty,'note')]));
+  }
+  function render(data){
+    byId('paper-metrics').replaceChildren(...[
+      ['Equity',data.account.equity],['Cash',data.account.cash],['Buying power',data.account.buyingPower]
+    ].map(([label,value])=>{
+      const item=node('div','','paper-metric');
+      item.append(node('span',label),node('strong',usd(value)));
+      return item;
+    }));
+    const chart=byId('paper-chart'), points=(data.equityHistory||[]).filter(Number.isFinite);
+    chart.hidden=points.length<2;
+    if(!chart.hidden){
+      const low=Math.min(...points),high=Math.max(...points);
+      chart.querySelector('polyline').setAttribute('points',points.map((value,index)=>
+        [4+472*index/(points.length-1),high===low?40:76-72*(value-low)/(high-low)].join(',')).join(' '));
+    }
+    list('paper-positions',data.positions,p=>p.symbol,p=>
+      [String(p.qty??'—')+' shares','Avg '+usd(p.average),'Value '+usd(p.marketValue),'Unrealized '+usd(p.unrealized)].join(' · '),
+      'No open positions.');
+    list('paper-orders',data.orders,o=>[o.symbol,o.side,o.type,o.taylor?'Taylor':''].filter(Boolean).join(' · '),o=>
+      [o.status.replaceAll('_',' '),'Filled '+(o.filled??'—')+' / '+(o.qty??'—'),'Avg '+usd(o.average)].join(' · '),
+      'No recent paper orders.');
+    results.hidden=false;
+  }
+  function lock(message='Paper account locked.'){
+    request?.abort();viewKey='';input.value='';
+    results.hidden=true;actions.hidden=true;login.hidden=false;
+    for(const id of ['paper-metrics','paper-positions','paper-orders'])byId(id).replaceChildren();
+    byId('paper-chart').querySelector('polyline').removeAttribute('points');
+    status.textContent=message;
+  }
+  async function refresh(){
+    request?.abort();
+    const controller=new AbortController();
+    request=controller;
+    status.textContent='Loading paper account…';
+    try{
+      const response=await fetch('/paper-account',{
+        headers:{Authorization:'Bearer '+viewKey},cache:'no-store',signal:controller.signal
+      });
+      if(controller.signal.aborted)return;
+      if(response.status===401){lock('That paper viewing key was not accepted.');return}
+      if(response.status===503){login.hidden=true;actions.hidden=false;status.textContent='Waiting for the first broker snapshot.';return}
+      if(!response.ok)throw new Error('Snapshot unavailable');
+      const data=await response.json();
+      if(controller.signal.aborted)return;
+      render(data);login.hidden=true;actions.hidden=false;
+      const asOf=new Date(data.asOf);
+      const stale=Date.now()-asOf.getTime()>30*60*1000?' · Snapshot may be out of date.':'';
+      status.textContent='Broker snapshot: '+asOf.toLocaleString()+stale;
+    }catch{
+      if(!controller.signal.aborted){results.hidden=true;status.textContent='Paper snapshot unavailable. Try again shortly.'}
+    }
+  }
+  byId('paper').hidden=false;byId('paper-jump').hidden=false;
+  login.addEventListener('submit',e=>{e.preventDefault();viewKey=input.value;input.value='';refresh()});
+  byId('paper-refresh').addEventListener('click',refresh);
+  byId('paper-lock').addEventListener('click',()=>{lock();input.focus()});
+  window.addEventListener('pagehide',()=>lock());
+}
+
 if(window.TOWERS_LIVE){
+  if(window.TOWERS_PAPER)initPaperPanel();
   for(const id of['demo','tools'])document.getElementById(id).style.display='none';
   document.getElementById('speed').closest('label').style.display='none';
   document.getElementById('clear').textContent='Clear my view';
