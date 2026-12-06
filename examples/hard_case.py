@@ -87,6 +87,8 @@ def main(argv=None):
     ticker = args.ticker.upper()
     try:
         matthew = OpenAIProvider(args.claude_limit, 10.0) if args.matthew == "openai" else None
+        if matthew:
+            matthew.check_access()
     except OpenAIError as e:
         ap.error(str(e))
 

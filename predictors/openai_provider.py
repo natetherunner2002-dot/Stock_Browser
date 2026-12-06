@@ -2,7 +2,7 @@
 
 import json
 import os
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from .claude_provider import SpendCap
@@ -34,7 +34,13 @@ class OpenAIProvider:
             with urlopen(req, timeout=60) as response:
                 return json.load(response)
         except (URLError, TimeoutError) as error:
+            if isinstance(error, HTTPError):
+                endpoint = "input token count" if suffix else "generation"
+                raise OpenAIError(f"OpenAI {endpoint} failed (HTTP {error.code}).") from error
             raise OpenAIError(f"OpenAI request failed ({type(error).__name__}).") from error
+
+    def check_access(self):
+        self.post("/input_tokens", {"model": self.model, "input": "Matthew access check"})
 
     def generate(self, request):
         payload = {
