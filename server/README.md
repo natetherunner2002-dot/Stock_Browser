@@ -51,6 +51,20 @@ paper account using the existing Alpaca and Towers secrets and sends a private s
 Run it manually after deployment or set the repository variable `TOWERS_PAPER_VIEW=true` to enable
 periodic refresh. The panel shows the last refresh time and flags stale data. A Render restart clears
 the snapshot until the next refresh. The workflow never submits orders.
+
+## Operator run controls
+
+The animation-only demo runs in the browser. Hosted paper controls require a distinct random
+`TOWERS_OPERATOR_KEY` of at least 24 characters and a Render-only `TOWERS_GITHUB_TOKEN`. Use a
+fine-grained token scoped to this repository with Actions and Variables write access. Give the
+operator passcode only to people allowed to spend AI credits or control the paper schedule.
+
+Deploy the three paper workflows to the default branch. Only after a supervised paper round trip,
+set the repository variable `TAYLOR_PAPER_VERIFIED=true` to unlock order-enabled controls.
+`TAYLOR_PAPER_AUTO` starts or pauses new scheduled entries. When paused, scheduled jobs still
+settle prior decisions and manage open orders. A confirmed, on-demand paper test can run during
+an open market session even when scheduled entries are paused. It evaluates one candidate and
+shares the one-entry-per-day limit with the scheduled runner. Live-market controls stay disabled.
 `POST /clear` (with the same header) empties every viewer's towers, e.g. before a new training run.
 
 ## Agent logs and keeping history
