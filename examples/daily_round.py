@@ -127,6 +127,9 @@ def settle(state, data, provider, emit, log=print, now=None, matthew=None):
             spy_day = next((b for b in spy if b[0] == day), None)
             if spy_day and rec.get("benchmark_close_usd"):
                 outcome["benchmark_return_pct"] = round((spy_day[2] / rec["benchmark_close_usd"] - 1) * 100, 3)
+            paper = state.root / "paper" / f.name
+            if paper.exists():
+                outcome["alpaca_paper"] = json.loads(paper.read_text(encoding="utf-8"))
             is_openai_round = (rec.get("modes") or {}).get(BEAR) == "openai"
             if is_openai_round and matthew is None:
                 log(f"Settle: {rec['run_id']} needs Matthew's OpenAI configuration to review.")

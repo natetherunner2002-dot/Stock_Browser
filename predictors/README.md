@@ -116,6 +116,15 @@ before exiting a partial fill. Exit submits a regular-hours market sell for the 
 quantity, and status reports whether it filled. The pilot has manual exits and no broker-side stop.
 The internal simulator's P&L is separate from Alpaca's fills.
 
+The automatic pilot is in `.github/workflows/taylor-paper-auto.yml`. After it is on the default
+branch, it previews by default. Keep `TAYLOR_PAPER_AUTO` disabled until a supervised round trip
+has verified the fractional broker stop and exit on this account. The pilot allows one long entry
+per session and uses the existing paper keys if dedicated keys are absent. It gives the limit entry
+a short fill window, cancels the remainder, protects the confirmed quantity with a day sell stop,
+and starts exit reconciliation 25 minutes before Alpaca's session close. Stop rejection triggers an
+emergency exit attempt. A late or failed GitHub run can still require manual intervention in Alpaca.
+Confirmed broker results go to Taylor's tower and to the settled outcome seen by the review agents.
+
 ## Learning from mistakes (`predictors/lessons.py`, free)
 
 Every daily run rebuilds a shared, versioned lessons memory from all settled real rounds and the agents' own

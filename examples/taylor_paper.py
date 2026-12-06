@@ -22,17 +22,18 @@ class PaperError(RuntimeError):
 
 
 class PaperAlpaca:
-    def request(self, path, payload=None, *, allow_missing=False):
+    def request(self, path, payload=None, *, allow_missing=False, method=None):
         key = os.environ.get("ALPACA_PAPER_KEY_ID")
         secret = os.environ.get("ALPACA_PAPER_SECRET_KEY")
         if not key or not secret:
             raise PaperError("Set ALPACA_PAPER_KEY_ID and ALPACA_PAPER_SECRET_KEY.")
-        req = Request(PAPER_URL + path, data=None if payload is None else json.dumps(payload).encode(),
+        req = Request(PAPER_URL + path, data=None if payload is None else json.dumps(payload).encode(), method=method,
                       headers={"APCA-API-KEY-ID": key, "APCA-API-SECRET-KEY": secret,
                                "Content-Type": "application/json"})
         try:
             with urlopen(req, timeout=20) as response:
-                return json.load(response)
+                body = response.read()
+                return json.loads(body) if body else None
         except HTTPError as error:
             if error.code == 404 and allow_missing:
                 return None

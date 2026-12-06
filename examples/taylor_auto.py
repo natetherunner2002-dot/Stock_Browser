@@ -1,0 +1,211 @@
+"""Reconcile a single approved long trade on Alpaca Paper."""
+
+import argparse
+import json
+import sys
+import time
+from datetime import datetime, timedelta
+from decimal import Decimal, ROUND_DOWN
+from pathlib import Path
+from urllib.parse import quote, urlencode
+
+from examples.taylor_paper import NY, PaperAlpaca, PaperError, execute, no_open_orders, order_by_id, plan
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from predictors.towers import TowersSender  # noqa: E402
+
+TERMINAL = {"filled", "canceled", "expired", "rejected"}
+STOP_WORKING = {"new", "accepted", "pending_new", "partially_filled"}
+
+
+def filled(order):
+    return Decimal(str((order or {}).get("filled_qty") or 0))
+
+
+def cancel(api, order, pause):
+    if not order or order["status"] in TERMINAL:
+        return order
+    try:
+        api.request("/orders/" + quote(order["id"], safe=""), method="DELETE")
+    except PaperError:
+        pass  # The request may have raced with a fill. Always reconcile.
+    for _ in range(8):
+        latest = order_by_id(api, order["client_order_id"])
+        if latest and latest["status"] in TERMINAL:
+            return latest
+        pause(2)
+    raise PaperError("Cancellation not confirmed; check the order in Alpaca Paper.")
+
+
+def submit(api, payload):
+    try:
+        return api.request("/orders", payload)
+    except PaperError:
+        order = order_by_id(api, payload["client_order_id"])
+        if order:
+            return order
+        raise
+
+
+def sell(api, symbol, qty, order_id, **fields):
+    position = api.request("/positions/" + quote(symbol), allow_missing=True)
+    if not position or position.get("side") != "long" or Decimal(position["qty"]) != qty:
+        raise PaperError("The position does not match Taylor's fills. Check Alpaca Paper.")
+    no_open_orders(api, symbol)
+    return submit(api, {"symbol": symbol, "qty": str(qty), "side": "sell", "time_in_force": "day",
+                        "client_order_id": order_id, **fields})
+
+
+def reconcile(api, record, now, cutoff, pause=time.sleep, *, market_open=True):
+    target = plan(record)
+    symbol, buy = target["symbol"], target["client_order_id"]
+    stop_id, exit_id = (buy.removesuffix("-buy") + suffix for suffix in ("-stop", "-exit"))
+    entry = order_by_id(api, buy)
+    if not entry:
+        if now >= cutoff or not market_open:
+            return {"status": "entry_window_closed"}
+        entry = execute(api, record, "enter", now=now)
+    if entry["status"] not in TERMINAL and not filled(entry) and now < cutoff:
+        for _ in range(8):
+            pause(2)
+            entry = order_by_id(api, buy) or entry
+            if filled(entry) or entry["status"] in TERMINAL:
+                break
+    if entry["status"] not in TERMINAL:
+        if not market_open:
+            raise PaperError("Market closed before the paper entry reached a terminal status.")
+        entry = cancel(api, entry, pause)
+    bought = filled(entry)
+    if not bought:
+        return {"status": "unfilled" if entry["status"] in TERMINAL else "entry_working"}
+
+    stop, exit_order = order_by_id(api, stop_id), order_by_id(api, exit_id)
+    remaining = bought - filled(stop) - filled(exit_order)
+    if remaining < 0:
+        raise PaperError("Paper sale fills exceed the entry. Check Alpaca Paper.")
+    if remaining == 0:
+        if api.request("/positions/" + quote(symbol), allow_missing=True):
+            raise PaperError("Paper fills net to zero but the position is still open.")
+        average = Decimal(entry["filled_avg_price"])
+        proceeds = sum(filled(o) * Decimal(o["filled_avg_price"]) for o in (stop, exit_order) if filled(o))
+        return {"status": "closed", "qty": str(bought), "entry_price": str(average),
+                "exit_price": str(proceeds / bought), "pnl_usd": float(proceeds - average * bought)}
+    if not market_open:
+        raise PaperError("The market closed with shares still open. Check Alpaca Paper.")
+    if exit_order:
+        if exit_order["status"] in TERMINAL:
+            raise PaperError("The paper exit finished with shares still open.")
+        return {"status": "exit_working"}
+    if now < cutoff and stop is None:
+        pct = Decimal(str(record["trade"]["stop_loss_pct"]))
+        if not 0 < pct < 100:
+            raise PaperError("Invalid approved stop-loss percentage.")
+        price = (Decimal(entry["filled_avg_price"]) * (1 - pct / 100)).quantize(
+            Decimal("0.01"), rounding=ROUND_DOWN)
+        try:
+            stop = sell(api, symbol, remaining, stop_id, type="stop", stop_price=str(price))
+        except PaperError:
+            stop = order_by_id(api, stop_id)
+            if not stop:
+                sell(api, symbol, remaining, exit_id, type="market")
+                return {"status": "emergency_exit"}
+    if now < cutoff and stop and stop["status"] in STOP_WORKING:
+        return {"status": "protected"}
+    stop = cancel(api, stop, pause)
+    remaining = bought - filled(stop)
+    if remaining > 0:
+        sell(api, symbol, remaining, exit_id, type="market")
+        return {"status": "exit_working" if now >= cutoff else "emergency_exit"}
+    return {"status": "exit_filled_awaiting_reconciliation"}
+
+
+def choose_record(api, records, now):
+    start = datetime.combine(now.date(), datetime.min.time(), tzinfo=NY)
+    orders = api.request("/orders?" + urlencode({"status": "all", "after": start.isoformat(), "limit": 500}))
+    if len(orders) >= 500:
+        raise PaperError("Too many paper orders to check the daily limit.")
+    existing = {o["client_order_id"] for o in orders
+                if o["client_order_id"].startswith("taylor-") and o["client_order_id"].endswith("-buy")}
+    if existing:
+        matches = [r for r in records if plan(r)["client_order_id"] in existing]
+        if len(existing) != 1 or len(matches) != 1:
+            raise PaperError("Existing Taylor order does not match exactly one pending round.")
+        return matches[0]
+    if api.request("/positions") or api.request("/orders?status=open&limit=1"):
+        raise PaperError("An open position or order already exists. Check Alpaca Paper.")
+    return records[0]
+
+
+def tick(api, root, emit, execute_orders, now=None):
+    now = (now or datetime.now(NY)).astimezone(NY)
+    records = []
+    for path in sorted((root / "pending").glob("*.json")):
+        rec = json.loads(path.read_text(encoding="utf-8"))
+        if not rec.get("trade") or datetime.fromisoformat(rec["decided_at"]).astimezone(NY).date() != now.date():
+            continue
+        try:
+            plan(rec)
+        except PaperError:
+            continue
+        records.append(rec)
+    if not records:
+        return {"status": "no_approved_long"}
+    if not execute_orders:
+        return {"status": "preview", "order": plan(records[0])}
+    clock = api.request("/clock")
+    close = datetime.fromisoformat(clock["next_close"]).astimezone(NY)
+    market_open = clock.get("is_open") and close.date() == now.date()
+    if not market_open:
+        next_open = datetime.fromisoformat(clock["next_open"]).astimezone(NY)
+        if next_open.date() == now.date():
+            return {"status": "awaiting_open"}
+    record = choose_record(api, records, now)
+    run_id = record["run_id"]
+    if Path(run_id).name != run_id or run_id in {"", ".", ".."}:
+        raise PaperError("Invalid round identifier.")
+    path = root / "paper" / f"{run_id}.json"
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    result = reconcile(api, record, now, close - timedelta(minutes=25), market_open=market_open)
+    event = {"agent": "Taylor", "id": f"{run_id}-alpaca-paper", "symbol": record["trade"]["symbol"]}
+    if result["status"] in {"closed", "unfilled"}:
+        if result["status"] == "closed":
+            event.update(status="closed", pnl=result["pnl_usd"], qty=float(result["qty"]),
+                         feedback="Alpaca Paper recorded the entry and exit fills.")
+        else:
+            event.update(status="canceled", reason="Alpaca Paper entry ended without a fill.")
+        emit(event)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    elif result["status"] == "protected":
+        emit({**event, "status": "open", "side": "buy", "reason": "Alpaca Paper entry filled and stop confirmed."})
+    elif result["status"] == "emergency_exit":
+        emit({**event, "id": f"{run_id}-stop-alert", "type": "note", "kind": "paper-alert",
+              "text": "Alpaca Paper stop unavailable. Emergency exit submitted; confirm position is flat."})
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--state", type=Path, required=True)
+    parser.add_argument("--execute", action="store_true", help="Enable Alpaca Paper order submissions")
+    args = parser.parse_args()
+    sender = TowersSender()
+    def emit(event):
+        previous_errors = len(sender.errors)
+        if sender.urls:
+            sender(event)
+        if len(sender.errors) != previous_errors:
+            raise PaperError("The dashboard did not accept Taylor's update.")
+    try:
+        report = tick(PaperAlpaca(), args.state, emit, args.execute)
+        print(json.dumps(report))
+    except (PaperError, KeyError, ValueError, ArithmeticError, OSError) as error:
+        if sender.urls:
+            sender({"agent": "Taylor", "type": "note", "kind": "paper-alert",
+                    "text": f"Alpaca Paper needs attention: {error}"})
+        parser.exit(1, f"Taylor Paper: {error}\n")
+
+
+if __name__ == "__main__":
+    main()

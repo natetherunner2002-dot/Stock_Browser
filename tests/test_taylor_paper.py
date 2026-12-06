@@ -1,8 +1,9 @@
 import unittest
 from datetime import datetime
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from examples.taylor_paper import PaperError, execute, plan
+from examples.taylor_auto import reconcile
 
 
 def approved_round():
@@ -12,7 +13,7 @@ def approved_round():
         "votes": {"Patrick": {"vote": "yes"}, "Clayton": {"vote": "yes"}},
         "risk_checks": [["size", True]],
         "rules": {"max_position_usd": 100},
-        "trade": {"symbol": "XYZ", "qty": 0.5, "side": "BUY", "entry_usd": 195},
+        "trade": {"symbol": "XYZ", "qty": 0.5, "side": "BUY", "entry_usd": 195, "stop_loss_pct": 5},
     }
 
 
@@ -49,3 +50,55 @@ class TaylorPaperTests(unittest.TestCase):
                                    {"status": "filled", "filled_qty": "0.5"}, {"side": "long", "qty": "1"}]
         with self.assertRaisesRegex(PaperError, "does not match"):
             execute(api, approved_round(), "exit")
+
+    def test_auto_protects_final_partial_fill(self):
+        api = Mock()
+        now = datetime.fromisoformat("2026-12-07T10:00:00-05:00")
+        cutoff = datetime.fromisoformat("2026-12-07T15:35:00-05:00")
+        partial = {"status": "partially_filled", "filled_qty": "0.2"}
+        entry = {"status": "canceled", "filled_qty": "0.3", "filled_avg_price": "190.00"}
+        with patch("examples.taylor_auto.order_by_id", side_effect=[partial, None, None]), \
+                patch("examples.taylor_auto.cancel", return_value=entry) as cancel, \
+                patch("examples.taylor_auto.sell", return_value={"status": "accepted"}) as sell:
+            report = reconcile(api, approved_round(), now, cutoff)
+        self.assertEqual(report["status"], "protected")
+        cancel.assert_called_once()
+        self.assertEqual(str(sell.call_args.args[2]), "0.3")
+        self.assertEqual(sell.call_args.kwargs, {"type": "stop", "stop_price": "180.50"})
+
+    def test_close_reconciles_stop_fill_during_cancellation(self):
+        api = Mock()
+        cutoff = datetime.fromisoformat("2026-12-07T15:35:00-05:00")
+        entry = {"status": "filled", "filled_qty": "0.5", "filled_avg_price": "190.00"}
+        stop = {"status": "accepted", "filled_qty": "0"}
+        final_stop = {"status": "canceled", "filled_qty": "0.1"}
+        with patch("examples.taylor_auto.order_by_id", side_effect=[entry, stop, None]), \
+                patch("examples.taylor_auto.cancel", return_value=final_stop), \
+                patch("examples.taylor_auto.sell") as sell:
+            report = reconcile(api, approved_round(), cutoff, cutoff)
+        self.assertEqual(report["status"], "exit_working")
+        self.assertEqual(str(sell.call_args.args[2]), "0.4")
+        self.assertEqual(sell.call_args.kwargs, {"type": "market"})
+
+    def test_exit_combines_broker_fills(self):
+        api = Mock()
+        api.request.return_value = None
+        cutoff = datetime.fromisoformat("2026-12-07T15:35:00-05:00")
+        buy = {"status": "filled", "filled_qty": "0.5", "filled_avg_price": "190.00"}
+        stop = {"status": "canceled", "filled_qty": "0.1", "filled_avg_price": "180.00"}
+        exit_order = {"status": "filled", "filled_qty": "0.4", "filled_avg_price": "187.50"}
+        with patch("examples.taylor_auto.order_by_id", side_effect=[buy, stop, exit_order]):
+            report = reconcile(api, approved_round(), cutoff, cutoff)
+        self.assertEqual(report["status"], "closed")
+        self.assertEqual(report["pnl_usd"], -2)
+
+    def test_rejected_stop_triggers_emergency_exit(self):
+        api = Mock()
+        now = datetime.fromisoformat("2026-12-07T10:00:00-05:00")
+        cutoff = datetime.fromisoformat("2026-12-07T15:35:00-05:00")
+        buy = {"status": "filled", "filled_qty": "0.5", "filled_avg_price": "190.00"}
+        with patch("examples.taylor_auto.order_by_id", side_effect=[buy, None, None, None]), \
+                patch("examples.taylor_auto.sell", side_effect=[PaperError("stop rejected"), {}]) as sell:
+            report = reconcile(api, approved_round(), now, cutoff)
+        self.assertEqual(report["status"], "emergency_exit")
+        self.assertEqual([call.kwargs["type"] for call in sell.call_args_list], ["stop", "market"])
