@@ -194,6 +194,8 @@ def decide(args, state, data, provider, emit, cameron_provider=None, log=print, 
         rec["modes"] = lessons.modes_for(getattr(args, "patrick", "mock"), getattr(args, "cameron", "mock")
                                          if cameron_provider else "off", getattr(args, "matthew", "mock"))
         rec["lessons_version"] = store.get("version", 0)
+        if getattr(args, "on_demand_id", None):
+            rec["manual_batch"] = args.on_demand_id
         state.save_pending(rec)
         rounds.append(rec)
         p, s = rec["proposal"], rec["stats"]
@@ -229,15 +231,21 @@ def main(argv=None, data=None, now=None):
     ap.add_argument("--claude-total", type=float, default=10.0, help="USD cap on Claude across all daily runs")
     ap.add_argument("--settle-only", action="store_true")
     ap.add_argument("--force", action="store_true", help="decide even if today already ran or it is the weekend")
+    ap.add_argument("--on-demand-id", help="Record an extra test separately from the scheduled day")
     ap.add_argument("--feed", default="iex")
     ap.add_argument("--pace", type=float, default=1.0)
     args = ap.parse_args(argv)
+    if args.on_demand_id and (not args.on_demand_id.isascii() or not args.on_demand_id.isdecimal()):
+        ap.error("--on-demand-id must contain only ASCII digits")
     if args.matthew == "openai" and not args.allow_spend:
         ap.error("--matthew openai requires --allow-spend")
 
     now = now or datetime.now(timezone.utc)
     today = _ny_date(now)
     state = State(args.state)
+    if args.on_demand_id and (state.root / "manual" / f"{args.on_demand_id}.json").exists():
+        print(f"On-demand test {args.on_demand_id} already recorded.")
+        return 0
     data = data or AlpacaData(feed=args.feed)
     sender = TowersSender(pace=args.pace)
     emit = sender if sender.urls else (lambda event: None)
@@ -256,7 +264,7 @@ def main(argv=None, data=None, now=None):
 
     # 1. Settle yesterday's (or older) rounds.
     try:
-        settled = settle(state, data, provider, emit, now=now, matthew=matthew)
+        settled = [] if args.on_demand_id else settle(state, data, provider, emit, now=now, matthew=matthew)
     except (SpendCapError, ClaudeError, OpenAIError) as e:
         print(f"Settle stopped: {e}")
         settled, code = [], 1
@@ -280,7 +288,8 @@ def main(argv=None, data=None, now=None):
     costs = {"Cameron": 0.0}
     if args.settle_only or (not weekday and not args.force):
         print("Decide: skipped (" + ("settle only" if args.settle_only else "weekend") + ").")
-    elif state.day_file(today).exists() and json.loads(state.day_file(today).read_text()).get("decided") and not args.force:
+    elif (state.day_file(today).exists() and json.loads(state.day_file(today).read_text()).get("decided")
+          and not (args.force or args.on_demand_id)):
         print(f"Decide: already ran today ({today}); use --force to run again.")
     else:
         cam = None
@@ -318,10 +327,14 @@ def main(argv=None, data=None, now=None):
         summary["matthew_openai"] = {"completed_calls": matthew.completed_calls,
                                      "reserved_usd": round(matthew.cap.run_spent, 6),
                                      "total_reserved_usd": round(matthew.cap.total_spent(), 6)}
-    prev = json.loads(state.day_file(today).read_text()) if state.day_file(today).exists() else {}
+    report_path = state.day_file(today)
+    if args.on_demand_id:
+        report_path = state.root / "manual" / f"{args.on_demand_id}.json"
+        report_path.parent.mkdir(parents=True, exist_ok=True)
+    prev = json.loads(report_path.read_text()) if report_path.exists() else {}
     if prev and not summary["decided"]:
         summary["decided"] = prev.get("decided", [])
-    state.day_file(today).write_text(json.dumps(summary, indent=1))
+    report_path.write_text(json.dumps(summary, indent=1))
     state.ledger.verify()
     print(f"\nSpend today: Cameron ${costs['Cameron']:.4f}, Patrick ${costs['Patrick']:.4f}. "
           f"Pending rounds: {len(state.pending())}.")

@@ -3,7 +3,7 @@ from datetime import datetime
 from unittest.mock import Mock, patch
 
 from examples.taylor_paper import PaperError, execute, plan
-from examples.taylor_auto import reconcile
+from examples.taylor_auto import choose_record, reconcile
 
 
 def approved_round():
@@ -102,3 +102,21 @@ class TaylorPaperTests(unittest.TestCase):
             report = reconcile(api, approved_round(), now, cutoff)
         self.assertEqual(report["status"], "emergency_exit")
         self.assertEqual([call.kwargs["type"] for call in sell.call_args_list], ["stop", "market"])
+
+    def test_paused_schedule_can_only_reconcile_existing_order(self):
+        api = Mock()
+        now = datetime.fromisoformat("2026-12-07T11:00:00-05:00")
+        rec = approved_round()
+        api.request.return_value = []
+        self.assertIsNone(choose_record(api, [rec], now, allow_entry=False))
+        api.request.return_value = [{"client_order_id": plan(rec)["client_order_id"]}]
+        self.assertIs(choose_record(api, [rec], now, allow_entry=False), rec)
+
+    def test_manual_batch_does_not_open_a_scheduled_candidate(self):
+        api = Mock()
+        api.request.return_value = []
+        now = datetime.fromisoformat("2026-12-07T11:00:00-05:00")
+        scheduled = approved_round()
+        manual = {**scheduled, "run_id": "manual", "manual_batch": "1234"}
+        self.assertIs(choose_record(api, [scheduled, manual], now), scheduled)
+        self.assertIs(choose_record(api, [scheduled, manual], now, batch="1234"), manual)

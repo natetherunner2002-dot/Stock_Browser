@@ -119,7 +119,7 @@ def reconcile(api, record, now, cutoff, pause=time.sleep, *, market_open=True):
     return {"status": "exit_filled_awaiting_reconciliation"}
 
 
-def choose_record(api, records, now):
+def choose_record(api, records, now, *, allow_entry=True, batch=None):
     start = datetime.combine(now.date(), datetime.min.time(), tzinfo=NY)
     orders = api.request("/orders?" + urlencode({"status": "all", "after": start.isoformat(), "limit": 500}))
     if len(orders) >= 500:
@@ -131,12 +131,15 @@ def choose_record(api, records, now):
         if len(existing) != 1 or len(matches) != 1:
             raise PaperError("Existing Taylor order does not match exactly one pending round.")
         return matches[0]
+    eligible = [r for r in records if r.get("manual_batch") == batch] if allow_entry else []
+    if not eligible:
+        return None
     if api.request("/positions") or api.request("/orders?status=open&limit=1"):
         raise PaperError("An open position or order already exists. Check Alpaca Paper.")
-    return records[0]
+    return eligible[0]
 
 
-def tick(api, root, emit, execute_orders, now=None):
+def tick(api, root, emit, execute_orders, now=None, *, allow_entry=True, batch=None):
     now = (now or datetime.now(NY)).astimezone(NY)
     records = []
     for path in sorted((root / "pending").glob("*.json")):
@@ -159,7 +162,9 @@ def tick(api, root, emit, execute_orders, now=None):
         next_open = datetime.fromisoformat(clock["next_open"]).astimezone(NY)
         if next_open.date() == now.date():
             return {"status": "awaiting_open"}
-    record = choose_record(api, records, now)
+    record = choose_record(api, records, now, allow_entry=allow_entry, batch=batch)
+    if record is None:
+        return {"status": "no_new_entry"}
     run_id = record["run_id"]
     if Path(run_id).name != run_id or run_id in {"", ".", ".."}:
         raise PaperError("Invalid round identifier.")
@@ -189,6 +194,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--state", type=Path, required=True)
     parser.add_argument("--execute", action="store_true", help="Enable Alpaca Paper order submissions")
+    parser.add_argument("--reconcile-only", action="store_true", help="Manage existing Taylor orders and block new entries")
+    parser.add_argument("--batch", help="Open a position only from this on-demand test")
     args = parser.parse_args()
     sender = TowersSender()
     def emit(event):
@@ -198,7 +205,8 @@ def main():
         if len(sender.errors) != previous_errors:
             raise PaperError("The dashboard did not accept Taylor's update.")
     try:
-        report = tick(PaperAlpaca(), args.state, emit, args.execute)
+        report = tick(PaperAlpaca(), args.state, emit, args.execute,
+                      allow_entry=not args.reconcile_only, batch=args.batch)
         print(json.dumps(report))
     except (PaperError, KeyError, ValueError, ArithmeticError, OSError) as error:
         if sender.urls:
