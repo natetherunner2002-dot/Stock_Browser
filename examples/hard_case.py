@@ -101,7 +101,7 @@ def main(argv=None):
         ap.error("--matthew openai requires --allow-spend")
     ticker = args.ticker.upper()
     try:
-        matthew = OpenAIProvider(args.claude_limit, 10.0) if args.matthew == "openai" else None
+        matthew = OpenAIProvider() if args.matthew == "openai" else None
         if matthew:
             matthew.check_access()
     except OpenAIError as e:
