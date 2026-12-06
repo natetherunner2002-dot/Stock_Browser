@@ -46,7 +46,7 @@ class OpenAIProvider:
         payload = {
             "model": self.model,
             "instructions": request.system + "\nReturn only JSON matching: " + json.dumps(request.schema),
-            "input": request.prompt,
+            "input": "Reply with a JSON object.\n\n" + request.prompt,
         }
         count = self.post("/input_tokens", payload)["input_tokens"]
         output_limit = 1500
