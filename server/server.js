@@ -11,6 +11,9 @@ const store = require('./store');
 const PORT = Number(process.env.PORT) || 8080;
 const WRITE_KEY = process.env.WRITE_KEY || '';
 const VIEW_KEY = process.env.VIEW_KEY || ''; // optional: if set, viewers need ?key=VIEW_KEY in the link
+const PAPER_VIEW_KEY = process.env.PAPER_VIEW_KEY || '';
+const paperEnabled = PAPER_VIEW_KEY.length >= 24 && PAPER_VIEW_KEY !== VIEW_KEY && PAPER_VIEW_KEY !== WRITE_KEY;
+let paperSnapshot = null;
 const MAX_PER_AGENT = 800; // events kept per agent
 const MAX_AGENTS = 100;
 const MAX_VIEWERS = 200;
@@ -21,7 +24,7 @@ if (WRITE_KEY.length < 16) {
 }
 
 const page = fs.readFileSync(path.join(__dirname, 'public', 'index.html'), 'utf8')
-  .replace('<!--LIVE-->', '<script>window.TOWERS_LIVE=true</script>');
+  .replace('<!--LIVE-->', `<script>window.TOWERS_LIVE=true;window.TOWERS_PAPER=${paperEnabled}</script>`);
 
 // Everything agents have posted, oldest first, so a viewer who joins late (or after a restart)
 // sees the towers and every agent's log.
@@ -64,11 +67,44 @@ function json(res, code, obj) {
   res.end(JSON.stringify(obj));
 }
 
-const server = http.createServer((req, res) => {
+const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   const viewOk = !VIEW_KEY || safeEqual(url.searchParams.get('key') || '', VIEW_KEY);
 
   if (req.method === 'GET' && url.pathname === '/health') return json(res, 200, { ok: true, viewers: viewers.size, agents: agentCounts.size, events: history.length, history: store.describe() });
+
+  if (req.method === 'GET' && url.pathname === '/paper-account') {
+    if (!paperEnabled) return json(res, 404, {error: 'Paper panel is unavailable'});
+    if (!safeEqual(req.headers.authorization || '', 'Bearer ' + PAPER_VIEW_KEY)) {
+      return json(res, 401, {error: 'Paper viewing key required'});
+    }
+    if (!paperSnapshot) return json(res, 503, {error: 'Waiting for a paper account snapshot'});
+    return json(res, 200, paperSnapshot);
+  }
+
+  if (req.method === 'POST' && url.pathname === '/paper-account') {
+    if (!paperEnabled) return json(res, 404, {error: 'Paper panel is unavailable'});
+    if (!safeEqual(req.headers.authorization || '', 'Bearer ' + WRITE_KEY)) {
+      return json(res, 401, {error: 'Write key required'});
+    }
+    let body = '';
+    try {
+      for await (const chunk of req) {
+        body += chunk;
+        if (body.length > 65536) return json(res, 413, {error: 'Snapshot too large'});
+      }
+      const value = JSON.parse(body);
+      const time = Date.parse(value.asOf);
+      if (!Number.isFinite(time) || time > Date.now() + 60000 ||
+          !value.account || !Array.isArray(value.positions) || !Array.isArray(value.orders)) {
+        return json(res, 400, {error: 'Invalid paper snapshot'});
+      }
+      if (!paperSnapshot || time >= Date.parse(paperSnapshot.asOf)) paperSnapshot = value;
+      return json(res, 200, {ok: true});
+    } catch {
+      return json(res, 400, {error: 'Invalid paper snapshot'});
+    }
+  }
 
   if (req.method === 'GET' && url.pathname === '/') {
     if (!viewOk) { res.writeHead(403, { 'Content-Type': 'text/plain' }); return res.end('This link needs the right ?key='); }
@@ -149,5 +185,5 @@ for (const sig of ['SIGTERM', 'SIGINT']) {
       console.log(`Loaded ${history.length} saved events from ${store.describe()}`);
     } catch (e) { console.error('Could not load saved history:', e.message); }
   }
-  server.listen(PORT, () => console.log(`Agent Towers server on port ${PORT}${VIEW_KEY ? ' (viewers need ?key=)' : ''}; history saving: ${store.describe()}`));
+  server.listen(PORT, process.env.TOWERS_BIND_HOST, () => console.log(`Agent Towers server on port ${PORT}${VIEW_KEY ? ' (viewers need ?key=)' : ''}; history saving: ${store.describe()}`));
 })();

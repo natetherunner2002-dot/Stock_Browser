@@ -1,0 +1,25 @@
+name: Refresh private Alpaca Paper panel
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '6,21,36,51 13-21 * * 1-5'
+permissions:
+  contents: read
+concurrency:
+  group: paper-account-view
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    if: github.event_name == 'workflow_dispatch' || vars.TOWERS_PAPER_VIEW == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node server/publish-paper.js
+        env:
+          ALPACA_PAPER_KEY_ID: ${{ secrets.ALPACA_PAPER_KEY_ID || secrets.ALPACA_API_KEY_ID }}
+          ALPACA_PAPER_SECRET_KEY: ${{ secrets.ALPACA_PAPER_SECRET_KEY || secrets.ALPACA_API_SECRET_KEY }}
+          TOWERS_KEY: ${{ secrets.TOWERS_KEY }}

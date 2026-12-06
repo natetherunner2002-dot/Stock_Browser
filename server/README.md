@@ -36,6 +36,21 @@ TOWERS_KEY=your-WRITE_KEY
 
 The framework plug-ins and Alpaca bridge use the same client, so they send to the server too.
 From anything else, POST JSON to `/events` with the header `Authorization: Bearer YOUR_WRITE_KEY`.
+
+## Private Alpaca Paper panel
+
+Open **Paper account** in the standalone demo to see labeled sample data without a key. A hosted
+instance without private paper configuration shows the same demo panel. Neither sends requests to Alpaca.
+
+Set a distinct, random `PAPER_VIEW_KEY` (24 characters or more) in Render to show the paper panel.
+Share the viewing key privately with operators. Enter it inside the panel, which keeps it in browser
+memory until locked or closed. The public event stream and dashboard HTML never contain the broker snapshot.
+
+Alpaca credentials stay in GitHub Actions. The `Refresh private Alpaca Paper panel` workflow reads the
+paper account using the existing Alpaca and Towers secrets and sends a private snapshot to Render.
+Run it manually after deployment or set the repository variable `TOWERS_PAPER_VIEW=true` to enable
+periodic refresh. The panel shows the last refresh time and flags stale data. A Render restart clears
+the snapshot until the next refresh. The workflow never submits orders.
 `POST /clear` (with the same header) empties every viewer's towers, e.g. before a new training run.
 
 ## Agent logs and keeping history
