@@ -39,6 +39,9 @@ From anything else, POST JSON to `/events` with the header `Authorization: Beare
 
 ## Private Alpaca Paper panel
 
+Open **Paper account** in the standalone demo to see labeled sample data without a key. A hosted
+instance without private paper configuration shows the same demo panel. Neither sends requests to Alpaca.
+
 Set a distinct, random `PAPER_VIEW_KEY` (24 characters or more) in Render to show the paper panel.
 Share the viewing key privately with operators. Enter it inside the panel, which keeps it in browser
 memory until locked or closed. The public event stream and dashboard HTML never contain the broker snapshot.

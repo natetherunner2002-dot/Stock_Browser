@@ -198,8 +198,8 @@ input[type=file]{font-size:14px;color:var(--muted)}
 
 <section class="band" id="paper" hidden>
   <div class="card">
-    <h2>Alpaca Paper</h2>
-    <p class="note">Private, read-only broker balances, positions, and order fills.</p>
+    <h2 id="paper-title">Alpaca Paper</h2>
+    <p class="note" id="paper-description">Private, read-only broker balances, positions, and order fills.</p>
     <form id="paper-login" class="row">
       <label for="paper-key">Paper viewing key</label>
       <input id="paper-key" class="paper-key" type="password" required autocomplete="off">
@@ -729,7 +729,7 @@ for(const m of TEAM)tower(m.name);
 refreshEmpty();
 {const n=[...tabsEl.children].find(b=>'#'+slug(b.dataset.agent)===location.hash.toLowerCase());openLog(n?n.dataset.agent:'Taylor',!!n)}
 
-function initPaperPanel(){
+function initPaperPanel(livePaper){
   const byId=id=>document.getElementById(id);
   const login=byId('paper-login'), input=byId('paper-key'), status=byId('paper-status');
   const actions=byId('paper-actions'), results=byId('paper-results');
@@ -803,14 +803,30 @@ function initPaperPanel(){
     }
   }
   byId('paper').hidden=false;byId('paper-jump').hidden=false;
+  if(!livePaper){
+    byId('paper-title').textContent='Alpaca Paper demo';
+    byId('paper-description').textContent='Sample account data. No connection to Alpaca.';
+    status.textContent='Demo balances, positions, and orders';
+    login.hidden=true;
+    render({
+      account:{equity:10024.5,cash:9924,buyingPower:9924},
+      equityHistory:[10000,10008,9996,10012,10006,10024.5],
+      positions:[{symbol:'DEMO',qty:0.5,average:200,marketValue:100.5,unrealized:0.5}],
+      orders:[
+        {symbol:'DEMO',side:'sell',type:'stop',status:'accepted',qty:0.5,filled:0,average:null,taylor:true},
+        {symbol:'DEMO',side:'buy',type:'limit',status:'filled',qty:0.5,filled:0.5,average:200,taylor:true},
+      ],
+    });
+    return;
+  }
   login.addEventListener('submit',e=>{e.preventDefault();viewKey=input.value;input.value='';refresh()});
   byId('paper-refresh').addEventListener('click',refresh);
   byId('paper-lock').addEventListener('click',()=>{lock();input.focus()});
   window.addEventListener('pagehide',()=>lock());
 }
 
+initPaperPanel(Boolean(window.TOWERS_PAPER));
 if(window.TOWERS_LIVE){
-  if(window.TOWERS_PAPER)initPaperPanel();
   for(const id of['demo','tools'])document.getElementById(id).style.display='none';
   document.getElementById('speed').closest('label').style.display='none';
   document.getElementById('clear').textContent='Clear my view';
