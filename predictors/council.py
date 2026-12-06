@@ -190,7 +190,7 @@ class DebateAgent(PredictionAgent):
         ctx = {"role": self.role, "case": case, "proposal": proposal, "stats": stats}
         return self._ask("argue", prompt, ARGUMENT_SCHEMA, ctx, check)
 
-    def ballot(self, own, other_name, other, proposal, stats):
+    def ballot(self, own, other_name, other, proposal, stats, *, rebuttal=False):
         prompt = (
             f"Your locked argument ({self.stance} the trade):\n{json.dumps(own, indent=2)}\n\n"
             f"{other_name}'s locked argument:\n{json.dumps(other, indent=2)}\n\n"
@@ -199,6 +199,13 @@ class DebateAgent(PredictionAgent):
             f"\"yes\" to place it, \"no\" to skip it. You argued one side by role; your vote should follow the "
             f"stronger case, even if that is {other_name}'s."
         )
+        if rebuttal:
+            prompt += (
+                "\nIn your reason, identify Patrick's strongest claim, challenge it using the evidence "
+                "in the locked cases, and say whether it changes your assessment. Acknowledge a sound "
+                "claim and state when evidence is insufficient. Your yes/no is a recommendation "
+                "that counts as a vote only if Taylor opens voting."
+            )
         ctx = {"role": self.role, "own": own, "other": other, "proposal": proposal, "stats": stats}
         return self._ask("ballot", prompt, BALLOT_SCHEMA, ctx, lambda b: None)
 
@@ -267,7 +274,7 @@ def council_agents(provider, stats_forecast=None):
 # ------------------------------------------------------------------ the round
 
 def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=None, taylor=None,
-                      stats_forecast=None, agents=None):
+                      stats_forecast=None, agents=None, matthew_rebuttal=False):
     from datetime import datetime, timezone
     if "outcome" not in case:
         raise ValueError("case needs an 'outcome' (kept hidden until the trade decision is recorded)")
@@ -316,6 +323,13 @@ def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=No
               "confidence": a["probability"], "horizon": proposal["horizon"], "reasoning": a["summary"],
               "evidence": (a["points"] + [f"Risk: {x}" for x in a["risks"]])[:8], "assumptions": a["assumptions"]})
 
+    rebuttal = None
+    if matthew_rebuttal:
+        rebuttal = bear.ballot(arguments[BEAR], BULL, arguments[BULL], proposal, stats, rebuttal=True)
+        ledger.append("rebuttal", run_id, rebuttal, agent=BEAR)
+        emit({"type": "note", "agent": BEAR, "kind": "rebuttal", "symbol": ticker,
+              "ref": trade_id, "text": f"Response to Patrick: {rebuttal['reason']}"})
+
     # 5. The gate: the idea goes to a vote only if enough of the three think it is worth one.
     gate = {}
     for agent in (bull, bear):
@@ -344,7 +358,7 @@ def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=No
     # 6. Votes: yes/no from each, from the locked records only.
     votes = {
         BULL: bull.ballot(arguments[BULL], BEAR, arguments[BEAR], proposal, stats),
-        BEAR: bear.ballot(arguments[BEAR], BULL, arguments[BULL], proposal, stats),
+        BEAR: rebuttal if rebuttal is not None else bear.ballot(arguments[BEAR], BULL, arguments[BULL], proposal, stats),
         STATS: clayton.ballot(stats, proposal),
     }
     for name, v in votes.items():
