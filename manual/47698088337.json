@@ -1,0 +1,95 @@
+{
+ "day": "2026-12-06",
+ "ran_at": "2026-12-06T20:31:04+00:00",
+ "settled": [],
+ "decided": [
+  {
+   "ticker": "WSM",
+   "run_id": "WSM-2026-12-04-20261206T203316Z",
+   "as_of": "2026-12-04",
+   "proposal": {
+    "symbol": "WSM",
+    "side": "BUY",
+    "qty": 0.5171,
+    "entry_usd": 193.38,
+    "horizon": "next session close",
+    "why": "research is neutral, so following Clayton's stats (up)",
+    "stop_loss_pct": 5.0
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (30% confident): below the confidence bar"
+    },
+    "Matthew": {
+     "worth_voting": false,
+     "reason": "Pass (60% confident): Information is thin and noisy (sparse social posts, no confirmed news). The tiny model edge is likely overwhelmed by costs, volatility, and unconfirmed signals, so the idea lacks enough reliable evidence to merit a vote."
+    },
+    "Clayton": {
+     "worth_voting": true,
+     "reason": "Stats make a call: buy (up, p=51%)."
+    }
+   },
+   "votes": {},
+   "trade_open": false,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.33,
+    "probability": 0.51
+   }
+  },
+  {
+   "ticker": "VLO",
+   "run_id": "VLO-2026-12-04-20261206T203417Z",
+   "as_of": "2026-12-04",
+   "proposal": {
+    "symbol": "VLO",
+    "side": "BUY",
+    "qty": 0.2804,
+    "entry_usd": 356.54,
+    "horizon": "next session close",
+    "why": "research is neutral, so following Clayton's stats (up)",
+    "stop_loss_pct": 5.0
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (35% confident): below the confidence bar"
+    },
+    "Matthew": {
+     "worth_voting": false,
+     "reason": "Pass (70% confident): Information is thin and noisy: the model's tiny edge, unimpressive backtest, and only unverified social-media mentions mean the idea lacks robust, reliable evidence worth a formal vote."
+    },
+    "Clayton": {
+     "worth_voting": true,
+     "reason": "Stats make a call: buy (up, p=50%)."
+    }
+   },
+   "votes": {},
+   "trade_open": false,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.26,
+    "probability": 0.5
+   }
+  }
+ ],
+ "lessons": {
+  "version": 0,
+  "active": {},
+  "clayton_z_call": 0.1,
+  "changes": []
+ },
+ "stopped": null,
+ "costs_usd": {
+  "Cameron": 0.1617,
+  "Patrick": 0.0561,
+  "Patrick_reviews_part": 0.0
+ },
+ "claude_total_spent_usd": 0.0561,
+ "matthew_openai": {
+  "completed_calls": 4,
+  "reserved_usd": 0.033799,
+  "total_reserved_usd": 0.033799
+ }
+}
