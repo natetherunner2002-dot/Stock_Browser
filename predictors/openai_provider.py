@@ -24,6 +24,7 @@ class OpenAIProvider:
         if not all(0 < rate < float("inf") for rate in (self.input_rate, self.output_rate)):
             raise OpenAIError("Matthew's model rates must be positive and finite.")
         self.cap = SpendCap(run_limit, total_limit, log_path="runs/matthew_openai_spend.jsonl")
+        self.completed_calls = 0
 
     def post(self, suffix, payload):
         req = Request("https://api.openai.com/v1/responses" + suffix,
@@ -54,5 +55,6 @@ class OpenAIProvider:
         for item in response.get("output", []):
             for part in item.get("content", []):
                 if part.get("type") == "output_text":
+                    self.completed_calls += 1
                     return part["text"]
         raise OpenAIError("Matthew's OpenAI response contained no answer.")

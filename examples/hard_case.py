@@ -172,6 +172,7 @@ def main(argv=None):
         rebuttals = ledger.records(kind="rebuttal", run_id=r["run_id"], agent=BEAR)
         summary["matthew_rebuttal"] = rebuttals[0]["data"] if rebuttals else None
         summary["matthew_reserved_usd"] = round(matthew.cap.run_spent, 6)
+        summary["matthew_openai_calls"] = matthew.completed_calls
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps(summary, indent=2))
     print("\n" + json.dumps(summary, indent=2))
