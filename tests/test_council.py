@@ -185,6 +185,23 @@ class CouncilTests(unittest.TestCase):
         self.assertTrue(r["gate"]["Clayton"]["worth_voting"])
         self.assertTrue(r["votes"])  # Patrick + Clayton are 2 of 3, so it still goes to a vote
 
+    def test_matthew_rebuttal_reaches_tower_even_when_vote_is_skipped(self):
+        overrides = {
+            ("Patrick", "argue"): lambda ctx: {**providers.mock_argue(ctx),
+                                                "worth_voting": False, "pass_reason": "uncertain"},
+            **ballots("yes", "no"),
+        }
+        provider = MockProvider(overrides)
+        ledger, events = Ledger(), []
+        r = run_council_round(case(), provider, ledger, events.append, run_id="rebuttal",
+                              stats_forecast=stats_says("up", 0.4, "abstain"), matthew_rebuttal=True)
+        self.assertEqual(r["votes"], {})
+        self.assertIsNone(r["trade"])
+        saved = ledger.records("rebuttal", agent="Matthew")[0]
+        self.assertLess(ledger.records("argument", agent="Matthew")[0]["seq"], saved["seq"])
+        self.assertLess(saved["seq"], ledger.records("gate")[0]["seq"])
+        self.assertTrue(any(e.get("agent") == "Matthew" and e.get("kind") == "rebuttal" for e in events))
+
     def test_thin_case_is_stopped_by_the_gate(self):
         sys.path.insert(0, str(ROOT / "examples"))
         from council_round import thin_case
