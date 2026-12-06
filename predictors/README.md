@@ -96,6 +96,26 @@ caps and log, and is skipped if it fails. `--clayton provider` puts Clayton back
 The workflow **Clayton stats** runs the tests and a free round to the live towers on each push to
 `claude/clayton-stats`, and by hand with an optional `explain` switch (off by default).
 
+## Taylor's Alpaca Paper pilot
+
+Use the paper account keys in `ALPACA_PAPER_KEY_ID` and `ALPACA_PAPER_SECRET_KEY`. The script uses
+Alpaca's paper endpoint exclusively. Select a same-day pending JSON from `daily-rounds:pending/`
+with two yes votes and passing Taylor risk checks. Keep a copy of the JSON until the position is closed.
+
+```powershell
+python examples/taylor_paper.py account
+python examples/taylor_paper.py preview ROUND.json
+python examples/taylor_paper.py enter ROUND.json
+python examples/taylor_paper.py status ROUND.json
+python examples/taylor_paper.py exit ROUND.json
+```
+
+The entry is a day buy limit at the reference price, capped at $100 or Taylor's lower approved cap.
+An order may go unfilled. Check its status before the close and cancel any open remainder in Alpaca
+before exiting a partial fill. Exit submits a regular-hours market sell for the exact verified filled
+quantity, and status reports whether it filled. The pilot has manual exits and no broker-side stop.
+The internal simulator's P&L is separate from Alpaca's fills.
+
 ## Learning from mistakes (`predictors/lessons.py`, free)
 
 Every daily run rebuilds a shared, versioned lessons memory from all settled real rounds and the agents' own

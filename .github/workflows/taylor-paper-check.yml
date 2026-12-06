@@ -1,0 +1,20 @@
+name: Taylor paper account check
+on:
+  push:
+    tags: [taylor-paper-account-check-01]
+permissions:
+  contents: read
+jobs:
+  paper-account:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify Alpaca Paper access without placing an order
+        env:
+          ALPACA_PAPER_KEY_ID: ${{ secrets.ALPACA_PAPER_KEY_ID || secrets.ALPACA_API_KEY_ID }}
+          ALPACA_PAPER_SECRET_KEY: ${{ secrets.ALPACA_PAPER_SECRET_KEY || secrets.ALPACA_API_SECRET_KEY }}
+        run: python examples/taylor_paper.py account
