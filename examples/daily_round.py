@@ -14,8 +14,8 @@ Each morning, before the market opens:
      Matthew (bear, free mock stand-in until Drew's model is ready), the gate, the vote, Taylor's risk
      checks. The round stays open (white tower) until it is settled the next morning.
 
-  1b. Learn (free): rebuild the lessons memory (predictors/lessons.py) from every settled round; Patrick and
-     Cameron read their live lessons, Clayton uses his re-tuned call threshold, the towers show what changed.
+  1b. Learn (free): rebuild the lessons memory from settled rounds. Patrick, Cameron and OpenAI Matthew
+     read their active lessons; Clayton uses his re-tuned call threshold.
 
 Everything is kept in --state (committed to the daily-rounds branch by the workflow): pending/ and
 settled/ rounds, days/<date>.json summaries, the hash-chained ledger, both spend logs and costs.json.
@@ -30,6 +30,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from predictors.claude_provider import ClaudeError, ClaudeProvider, RoutedProvider, SpendCap, SpendCapError  # noqa: E402
 from predictors import lessons  # noqa: E402
+from predictors.openai_provider import OpenAIError, OpenAIProvider  # noqa: E402
 from predictors.clayton_stats import forecast as clayton_forecast  # noqa: E402
 from predictors.council import BEAR, BULL, STATS, Taylor, council_agents, run_council_round, settle_council_round  # noqa: E402
 from predictors.ledger import Ledger  # noqa: E402
@@ -101,7 +102,7 @@ def make_providers(args, state, emit):
     return provider, claude
 
 
-def settle(state, data, provider, emit, log=print, now=None):
+def settle(state, data, provider, emit, log=print, now=None, matthew=None):
     """Finish every pending round whose next session has closed. Returns the settled results."""
     done = []
     files = state.pending()
@@ -126,7 +127,14 @@ def settle(state, data, provider, emit, log=print, now=None):
             spy_day = next((b for b in spy if b[0] == day), None)
             if spy_day and rec.get("benchmark_close_usd"):
                 outcome["benchmark_return_pct"] = round((spy_day[2] / rec["benchmark_close_usd"] - 1) * 100, 3)
-            result = settle_council_round(rec, outcome, provider, state.ledger, emit)
+            is_openai_round = (rec.get("modes") or {}).get(BEAR) == "openai"
+            if is_openai_round and matthew is None:
+                log(f"Settle: {rec['run_id']} needs Matthew's OpenAI configuration to review.")
+                continue
+            review_provider = provider
+            if matthew is not None and not is_openai_round:
+                review_provider = RoutedProvider({BEAR: get_provider("mock")}, default=provider)
+            result = settle_council_round(rec, outcome, review_provider, state.ledger, emit)
             result["learning"] = lessons.digest(rec)
             result["outcome"]["date"] = day
             state.settle_file(f, result, day)
@@ -169,17 +177,19 @@ def decide(args, state, data, provider, emit, cameron_provider=None, log=print, 
         try:
             bull, bear, clayton = council_agents(provider, lambda pub: clayton_forecast(pub, z_call=z_call))
             bull.lessons = lessons.prompt_block(store, BULL)
-            bear.lessons = lessons.prompt_block(store, BEAR)  # "" while Matthew is Drew's (not in INJECT)
+            use_openai = getattr(args, "matthew", "mock") == "openai"
+            if use_openai:
+                bear.lessons = lessons.prompt_block(store, BEAR)
             rec = run_council_round(case, provider, state.ledger, emit, taylor=taylor, defer_outcome=True,
-                                    agents=(bull, bear, clayton))
-        except (SpendCapError, ClaudeError) as e:
+                                    agents=(bull, bear, clayton), matthew_rebuttal=use_openai)
+        except (SpendCapError, ClaudeError, OpenAIError) as e:
             stopped = f"{case['ticker']}: stopped, {e}"
             log(stopped)
             break
         rec["benchmark_close_usd"] = next((c for d, c in spy if d == case["as_of"]), None)
         rec["decided_at"] = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
         rec["modes"] = lessons.modes_for(getattr(args, "patrick", "mock"), getattr(args, "cameron", "mock")
-                                         if cameron_provider else "off")
+                                         if cameron_provider else "off", getattr(args, "matthew", "mock"))
         rec["lessons_version"] = store.get("version", 0)
         state.save_pending(rec)
         rounds.append(rec)
@@ -206,6 +216,7 @@ def main(argv=None, data=None, now=None):
     ap.add_argument("--cameron", choices=["grok", "mock", "off"], default="mock")
     ap.add_argument("--cameron-days", type=int, default=1, help="days of X posts (1-7)")
     ap.add_argument("--patrick", choices=["claude", "mock"], default="mock")
+    ap.add_argument("--matthew", choices=["openai", "mock"], default="mock")
     ap.add_argument("--allow-spend", action="store_true")
     ap.add_argument("--effort", default="high")
     ap.add_argument("--max-tokens", type=int, default=5000)
@@ -218,6 +229,8 @@ def main(argv=None, data=None, now=None):
     ap.add_argument("--feed", default="iex")
     ap.add_argument("--pace", type=float, default=1.0)
     args = ap.parse_args(argv)
+    if args.matthew == "openai" and not args.allow_spend:
+        ap.error("--matthew openai requires --allow-spend")
 
     now = now or datetime.now(timezone.utc)
     today = _ny_date(now)
@@ -226,13 +239,22 @@ def main(argv=None, data=None, now=None):
     sender = TowersSender(pace=args.pace)
     emit = sender if sender.urls else (lambda event: None)
     provider, claude = make_providers(args, state, emit)
+    matthew = None
+    if args.matthew == "openai":
+        try:
+            matthew = OpenAIProvider(args.claude_limit, args.claude_total,
+                                     log_path=str(state.root / "matthew_openai_spend.jsonl"))
+            matthew.check_access()
+        except OpenAIError as e:
+            ap.error(str(e))
+        provider = RoutedProvider({BEAR: matthew}, default=provider)
     summary = {"day": today, "ran_at": now.replace(microsecond=0).isoformat(), "settled": [], "decided": []}
     code = 0
 
     # 1. Settle yesterday's (or older) rounds.
     try:
-        settled = settle(state, data, provider, emit, now=now)
-    except (SpendCapError, ClaudeError) as e:
+        settled = settle(state, data, provider, emit, now=now, matthew=matthew)
+    except (SpendCapError, ClaudeError, OpenAIError) as e:
         print(f"Settle stopped: {e}")
         settled, code = [], 1
     except MarketDataError as e:
@@ -289,6 +311,10 @@ def main(argv=None, data=None, now=None):
                             "Patrick_reviews_part": round(settle_claude, 4)}
     if claude:
         summary["claude_total_spent_usd"] = round(claude.cap.total_spent(), 4)
+    if matthew:
+        summary["matthew_openai"] = {"completed_calls": matthew.completed_calls,
+                                     "reserved_usd": round(matthew.cap.run_spent, 6),
+                                     "total_reserved_usd": round(matthew.cap.total_spent(), 6)}
     prev = json.loads(state.day_file(today).read_text()) if state.day_file(today).exists() else {}
     if prev and not summary["decided"]:
         summary["decided"] = prev.get("decided", [])

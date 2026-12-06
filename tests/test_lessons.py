@@ -94,13 +94,15 @@ class LessonsTest(unittest.TestCase):
         self.assertEqual(store["lessons"]["Cameron:hype"]["status"], "active")
         self.assertIn("hype", lessons.prompt_block(store, "Cameron"))
 
-    def test_drews_agents_are_not_fed(self):
+    def test_matthew_reads_lessons_but_dillon_does_not(self):
         store = lessons.empty_store()
         store["lessons"]["Matthew:x"] = {"id": "Matthew:x", "agent": "Matthew", "status": "active", "weight": 3,
                                          "text": "t", "cases": 3}
-        self.assertEqual(lessons.prompt_block(store, "Matthew"), "")
+        store["lessons"]["Dillon:x"] = {**store["lessons"]["Matthew:x"], "id": "Dillon:x", "agent": "Dillon"}
+        self.assertIn("t", lessons.prompt_block(store, "Matthew"))
+        self.assertEqual(lessons.prompt_block(store, "Dillon"), "")
         notes = lessons.towers_notes(store, [])
-        self.assertTrue(any(n["agent"] == "Matthew" and "not fed" in n["text"] for n in notes))
+        self.assertTrue(any(n["agent"] == "Dillon" and "not fed" in n["text"] for n in notes))
 
     def test_clayton_threshold_needs_data_and_walk_forward_agreement(self):
         # Small |z| calls are coin flips, bigger ones are right: raising the threshold should win.
