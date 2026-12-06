@@ -253,8 +253,7 @@ def main(argv=None, data=None, now=None):
     matthew = None
     if args.matthew == "openai":
         try:
-            matthew = OpenAIProvider(args.claude_limit, args.claude_total,
-                                     log_path=str(state.root / "matthew_openai_spend.jsonl"))
+            matthew = OpenAIProvider(log_path=str(state.root / "matthew_openai_spend.jsonl"))
             matthew.check_access()
         except OpenAIError as e:
             ap.error(str(e))
