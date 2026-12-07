@@ -1,0 +1,60 @@
+{
+ "day": "2026-12-07",
+ "ran_at": "2026-12-07T17:41:18+00:00",
+ "settled": [],
+ "decided": [
+  {
+   "ticker": "VLO",
+   "run_id": "VLO-2026-12-04-20261207T174335Z",
+   "as_of": "2026-12-04",
+   "proposal": {
+    "symbol": "VLO",
+    "side": "BUY",
+    "qty": 0.2804,
+    "entry_usd": 356.54,
+    "horizon": "next session close",
+    "why": "research is neutral, so following Clayton's stats (up)",
+    "stop_loss_pct": 5.0
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (35% confident): below the confidence bar"
+    },
+    "Matthew": {
+     "worth_voting": false,
+     "reason": "Pass (65% confident): Information is thin and supporting evidence is weak/unverified (social posts are promotional/unconfirmed; analyst note is headline-only). The idea relies on a very small modeled edge for a one-session hold, so it is not worth a vote."
+    },
+    "Clayton": {
+     "worth_voting": true,
+     "reason": "Stats make a call: buy (up, p=50%)."
+    }
+   },
+   "votes": {},
+   "trade_open": false,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.26,
+    "probability": 0.5
+   }
+  }
+ ],
+ "lessons": {
+  "version": 0,
+  "active": {},
+  "clayton_z_call": 0.1,
+  "changes": []
+ },
+ "stopped": null,
+ "costs_usd": {
+  "Cameron": 0.0765,
+  "Patrick": 0.0239,
+  "Patrick_reviews_part": 0.0
+ },
+ "claude_total_spent_usd": 0.1515,
+ "matthew_openai": {
+  "completed_calls": 2,
+  "reserved_usd": 0.016872,
+  "total_reserved_usd": 0.016872
+ }
+}
