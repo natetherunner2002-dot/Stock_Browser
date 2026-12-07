@@ -128,7 +128,7 @@ def max_open(records):
 
 
 def choose_records(api, records, now, *, allow_entry=True, batch=None, finished=frozenset()):
-    """Today's Taylor orders to manage, plus new entries while there is room under his budget.
+    """Today's Taylor orders to manage, plus new entries while their dollars fit his budget (positions still open).
 
     Several positions may be open at once (one per symbol). Any position or open order that is not one of
     today's Taylor trades blocks new entries, so Taylor never trades around something he does not manage."""
@@ -152,18 +152,17 @@ def choose_records(api, records, now, *, allow_entry=True, batch=None, finished=
     if any(p.get("symbol") not in held for p in positions) or \
             any(not o.get("client_order_id", "").startswith(stems or ("\0",)) for o in open_orders):
         raise PaperError("An open position or order that Taylor does not manage exists. Check Alpaca Paper.")
-    active = sum(1 for r in managed if r["run_id"] not in finished)
-    room = max_open(records) - active
+    cost = lambda r: Decimal(str(r["trade"]["qty"])) * Decimal(str(r["trade"]["entry_usd"]))
+    budget = Decimal(str(records[0]["rules"].get("budget_usd", 200)))
+    in_use = sum((cost(r) for r in managed if r["run_id"] not in finished), Decimal(0))
     new = []
     for r in records:
         sym = r["trade"]["symbol"]
-        if room <= 0:
-            break
-        if r in managed or r.get("manual_batch") != batch or sym in held:
+        if r in managed or r.get("manual_batch") != batch or sym in held or in_use + cost(r) > budget:
             continue
         new.append(r)
         held.add(sym)
-        room -= 1
+        in_use += cost(r)
     return managed + new
 
 

@@ -95,6 +95,16 @@ class CouncilTests(unittest.TestCase):
         self.assertEqual(r["trade"]["side"], "BUY")
         self.assertEqual(r["outcome"]["taylor_pnl_usd"], 3.0)
 
+    def test_risk_sizing_resizes_a_passed_trade(self):
+        from predictors.council import RiskRules, Taylor
+        taylor = Taylor(rules=RiskRules(budget_usd=1500, max_position_usd=500, min_position_usd=50, risk_sizing=True))
+        r, ledger, events, _ = run(provider=MockProvider(ballots("yes", "no")), stats=stats_says("up"), taylor=taylor)
+        self.assertTrue(r["trade"])
+        self.assertIn("risk-sized", r["trade"]["size_why"])
+        self.assertTrue(50 <= r["trade"]["size_usd"] <= 500)
+        self.assertIn("sizing", [x["kind"] for x in ledger.records()])
+        self.assertEqual(taylor.cash_usd, round(1500 - r["trade"]["qty"] * r["trade"]["entry_usd"], 2))
+
     def test_one_of_three_fails(self):
         r, ledger, events, _ = run(provider=MockProvider(ballots("yes", "no")), stats=stats_says("down"))
         self.assertFalse(r["passed"])
@@ -228,3 +238,40 @@ class RiskRulesFromEnvTests(unittest.TestCase):
         for bad in ({"TAYLOR_MAX_POSITION_USD": "-5"}, {"TAYLOR_BUDGET_USD": "100", "TAYLOR_MAX_POSITION_USD": "500"}):
             with patch.dict("os.environ", bad), self.assertRaises(ValueError):
                 RiskRules.from_env()
+
+
+class RiskSizingTests(unittest.TestCase):
+    def setUp(self):
+        from predictors.council import RiskRules, Taylor
+        self.Taylor = Taylor
+        self.rules = RiskRules(budget_usd=1500, max_position_usd=500, min_position_usd=50, risk_sizing=True)
+        self.proposal = {"symbol": "XYZ", "side": "BUY", "qty": 1, "entry_usd": 100.0, "horizon": "h", "why": "w",
+                         "stop_loss_pct": 5.0}
+
+    def case(self, daily_move):
+        closes, price = [], 100.0
+        for i in range(30):
+            price *= 1 + (daily_move if i % 2 else -daily_move)
+            closes.append(round(price, 4))
+        return {"prior_closes_usd": closes}
+
+    def test_sure_unanimous_calm_trade_gets_the_most(self):
+        p = self.Taylor(rules=self.rules).size_by_risk(self.proposal, self.case(0.005), [0.85, 0.8, 0.9], 3)
+        self.assertEqual(p["size_usd"], 500)
+        self.assertAlmostEqual(p["qty"], 5.0)
+
+    def test_iffy_split_jumpy_trade_gets_the_least(self):
+        p = self.Taylor(rules=self.rules).size_by_risk(self.proposal, self.case(0.06), [0.52, 0.5], 2)
+        self.assertEqual(p["size_usd"], 50)
+
+    def test_middle_and_cash_limit(self):
+        t = self.Taylor(rules=self.rules)
+        mid = t.size_by_risk(self.proposal, self.case(0.005), [0.65, 0.65], 2)
+        self.assertTrue(50 < mid["size_usd"] < 500)
+        t.cash_usd = 120
+        self.assertLessEqual(t.size_by_risk(self.proposal, self.case(0.005), [0.9, 0.9, 0.9], 3)["size_usd"], 120)
+
+    def test_off_by_default(self):
+        from predictors.council import RiskRules
+        p = self.Taylor(rules=RiskRules()).size_by_risk(self.proposal, self.case(0.005), [0.9], 3)
+        self.assertIs(p, self.proposal)

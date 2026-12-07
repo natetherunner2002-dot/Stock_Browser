@@ -96,19 +96,25 @@ class RiskRules:
     min_confident: int = 2              # of 3 must think the idea is worth a vote, or there is no vote
     min_confidence: float = 0.5         # bull/bear self-rated confidence needed to count as "worth voting"
     fractional_buys: bool = True        # buy part of a share (Alpaca allows it); short sells stay whole shares
+    risk_sizing: bool = False           # size each trade by how sure the voters are and how jumpy the stock is
+    min_position_usd: float = 50.0      # with risk_sizing: the size of a barely-passing, iffy trade
 
     @classmethod
     def from_env(cls):
         """The live account size: TAYLOR_BUDGET_USD and TAYLOR_MAX_POSITION_USD override the defaults above."""
         kw = {}
-        for field, env in (("budget_usd", "TAYLOR_BUDGET_USD"), ("max_position_usd", "TAYLOR_MAX_POSITION_USD")):
+        for field, env in (("budget_usd", "TAYLOR_BUDGET_USD"), ("max_position_usd", "TAYLOR_MAX_POSITION_USD"),
+                           ("min_position_usd", "TAYLOR_MIN_POSITION_USD")):
             raw = os.environ.get(env, "").strip()
             if raw:
                 value = float(raw)
                 if not (math.isfinite(value) and value > 0):
                     raise ValueError(f"{env} must be a positive number")
                 kw[field] = value
+        kw["risk_sizing"] = os.environ.get("TAYLOR_RISK_SIZING", "").strip().lower() in {"1", "true", "yes"}
         rules = cls(**kw)
+        if rules.min_position_usd > rules.max_position_usd:
+            raise ValueError("TAYLOR_MIN_POSITION_USD can't be more than TAYLOR_MAX_POSITION_USD")
         if rules.max_position_usd > rules.budget_usd:
             raise ValueError("TAYLOR_MAX_POSITION_USD can't be more than TAYLOR_BUDGET_USD")
         return rules
@@ -146,6 +152,33 @@ class Taylor:
             qty = max(0, math.floor(self.rules.max_position_usd / price))
         return {"symbol": case["ticker"], "side": side, "qty": qty, "entry_usd": price,
                 "horizon": case["horizon"], "why": why, "stop_loss_pct": self.rules.stop_loss_pct}
+
+    def size_by_risk(self, proposal, case, confidences, yes_votes):
+        """Risk-based size (rules.risk_sizing): from min_position_usd for an iffy trade up to max_position_usd for a
+        sure one. Sureness = average confidence of the yes voters (50% -> 0, 80% or more -> 1), cut to 60% when
+        the vote is not unanimous, and cut further when the stock moves more than 2% a day (down to 30%).
+        Returns the resized proposal (or the original when risk_sizing is off)."""
+        r = self.rules
+        if not r.risk_sizing or not confidences:
+            return proposal
+        conf = sum(confidences) / len(confidences)
+        sure = min(1.0, max(0.0, (conf - 0.5) / 0.3))
+        unanimity = 1.0 if yes_votes >= 3 else 0.6
+        closes = [c for c in case.get("prior_closes_usd", [])[-21:] if c > 0]
+        rets = [math.log(b / a) for a, b in zip(closes, closes[1:])]
+        vol = (sum((x - sum(rets) / len(rets)) ** 2 for x in rets) / (len(rets) - 1)) ** 0.5 if len(rets) > 2 else 0.0
+        calm = min(1.0, max(0.3, 0.02 / vol)) if vol > 0 else 1.0
+        usd = r.min_position_usd + (r.max_position_usd - r.min_position_usd) * sure * unanimity * calm
+        usd = min(usd, self.cash_usd)
+        usd = max(0.0, math.floor(usd / 10) * 10)
+        price = proposal["entry_usd"]
+        if proposal["side"] == "BUY" and r.fractional_buys:
+            qty = math.floor(usd / price * 10000) / 10000
+        else:
+            qty = max(0, math.floor(usd / price))
+        why = (f"${usd:g} risk-sized: voters {conf:.0%} sure, {yes_votes} of 3 yes, "
+               f"stock moves {vol * 100:.1f}% a day")
+        return {**proposal, "qty": qty, "size_usd": usd, "size_why": why}
 
     def risk_checks(self, proposal):
         """Every check, passed or not, so the tower log can show them all."""
@@ -394,11 +427,21 @@ def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=No
     tally_text = f"Vote {len(yes)}-{len(VOTERS) - len(yes)} " + ", ".join(f"{n} {votes[n]['vote']}" for n in VOTERS)
 
     # 7. Taylor's risk checks, then the simulated trade.
+    if passed:
+        sure = [arguments[n]["confidence"] for n in (BULL, BEAR) if n in yes] + \
+               ([stats["probability"]] if STATS in yes else [])
+        sized = taylor.size_by_risk(proposal, pub, sure, len(yes))
+        if sized is not proposal:
+            proposal = sized
+            ledger.append("sizing", run_id, {"qty": proposal["qty"], "why": proposal["size_why"]}, agent=TAYLOR)
+            emit({"type": "note", "agent": TAYLOR, "kind": "sizing", "symbol": ticker, "ref": trade_id,
+                  "text": proposal["size_why"].capitalize() + "."})
     checks = taylor.risk_checks(proposal) if passed else []
     trade = None
     if passed and all(ok for _, ok in checks):
         trade = {"id": trade_id, "agent": TAYLOR, **proposal, "mode": "simulated paper", "votes": votes}
         taylor.trades_today += 1
+        taylor.cash_usd -= round(proposal["qty"] * proposal["entry_usd"], 2)  # the budget carries across the day
         ledger.append("trade", run_id, trade, agent=TAYLOR)
         emit({"agent": TAYLOR, "id": trade_id, "status": "open", "symbol": ticker, "side": proposal["side"],
               "qty": proposal["qty"],
