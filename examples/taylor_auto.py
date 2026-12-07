@@ -119,52 +119,61 @@ def reconcile(api, record, now, cutoff, pause=time.sleep, *, market_open=True):
     return {"status": "exit_filled_awaiting_reconciliation"}
 
 
-def choose_record(api, records, now, *, allow_entry=True, batch=None):
+def max_open(records):
+    """How many positions Taylor may hold at once: his budget divided by his per-trade limit."""
+    rules = records[0]["rules"] if records else {}
+    budget = Decimal(str(rules.get("budget_usd", 200)))
+    per_trade = Decimal(str(rules.get("max_position_usd", 100)))
+    return max(1, int(budget // per_trade)) if per_trade > 0 else 1
+
+
+def choose_records(api, records, now, *, allow_entry=True, batch=None, finished=frozenset()):
+    """Today's Taylor orders to manage, plus new entries while there is room under his budget.
+
+    Several positions may be open at once (one per symbol). Any position or open order that is not one of
+    today's Taylor trades blocks new entries, so Taylor never trades around something he does not manage."""
     start = datetime.combine(now.date(), datetime.min.time(), tzinfo=NY)
     orders = api.request("/orders?" + urlencode({"status": "all", "after": start.isoformat(), "limit": 500}))
     if len(orders) >= 500:
         raise PaperError("Too many paper orders to check the daily limit.")
     existing = {o["client_order_id"] for o in orders
                 if o["client_order_id"].startswith("taylor-") and o["client_order_id"].endswith("-buy")}
-    if existing:
-        matches = [r for r in records if plan(r)["client_order_id"] in existing]
-        if len(existing) != 1 or len(matches) != 1:
-            raise PaperError("Existing Taylor order does not match exactly one pending round.")
-        return matches[0]
-    eligible = [r for r in records if r.get("manual_batch") == batch] if allow_entry else []
-    if not eligible:
-        return None
-    if api.request("/positions") or api.request("/orders?status=open&limit=1"):
-        raise PaperError("An open position or order already exists. Check Alpaca Paper.")
-    return eligible[0]
+    by_id = {plan(r)["client_order_id"]: r for r in records}
+    unknown = existing - set(by_id)
+    if unknown:
+        raise PaperError("A Taylor order today does not match any pending round. Check Alpaca Paper.")
+    managed = [by_id[i] for i in sorted(existing)]
+    if not allow_entry:
+        return managed
+    held = {r["trade"]["symbol"] for r in managed}
+    stems = tuple(i.removesuffix("-buy") for i in existing)
+    positions = api.request("/positions") or []
+    open_orders = api.request("/orders?status=open&limit=500") or []
+    if any(p.get("symbol") not in held for p in positions) or \
+            any(not o.get("client_order_id", "").startswith(stems or ("\0",)) for o in open_orders):
+        raise PaperError("An open position or order that Taylor does not manage exists. Check Alpaca Paper.")
+    active = sum(1 for r in managed if r["run_id"] not in finished)
+    room = max_open(records) - active
+    new = []
+    for r in records:
+        sym = r["trade"]["symbol"]
+        if room <= 0:
+            break
+        if r in managed or r.get("manual_batch") != batch or sym in held:
+            continue
+        new.append(r)
+        held.add(sym)
+        room -= 1
+    return managed + new
 
 
-def tick(api, root, emit, execute_orders, now=None, *, allow_entry=True, batch=None):
-    now = (now or datetime.now(NY)).astimezone(NY)
-    records = []
-    for path in sorted((root / "pending").glob("*.json")):
-        rec = json.loads(path.read_text(encoding="utf-8"))
-        if not rec.get("trade") or datetime.fromisoformat(rec["decided_at"]).astimezone(NY).date() != now.date():
-            continue
-        try:
-            plan(rec)
-        except PaperError:
-            continue
-        records.append(rec)
-    if not records:
-        return {"status": "no_approved_long"}
-    if not execute_orders:
-        return {"status": "preview", "order": plan(records[0])}
-    clock = api.request("/clock")
-    close = datetime.fromisoformat(clock["next_close"]).astimezone(NY)
-    market_open = clock.get("is_open") and close.date() == now.date()
-    if not market_open:
-        next_open = datetime.fromisoformat(clock["next_open"]).astimezone(NY)
-        if next_open.date() == now.date():
-            return {"status": "awaiting_open"}
-    record = choose_record(api, records, now, allow_entry=allow_entry, batch=batch)
-    if record is None:
-        return {"status": "no_new_entry"}
+def choose_record(api, records, now, *, allow_entry=True, batch=None):
+    """The first record choose_records would act on (kept for older callers)."""
+    chosen = choose_records(api, records, now, allow_entry=allow_entry, batch=batch)
+    return chosen[0] if chosen else None
+
+
+def settle_one(api, root, record, now, close, emit, market_open):
     run_id = record["run_id"]
     if Path(run_id).name != run_id or run_id in {"", ".", ".."}:
         raise PaperError("Invalid round identifier.")
@@ -188,6 +197,46 @@ def tick(api, root, emit, execute_orders, now=None, *, allow_entry=True, batch=N
         emit({**event, "id": f"{run_id}-stop-alert", "type": "note", "kind": "paper-alert",
               "text": "Alpaca Paper stop unavailable. Emergency exit submitted; confirm position is flat."})
     return result
+
+
+def tick(api, root, emit, execute_orders, now=None, *, allow_entry=True, batch=None):
+    now = (now or datetime.now(NY)).astimezone(NY)
+    records = []
+    for path in sorted((root / "pending").glob("*.json")):
+        rec = json.loads(path.read_text(encoding="utf-8"))
+        if not rec.get("trade") or datetime.fromisoformat(rec["decided_at"]).astimezone(NY).date() != now.date():
+            continue
+        try:
+            plan(rec)
+        except PaperError:
+            continue
+        records.append(rec)
+    if not records:
+        return {"status": "no_approved_long"}
+    if not execute_orders:
+        return {"status": "preview", "orders": [plan(r) for r in records]}
+    clock = api.request("/clock")
+    close = datetime.fromisoformat(clock["next_close"]).astimezone(NY)
+    market_open = clock.get("is_open") and close.date() == now.date()
+    if not market_open:
+        next_open = datetime.fromisoformat(clock["next_open"]).astimezone(NY)
+        if next_open.date() == now.date():
+            return {"status": "awaiting_open"}
+    finished = {p.stem for p in (root / "paper").glob("*.json")}
+    chosen = choose_records(api, records, now, allow_entry=allow_entry, batch=batch, finished=finished)
+    if not chosen:
+        return {"status": "no_new_entry"}
+    results, errors = {}, []
+    for record in chosen:  # one broken symbol must not stop Taylor from protecting the others
+        try:
+            results[record["run_id"]] = settle_one(api, root, record, now, close, emit, market_open)
+        except (PaperError, KeyError, ValueError, ArithmeticError) as error:
+            errors.append(f"{record['trade']['symbol']}: {error}")
+    if errors:
+        raise PaperError("; ".join(errors))
+    if len(results) == 1:
+        return next(iter(results.values()))
+    return {"status": "several", "positions": results}
 
 
 def main():

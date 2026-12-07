@@ -3,7 +3,7 @@ from datetime import datetime
 from unittest.mock import Mock, patch
 
 from examples.taylor_paper import PaperError, execute, plan
-from examples.taylor_auto import choose_record, reconcile
+from examples.taylor_auto import choose_record, choose_records, max_open, reconcile
 
 
 def approved_round():
@@ -120,3 +120,54 @@ class TaylorPaperTests(unittest.TestCase):
         manual = {**scheduled, "run_id": "manual", "manual_batch": "1234"}
         self.assertIs(choose_record(api, [scheduled, manual], now), scheduled)
         self.assertIs(choose_record(api, [scheduled, manual], now, batch="1234"), manual)
+
+
+class TaylorSeveralPositionsTests(unittest.TestCase):
+    def rounds(self, *symbols):
+        out = []
+        for s in symbols:
+            r = approved_round()
+            r["run_id"], r["trade"] = f"{s}-test", {**r["trade"], "symbol": s}
+            r["rules"] = {"budget_usd": 200, "max_position_usd": 100}
+            out.append(r)
+        return out
+
+    def api(self, orders=(), positions=(), open_orders=()):
+        api = Mock()
+        def request(path, *a, **k):
+            if path.startswith("/positions"):
+                return list(positions)
+            if path.startswith("/orders?status=open"):
+                return list(open_orders)
+            return list(orders)
+        api.request.side_effect = request
+        return api
+
+    def test_opens_up_to_budget_over_per_trade_limit(self):
+        now = datetime.fromisoformat("2026-12-08T10:00:00-05:00")
+        recs = self.rounds("AAA", "BBB", "CCC")
+        self.assertEqual(max_open(recs), 2)
+        chosen = choose_records(self.api(), recs, now)
+        self.assertEqual([r["trade"]["symbol"] for r in chosen], ["AAA", "BBB"])
+
+    def test_manages_open_one_and_adds_another(self):
+        now = datetime.fromisoformat("2026-12-08T11:00:00-05:00")
+        a, b = self.rounds("AAA", "BBB")
+        buy = plan(a)["client_order_id"]
+        stop = buy.removesuffix("-buy") + "-stop"
+        api = self.api(orders=[{"client_order_id": buy}], positions=[{"symbol": "AAA"}],
+                       open_orders=[{"client_order_id": stop}])
+        self.assertEqual([r["run_id"] for r in choose_records(api, [a, b], now)], ["AAA-test", "BBB-test"])
+        # no room once two are open; a finished one frees its slot
+        c, = self.rounds("CCC")
+        both = [{"client_order_id": buy}, {"client_order_id": plan(b)["client_order_id"]}]
+        api = self.api(orders=both, positions=[{"symbol": "AAA"}, {"symbol": "BBB"}])
+        self.assertNotIn(c, choose_records(api, [a, b, c], now))
+        self.assertIn(c, choose_records(api, [a, b, c], now, finished={"AAA-test"}))
+
+    def test_foreign_position_blocks_new_entries(self):
+        now = datetime.fromisoformat("2026-12-08T11:00:00-05:00")
+        with self.assertRaisesRegex(PaperError, "does not manage"):
+            choose_records(self.api(positions=[{"symbol": "ZZZ"}]), self.rounds("AAA"), now)
+        with self.assertRaisesRegex(PaperError, "does not manage"):
+            choose_records(self.api(open_orders=[{"client_order_id": "someone-else"}]), self.rounds("AAA"), now)
