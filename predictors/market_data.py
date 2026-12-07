@@ -22,6 +22,7 @@ from datetime import datetime, timedelta, timezone
 
 DATA_URL = "https://data.alpaca.markets/v2/stocks/bars"
 NEWS_URL = "https://data.alpaca.markets/v1beta1/news"
+SNAPSHOT_URL = "https://data.alpaca.markets/v2/stocks/snapshots"
 DEFAULT_TICKERS = ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL"]  # large S&P 500 / Nasdaq-100 names
 BENCHMARK = "SPY"  # S&P 500 ETF
 HISTORY_DAYS = 260   # Clayton needs a year of closes (251+) to make a call; only he reads the long history
@@ -169,6 +170,23 @@ class AlpacaData:
             params["page_token"] = token
         return out
 
+    def snapshots(self, symbols):
+        """Latest price for each symbol during the day: {symbol: {price_usd, at, prev_close_usd, open_usd,
+        volume, prev_volume}}. One request per 100 symbols; symbols with no trade are left out."""
+        out = {}
+        for i in range(0, len(symbols), 100):
+            page = self._get({"symbols": ",".join(symbols[i:i + 100]), "feed": self.feed}, url=SNAPSHOT_URL)
+            for sym, snap in (page or {}).items():
+                trade, day, prev = (snap or {}).get("latestTrade") or {}, (snap or {}).get("dailyBar") or {}, \
+                    (snap or {}).get("prevDailyBar") or {}
+                if not trade.get("p") or not prev.get("c"):
+                    continue
+                out[sym] = {"price_usd": float(trade["p"]), "at": trade.get("t", ""),
+                            "prev_close_usd": float(prev["c"]), "prev_day": (prev.get("t") or "")[:10],
+                            "open_usd": float(day.get("o") or 0) or None, "day": (day.get("t") or "")[:10],
+                            "volume": int(day.get("v") or 0), "prev_volume": int(prev.get("v") or 0)}
+        return out
+
     def sessions_after(self, symbols, after_day, now=None):
         """{symbol: [(YYYY-MM-DD, open, close), ...]} for finished sessions after `after_day`, oldest first
         (used to settle a decision made before the open: fill at the open, score on the close)."""
@@ -303,6 +321,12 @@ def alpaca_cases(tickers=None, mode="replay", data=None, feed="iex", news=False,
         log(f"Skipped {len(stale)} stock(s) with no close on {latest} (delisted, merged or halted): "
             + ", ".join(stale[:10]) + (" ..." if len(stale) > 10 else ""))
         tickers = [t for t in tickers if t not in stale]
+    bad = [t for t in tickers if any(c <= 0 for _, c in bars.get(t) or [])]
+    if bad:
+        log(f"Skipped {len(bad)} stock(s) with a zero or negative close in the data: " + ", ".join(bad[:10]))
+        if not scan:
+            raise MarketDataError(f"bad prices (a close <= 0) for {', '.join(bad)}")
+        tickers = [t for t in tickers if t not in bad]
     missing = [t for t in tickers if len(bars.get(t) or []) < 25]
     if missing and not scan:
         raise MarketDataError(f"no prices for {', '.join(missing)} (check the ticker symbols)")
@@ -315,8 +339,15 @@ def alpaca_cases(tickers=None, mode="replay", data=None, feed="iex", news=False,
         from .dillon_news import attach_news
         attach_news(cases, data)
     if scan:
-        scored = sorted(((scan_score(c, analyze(c["price_history_usd"], c.get("benchmark_history_usd"))), c) for c in cases),
-                        key=lambda x: -x[0])
+        scored, failed = [], []
+        for c in cases:  # one stock with odd data must not stop the whole scan
+            try:
+                scored.append((scan_score(c, analyze(c["price_history_usd"], c.get("benchmark_history_usd"))), c))
+            except (ValueError, ZeroDivisionError, KeyError) as e:
+                failed.append(f"{c['ticker']} ({e})")
+        if failed:
+            log(f"Clayton could not score {len(failed)} stock(s), skipped: " + ", ".join(failed[:10]))
+        scored.sort(key=lambda x: -x[0])
         log(f"Scanned {len(cases)} stocks ({scan})" + (f" ({len(missing)} had no prices)" if missing else "")
             + "; most promising: " + ", ".join(f"{c['ticker']} {sc:g}" for sc, c in scored[:top]))
         cases = [c for _, c in scored[:top]]

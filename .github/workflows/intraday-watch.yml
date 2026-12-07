@@ -1,0 +1,118 @@
+# All-day market watch (examples/intraday_watch.py). Every 15 minutes in market hours a free scan looks
+# for unusual moves (Clayton's numbers) and breaking single-stock news (Dillon's Alpaca/Benzinga feed);
+# only then do the paid agents run (Cameron on Grok, Patrick on Claude, debate, vote, Taylor's rules),
+# inside a hard daily cap that counts the 7:07 AM round too. The 6:15 PM run scores the day's rounds.
+# All-day trades stay simulated: Taylor's Alpaca Paper pilot skips them (status pending_simulated).
+#
+# Schedules only fire from main: copy this file alone onto main to turn it on (it runs the code from
+# code_ref until the branch is merged). Repo variable INTRADAY_WATCH=off pauses the schedule;
+# INTRADAY_DAILY_CAP changes the cap (default 1.50 USD a day).
+# Pushing a change to intraday-test.env on the branch runs a free dry scan (no records saved).
+name: All-day market watch
+on:
+  schedule:
+    - cron: "*/15 13-20 * * 1-5"   # the script only scans 9:45 AM-4 PM New York, new rounds until 3 PM
+    - cron: "15 23 * * 1-5"        # 6:15 PM New York in winter (7:15 in summer): score the day's rounds
+  workflow_dispatch:
+    inputs:
+      code_ref:
+        description: "Branch with the agents' code"
+        default: "claude/intraday-watch"
+      mode:
+        type: choice
+        options: [auto, scan, settle]
+        default: auto
+      cameron:
+        type: choice
+        options: [grok, mock, off]
+        default: grok
+      patrick:
+        type: choice
+        options: [claude, mock]
+        default: claude
+      daily_cap:
+        description: "USD for every paid call today, the morning round included"
+        default: "1.50"
+      dry_run:
+        description: "Only list the triggers; wake nobody, save nothing"
+        type: boolean
+        default: false
+      ignore_hours:
+        type: boolean
+        default: false
+  push:
+    branches: [claude/intraday-watch]
+    paths: [intraday-test.env]
+concurrency:
+  group: intraday-watch
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  watch:
+    if: github.event_name != 'schedule' || vars.INTRADAY_WATCH != 'off'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.code_ref || (github.event_name == 'push' && github.sha) || 'claude/intraday-watch' }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the Anthropic SDK
+        run: pip install -q "anthropic>=2.17,<3"
+      - name: Tests (push test only; no paid calls)
+        if: github.event_name == 'push'
+        run: python3 -m unittest discover -s tests
+      - name: Load the records (daily-rounds branch)
+        run: |
+          git fetch --depth 1 origin daily-rounds
+          git worktree add data/daily FETCH_HEAD
+          git -C data/daily checkout -B daily-rounds
+      - name: Watch
+        env:
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY || secrets.GROK_API }}
+          TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
+          EVENT: ${{ github.event_name }}
+          MODE: ${{ inputs.mode || 'auto' }}
+          CAMERON: ${{ inputs.cameron || 'grok' }}
+          PATRICK: ${{ inputs.patrick || 'claude' }}
+          DAILY_CAP: ${{ inputs.daily_cap || vars.INTRADAY_DAILY_CAP || '1.50' }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
+          IGNORE_HOURS: ${{ inputs.ignore_hours || false }}
+        run: |
+          set -o pipefail
+          extra=()
+          if [ "$EVENT" = "push" ]; then
+            set -a; . ./intraday-test.env; set +a   # the free test settings
+          fi
+          [ "$DRY_RUN" = "true" ] && extra+=(--dry-run)
+          [ "$IGNORE_HOURS" = "true" ] && extra+=(--ignore-hours)
+          [ -n "${TICKERS:-}" ] && extra+=(--tickers "$TICKERS")
+          [ -n "${NEWS_MINUTES:-}" ] && extra+=(--news-minutes "$NEWS_MINUTES")
+          if [ -n "$TOWERS_KEY" ] && [ "$DRY_RUN" != "true" ]; then export TOWERS_URL=https://agent-towers.onrender.com/events; fi
+          python3 examples/intraday_watch.py --state data/daily --mode "$MODE" --cameron "$CAMERON" \
+            --patrick "$PATRICK" --allow-spend --daily-cap "$DAILY_CAP" "${extra[@]}" | tee watch-output.txt
+      - name: Save the records
+        if: always() && github.event_name != 'push' && inputs.dry_run != true
+        run: |
+          cd data/daily
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing new to save."; exit 0; fi
+          git -c user.name="intraday-watch bot" -c user.email="actions@users.noreply.github.com" \
+            commit -q -m "All-day watch $(TZ=America/New_York date +%F' '%H:%M) ET"
+          for i in 1 2 3 4; do   # Taylor's pilot also pushes here every 5 minutes (only paper/)
+            git push origin HEAD:daily-rounds && exit 0
+            sleep $((i * 5))
+            git fetch --depth 1 origin daily-rounds
+            git rebase --onto FETCH_HEAD HEAD~1
+          done
+          exit 1
+      - name: Summary
+        if: always()
+        run: |
+          { echo '```'; cat watch-output.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
