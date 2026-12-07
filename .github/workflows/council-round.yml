@@ -1,10 +1,10 @@
-# Tests, then a free council practice round (bull, bear, stats, yes/no vote) sent to the live towers.
+# Tests, then a free council practice round (bull, bear, stats, debate, yes/no vote) sent to the live towers.
 # Sending needs the repository secret TOWERS_KEY (the server's WRITE_KEY). No paid model is called.
 name: Council round
 on:
   workflow_dispatch:
   push:
-    branches: [claude/bull-bear-vote]
+    branches: [claude/bull-bear-vote, claude/agent-debate]
     paths: [predictors/**, tests/**, examples/council_round.py, .github/workflows/council-round.yml]
 jobs:
   test-and-send:
@@ -23,4 +23,4 @@ jobs:
           TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
         run: |
           if [ -z "$TOWERS_KEY" ]; then unset TOWERS_URL; echo "::notice::TOWERS_KEY not set; running without sending."; fi
-          python3 examples/council_round.py --pace 1.5
+          python3 examples/council_round.py --pace 1.5 --case ACME --case ELM

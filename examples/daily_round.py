@@ -171,7 +171,7 @@ def decide(args, state, data, provider, emit, cameron_provider=None, log=print, 
             bull.lessons = lessons.prompt_block(store, BULL)
             bear.lessons = lessons.prompt_block(store, BEAR)  # "" while Matthew is Drew's (not in INJECT)
             rec = run_council_round(case, provider, state.ledger, emit, taylor=taylor, defer_outcome=True,
-                                    agents=(bull, bear, clayton))
+                                    agents=(bull, bear, clayton), debate_turns=getattr(args, "debate_turns", 0))
         except (SpendCapError, ClaudeError) as e:
             stopped = f"{case['ticker']}: stopped, {e}"
             log(stopped)
@@ -206,6 +206,8 @@ def main(argv=None, data=None, now=None):
     ap.add_argument("--cameron", choices=["grok", "mock", "off"], default="mock")
     ap.add_argument("--cameron-days", type=int, default=1, help="days of X posts (1-7)")
     ap.add_argument("--patrick", choices=["claude", "mock"], default="mock")
+    ap.add_argument("--debate-turns", type=int, default=3, choices=range(0, 4), metavar="0-3",
+                    help="debate before the vote: Matthew rebuts, Patrick answers, Matthew's final word (0 = off)")
     ap.add_argument("--allow-spend", action="store_true")
     ap.add_argument("--effort", default="high")
     ap.add_argument("--max-tokens", type=int, default=5000)

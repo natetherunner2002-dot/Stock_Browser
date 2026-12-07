@@ -45,7 +45,18 @@ python3 examples/council_round.py --claude Patrick --allow-spend --case ACME   #
    thin; under 50% counts as a pass. Clayton passes whenever his stats abstain (no edge over the no-change
    baseline, or under 55%). Fewer than 2 of 3 confident means no vote and no trade. Each pass and its reason
    is posted to that agent's tower. (`examples/council_round.py` adds a THIN case, one unverified rumor, to show it.)
-6. Patrick and Matthew read each other's case and vote yes/no honestly (arguing a side is a role; the vote
+5b. **The debate** (added 2026-12-07; `debate_turns`, 0-3, default 3 in `council_round.py` and `daily_round.py`,
+   0 in `run_council_round` itself). Only when the idea goes to a vote. Matthew rebuts Patrick's case, Patrick
+   answers, Matthew gets the final word; each reply is about 120 words, may only use facts already in the case,
+   and ends with updated odds and whether the other side changed their mind. Clayton referees for free (plain
+   code, no model): before and after, a note saying whether his numbers back Patrick's side, Matthew's side, or
+   neither. Each turn is a `debate` note on the speaker's tower ("Matthew → Patrick, rebuttal (1/3): …"), the
+   referee notes are `referee` notes on Clayton's tower, and the transcript is in the ledger, the pending and
+   settled records (`debate`), and the ballot prompts. Model calls: Patrick 1, Matthew 2 per voted stock, on
+   whatever provider each agent already uses (Matthew on the free mock now, Drew's OpenAI provider when it is
+   routed to `Matthew`), so the existing spend caps cover them. A reply that fails validation twice ends the
+   debate early and the vote goes ahead. `--debate-turns 0` turns it off.
+6. Patrick and Matthew read each other's case (and the debate) and vote yes/no honestly (arguing a side is a role; the vote
    follows the stronger case). Clayton votes yes only when his stats point the trade's way, he isn't abstaining,
    and his probability is at least 55%.
 7. 2 of 3 yes passes. Taylor then runs fixed risk checks (`RiskRules`: $200 budget, $100 per trade, 5 trades a
