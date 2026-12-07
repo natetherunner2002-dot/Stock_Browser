@@ -95,8 +95,19 @@ def move_of(bars, snap, today):
             "rel_volume": round(snap["volume"] / snap["prev_volume"], 2) if snap.get("prev_volume") else None}
 
 
+# Routine headlines that carry a big-news word but rarely move a stock on their own.
+_ROUTINE = re.compile(r"price target|\bPT\b|maintains|reiterates|initiates coverage|stocks? (moving|to watch)|"
+                      r"\bmovers\b|options activity|unusual options|whale", re.I)
+_RATING = re.compile(r"\b(upgrade[sd]?|downgrade[sd]?)\b", re.I)
+
+
 def big_news_words(headline):
-    return sorted({m.group(1).lower().strip() for m in _BIG.finditer(headline or "")})
+    """The big-news words in a headline; none for routine analyst notes (price-target tweaks, 'maintains')
+    unless the rating itself changed."""
+    headline = headline or ""
+    if _ROUTINE.search(headline) and not _RATING.search(headline):
+        return []
+    return sorted({m.group(1).lower().strip() for m in _BIG.finditer(headline)} - {"price target"})
 
 
 def news_hits(articles, universe):

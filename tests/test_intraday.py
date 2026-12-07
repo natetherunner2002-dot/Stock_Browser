@@ -87,8 +87,10 @@ class TriggerRules(unittest.TestCase):
         arts = [{"headline": "Stocks to watch: AAA, BBB, CCC, DDD beat", "symbols": ["AAA", "BBB", "CCC", "DDD"]},
                 {"headline": "AAA shares in focus", "symbols": ["AAA"]},
                 {"headline": "Bank of America sector note", "symbols": ["BAC"]},
-                {"headline": "BBB CEO steps down", "symbols": ["BBB"]}]
+                {"headline": "BBB CEO steps down", "symbols": ["BBB"]},
+                {"headline": "UBS Raises Price Target on AAA to $385", "symbols": ["AAA"]}]
         self.assertEqual(sorted(intraday.news_hits(arts, ["AAA", "BBB", "BAC"])), ["BBB"])
+        self.assertEqual(intraday.big_news_words("Goldman downgrades AAA, cuts price target"), ["cuts", "downgrades"])
 
     def test_market_window(self):
         def at(h, m, day=7):
