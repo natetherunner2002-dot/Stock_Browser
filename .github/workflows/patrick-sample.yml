@@ -1,0 +1,58 @@
+# Does Patrick pick the winners among the backtest's trades? Samples backtest trades decided after his
+# training cutoff, rebuilds each case as of the decision close (Alpaca prices + headlines, leak audit),
+# and asks Patrick (Claude) for his bull case, one call per trade.
+# push: free smoke test (mock Patrick, 3 trades). Manual run: PAID, capped at claude_limit (default $3).
+# Results go to the backtest-patrick branch.
+name: Patrick backtest sample
+on:
+  workflow_dispatch:
+    inputs:
+      n:
+        description: "Trades to sample"
+        default: "40"
+      claude_limit:
+        description: "USD cap on Claude for the whole run"
+        default: "3.00"
+      patrick:
+        type: choice
+        options: [claude, mock]
+        default: claude
+  push:
+    branches: [claude/backtest]
+    paths: [examples/patrick_sample.py, .github/workflows/patrick-sample.yml]
+permissions:
+  contents: write   # only to save results on the backtest-patrick branch
+concurrency: patrick-sample
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "anthropic>=2.17,<3"
+      - name: Backtest trades from the backtest-data branch
+        run: |
+          mkdir -p runs && git fetch -q --depth 1 origin backtest-data && git show FETCH_HEAD:trades.jsonl > runs/trades.jsonl
+          wc -l runs/trades.jsonl
+      - name: Patrick on the sample
+        env:
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          N: ${{ github.event_name == 'workflow_dispatch' && inputs.n || '3' }}
+          PATRICK: ${{ github.event_name == 'workflow_dispatch' && inputs.patrick || 'mock' }}
+          LIMIT: ${{ inputs.claude_limit || '3.00' }}
+        run: |
+          python3 examples/patrick_sample.py runs/trades.jsonl --n "$N" --patrick "$PATRICK" --allow-spend \
+            --claude-limit "$LIMIT" --out runs/patrick_sample.json | tee runs/patrick_sample.log
+      - name: Save results on the backtest-patrick branch
+        if: always()
+        run: |
+          mkdir /tmp/out && cp runs/patrick_sample* /tmp/out/ 2>/dev/null; cd /tmp/out
+          git init -q -b backtest-patrick && git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" \
+            commit -qm "Patrick backtest sample ($(date -u +%F), ${{ github.event_name }})" || exit 0
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" backtest-patrick
