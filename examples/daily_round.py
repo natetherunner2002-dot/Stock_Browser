@@ -32,7 +32,7 @@ from predictors.claude_provider import ClaudeError, ClaudeProvider, RoutedProvid
 from predictors import lessons  # noqa: E402
 from predictors.openai_provider import OpenAIError, OpenAIProvider  # noqa: E402
 from predictors.clayton_stats import forecast as clayton_forecast  # noqa: E402
-from predictors.council import BEAR, BULL, STATS, Taylor, council_agents, run_council_round, settle_council_round  # noqa: E402
+from predictors.council import BEAR, BULL, STATS, RiskRules, Taylor, council_agents, run_council_round, settle_council_round  # noqa: E402
 from predictors.ledger import Ledger  # noqa: E402
 from predictors.market_data import BENCHMARK, AlpacaData, MarketDataError, _ny_date, alpaca_cases, tickers_arg  # noqa: E402
 from predictors.providers import get_provider  # noqa: E402
@@ -163,7 +163,7 @@ def decide(args, state, data, provider, emit, cameron_provider=None, log=print, 
     cases = alpaca_cases(tickers, mode="live", data=data, news=True, scan=None if tickers else args.scan,
                          top=args.top, log=log)
     spy = data.daily_closes([BENCHMARK], days=3).get(BENCHMARK) or []
-    taylor = Taylor()  # one Taylor for the day: the trade limit and cash carry across the picks
+    taylor = Taylor(rules=RiskRules.from_env())  # one Taylor for the day: the trade limit and cash carry across the picks
     rounds, costs, stopped = [], {"Cameron": 0.0}, None
     for case in cases:
         log(f"{case['ticker']}: decide before the open, last close {case['as_of']} ${case['prior_closes_usd'][-1]:g}, "

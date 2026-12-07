@@ -57,7 +57,9 @@ def plan(record):
         raise PaperError("This pilot supports long equity buys only.")
     quantity = Decimal(str(trade["qty"]))
     limit = Decimal(str(trade["entry_usd"])).quantize(Decimal("0.01"), rounding=ROUND_DOWN)
-    cap = min(Decimal("100"), Decimal(str(record["rules"]["max_position_usd"])))
+    # Hard ceiling set by the workflow (TAYLOR_MAX_POSITION_USD, default $100), never above the round's own rule.
+    ceiling = Decimal(os.environ.get("TAYLOR_MAX_POSITION_USD", "").strip() or "100")
+    cap = min(ceiling, Decimal(str(record["rules"]["max_position_usd"])))
     if not all(n.is_finite() for n in (quantity, limit, cap)) or min(quantity, limit, cap) <= 0:
         raise PaperError("The approved quantity, limit price, and position cap must be positive.")
     if quantity * limit > cap:

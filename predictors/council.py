@@ -22,6 +22,7 @@ are recorded in the ledger. Nothing here talks to a broker.
 """
 import json
 import math
+import os
 from dataclasses import asdict, dataclass
 
 from .agents import COMMON, PredictionAgent
@@ -95,6 +96,22 @@ class RiskRules:
     min_confident: int = 2              # of 3 must think the idea is worth a vote, or there is no vote
     min_confidence: float = 0.5         # bull/bear self-rated confidence needed to count as "worth voting"
     fractional_buys: bool = True        # buy part of a share (Alpaca allows it); short sells stay whole shares
+
+    @classmethod
+    def from_env(cls):
+        """The live account size: TAYLOR_BUDGET_USD and TAYLOR_MAX_POSITION_USD override the defaults above."""
+        kw = {}
+        for field, env in (("budget_usd", "TAYLOR_BUDGET_USD"), ("max_position_usd", "TAYLOR_MAX_POSITION_USD")):
+            raw = os.environ.get(env, "").strip()
+            if raw:
+                value = float(raw)
+                if not (math.isfinite(value) and value > 0):
+                    raise ValueError(f"{env} must be a positive number")
+                kw[field] = value
+        rules = cls(**kw)
+        if rules.max_position_usd > rules.budget_usd:
+            raise ValueError("TAYLOR_MAX_POSITION_USD can't be more than TAYLOR_BUDGET_USD")
+        return rules
 
 
 class Taylor:

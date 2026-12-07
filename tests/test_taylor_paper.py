@@ -29,6 +29,21 @@ class TaylorPaperTests(unittest.TestCase):
         with self.assertRaises(PaperError):
             plan(record)
 
+    def test_position_ceiling_comes_from_the_workflow(self):
+        record = approved_round()
+        record["rules"]["max_position_usd"] = 2000
+        record["trade"]["qty"] = 10  # $1,950
+        with patch.dict("os.environ", {}, clear=False) as env:
+            env.pop("TAYLOR_MAX_POSITION_USD", None)
+            with self.assertRaisesRegex(PaperError, "cap"):
+                plan(record)  # default ceiling stays $100
+            env["TAYLOR_MAX_POSITION_USD"] = "2000"
+            self.assertEqual(plan(record)["qty"], "10")
+            env["TAYLOR_MAX_POSITION_USD"] = "5000"
+            record["trade"]["qty"] = 20  # $3,900: over the round's own $2,000 rule
+            with self.assertRaisesRegex(PaperError, "cap"):
+                plan(record)
+
     def test_same_order_is_never_resubmitted(self):
         api = Mock()
         api.request.return_value = {"status": "accepted"}
