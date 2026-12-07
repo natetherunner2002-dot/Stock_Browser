@@ -153,6 +153,19 @@ class MarketDataTests(unittest.TestCase):
         self.assertIn("Regulators approved it.", c["research"][1]["finding"])
         self.assertNotIn("_news_window", c)
 
+    def test_scan_skips_a_stock_with_a_bad_close(self):
+        d = self.bound()
+        def closes(syms, f=d.daily_closes):
+            bars = f(syms)
+            bad = sorted(s for s in bars if s != "SPY")[0]
+            bars[bad] = bars[bad][:-3] + [(bars[bad][-3][0], 0.0)] + bars[bad][-2:]
+            return bars
+        d.daily_closes = closes
+        logs = []
+        cases = alpaca_cases(data=d, scan="nasdaq100", top=3, log=logs.append)
+        self.assertEqual(len(cases), 3)
+        self.assertTrue(any("bad close" in line for line in logs))
+
     def test_scan_keeps_top_from_both_indexes(self):
         from predictors.market_data import universe
         both = universe("both")

@@ -303,6 +303,11 @@ def alpaca_cases(tickers=None, mode="replay", data=None, feed="iex", news=False,
         log(f"Skipped {len(stale)} stock(s) with no close on {latest} (delisted, merged or halted): "
             + ", ".join(stale[:10]) + (" ..." if len(stale) > 10 else ""))
         tickers = [t for t in tickers if t not in stale]
+    bad = [t for t in tickers if any(not (c > 0) for _, c in (bars.get(t) or []))]
+    if bad and scan:
+        # A zero, negative or missing close breaks the log-price math (math domain error); skip the stock.
+        log(f"Skipped {len(bad)} stock(s) with a bad close in their history: " + ", ".join(bad[:10]))
+        tickers = [t for t in tickers if t not in bad]
     missing = [t for t in tickers if len(bars.get(t) or []) < 25]
     if missing and not scan:
         raise MarketDataError(f"no prices for {', '.join(missing)} (check the ticker symbols)")
