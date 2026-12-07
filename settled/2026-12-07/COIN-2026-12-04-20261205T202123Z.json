@@ -1,224 +1,7 @@
 {
- "status": "pending",
  "run_id": "COIN-2026-12-04-20261205T202123Z",
- "case": {
-  "case_id": "COIN-2026-12-04",
-  "ticker": "COIN",
-  "source": "Alpaca market data (real)",
-  "as_of": "2026-12-04",
-  "horizon": "next session close",
-  "benchmark": "S&P 500",
-  "benchmark_expected_return_pct": 0.05,
-  "prior_closes_usd": [
-   108.05,
-   97.41,
-   91.32
-  ],
-  "price_history_usd": [
-   175.31,
-   191.37,
-   172.04,
-   164.46,
-   173.96,
-   194.31,
-   201.03,
-   201.03,
-   197.94,
-   199.26,
-   195.0,
-   191.69,
-   190.03,
-   186.35,
-   189.26,
-   182.95,
-   188.19,
-   185.73,
-   178.45,
-   172.11,
-   179.4,
-   180.43,
-   181.94,
-   172.87,
-   183.87,
-   173.18,
-   168.22,
-   170.77,
-   177.02,
-   169.17,
-   164.44,
-   159.59,
-   161.04,
-   162.43,
-   160.77,
-   143.28,
-   137.76,
-   145.38,
-   151.5,
-   136.65,
-   134.7,
-   136.06,
-   132.08,
-   136.25,
-   130.64,
-   127.59,
-   119.8,
-   115.06,
-   110.55,
-   108.88,
-   102.0,
-   108.82,
-   102.31,
-   103.71,
-   106.93,
-   103.93,
-   109.6,
-   108.05,
-   97.41,
-   91.32
-  ],
-  "research": [
-   {
-    "agent": "Cameron",
-    "ticker": "COIN",
-    "source": "Mock Twitter (X)",
-    "timestamp": "2026-12-04T14:00:00Z",
-    "finding": "Several retailers posted that COIN's new product sold out in its first weekend.",
-    "uncertainty": "The reports are anecdotal.",
-    "links": []
-   },
-   {
-    "agent": "Dillon",
-    "ticker": "COIN",
-    "source": "Fiscal.Ai via Alpaca",
-    "timestamp": "2026-12-05T14:01:52Z",
-    "finding": "Coinbase Declares 'Code Red' to Accelerate Post-Quantum Security Protections. Coinbase CEO Brian Armstrong has initiated a company-wide 'Code Red' to prioritize and accelerate the development of post-quantum cryptographic protections following a recent US government security advisory.",
-    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
-    "links": [
-     "https://www.scmp.com/business/cryptocurrency/article/3376870/extreme-panic-over-code-red-crypto-sector-assets-lose-us200b-nsa-warning"
-    ]
-   },
-   {
-    "agent": "Dillon",
-    "ticker": "COIN",
-    "source": "Fiscal.Ai via Alpaca",
-    "timestamp": "2026-12-04T23:02:51Z",
-    "finding": "Monness Crespi & Hardt Upgrades Coinbase to Neutral. Monness Crespi & Hardt upgraded Coinbase Global, Inc. from Sell to Neutral, setting a price target of $90.",
-    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
-    "links": [
-     "https://www.marketscreener.com/news/monness-crespi-hardt-upgrades-coinbase-to-neutral-from-sell-90-price-target-ce7851d2dc8ff222"
-    ]
-   }
-  ]
- },
- "pub": {
-  "case_id": "COIN-2026-12-04",
-  "ticker": "COIN",
-  "source": "Alpaca market data (real)",
-  "as_of": "2026-12-04",
-  "horizon": "next session close",
-  "benchmark": "S&P 500",
-  "benchmark_expected_return_pct": 0.05,
-  "prior_closes_usd": [
-   108.05,
-   97.41,
-   91.32
-  ],
-  "price_history_usd": [
-   175.31,
-   191.37,
-   172.04,
-   164.46,
-   173.96,
-   194.31,
-   201.03,
-   201.03,
-   197.94,
-   199.26,
-   195.0,
-   191.69,
-   190.03,
-   186.35,
-   189.26,
-   182.95,
-   188.19,
-   185.73,
-   178.45,
-   172.11,
-   179.4,
-   180.43,
-   181.94,
-   172.87,
-   183.87,
-   173.18,
-   168.22,
-   170.77,
-   177.02,
-   169.17,
-   164.44,
-   159.59,
-   161.04,
-   162.43,
-   160.77,
-   143.28,
-   137.76,
-   145.38,
-   151.5,
-   136.65,
-   134.7,
-   136.06,
-   132.08,
-   136.25,
-   130.64,
-   127.59,
-   119.8,
-   115.06,
-   110.55,
-   108.88,
-   102.0,
-   108.82,
-   102.31,
-   103.71,
-   106.93,
-   103.93,
-   109.6,
-   108.05,
-   97.41,
-   91.32
-  ],
-  "research": [
-   {
-    "agent": "Cameron",
-    "ticker": "COIN",
-    "source": "Mock Twitter (X)",
-    "timestamp": "2026-12-04T14:00:00Z",
-    "finding": "Several retailers posted that COIN's new product sold out in its first weekend.",
-    "uncertainty": "The reports are anecdotal.",
-    "links": []
-   },
-   {
-    "agent": "Dillon",
-    "ticker": "COIN",
-    "source": "Fiscal.Ai via Alpaca",
-    "timestamp": "2026-12-05T14:01:52Z",
-    "finding": "Coinbase Declares 'Code Red' to Accelerate Post-Quantum Security Protections. Coinbase CEO Brian Armstrong has initiated a company-wide 'Code Red' to prioritize and accelerate the development of post-quantum cryptographic protections following a recent US government security advisory.",
-    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
-    "links": [
-     "https://www.scmp.com/business/cryptocurrency/article/3376870/extreme-panic-over-code-red-crypto-sector-assets-lose-us200b-nsa-warning"
-    ]
-   },
-   {
-    "agent": "Dillon",
-    "ticker": "COIN",
-    "source": "Fiscal.Ai via Alpaca",
-    "timestamp": "2026-12-04T23:02:51Z",
-    "finding": "Monness Crespi & Hardt Upgrades Coinbase to Neutral. Monness Crespi & Hardt upgraded Coinbase Global, Inc. from Sell to Neutral, setting a price target of $90.",
-    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
-    "links": [
-     "https://www.marketscreener.com/news/monness-crespi-hardt-upgrades-coinbase-to-neutral-from-sell-90-price-target-ce7851d2dc8ff222"
-    ]
-   }
-  ]
- },
+ "case_id": "COIN-2026-12-04",
+ "ticker": "COIN",
  "stats": {
   "ticker": "COIN",
   "horizon": "next session close",
@@ -385,6 +168,87 @@
    }
   }
  },
+ "outcome": {
+  "ticker": "COIN",
+  "entry_usd": 91.32,
+  "close_usd": 98.5,
+  "return_pct": 7.86,
+  "benchmark_return_pct": -0.971,
+  "excess_return_pct": 8.83,
+  "events_after": [],
+  "open_usd": 90.74,
+  "proposed_trade_pnl_usd": 8.5,
+  "trade_return_pct": 8.55,
+  "taylor_pnl_usd": 8.5,
+  "date": "2026-12-07"
+ },
+ "scores": {
+  "Clayton": {
+   "actual_direction": "up",
+   "direction_correct": false,
+   "forecast_error_usd": -7.97,
+   "return_error_pct": -8.73,
+   "brier": 0.3025,
+   "vote": "no",
+   "vote_correct": false
+  },
+  "Patrick": {
+   "vote": "yes",
+   "trade_profitable": true,
+   "vote_correct": true,
+   "brier": 0.0841
+  },
+  "Matthew": {
+   "vote": "yes",
+   "trade_profitable": true,
+   "vote_correct": true,
+   "brier": 0.3249
+  }
+ },
+ "reviews": {
+  "Clayton": {
+   "category": "undetermined",
+   "assumptions_held": [],
+   "assumptions_failed": [
+    "Tomorrow's return comes from the same distribution as recent daily returns.",
+    "News and research are not used; only prices."
+   ],
+   "what_was_missed": "Cannot tell from the available evidence.",
+   "confidence_justified": false,
+   "improvement_hypothesis": "Clayton overweights its main signal when evidence is thin.",
+   "proposed_experiment": "Re-run the same prompt on fresh fictional cases with hidden outcomes and compare its error with a flat-price baseline.",
+   "diagnosis_confidence": 0.3
+  },
+  "Patrick": {
+   "category": "lucky_outcome",
+   "assumptions_held": [
+    "The trade direction was right: COIN rose 8.55% against a benchmark down 0.97%, so the yes vote landed on a winning trade.",
+    "Some catalyst-driven buying may have occurred, but nothing in the outcome data ties the move to any of my three points."
+   ],
+   "assumptions_failed": [
+    "That the cited events were accurate and not priced in was never checked. The sold-out retail product claim was anecdotal and odd for an exchange. Both of Dillon's items were unverified headlines.",
+    "The Monness upgrade to Neutral was not real bullish evidence. Its $90 target sat below the $91.32 entry, which implies slight downside.",
+    "I set aside Clayton's quantitative signal (expected -0.87%, down p=0.55, method trust 84%) without a stated reason. My standalone 0.71 was well above the combined 57%."
+   ],
+   "what_was_missed": "The upgrade's price target was below entry, so I counted it as a positive when it was neutral to negative. Clayton's stats pointed slightly down and I discounted them. The gain was about 1.8 daily standard deviations with no recorded follow-up events, so nothing links it to my evidence. A large move like that is consistent with COIN's high volatility (4.72%/day) and luck, not with my thesis being confirmed.",
+   "confidence_justified": false,
+   "improvement_hypothesis": "When my points are only unverified headlines or anecdotes and conflict with Clayton's direction signal, my standalone probability should be capped near the 50-55% base rate. Probabilities of 0.65 or more on such evidence are overconfident and give worse Brier scores than a capped forecast would.",
+   "proposed_experiment": "Over the next 40 or more bull arguments, tag each one where the evidence is unverified or anecdotal and Clayton's sign disagrees. For those trades, compare the Brier score of my stated probability with that of a 0.55 cap. Reject the hypothesis if the uncapped Brier is equal or better, or if the tagged trades win at 65% or more.",
+   "diagnosis_confidence": 0.7
+  },
+  "Matthew": {
+   "category": "lucky_outcome",
+   "assumptions_held": [
+    "Much of the good news is already expected by the market."
+   ],
+   "assumptions_failed": [],
+   "what_was_missed": "",
+   "confidence_justified": true,
+   "improvement_hypothesis": "Keep the current weighting; one case is not evidence of skill.",
+   "proposed_experiment": "Re-run the same prompt on fresh fictional cases with hidden outcomes and compare its error with a flat-price baseline.",
+   "diagnosis_confidence": 0.3
+  }
+ },
  "rules": {
   "budget_usd": 200.0,
   "max_position_usd": 100.0,
@@ -396,6 +260,16 @@
   "min_confidence": 0.5,
   "fractional_buys": true
  },
- "benchmark_close_usd": 728.16,
- "decided_at": "2026-12-05T20:21:38+00:00"
+ "learning": {
+  "modes": {},
+  "lessons_version": null,
+  "clayton_z": 0.043,
+  "clayton_enough": false,
+  "cameron": {
+   "items": 0,
+   "speculation": 0,
+   "unvetted": 0
+  },
+  "proposal_from": "research"
+ }
 }

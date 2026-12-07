@@ -1,0 +1,229 @@
+{
+ "run_id": "MS-2026-12-04-20261205T202147Z",
+ "case_id": "MS-2026-12-04",
+ "ticker": "MS",
+ "stats": {
+  "ticker": "MS",
+  "horizon": "next session close",
+  "direction": "flat",
+  "forecast_usd": 169.81,
+  "expected_return_pct": -0.0,
+  "probability": 0.1,
+  "expected_excess_return_pct": -0.05,
+  "supporting_evidence": [
+   "Walk-forward test over 39 days: average miss 1.82% vs 1.81% for the no-change baseline (-0.2%), right direction 56% of days.",
+   "Price -4.67% vs its 20-day average; -6.93% over 20 days, -0.72% over 5."
+  ],
+  "contradicting_evidence": [
+   "Drift signal -0.19% a day.",
+   "Momentum signal -0.04% a day.",
+   "Regression signal -0.53% a day.",
+   "The method has not beaten the no-change baseline, so the forecast is shrunk to it.",
+   "Daily volatility is 2.06%, so a one-day move of that size is ordinary noise."
+  ],
+  "assumptions": [
+   "Tomorrow's return comes from the same distribution as recent daily returns.",
+   "News and research are not used; only prices."
+  ],
+  "invalidation_conditions": [
+   "A move beyond 4.1% (two standard deviations) would show the volatility estimate is too low.",
+   "The trend line breaks: price closes back through its 20-day average."
+  ],
+  "action": "abstain",
+  "summary": "MS: prices show no edge over the no-change baseline (39 test days), so ~0% expected; vol 2.06%/day. Abstain.",
+  "made_at": "2026-12-05T20:21:54Z"
+ },
+ "proposal": {
+  "symbol": "MS",
+  "side": "SELL",
+  "qty": 0,
+  "entry_usd": 169.81,
+  "horizon": "next session close",
+  "why": "research leans negative (-1 net signals)",
+  "stop_loss_pct": 5.0
+ },
+ "arguments": {
+  "Patrick": {
+   "stance": "for",
+   "confidence": 0.7,
+   "worth_voting": true,
+   "pass_reason": "",
+   "points": [
+    "Dillon: Morgan Stanley Downgrades Bank of America to Hold. Morgan Stanley has downgraded the rating of Bank of America Corp (BAC) from 'Overweight' to 'Hold', setting a price target of $58.",
+    "Dillon: Morgan Stanley Adjusts Price Target on JPMorgan Chase. Morgan Stanley lowered its price target for JPMorgan Chase to $367 from $377."
+   ],
+   "risks": [
+    "Cameron: The reports are anecdotal.",
+    "Dillon: Headline only; Dillon has not checked it against other sources.",
+    "Dillon: Headline only; Dillon has not checked it against other sources.",
+    "Dillon: Headline only; Dillon has not checked it against other sources.",
+    "Dillon: Headline only; Dillon has not checked it against other sources.",
+    "Dillon: Headline only; Dillon has not checked it against other sources."
+   ],
+   "assumptions": [
+    "The reported events are accurate and not yet fully priced in."
+   ],
+   "probability": 0.55,
+   "expected_return_pct": 0.3,
+   "summary": "Bull case for SELL MS: 55% chance it profits, 2 point(s), 8 risk(s) admitted.",
+   "made_at": "2026-12-05T20:21:56Z"
+  },
+  "Matthew": {
+   "stance": "against",
+   "confidence": 0.7,
+   "worth_voting": true,
+   "pass_reason": "",
+   "points": [
+    "Cameron: The reports are anecdotal.",
+    "Dillon: Headline only; Dillon has not checked it against other sources.",
+    "Dillon: Headline only; Dillon has not checked it against other sources.",
+    "Dillon: Headline only; Dillon has not checked it against other sources.",
+    "Dillon: Headline only; Dillon has not checked it against other sources.",
+    "Dillon: Headline only; Dillon has not checked it against other sources."
+   ],
+   "risks": [
+    "Dillon: Morgan Stanley Downgrades Bank of America to Hold. Morgan Stanley has downgraded the rating of Bank of America Corp (BAC) from 'Overweight' to 'Hold', setting a price target of $58.",
+    "Dillon: Morgan Stanley Adjusts Price Target on JPMorgan Chase. Morgan Stanley lowered its price target for JPMorgan Chase to $367 from $377."
+   ],
+   "assumptions": [
+    "Much of the good news is already expected by the market."
+   ],
+   "probability": 0.18,
+   "expected_return_pct": -1.92,
+   "summary": "Bear case against SELL MS: 18% chance it profits, 8 point(s), 2 risk(s) admitted.",
+   "made_at": "2026-12-05T20:21:57Z"
+  }
+ },
+ "gate": {
+  "Patrick": {
+   "worth_voting": true,
+   "reason": "Confident enough (70%)."
+  },
+  "Matthew": {
+   "worth_voting": true,
+   "reason": "Confident enough (70%)."
+  },
+  "Clayton": {
+   "worth_voting": false,
+   "reason": "Sitting out: MS: prices show no edge over the no-change baseline (39 test days), so ~0% expected; vol 2.06%/day. Abstain."
+  }
+ },
+ "votes": {
+  "Patrick": {
+   "vote": "no",
+   "reason": "Both cases together give 36% odds the trade profits, below my 50% bar."
+  },
+  "Matthew": {
+   "vote": "no",
+   "reason": "Both cases together give 36% odds the trade profits, below my 55% bar."
+  },
+  "Clayton": {
+   "vote": "no",
+   "reason": "Stats point flat (-0.00%), not down."
+  }
+ },
+ "passed": false,
+ "risk_checks": [],
+ "trade": null,
+ "outcome": {
+  "ticker": "MS",
+  "entry_usd": 169.81,
+  "close_usd": 167.28,
+  "return_pct": -1.49,
+  "benchmark_return_pct": -0.971,
+  "excess_return_pct": -0.52,
+  "events_after": [],
+  "open_usd": 168.62,
+  "proposed_trade_pnl_usd": 0.0,
+  "trade_return_pct": 0.79,
+  "date": "2026-12-07"
+ },
+ "scores": {
+  "Clayton": {
+   "actual_direction": "down",
+   "direction_correct": false,
+   "forecast_error_usd": 2.53,
+   "return_error_pct": 1.49,
+   "brier": 0.01,
+   "vote": "no",
+   "vote_correct": true
+  },
+  "Patrick": {
+   "vote": "no",
+   "trade_profitable": false,
+   "vote_correct": true,
+   "brier": 0.3025
+  },
+  "Matthew": {
+   "vote": "no",
+   "trade_profitable": false,
+   "vote_correct": true,
+   "brier": 0.0324
+  }
+ },
+ "reviews": {
+  "Clayton": {
+   "category": "undetermined",
+   "assumptions_held": [],
+   "assumptions_failed": [
+    "Tomorrow's return comes from the same distribution as recent daily returns.",
+    "News and research are not used; only prices."
+   ],
+   "what_was_missed": "Cannot tell from the available evidence.",
+   "confidence_justified": false,
+   "improvement_hypothesis": "Clayton overweights its main signal when evidence is thin.",
+   "proposed_experiment": "Re-run the same prompt on fresh fictional cases with hidden outcomes and compare its error with a flat-price baseline.",
+   "diagnosis_confidence": 0.3
+  },
+  "Patrick": {
+   "category": "flawed_assumption",
+   "assumptions_held": [
+    "Recommending no was correct: the trade was marked unprofitable. MS outperformed a falling benchmark (excess -0.52%), even though the stock fell and the short's raw direction was right."
+   ],
+   "assumptions_failed": [
+    "The core assumption was that the cited reports were relevant to MS. Both points were Morgan Stanley acting as analyst on BAC and JPM. They said nothing about MS's own fundamentals, so they gave no real evidence for shorting MS.",
+    "Treating unverified, headline-only items as enough for a 55% bull probability was not supported."
+   ],
+   "what_was_missed": "I confused Morgan Stanley the broker with MS the ticker. A downgrade written by MS is not news about MS. I also missed that a short scored against a falling benchmark needs MS to underperform that benchmark. A sector-wide drop would likely help the benchmark more than the trade.",
+   "confidence_justified": false,
+   "improvement_hypothesis": "If I drop evidence where the ticker is only the source of an analyst note, and cap bull probability at 0.50 when no item is about the ticker itself, my Brier score on such trades will improve compared with my current behaviour.",
+   "proposed_experiment": "On the next 30 or more paper trades, tag each bull point as subject-relevant or source-only. Recompute my probabilities with the rule applied and compare mean Brier and vote accuracy against the logged originals. Reject the hypothesis if the Brier score does not improve by at least 0.02.",
+   "diagnosis_confidence": 0.65
+  },
+  "Matthew": {
+   "category": "lucky_outcome",
+   "assumptions_held": [
+    "Much of the good news is already expected by the market."
+   ],
+   "assumptions_failed": [],
+   "what_was_missed": "",
+   "confidence_justified": true,
+   "improvement_hypothesis": "Keep the current weighting; one case is not evidence of skill.",
+   "proposed_experiment": "Re-run the same prompt on fresh fictional cases with hidden outcomes and compare its error with a flat-price baseline.",
+   "diagnosis_confidence": 0.3
+  }
+ },
+ "rules": {
+  "budget_usd": 200.0,
+  "max_position_usd": 100.0,
+  "max_trades_per_day": 5,
+  "min_price_usd": 1.0,
+  "stop_loss_pct": 5.0,
+  "min_yes_votes": 2,
+  "min_confident": 2,
+  "min_confidence": 0.5,
+  "fractional_buys": true
+ },
+ "learning": {
+  "modes": {},
+  "lessons_version": null,
+  "clayton_z": 0.046,
+  "clayton_enough": false,
+  "cameron": {
+   "items": 0,
+   "speculation": 0,
+   "unvetted": 0
+  },
+  "proposal_from": "research"
+ }
+}
