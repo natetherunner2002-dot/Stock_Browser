@@ -293,8 +293,17 @@ def alpaca_cases(tickers=None, mode="replay", data=None, feed="iex", news=False,
         # Fetch a little past the decision day, then cut each series at the day after it.
         until = min(datetime.now(timezone.utc), close_time_utc(decide_on) + timedelta(days=10))
         bars = data.daily_closes(sorted(set(tickers + [BENCHMARK])), days=HISTORY_DAYS + 12, now=until)
-        bars = {s: bars_through(b, decide_on) if s in tickers or s == BENCHMARK else b for s, b in bars.items()
-                if len(b) >= 25}
+        cut = {}
+        for s, b in bars.items():
+            if len(b) < 25:
+                continue
+            try:
+                cut[s] = bars_through(b, decide_on) if s in tickers or s == BENCHMARK else b
+            except MarketDataError:
+                if not scan or s == BENCHMARK:
+                    raise
+                log(f"Skipped {s}: no close on {decide_on} (halted, delisted or not listed yet)")
+        bars = cut
     else:
         bars = data.daily_closes(sorted(set(tickers + [BENCHMARK])))
     latest = (bars.get(BENCHMARK) or [("", 0)])[-1][0]
