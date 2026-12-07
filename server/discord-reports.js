@@ -6,7 +6,9 @@ function loadBots(raw) {
   if (!raw) return new Map();
   const entries = JSON.parse(raw);
   return new Map(entries.map(({agent, applicationId, guildId, channelId, publicKey}) => {
-    if (!agents.has(agent) || ![applicationId, guildId, channelId].every(id => typeof id === 'string' && snowflake.test(id)) ||
+    const scoped = Boolean(agent || channelId);
+    if (![applicationId, guildId].every(id => typeof id === 'string' && snowflake.test(id)) ||
+        (scoped && (!agents.has(agent) || typeof channelId !== 'string' || !snowflake.test(channelId))) ||
         !/^[a-f\d]{64}$/i.test(publicKey)) throw new Error('Invalid Discord reports configuration.');
     const key = createPublicKey({key: Buffer.concat([Buffer.from('302a300506032b6570032100', 'hex'),
       Buffer.from(publicKey, 'hex')]), format: 'der', type: 'spki'});
@@ -46,14 +48,17 @@ async function interaction(req, bot, history) {
   try { data = JSON.parse(body); } catch { return [400, {}]; }
   if (data?.type === 1) return [200, {type: 1}];
   const reply = content => [200, {type: 4, data: {content, flags: 64, allowed_mentions: {parse: []}}}];
-  if (data?.type !== 2 || data.guild_id !== bot.guildId || data.channel_id !== bot.channelId) {
+  const channelAgent = [...agents].find(name => name.toLowerCase() === data?.channel?.name);
+  const agent = bot.agent || channelAgent;
+  if (data?.type !== 2 || data.guild_id !== bot.guildId || !agent ||
+      (bot.channelId && (data.channel_id || data.channel?.id) !== bot.channelId)) {
     return reply('This bot only answers in its configured project channel.');
   }
   const name = data.data?.name;
   if (name !== 'status' && name !== 'report') return reply('Use /status or /report.');
   const ticker = data.data.options?.find(x => x.name === 'ticker')?.value?.toUpperCase();
   if (ticker && !/^[A-Z][A-Z0-9.-]{0,11}$/.test(ticker)) return reply('Enter a valid ticker.');
-  return reply(`**${bot.agent} · Agent Towers**\n` + report(history, bot.agent, ticker, name === 'status' ? 1 : 4));
+  return reply(`**${agent} · Agent Towers**\n` + report(history, agent, ticker, name === 'status' ? 1 : 4));
 }
 
 module.exports = {loadBots, report, interaction};
