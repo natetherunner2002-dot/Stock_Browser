@@ -1,0 +1,62 @@
+# Free: replays the agents' free decision rules (Clayton re-fitted walk-forward, the scan, Taylor's stop rules)
+# over about 5 years of real daily bars from Alpaca (read-only, no orders), with slippage, fees and the AI bill,
+# and compares with SPY. No paid model calls. Bars and results are saved on the backtest-data branch so the
+# backtest can be re-run offline and read from anywhere.
+name: Backtest
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Trading days of bars per stock"
+        default: "1300"
+      refetch:
+        description: "Download the bars again even if backtest-data already has them"
+        type: boolean
+        default: false
+  push:
+    branches: [claude/backtest]
+    paths: [predictors/**, tests/**, examples/fetch_bars.py, examples/backtest.py, .github/workflows/backtest.yml]
+permissions:
+  contents: write   # only to save bars and results on the backtest-data branch
+concurrency:
+  group: backtest
+  cancel-in-progress: true
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+      ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - name: Tests
+        run: python3 -m unittest discover -s tests
+      - name: Bars from the backtest-data branch, if saved before
+        if: ${{ !inputs.refetch }}
+        run: |
+          mkdir -p runs
+          if git fetch -q --depth 1 origin backtest-data 2>/dev/null; then
+            git show FETCH_HEAD:bars.json.gz > runs/bars.json.gz 2>/dev/null || rm -f runs/bars.json.gz
+          fi
+          ls -la runs
+      - name: Download real daily bars (Alpaca, free)
+        run: |
+          if [ ! -s runs/bars.json.gz ]; then
+            python3 examples/fetch_bars.py --scan both --days "${{ inputs.days || '1300' }}" --out runs/bars.json.gz
+          fi
+      - name: Backtest
+        run: |
+          python3 examples/backtest.py runs/bars.json.gz --out runs/backtest
+          cat runs/backtest/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Save bars and results on the backtest-data branch
+        run: |
+          mkdir /tmp/data && cp runs/bars.json.gz /tmp/data/ && cp -r runs/backtest/* /tmp/data/ && cd /tmp/data
+          git init -q -b backtest-data && git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" \
+            commit -qm "Backtest bars and results ($(date -u +%F), code ${GITHUB_SHA::7})"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" backtest-data
