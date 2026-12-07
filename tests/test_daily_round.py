@@ -158,3 +158,27 @@ class DailyRoundTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BadCloseTest(unittest.TestCase):
+    def test_scan_skips_stock_with_zero_close(self):
+        from predictors import market_data
+
+        class Data(FakeData):
+            def _series(self, sym, days):
+                if sym == "ZERO":
+                    return [(d, 0.0 if i == 30 else 10.0) for i, d in enumerate(days)]
+                return super()._series(sym, days)
+
+            def news(self, *a, **k):
+                return []
+
+        old = market_data.universe
+        market_data.universe = lambda name: ["UPCO", "ZERO", "DNCO"]
+        try:
+            msgs = []
+            cases = market_data.alpaca_cases(mode="live", data=Data("2026-12-04"), scan="both", top=5, log=msgs.append)
+        finally:
+            market_data.universe = old
+        self.assertNotIn("ZERO", [c["ticker"] for c in cases])
+        self.assertTrue(any("ZERO" in m for m in msgs))
