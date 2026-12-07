@@ -13,12 +13,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '8960e57d819973d2b3d0f90b0e8d89b15afe25ac'
+          ref: '3b38ceac2bf8c4418b7df1199fb92dc95164579a'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Confirm the paper market session before spending credits
         env:
+          TAYLOR_BUDGET_USD: ${{ vars.TAYLOR_BUDGET_USD || '12000' }}
+          TAYLOR_MAX_POSITION_USD: ${{ vars.TAYLOR_MAX_POSITION_USD || '2000' }}
           ALPACA_PAPER_KEY_ID: ${{ secrets.ALPACA_PAPER_KEY_ID || secrets.ALPACA_API_KEY_ID }}
           ALPACA_PAPER_SECRET_KEY: ${{ secrets.ALPACA_PAPER_SECRET_KEY || secrets.ALPACA_API_SECRET_KEY }}
         run: |
@@ -34,6 +36,8 @@ jobs:
         run: pip install 'anthropic>=2.17,<3'
       - name: Load council state and run one candidate
         env:
+          TAYLOR_BUDGET_USD: ${{ vars.TAYLOR_BUDGET_USD || '12000' }}
+          TAYLOR_MAX_POSITION_USD: ${{ vars.TAYLOR_MAX_POSITION_USD || '2000' }}
           ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
           ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -62,6 +66,8 @@ jobs:
           git push origin daily-rounds
       - name: Submit or reconcile an approved Alpaca Paper order
         env:
+          TAYLOR_BUDGET_USD: ${{ vars.TAYLOR_BUDGET_USD || '12000' }}
+          TAYLOR_MAX_POSITION_USD: ${{ vars.TAYLOR_MAX_POSITION_USD || '2000' }}
           ALPACA_PAPER_KEY_ID: ${{ secrets.ALPACA_PAPER_KEY_ID || secrets.ALPACA_API_KEY_ID }}
           ALPACA_PAPER_SECRET_KEY: ${{ secrets.ALPACA_PAPER_SECRET_KEY || secrets.ALPACA_API_SECRET_KEY }}
           TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
