@@ -3,6 +3,13 @@
   "version": "0.1.0",
   "description": "Live Agent Towers: agents post trades, viewers watch in a browser.",
   "main": "server.js",
-  "scripts": { "start": "node server.js" },
-  "engines": { "node": ">=18" }
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "discord.js": "14.28.1"
+  }
 }

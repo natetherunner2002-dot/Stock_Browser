@@ -232,4 +232,8 @@ for (const sig of ['SIGTERM', 'SIGINT']) {
     } catch (e) { console.error('Could not load saved history:', e.message); }
   }
   server.listen(PORT, process.env.TOWERS_BIND_HOST, () => console.log(`Agent Towers server on port ${PORT}${VIEW_KEY ? ' (viewers need ?key=)' : ''}; history saving: ${store.describe()}`));
+  if (process.env.DISCORD_TAYLOR_BOT_TOKEN) {
+    require('./discord-chat').startDiscordChat(process.env.DISCORD_TAYLOR_BOT_TOKEN, snapshot,
+      process.env.DISCORD_CHAT_PLAIN_NAMES === 'true');
+  }
 })();
