@@ -37,6 +37,18 @@ TOWERS_KEY=your-WRITE_KEY
 The framework plug-ins and Alpaca bridge use the same client, so they send to the server too.
 From anything else, POST JSON to `/events` with the header `Authorization: Bearer YOUR_WRITE_KEY`.
 
+## Discord agent reports
+
+For one Discord app that reports in all six agent channels, set `DISCORD_REPORT_BOTS` to a JSON
+array with its `applicationId`, `guildId`, and Discord `publicKey`. Reports route by channel name
+within that guild. To bind an app to only one agent and channel, also include `agent` and
+`channelId`. Set each application's
+interactions URL to `https://YOUR-TOWERS-SERVER/discord/reports/APPLICATION_ID`. Install it in
+the intended guild, then run `node examples/register_discord_reports.mjs APPLICATION_ID GUILD_ID`
+with that application's bot token in the local `DISCORD_REPORT_TOKEN` variable. Tokens are
+needed only to register commands. Reports are private replies in the configured agent channel,
+use existing tower records, and cannot place orders or read private broker balances.
+
 ## Private Alpaca Paper panel
 
 Open **Paper account** in the standalone demo to see labeled sample data without a key. A hosted
