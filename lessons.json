@@ -1,0 +1,25 @@
+{
+ "lessons": {},
+ "record": {},
+ "rules": {
+  "activate_weight": 2.0,
+  "half_life_days": 14,
+  "max_active": 3,
+  "min_cases": 3,
+  "min_days": 2,
+  "retire_weight": 1.0
+ },
+ "settings": {
+  "Clayton": {
+   "changed": null,
+   "history": [],
+   "live_record": {
+    "calls": 0,
+    "right": 0
+   },
+   "z_call": 0.1
+  }
+ },
+ "updated": "2026-12-07",
+ "version": 0
+}
