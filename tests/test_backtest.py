@@ -99,5 +99,17 @@ class BacktestTests(unittest.TestCase):
             self.assertEqual(keys, sorted(bt.learn_lessons([t for t in res["trades"] if t["exit_date"] < q])))
 
 
+    def test_backtest_lessons_reach_patrick_only(self):
+        import json
+        import tempfile
+        from predictors import lessons
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump({"agents": {"Patrick": ["Stats calls alone lost money."], "Matthew": ["x"]}}, f)
+        self.assertIn("Stats calls alone lost money.", lessons.backtest_block("Patrick", f.name))
+        self.assertEqual(lessons.backtest_block("Matthew", f.name), "")
+        self.assertEqual(lessons.backtest_block("Patrick", f.name + ".missing"), "")
+        self.assertIn("Patrick:", lessons.backtest_note(f.name)["text"])
+
+
 if __name__ == "__main__":
     unittest.main()

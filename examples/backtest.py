@@ -96,6 +96,28 @@ def report(results, meta, s):
     return "\n".join(lines)
 
 
+def agent_lessons(sm, learned):
+    """What the live agents should carry from the backtest (read by predictors/lessons.backtest_block).
+    Patrick and Clayton are Nate's agents, so these are fed to them; Drew's agents are not changed."""
+    span = f"{sm['from'][:7]} to {sm['to'][:7]}"
+    if sm["avg_net_pct"] < 0:
+        patrick = (f"Backtest {span}: {sm['trades']} trades taken on Clayton's buy/sell call alone averaged "
+                   f"{sm['avg_net_pct']:+.2f}% each after costs (win rate {sm['win_rate']:.0%}; account "
+                   f"{sm['return_pct']:+.0f}% vs SPY {sm['spy_return_pct']:+.0f}%). A stats call is not a reason to "
+                   "trade by itself: argue from independent, confirmed facts, and give low odds when the stats are "
+                   "all there is.")
+        clayton = (f"Backtest {span}: walk-forward calls averaged {sm['avg_net_pct']:+.2f}% a trade after costs "
+                   f"over {sm['trades']} trades (t {sm['t_stat']:+.1f}); treat a call as weak evidence.")
+    else:
+        patrick = (f"Backtest {span}: {sm['trades']} trades on Clayton's calls averaged {sm['avg_net_pct']:+.2f}% "
+                   f"each after costs (win rate {sm['win_rate']:.0%}). Stats calls carried some edge; still check the news.")
+        clayton = (f"Backtest {span}: walk-forward calls averaged {sm['avg_net_pct']:+.2f}% a trade after costs "
+                   f"over {sm['trades']} trades (t {sm['t_stat']:+.1f}).")
+    out = {"Patrick": [patrick], "Clayton": [clayton]}
+    out["Patrick"] += [v["text"] for v in learned.values()][:1]
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("bars")
@@ -140,6 +162,7 @@ def main(argv=None):
     learn = next((r for r in runs if r["settings"]["learn"]), runs[0])
     with open(os.path.join(a.out, "backtest_lessons.json"), "w") as f:
         json.dump({"source": "backtest", "window": [runs[0]["summary"]["from"], runs[0]["summary"]["to"]],
+                   "agents": agent_lessons(runs[0]["summary"], learn["lessons_now"]),
                    "lessons": learn["lessons_now"], "patterns": learn["mistakes"]["patterns"]}, f, indent=1)
     print(f"Done in {time.time() - t0:.0f}s -> {a.out}/report.md")
 

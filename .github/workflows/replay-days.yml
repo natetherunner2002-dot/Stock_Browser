@@ -1,0 +1,75 @@
+# Watch the agents trade the last two finished trading days on the live towers, played back at a chosen
+# speed (default 2x real time: each day takes about 3 hours 15 minutes; 20 = about 20 minutes a day).
+# Decisions use data up to the previous close only (leak audit before any paid call). Simulated trades only.
+# Paid: Patrick on Claude, capped at claude_limit per day (default $0.40, so at most $0.80 for both days).
+# push: free smoke test (mock Patrick, the latest day, very fast, not sent to the towers).
+name: Replay days on the towers
+on:
+  workflow_dispatch:
+    inputs:
+      speed:
+        description: "Playback speed vs real time (2 = double speed)"
+        default: "2"
+      patrick:
+        type: choice
+        options: [claude, mock]
+        default: claude
+      claude_limit:
+        description: "USD cap on Claude per day"
+        default: "0.40"
+  push:
+    branches: [claude/backtest]
+    paths: [examples/replay_days.py, .github/workflows/replay-days.yml]
+concurrency: replay-days
+jobs:
+  day1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "anthropic>=2.17,<3"
+      - name: Replay
+        env:
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
+          DISPATCH: ${{ github.event_name == 'workflow_dispatch' }}
+          SPEED: ${{ inputs.speed || '600' }}
+          PATRICK: ${{ inputs.patrick || 'mock' }}
+          LIMIT: ${{ inputs.claude_limit || '0.40' }}
+          PICK: ${{ github.job == 'day1' && '0' || '1' }}
+        run: |
+          if [ "$DISPATCH" = "true" ] && [ -n "$TOWERS_KEY" ]; then export TOWERS_URL=https://agent-towers.onrender.com/events; fi
+          if [ "$DISPATCH" != "true" ] && [ "$PICK" = "0" ]; then echo "smoke test: latest day only"; exit 0; fi
+          python3 examples/replay_days.py --pick "$PICK" --of 2 --speed "$SPEED" --patrick "$PATRICK" \
+            --allow-spend --claude-limit "$LIMIT"
+  day2:
+    needs: day1
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "anthropic>=2.17,<3"
+      - name: Replay
+        env:
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
+          DISPATCH: ${{ github.event_name == 'workflow_dispatch' }}
+          SPEED: ${{ inputs.speed || '600' }}
+          PATRICK: ${{ inputs.patrick || 'mock' }}
+          LIMIT: ${{ inputs.claude_limit || '0.40' }}
+          PICK: ${{ github.job == 'day1' && '0' || '1' }}
+        run: |
+          if [ "$DISPATCH" = "true" ] && [ -n "$TOWERS_KEY" ]; then export TOWERS_URL=https://agent-towers.onrender.com/events; fi
+          if [ "$DISPATCH" != "true" ] && [ "$PICK" = "0" ]; then echo "smoke test: latest day only"; exit 0; fi
+          python3 examples/replay_days.py --pick "$PICK" --of 2 --speed "$SPEED" --patrick "$PATRICK" \
+            --allow-spend --claude-limit "$LIMIT"
