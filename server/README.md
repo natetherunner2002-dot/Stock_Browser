@@ -49,6 +49,13 @@ with that application's bot token in the local `DISCORD_REPORT_TOKEN` variable. 
 needed only to register commands. Reports are private replies in the configured agent channel,
 use existing tower records, and cannot place orders or read private broker balances.
 
+For conversational reports, run `npm ci` in `server/`, then start `node server/discord-chat.js`
+from the repository root with `DISCORD_TAYLOR_BOT_TOKEN` set for that session. This reads the
+hosted tower stream and answers mentions such as `@Taylor what are you doing?` in the six agent
+channels. For an always-on listener, set that token in Render instead. Run only one listener per
+bot. The optional `DISCORD_CHAT_PLAIN_NAMES=true` also supports `Taylor, what are you doing?`
+after you enable **Message Content Intent** for the app in Discord. Slash commands work independently.
+
 ## Private Alpaca Paper panel
 
 Open **Paper account** in the standalone demo to see labeled sample data without a key. A hosted
