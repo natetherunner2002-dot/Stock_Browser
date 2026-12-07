@@ -7,6 +7,8 @@ const path = require('path');
 const crypto = require('crypto');
 const { normalizeEvent } = require('./events');
 const store = require('./store');
+const {loadBots, interaction} = require('./discord-reports');
+const discordBots = loadBots(process.env.DISCORD_REPORT_BOTS);
 const {operatorClient} = require('./operator');
 
 const PORT = Number(process.env.PORT) || 8080;
@@ -73,6 +75,16 @@ function json(res, code, obj) {
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
+  if (req.method === 'POST' && url.pathname.startsWith('/discord/reports/')) {
+    const bot = discordBots.get(url.pathname.split('/').at(-1));
+    if (!bot) return json(res, 404, {});
+    try {
+      const [code, reply] = await interaction(req, bot, history);
+      return json(res, code, reply);
+    } catch {
+      return json(res, 400, {});
+    }
+  }
   const viewOk = !VIEW_KEY || safeEqual(url.searchParams.get('key') || '', VIEW_KEY);
 
   if (req.method === 'GET' && url.pathname === '/health') return json(res, 200, { ok: true, viewers: viewers.size, agents: agentCounts.size, events: history.length, history: store.describe() });
