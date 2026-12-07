@@ -1,0 +1,65 @@
+208 backtest trades decided on/after 2026-07-01; sampling 40
+  2026-07-17 BUY  EVRG  result -1.27%  Patrick no  p=0.49 conf=0.30 (0 headlines)
+  2026-07-20 BUY  CAT   result +0.18%  Patrick no  p=0.51 conf=0.35 (0 headlines)
+  2026-07-20 BUY  JNJ   result +1.17%  Patrick no  p=0.49 conf=0.35 (3 headlines)
+  2026-07-21 BUY  AEP   result +0.94%  Patrick no  p=0.50 conf=0.30 (3 headlines)
+  2026-07-21 BUY  MNST  result +1.02%  Patrick no  p=0.48 conf=0.30 (1 headlines)
+  2026-07-22 BUY  GOOGL result -1.17%  Patrick no  p=0.49 conf=0.30 (0 headlines)
+  2026-07-22 BUY  CAT   result +0.80%  Patrick no  p=0.51 conf=0.35 (2 headlines)
+  2026-07-24 BUY  FLEX  result -5.05%  Patrick no  p=0.52 conf=0.30 (0 headlines)
+  2026-07-24 BUY  GLW   result -5.05%  Patrick no  p=0.53 conf=0.35 (0 headlines)
+  2026-07-24 BUY  INTC  result -5.05%  Patrick no  p=0.52 conf=0.40 (5 headlines)
+  2026-07-29 BUY  LNT   result -1.87%  Patrick no  p=0.49 conf=0.30 (0 headlines)
+  2026-08-05 SELL BRK.B result -0.20%  Patrick no  p=0.46 conf=0.25 (0 headlines)
+  2026-08-17 BUY  ROST  result +0.27%  Patrick no  p=0.50 conf=0.40 (1 headlines)
+  2026-08-25 BUY  CASY  result -1.97%  Patrick no  p=0.51 conf=0.30 (0 headlines)
+  2026-08-26 BUY  TJX   result -1.30%  Patrick no  p=0.49 conf=0.30 (1 headlines)
+  2026-08-26 BUY  CASY  result -4.60%  Patrick no  p=0.51 conf=0.35 (0 headlines)
+  2026-08-31 BUY  AMAT  result -2.07%  Patrick no  p=0.52 conf=0.40 (0 headlines)
+  2026-09-09 BUY  CASY  result -0.79%  Patrick no  p=0.50 conf=0.30 (1 headlines)
+  2026-09-11 BUY  TJX   result -0.80%  Patrick no  p=0.50 conf=0.30 (1 headlines)
+  2026-09-18 BUY  NUE   result -2.51%  Patrick no  p=0.51 conf=0.40 (5 headlines)
+  2026-09-30 BUY  BNY   result +0.08%  Patrick no  p=0.49 conf=0.35 (1 headlines)
+  2026-10-02 BUY  WDC   result +2.48%  Patrick no  p=0.51 conf=0.40 (1 headlines)
+  2026-10-02 BUY  SNDK  result -1.31%  Patrick no  p=0.51 conf=0.30 (0 headlines)
+  2026-10-05 BUY  SNDK  result -2.43%  Patrick no  p=0.51 conf=0.30 (1 headlines)
+  2026-10-16 BUY  STT   result -0.08%  Patrick no  p=0.49 conf=0.30 (2 headlines)
+  2026-10-20 BUY  FIX   result -2.41%  Patrick no  p=0.51 conf=0.30 (1 headlines)
+  2026-10-23 BUY  HWM   result +3.94%  Patrick no  p=0.49 conf=0.30 (0 headlines)
+  2026-10-23 BUY  GL    result +0.67%  Patrick no  p=0.50 conf=0.30 (1 headlines)
+  2026-10-26 BUY  MRNA  result -5.05%  Patrick no  p=0.52 conf=0.30 (2 headlines)
+  2026-10-27 BUY  PSX   result +1.09%  Patrick no  p=0.50 conf=0.30 (0 headlines)
+  2026-10-28 BUY  MRNA  result +2.82%  Patrick no  p=0.51 conf=0.30 (0 headlines)
+  2026-11-03 BUY  CASY  result +0.47%  Patrick no  p=0.49 conf=0.30 (0 headlines)
+  2026-11-03 BUY  ADM   result -1.09%  Patrick no  p=0.50 conf=0.30 (1 headlines)
+  2026-11-05 BUY  IEX   result +1.31%  Patrick no  p=0.51 conf=0.35 (0 headlines)
+  2026-11-11 BUY  MRNA  result -2.85%  Patrick no  p=0.50 conf=0.25 (2 headlines)
+  2026-11-17 BUY  MTB   result -0.35%  Patrick no  p=0.50 conf=0.35 (1 headlines)
+  2026-11-19 BUY  FRT   result -0.47%  Patrick no  p=0.49 conf=0.30 (0 headlines)
+  2026-11-23 BUY  KO    result +1.33%  Patrick no  p=0.49 conf=0.60 (2 headlines)
+  2026-11-25 BUY  PM    result +2.17%  Patrick no  p=0.50 conf=0.30 (0 headlines)
+  2026-11-30 SELL AES   result -0.14%  Patrick no  p=0.47 conf=0.25 (0 headlines)
+{
+ "after": "2026-07-01",
+ "n": 40,
+ "patrick": "claude",
+ "cost_usd": 1.0662,
+ "compare": {
+  "all": {
+   "trades": 40,
+   "avg_net_pct": -0.729,
+   "win_rate": 0.4
+  },
+  "patrick_yes": {
+   "trades": 0,
+   "avg_net_pct": null,
+   "win_rate": null
+  },
+  "patrick_no": {
+   "trades": 40,
+   "avg_net_pct": -0.729,
+   "win_rate": 0.4
+  },
+  "probability_vs_result_corr": -0.475
+ }
+}
