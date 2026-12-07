@@ -127,6 +127,31 @@ and the numbers behind it in `lessons_log.jsonl`.
 - Visible: a "lessons" note on each tower every morning, `lessons` in `days/<date>.json`, and
   `reports/report_card.py --lessons lessons.json` adds a Learning section (weekly trend, live lessons, changes).
 
+## All-day market watch (`predictors/intraday.py`, `examples/intraday_watch.py`)
+
+Every 15 minutes in market hours (workflow "All-day market watch"), two free triggers decide whether the
+paid agents are worth waking:
+
+| Trigger | Who | Fires when | Cost |
+|---|---|---|---|
+| Unusual move | Clayton (Python) | today's move is 3+ times the stock's normal daily swing (20-day sd) and 2.5%+ | free (Alpaca snapshots) |
+| Breaking news | Dillon's feed (Alpaca/Benzinga) | a single-stock headline with a big-news word (earnings, guidance, FDA, merger, downgrade, CEO, ...) and the stock moving 1.5+ swings or 1.5% | free |
+
+The best trigger that has not had a round today (morning picks count) gets the full council at today's
+price: Cameron on X, Patrick, Matthew, the debate, the vote, Taylor's rules. At most 1 per run and 4 a day.
+
+Money: `--daily-cap` (default $1.50) covers every paid call of the day, the 7:07 AM round included
+(read from costs.json). A round starts only if its worst case (Grok $0.15 + Claude $0.30) still fits, and
+Claude's and Grok's caps are cut to what is left. Month cap $35. Typical round: about $0.20-0.30.
+
+Trades stay simulated (status `pending_simulated`, which Taylor's Alpaca Paper pilot skips) until
+`--paper-eligible` is turned on, once Matthew runs on Drew's real model here. The 6:15 PM run scores the
+day's rounds on the close, filled at the price they were decided at.
+
+Why not wake on Clayton's buy calls? On the last six months of closes his surest "up" calls (z >= 0.15) were
+followed by below-average days (-0.58% next day, 32% up; all stocks averaged +0.16%). Big moves have no
+reliable direction either, but they are where the next day's swings are largest, so judgment can pay there.
+
 ## What happens in a round (`predictors/round.py`)
 
 1. **Research.** Cameron's and Dillon's reports go to the three predictors (blue windows).

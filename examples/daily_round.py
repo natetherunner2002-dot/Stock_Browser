@@ -101,10 +101,13 @@ def make_providers(args, state, emit):
     return provider, claude
 
 
-def settle(state, data, provider, emit, log=print, now=None):
-    """Finish every pending round whose next session has closed. Returns the settled results."""
+def settle(state, data, provider, emit, log=print, now=None, only=None):
+    """Finish every pending round whose next session has closed. Returns the settled results.
+    only(record) -> bool limits it to some rounds (the all-day watch settles its own in the evening)."""
     done = []
     files = state.pending()
+    if only:
+        files = [f for f in files if only(json.loads(f.read_text()))]
     if not files:
         log("Settle: nothing pending.")
         return done
@@ -123,6 +126,12 @@ def settle(state, data, provider, emit, log=print, now=None):
                 continue
             day, open_px, close_px = bars[0]
             outcome = {"date": day, "open_usd": round(open_px, 2), "close_usd": round(close_px, 2)}
+            if rec.get("intraday"):
+                # Decided during this session at its price then: filled there (the case's last price), not at the open.
+                if day != rec["intraday"]["day"]:
+                    log(f"Settle: {rec['run_id']} intraday day {rec['intraday']['day']} but next session is {day}; "
+                        "scoring on that session's close.")
+                del outcome["open_usd"]
             spy_day = next((b for b in spy if b[0] == day), None)
             if spy_day and rec.get("benchmark_close_usd"):
                 outcome["benchmark_return_pct"] = round((spy_day[2] / rec["benchmark_close_usd"] - 1) * 100, 3)
@@ -131,7 +140,8 @@ def settle(state, data, provider, emit, log=print, now=None):
             result["outcome"]["date"] = day
             state.settle_file(f, result, day)
             o = result["outcome"]
-            line = f"Settle: {result['ticker']} {day} open ${o.get('open_usd', 0):g} close ${o['close_usd']:g} ({o['return_pct']:+.2f}%)"
+            fill = f"open ${o['open_usd']:g}" if "open_usd" in o else f"decided at ${o['entry_usd']:g}"
+            line = f"Settle: {result['ticker']} {day} {fill} close ${o['close_usd']:g} ({o['return_pct']:+.2f}%)"
             if result["trade"]:
                 line += f", Taylor P&L ${o['taylor_pnl_usd']:+.2f}"
             elif result["proposal"]:
@@ -147,16 +157,32 @@ def decide(args, state, data, provider, emit, cameron_provider=None, log=print, 
     store: the lessons memory. Patrick reads his live lessons in his prompt, Clayton uses his re-tuned call
     threshold, and each round records which lessons version it ran with."""
     store = store or lessons.empty_store()
-    z_call = store["settings"]["Clayton"]["z_call"]
     tickers = tickers_arg(args.tickers)
     cases = alpaca_cases(tickers, mode="live", data=data, news=True, scan=None if tickers else args.scan,
                          top=args.top, log=log)
-    spy = data.daily_closes([BENCHMARK], days=3).get(BENCHMARK) or []
-    taylor = Taylor()  # one Taylor for the day: the trade limit and cash carry across the picks
+    spy = dict(data.daily_closes([BENCHMARK], days=3).get(BENCHMARK) or [])
+    return run_cases(args, state, cases, provider, emit, cameron_provider, log=log, store=store,
+                     benchmark=lambda case: spy.get(case["as_of"]))
+
+
+def run_cases(args, state, cases, provider, emit, cameron_provider=None, log=print, store=None, taylor=None,
+              benchmark=lambda case: None, cost_check=None):
+    """Cameron's research, then a council round per case, each saved as pending. Used by the morning round
+    and by the all-day watch (examples/intraday_watch.py). cost_check(case) may return a reason to stop
+    before a case (the watch's daily cap)."""
+    store = store or lessons.empty_store()
+    z_call = store["settings"]["Clayton"]["z_call"]
+    taylor = taylor or Taylor()  # one Taylor for the day: the trade limit and cash carry across the picks
     rounds, costs, stopped = [], {"Cameron": 0.0}, None
     for case in cases:
-        log(f"{case['ticker']}: decide before the open, last close {case['as_of']} ${case['prior_closes_usd'][-1]:g}, "
-            f"{len(case['research'])} Dillon headline(s)")
+        if cost_check and (why := cost_check(case)):
+            stopped = f"{case['ticker']}: not started, {why}"
+            log(stopped)
+            break
+        when = (f"decide at ${case['prior_closes_usd'][-1]:g} ({case['intraday']['at'][11:16]} UTC)"
+                if case.get("intraday") else
+                f"decide before the open, last close {case['as_of']} ${case['prior_closes_usd'][-1]:g}")
+        log(f"{case['ticker']}: {when}, {sum(r['agent'] == 'Dillon' for r in case['research'])} Dillon headline(s)")
         if cameron_provider:
             try:
                 cam = cameron_provider(case["ticker"])
@@ -176,7 +202,9 @@ def decide(args, state, data, provider, emit, cameron_provider=None, log=print, 
             stopped = f"{case['ticker']}: stopped, {e}"
             log(stopped)
             break
-        rec["benchmark_close_usd"] = next((c for d, c in spy if d == case["as_of"]), None)
+        rec["benchmark_close_usd"] = benchmark(case)
+        if case.get("intraday"):
+            rec["intraday"] = case["intraday"]
         rec["decided_at"] = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
         rec["modes"] = lessons.modes_for(getattr(args, "patrick", "mock"), getattr(args, "cameron", "mock")
                                          if cameron_provider else "off")
