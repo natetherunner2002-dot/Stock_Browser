@@ -1,6 +1,6 @@
 {
  "day": "2026-12-07",
- "ran_at": "2026-12-07T12:55:04+00:00",
+ "ran_at": "2026-12-07T13:22:53+00:00",
  "settled": [],
  "decided": [
   {
@@ -154,10 +154,9 @@
   "clayton_z_call": 0.1,
   "changes": []
  },
- "stopped": null,
  "costs_usd": {
-  "Cameron": 0.2206,
-  "Patrick": 0.1277,
+  "Cameron": 0.0,
+  "Patrick": 0.0,
   "Patrick_reviews_part": 0.0
  },
  "claude_total_spent_usd": 0.1277
