@@ -8,7 +8,12 @@ const crypto = require('crypto');
 const { normalizeEvent } = require('./events');
 const store = require('./store');
 const {loadBots, interaction} = require('./discord-reports');
-const discordBots = loadBots(process.env.DISCORD_REPORT_BOTS);
+// Discord signing public key; the bot token is never deployed with the server.
+const discordBots = loadBots(process.env.DISCORD_REPORT_BOTS || JSON.stringify([{
+  applicationId: '1579627459433996412',
+  guildId: '1579621410727526535',
+  publicKey: '8b6462698a51772f5c6ee1dbec7955c8b45a95a09e075062cc8e0bc47067d024',
+}]));
 const {operatorClient} = require('./operator');
 
 const PORT = Number(process.env.PORT) || 8080;
