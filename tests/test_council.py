@@ -213,3 +213,18 @@ class ClaytonCallCountsTests(unittest.TestCase):
         self.assertFalse(c.screen(self.stats("abstain"))[0])
         self.assertEqual(c.ballot(self.stats("abstain"), {"side": "BUY"})["vote"], "no")
         self.assertEqual(c.ballot(self.stats("buy"), {"side": "SELL"})["vote"], "no")
+
+
+class RiskRulesFromEnvTests(unittest.TestCase):
+    def test_account_size_from_env(self):
+        from unittest.mock import patch
+        from predictors.council import RiskRules, Taylor
+        with patch.dict("os.environ", {"TAYLOR_BUDGET_USD": "12000", "TAYLOR_MAX_POSITION_USD": "2000"}):
+            r = RiskRules.from_env()
+        self.assertEqual((r.budget_usd, r.max_position_usd, r.stop_loss_pct, r.max_trades_per_day), (12000, 2000, 5.0, 5))
+        self.assertEqual(Taylor(rules=r).cash_usd, 12000)
+        with patch.dict("os.environ", {"TAYLOR_BUDGET_USD": "", "TAYLOR_MAX_POSITION_USD": ""}):
+            self.assertEqual(RiskRules.from_env(), RiskRules())
+        for bad in ({"TAYLOR_MAX_POSITION_USD": "-5"}, {"TAYLOR_BUDGET_USD": "100", "TAYLOR_MAX_POSITION_USD": "500"}):
+            with patch.dict("os.environ", bad), self.assertRaises(ValueError):
+                RiskRules.from_env()
