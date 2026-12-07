@@ -52,7 +52,15 @@ jobs:
         run: |
           git fetch --depth=1 origin daily-rounds
           git worktree add -b daily-rounds data/daily FETCH_HEAD
-          python examples/daily_round.py --state data/daily --top 1 --cameron grok --patrick claude \
+          # Retry 2: today's top 3 (WSM, VLO, WST) were all turned down, so take scan ranks 4-6 instead.
+          TICKERS=$(python - <<'PY2'
+          from predictors.market_data import AlpacaData, alpaca_cases
+          cases = alpaca_cases(None, mode="live", data=AlpacaData(), news=False, scan="both", top=6, log=lambda *_: None)
+          print(",".join(c["ticker"] for c in cases[3:6]))
+          PY2
+          )
+          echo "Trying: $TICKERS"
+          python examples/daily_round.py --state data/daily --tickers "$TICKERS" --top 3 --cameron grok --patrick claude \
             --matthew openai --on-demand-id "$GITHUB_RUN_ID" --allow-spend
       - name: Publish the decisions and spending records before any order
         if: always()
