@@ -125,6 +125,24 @@ jobs:
           if [ "$MODE" != "settle" ]; then exit 0; fi
           python3 examples/daily_round.py --state data/daily --settle-only --patrick "$PATRICK" --matthew "$MATTHEW" \
             --allow-spend --claude-limit "$CLAUDE_LIMIT" | tee -a out.txt
+      - name: Score tickers on the latest session (free, prices only)
+        env:
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+        run: |
+          set -a; . ./dry-run.env; set +a
+          if [ -z "$SCORE_TICKERS" ]; then exit 0; fi
+          python - <<'PY' | tee -a out.txt
+          import os
+          from predictors.market_data import AlpacaData
+          syms = os.environ["SCORE_TICKERS"].split(",") + ["SPY"]
+          bars = AlpacaData().daily_closes(syms, days=5)
+          for s in syms:
+              b = bars.get(s) or []
+              if len(b) >= 2:
+                  (d0, c0), (d1, c1) = b[-2], b[-1]
+                  print(f"SCORE {s}: {d0} close ${c0:g} -> {d1} close ${c1:g} ({(c1/c0-1)*100:+.2f}%)")
+          PY
       - name: Save records (paper-dry-run-records branch)
         if: always()
         run: |
