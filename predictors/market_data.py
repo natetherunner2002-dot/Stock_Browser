@@ -303,6 +303,12 @@ def alpaca_cases(tickers=None, mode="replay", data=None, feed="iex", news=False,
         log(f"Skipped {len(stale)} stock(s) with no close on {latest} (delisted, merged or halted): "
             + ", ".join(stale[:10]) + (" ..." if len(stale) > 10 else ""))
         tickers = [t for t in tickers if t not in stale]
+    bad = [t for t in tickers if any(c <= 0 for _, c in bars.get(t) or [])]
+    if bad:
+        log(f"Skipped {len(bad)} stock(s) with a zero or negative close in the data: " + ", ".join(bad[:10]))
+        if not scan:
+            raise MarketDataError(f"bad prices (a close <= 0) for {', '.join(bad)}")
+        tickers = [t for t in tickers if t not in bad]
     missing = [t for t in tickers if len(bars.get(t) or []) < 25]
     if missing and not scan:
         raise MarketDataError(f"no prices for {', '.join(missing)} (check the ticker symbols)")
@@ -315,8 +321,15 @@ def alpaca_cases(tickers=None, mode="replay", data=None, feed="iex", news=False,
         from .dillon_news import attach_news
         attach_news(cases, data)
     if scan:
-        scored = sorted(((scan_score(c, analyze(c["price_history_usd"], c.get("benchmark_history_usd"))), c) for c in cases),
-                        key=lambda x: -x[0])
+        scored, failed = [], []
+        for c in cases:  # one stock with odd data must not stop the whole scan
+            try:
+                scored.append((scan_score(c, analyze(c["price_history_usd"], c.get("benchmark_history_usd"))), c))
+            except (ValueError, ZeroDivisionError, KeyError) as e:
+                failed.append(f"{c['ticker']} ({e})")
+        if failed:
+            log(f"Clayton could not score {len(failed)} stock(s), skipped: " + ", ".join(failed[:10]))
+        scored.sort(key=lambda x: -x[0])
         log(f"Scanned {len(cases)} stocks ({scan})" + (f" ({len(missing)} had no prices)" if missing else "")
             + "; most promising: " + ", ".join(f"{c['ticker']} {sc:g}" for sc, c in scored[:top]))
         cases = [c for _, c in scored[:top]]
