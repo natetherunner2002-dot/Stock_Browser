@@ -1,0 +1,164 @@
+{
+ "day": "2026-12-07",
+ "ran_at": "2026-12-07T12:55:04+00:00",
+ "settled": [],
+ "decided": [
+  {
+   "ticker": "WSM",
+   "run_id": "WSM-2026-12-04-20261207T125711Z",
+   "as_of": "2026-12-04",
+   "proposal": {
+    "symbol": "WSM",
+    "side": "BUY",
+    "qty": 0.5171,
+    "entry_usd": 193.38,
+    "horizon": "next session close",
+    "why": "research is neutral, so following Clayton's stats (up)",
+    "stop_loss_pct": 5.0
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (30% confident): Edge is near coin-flip (p=0.51, 0.1-vol signal, model no better than no-change on magnitude). Research is only unverified promo posts, so there is too little reliable information to justify a vote."
+    },
+    "Matthew": {
+     "worth_voting": true,
+     "reason": "Confident enough (80%)."
+    },
+    "Clayton": {
+     "worth_voting": true,
+     "reason": "Stats make a call: buy (up, p=51%)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "no",
+     "reason": "My own bull case was weak and I flagged it as not worth voting. The edge is near a coin flip: p=0.51 and a 0.103-vol signal against 3.18% daily volatility. The model's average miss equals the no-change baseline, and the research is only unverified promo posts. The +0.33% expected gain is within one-day noise. Risk is small and capped, but there is no reliable edge. Matthew's skepticism about the sources is fair, though his -0.3% call is also unsupported. Net: skip."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "Both cases together give 48% odds the trade profits, below my 55% bar."
+    },
+    "Clayton": {
+     "vote": "yes",
+     "reason": "Stats call it: buy (up +0.33%, p=51%)."
+    }
+   },
+   "trade_open": false,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.33,
+    "probability": 0.51
+   }
+  },
+  {
+   "ticker": "VLO",
+   "run_id": "VLO-2026-12-04-20261207T125802Z",
+   "as_of": "2026-12-04",
+   "proposal": {
+    "symbol": "VLO",
+    "side": "BUY",
+    "qty": 0.2804,
+    "entry_usd": 356.54,
+    "horizon": "next session close",
+    "why": "research is neutral, so following Clayton's stats (up)",
+    "stop_loss_pct": 5.0
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (30% confident): Edge is about 0.1 vol at p=0.50 from a model that matched no-change out of sample, and the research is unverified spam. There is too little reliable information to justify a vote either way."
+    },
+    "Matthew": {
+     "worth_voting": true,
+     "reason": "Confident enough (60%)."
+    },
+    "Clayton": {
+     "worth_voting": true,
+     "reason": "Stats make a call: buy (up, p=50%)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "no",
+     "reason": "My bull case is weak. Clayton's +0.26% sits at p=0.50, only 0.10 vols, and out of sample the model missed by 1.71%, the same as assuming no change. Spread and slippage on a one-day hold eat most of the 0.15-0.26% edge. Momentum (+8% week, +109% year) cuts both ways, since mean reversion is plausible. The research is unverified spam with no catalyst. Matthew's 45% is arguably too bearish, but my own 51% is close to a coin flip. With no reliable edge after costs, skipping is the honest call."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "Both cases together give 48% odds the trade profits, below my 55% bar."
+    },
+    "Clayton": {
+     "vote": "yes",
+     "reason": "Stats call it: buy (up +0.26%, p=50%)."
+    }
+   },
+   "trade_open": false,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.26,
+    "probability": 0.5
+   }
+  },
+  {
+   "ticker": "WST",
+   "run_id": "WST-2026-12-04-20261207T125848Z",
+   "as_of": "2026-12-04",
+   "proposal": {
+    "symbol": "WST",
+    "side": "BUY",
+    "qty": 0.2726,
+    "entry_usd": 366.74,
+    "horizon": "next session close",
+    "why": "research is neutral, so following Clayton's stats (up)",
+    "stop_loss_pct": 5.0
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (30% confident): Edge is negligible: model p=0.49, out-of-sample error no better than no-change, and research is spam or unconfirmed. Nothing to vote on beyond noise."
+    },
+    "Matthew": {
+     "worth_voting": true,
+     "reason": "Confident enough (70%)."
+    },
+    "Clayton": {
+     "worth_voting": true,
+     "reason": "Stats make a call: buy (up, p=49%)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "no",
+     "reason": "Even my best bull case is a coin flip. Clayton's p=0.49 is below 50%, and out of sample the method's average miss (1.71%) is no better than assuming no change. The +0.19% expectation is about 0.1 vol against 1.85% daily vol. The research is spam or unconfirmed, so there is no catalyst. The bounded stop and tiny size limit the loss but add no edge. Matthew's case is thin too, but with no real edge, skipping is the honest call. My estimate is about 0.5 with near-zero expected return."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "Both cases together give 48% odds the trade profits, below my 55% bar."
+    },
+    "Clayton": {
+     "vote": "yes",
+     "reason": "Stats call it: buy (up +0.19%, p=49%)."
+    }
+   },
+   "trade_open": false,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.19,
+    "probability": 0.49
+   }
+  }
+ ],
+ "lessons": {
+  "version": 0,
+  "active": {},
+  "clayton_z_call": 0.1,
+  "changes": []
+ },
+ "stopped": null,
+ "costs_usd": {
+  "Cameron": 0.2206,
+  "Patrick": 0.1277,
+  "Patrick_reviews_part": 0.0
+ },
+ "claude_total_spent_usd": 0.1277
+}
