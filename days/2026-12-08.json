@@ -1,6 +1,6 @@
 {
  "day": "2026-12-08",
- "ran_at": "2026-12-08T12:54:51+00:00",
+ "ran_at": "2026-12-08T13:22:30+00:00",
  "settled": [],
  "decided": [
   {
@@ -154,11 +154,15 @@
   "clayton_z_call": 0.1,
   "changes": []
  },
- "stopped": null,
  "costs_usd": {
-  "Cameron": 0.2326,
-  "Patrick": 0.1527,
+  "Cameron": 0.0,
+  "Patrick": 0.0,
   "Patrick_reviews_part": 0.0
  },
- "claude_total_spent_usd": 0.7698
+ "claude_total_spent_usd": 0.7698,
+ "matthew_openai": {
+  "completed_calls": 0,
+  "reserved_usd": 0.0,
+  "total_reserved_usd": 0.06802
+ }
 }
