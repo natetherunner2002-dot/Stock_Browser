@@ -197,7 +197,9 @@ def run_cases(args, state, cases, provider, emit, cameron_provider=None, log=pri
             bull.lessons = lessons.prompt_block(store, BULL)
             bear.lessons = lessons.prompt_block(store, BEAR)  # "" while Matthew is Drew's (not in INJECT)
             rec = run_council_round(case, provider, state.ledger, emit, taylor=taylor, defer_outcome=True,
-                                    agents=(bull, bear, clayton), debate_turns=getattr(args, "debate_turns", 0))
+                                    agents=(bull, bear, clayton), debate_turns=getattr(args, "debate_turns", 0),
+                                    chat_title=(f"All-day watch: {case['ticker']}" if case.get("intraday") else
+                                                f"Pre-market round: {case['ticker']}"))
         except (SpendCapError, ClaudeError) as e:
             stopped = f"{case['ticker']}: stopped, {e}"
             log(stopped)
