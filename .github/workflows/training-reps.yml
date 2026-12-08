@@ -1,0 +1,52 @@
+# Training reps: Patrick judges many past trade ideas (several setups, after his training cutoff, leak-audited),
+# then lessons are learned on earlier days and checked on later ones. Settings: examples/training_reps.env
+# (PATRICK=mock is free; PATRICK=claude is PAID, capped at LIMIT dollars). Earlier rows on the rule-judgment
+# branch are reused, never paid twice. Results go back to the rule-judgment branch.
+name: Training reps
+on:
+  push:
+    branches: [claude/rule-judgment]
+    paths: [examples/training_reps.py, examples/training_lessons.py, examples/training_reps.env, .github/workflows/training-reps.yml]
+permissions:
+  contents: write   # only to save results on the rule-judgment branch
+concurrency: rule-vs-agents
+jobs:
+  reps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy "anthropic>=2.17,<3"
+      - name: Data (bars, headlines, earlier results)
+        run: |
+          mkdir -p runs prev
+          git fetch -q --depth 1 origin backtest-data && git show FETCH_HEAD:bars.json.gz > runs/bars.json.gz
+          git fetch -q --depth 1 origin signal-news && git show FETCH_HEAD:news.json.gz > runs/news.json.gz
+          if git fetch -q --depth 1 origin rule-judgment 2>/dev/null; then
+            git --work-tree=prev checkout FETCH_HEAD -- . 2>/dev/null || true
+          fi
+          ls prev
+      - name: Reps
+        env:
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          set -a; . examples/training_reps.env; set +a
+          PRIOR=""
+          for f in prev/rule_vs_agents.json prev/reps.json; do [ -s "$f" ] && PRIOR="$PRIOR --prior $f"; done
+          python3 examples/training_reps.py runs/bars.json.gz --news runs/news.json.gz --setups "$SETUPS" \
+            --per-setup "$PER_SETUP" --patrick "$PATRICK" --allow-spend --claude-limit "$LIMIT" $PRIOR \
+            --out runs/reps.json | tee runs/reps.log
+          python3 examples/training_lessons.py runs/reps.json --out runs/training_lessons.json | tee -a runs/reps.log
+      - name: Save results on the rule-judgment branch
+        if: always()
+        run: |
+          mkdir /tmp/out && cp prev/* /tmp/out/ 2>/dev/null; cp runs/reps* runs/training_lessons.json /tmp/out/ 2>/dev/null
+          cd /tmp/out && rm -rf .git && git init -q -b rule-judgment && git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" \
+            commit -qm "Training reps ($(date -u +%F))" || exit 0
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" rule-judgment
