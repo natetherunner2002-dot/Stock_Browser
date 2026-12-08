@@ -271,11 +271,104 @@
    "headlines": 1,
    "big_news": [],
    "stopped": "daily cap"
+  },
+  {
+   "at": "2026-12-08T19:17:12+00:00",
+   "window": "scan",
+   "triggers": [
+    {
+     "ticker": "CHTR",
+     "kinds": [
+      "news"
+     ],
+     "score": 5.84,
+     "why": "breaking news (ceo): Charter Communications CEO Comments on Integration Progress at UBS Conference; stock +11.8%"
+    },
+    {
+     "ticker": "CMCSA",
+     "kinds": [
+      "stats"
+     ],
+     "score": 5.25,
+     "why": "moving +7.8% today, 5.2x its normal daily swing (1.5%)"
+    },
+    {
+     "ticker": "UBER",
+     "kinds": [
+      "news"
+     ],
+     "score": 4.51,
+     "why": "breaking news (partnership): CVS Pharmacy and Uber Eats Launch Rewards Partnership; stock -2.9%"
+    },
+    {
+     "ticker": "OTIS",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.9,
+     "why": "moving -4.1% today, 3.9x its normal daily swing (1.1%)"
+    },
+    {
+     "ticker": "TKO",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.74,
+     "why": "breaking news (partnership): TKO Group Strikes Multi-Year Partnership With Florida; stock +1.7%"
+    },
+    {
+     "ticker": "SMCI",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.6,
+     "why": "breaking news (charges): Justice Department Charges Executive in Illegal China Trade Conspiracy; stock -3.8%"
+    },
+    {
+     "ticker": "JKHY",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.5,
+     "why": "moving -6.8% today, 3.5x its normal daily swing (1.9%)"
+    },
+    {
+     "ticker": "AZO",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.43,
+     "why": "moving -5.0% today, 3.4x its normal daily swing (1.5%)"
+    }
+   ],
+   "woken": [],
+   "spend_usd": 0.0,
+   "scanned": 512,
+   "headlines": 84,
+   "big_news": [
+    "CHTR",
+    "CVX",
+    "DECK",
+    "EQT",
+    "GS",
+    "IVZ",
+    "KKR",
+    "LHX",
+    "LMT",
+    "NVDA",
+    "PCAR",
+    "SMCI",
+    "TKO",
+    "TMUS",
+    "TRMB",
+    "UBER"
+   ],
+   "stopped": "daily cap"
   }
  ],
  "woken": [
   "CMCSA",
   "T"
  ],
- "last_news_check": "2026-12-08T18:15:12+00:00"
+ "last_news_check": "2026-12-08T19:17:12+00:00"
 }
