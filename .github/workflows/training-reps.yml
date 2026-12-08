@@ -38,11 +38,14 @@ jobs:
           set -a; . examples/training_reps.env; set +a
           PRIOR=""
           for f in prev/rule_vs_agents.json prev/reps.json; do [ -s "$f" ] && PRIOR="$PRIOR --prior $f"; done
-          if [ "$PATRICK" = "claude" ]; then OUT=runs/reps.json; else OUT=runs/reps_mock.json; fi  # a free test never replaces paid rows
+          NAME="${OUT_NAME:-reps}"
+          if [ "$PATRICK" = "claude" ]; then OUT="runs/$NAME.json"; else OUT="runs/${NAME}_mock.json"; fi  # a free test never replaces paid rows
+          if [ "$NAME" != "reps" ]; then PRIOR=""; [ -s "prev/$NAME.json" ] && PRIOR="--prior prev/$NAME.json"; fi
           python3 examples/training_reps.py runs/bars.json.gz --news runs/news.json.gz --setups "$SETUPS" \
             --per-setup "$PER_SETUP" --patrick "$PATRICK" --allow-spend --claude-limit "$LIMIT" $PRIOR \
-            --out "$OUT" | tee runs/reps_last.log
-          if [ "$PATRICK" = "claude" ]; then
+            --after "${AFTER:-2026-07-01}" --before "${BEFORE:-9999-12-31}" ${HOLD:+--hold "$HOLD"} --tag "${TAG:-}" \
+            --out "$OUT" | tee "runs/${NAME}_last.log"
+          if [ "$PATRICK" = "claude" ] && [ "$NAME" = "reps" ]; then
             cp runs/reps_last.log runs/reps.log
             python3 examples/training_lessons.py runs/reps.json --out runs/training_lessons.json | tee -a runs/reps.log
           fi
@@ -50,7 +53,8 @@ jobs:
         if: always()
         run: |
           mkdir /tmp/out && cp prev/* /tmp/out/ 2>/dev/null || true
-          cp runs/reps* runs/training_lessons.json /tmp/out/ 2>/dev/null || true
+          cp runs/*.json runs/*.log /tmp/out/ 2>/dev/null || true
+          rm -f /tmp/out/bars.json.gz
           cd /tmp/out && rm -rf .git && git init -q -b rule-judgment && git add -A
           git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" \
             commit -qm "Training reps ($(date -u +%F))" || exit 0

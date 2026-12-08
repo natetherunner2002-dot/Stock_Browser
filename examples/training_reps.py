@@ -46,7 +46,17 @@ SETUPS = {
     "earnings_move": (10, lambda x: f"post-earnings move: moved {x['abn']:+.1f} volatilities vs the market on its "
                                     f"earnings reaction day and closed near the day's high"),
     "random": (10, lambda x: "a randomly chosen index stock (control group): judge it on its own merits"),
+    # shorts: the trade makes money if the stock falls
+    "short_gap_down": (2, lambda x: f"short the gap-down: opened {x['gap']:+.1f}% below yesterday's close on "
+                                    f"{x['vol']:.1f}x normal volume and stayed down into the close"),
+    "short_breakdown": (3, lambda x: f"short the breakdown: closed at a new 52-week low on {x['vol']:.1f}x normal "
+                                     f"volume, below its 50-day average"),
+    "short_fade_runup": (3, lambda x: f"short the run-up: up {x['r5']:+.1f}% in 5 days, among the index's biggest "
+                                      f"5-day gainers; big run-ups often pull back"),
+    "short_momentum_losers": (1, lambda x: f"short a laggard: one of the index's weakest stocks over the past year "
+                                           f"({x['mom']:+.0f}% skipping the last month)"),
 }
+SHORTS = {k for k in SETUPS if k.startswith("short_")}
 
 
 def setup_events(m, name, rng):
@@ -61,6 +71,14 @@ def setup_events(m, name, rng):
         return S.momentum(m, top=10, every=5, regime=None)
     if name == "earnings_move":
         return [e for e in S.earnings_drift(m, side="long")]
+    if name == "short_gap_down":
+        return S.gap_down(m)
+    if name == "short_breakdown":
+        return S.breakdown(m)
+    if name == "short_fade_runup":
+        return S.fade_runup(m)
+    if name == "short_momentum_losers":
+        return S.momentum_losers(m, every=1)
     if name == "random":
         out = []
         for t in range(260, len(m.dates)):
@@ -77,13 +95,14 @@ def trade_row(m, e, name, hold):
     entry, exit_ = m.O[s, t + 1], m.C[s, t + hold]
     with np.errstate(all="ignore"):
         avg = float(np.nanmean(m.C[:, t + hold] / m.O[:, t + 1] - 1)) * 100
-    net = (exit_ / entry - 1) * 100 - COST_PCT
+    side = -1 if name in SHORTS else 1
+    net = side * (exit_ / entry - 1) * 100 - COST_PCT - (hold / 252 if side < 0 else 0)  # 1%/yr borrow on shorts
     if not np.isfinite(net):
         return None
     x = {"gap": float(f["gap"][s, t]) * 100, "vol": float(f["vratio"][s, t]), "r5": float(f["r5"][s, t]) * 100,
          "mom": float(f["mom12_1"][s, t]) * 100, "abn": float(f["abn1"][s, t])}
-    return {"setup": name, "symbol": m.syms[s], "decided": m.dates[t], "hold": hold, "net_pct": round(float(net), 3),
-            "excess_pct": round(float(net - avg), 3), "why": SETUPS[name][1](x)}
+    return {"setup": name, "symbol": m.syms[s], "decided": m.dates[t], "hold": hold, "side": "SELL" if side < 0 else "BUY",
+            "net_pct": round(float(net), 3), "excess_pct": round(float(net - side * avg), 3), "why": SETUPS[name][1](x)}
 
 
 def main(argv=None):
@@ -93,6 +112,9 @@ def main(argv=None):
     ap.add_argument("--setups", default=",".join(SETUPS))
     ap.add_argument("--per-setup", type=int, default=40)
     ap.add_argument("--after", default="2026-07-01")
+    ap.add_argument("--before", default="9999-12-31", help="only ideas decided on/before this day")
+    ap.add_argument("--hold", type=int, help="hold every idea this many sessions instead of the setup's own")
+    ap.add_argument("--tag", default="", help="label kept on each row, e.g. practice-week-2026-11-30")
     ap.add_argument("--seed", type=int, default=21)
     ap.add_argument("--patrick", choices=["mock", "claude"], default="mock")
     ap.add_argument("--allow-spend", action="store_true")
@@ -128,10 +150,10 @@ def main(argv=None):
     clayton = StatsAgent()
     stop = False
     for name in a.setups.split(","):
-        hold = SETUPS[name][0]
-        have = sum(1 for r in rows if r["setup"] == name)
+        hold = a.hold or SETUPS[name][0]
+        have = sum(1 for r in rows if r["setup"] == name and a.after <= r["decided"] <= a.before)
         pool = [e for e in setup_events(m, name, np.random.default_rng(a.seed))
-                if m.dates[e.t] >= a.after and e.t + hold < len(m.dates)]
+                if a.after <= m.dates[e.t] <= a.before and e.t + hold < len(m.dates)]
         pool = [e for e in pool if (name, m.syms[e.sym], m.dates[e.t]) not in seen]
         need = max(0, a.per_setup - have)
         pick = sorted(rng.sample(pool, min(need, len(pool))), key=lambda e: e.t)
@@ -152,22 +174,25 @@ def main(argv=None):
             pub = public_view(case)
             pub["horizon"] = f"close of the {hold}th trading day"
             stats = clayton.predict(pub)
-            proposal = {"symbol": t["symbol"], "side": "BUY", "qty": 1, "entry_usd": pub["prior_closes_usd"][-1],
+            proposal = {"symbol": t["symbol"], "side": t["side"], "qty": 1, "entry_usd": pub["prior_closes_usd"][-1],
                         "horizon": pub["horizon"], "stop_loss_pct": 5.0,
-                        "why": t["why"] + ". Judge whether THIS idea is likely to beat the market over the hold."}
+                        "why": t["why"] + (". Judge whether THIS idea is likely to beat the market over the hold."
+                                           if t["side"] == "BUY" else
+                                           ". A short makes money only if the stock falls; losses grow if it rises."
+                                           " Judge whether THIS short is likely to make money over the hold.")}
             try:
                 arg = patrick.argue(pub, proposal, stats)
             except (SpendCapError, ClaudeError) as err:
                 print(f"Stopped: {err}")
                 stop = True
                 break
-            row = {**t, "patrick": a.patrick, "headlines": len(case["research"]), "confidence": arg["confidence"],
+            row = {**t, "tag": a.tag, "patrick": a.patrick, "headlines": len(case["research"]), "confidence": arg["confidence"],
                    "worth_voting": arg["worth_voting"], "probability": arg["probability"],
                    "through": lets_through(arg), "summary": arg["summary"],
                    "review": arg.get("risks") or arg.get("assumptions")}
             rows.append(row)
             seen.add((name, t["symbol"], t["decided"]))
-            print(f"  {name:13} {t['decided']} {t['symbol']:5} {t['net_pct']:+6.2f}% (vs avg {t['excess_pct']:+6.2f}%)  "
+            print(f"  {name:21} {t['side']:4} {t['decided']} {t['symbol']:5} {t['net_pct']:+6.2f}% (vs avg {t['excess_pct']:+6.2f}%)  "
                   f"Patrick {'YES' if row['through'] else 'no '} p={arg['probability']:.2f}", flush=True)
         if stop:
             break
