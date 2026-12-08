@@ -1,0 +1,41 @@
+# Rule + intuition: the gap-and-go rule finds candidates after Patrick's training cutoff, Patrick (Claude)
+# judges each as of its decision close (headlines before the close, leak audit), and we compare the rule
+# alone vs the rule + his veto. Settings come from examples/rule_vs_agents.env (PATRICK=mock is free;
+# PATRICK=claude is PAID, capped at LIMIT dollars). Results go to the rule-judgment branch.
+name: Rule vs agents
+on:
+  push:
+    branches: [claude/rule-judgment]
+    paths: [examples/rule_vs_agents.py, examples/rule_vs_agents.env, .github/workflows/rule-vs-agents.yml]
+permissions:
+  contents: write   # only to save results on the rule-judgment branch
+concurrency: rule-vs-agents
+jobs:
+  judge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy "anthropic>=2.17,<3"
+      - name: Bars
+        run: mkdir -p runs && git fetch -q --depth 1 origin backtest-data && git show FETCH_HEAD:bars.json.gz > runs/bars.json.gz
+      - name: Rule vs Patrick
+        env:
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          set -a; . examples/rule_vs_agents.env; set +a
+          python3 examples/rule_vs_agents.py runs/bars.json.gz --n "$N" --patrick "$PATRICK" --allow-spend \
+            --claude-limit "$LIMIT" --out runs/rule_vs_agents.json | tee runs/rule_vs_agents.log
+      - name: Save results on the rule-judgment branch
+        if: always()
+        run: |
+          mkdir /tmp/out && cp runs/rule_vs_agents* /tmp/out/ 2>/dev/null; cd /tmp/out
+          git init -q -b rule-judgment && git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" \
+            commit -qm "Rule vs agents ($(date -u +%F))" || exit 0
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" rule-judgment
