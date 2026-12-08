@@ -175,6 +175,9 @@ class Rules:
     ai_cost_per_day: float = 0.0    # dollars a trading day (signals here are free; set for paid confirmation)
     max_new_per_day: int | None = None
     spy_hedge: bool = False         # short the same dollars of SPY against every long (and the reverse)
+    exit_on_turn: bool = False      # get out at the close of the first day that moves against the trade
+                                    # (for a short: the first up day; for a long: the first down day)
+    trail_pct: float | None = None  # trailing stop: exit once price comes back this % from its best close
     borrow_pct_year: float = 1.0    # cost of borrowing shares to short, % a year (large caps are usually 0.25-0.5%)
     park: str | None = None         # idle cash: None stays cash; "spy" holds SPY; "spy_trend" holds SPY only
                                     # while SPY closed above its 200-day average the day before
@@ -272,6 +275,14 @@ def simulate(mkt: Market, events, rules: Rules, start: int, end: int, capital=12
                     exit_px, kind = (min(o, stop) if t > p["t0"] else stop), "stop"
                 elif side < 0 and hi >= stop:
                     exit_px, kind = (max(o, stop) if t > p["t0"] else stop), "stop"
+            if exit_px is None and np.isfinite(c):
+                best = p.get("best", p["entry"])
+                if rules.trail_pct is not None and t > p["t0"] and side * (best - c) / best * 100 >= rules.trail_pct:
+                    exit_px, kind = c, "trail"
+                elif rules.exit_on_turn and t > p["t0"] and np.isfinite(mkt.C[i, t - 1]) \
+                        and side * (c - mkt.C[i, t - 1]) < 0:
+                    exit_px, kind = c, "turn"
+                p["best"] = max(best, c) if side > 0 else min(best, c)
             if exit_px is None and (t - p["t0"] + 1 >= rules.hold or t == end) and np.isfinite(c):
                 exit_px, kind = c, "time"
             if exit_px is None:
