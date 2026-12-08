@@ -186,7 +186,9 @@ def main(argv=None):
                 print(f"Stopped: {err}")
                 stop = True
                 break
-            row = {**t, "tag": a.tag, "patrick": a.patrick, "headlines": len(case["research"]), "confidence": arg["confidence"],
+            want = "up" if t["side"] == "BUY" else "down"
+            row = {**t, "tag": a.tag, "patrick": a.patrick,
+                   "clayton_agrees": stats.get("direction") == want and stats.get("call") not in (None, "abstain"), "headlines": len(case["research"]), "confidence": arg["confidence"],
                    "worth_voting": arg["worth_voting"], "probability": arg["probability"],
                    "through": lets_through(arg), "summary": arg["summary"],
                    "review": arg.get("risks") or arg.get("assumptions")}
