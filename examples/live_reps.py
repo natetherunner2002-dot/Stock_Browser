@@ -26,7 +26,8 @@ from predictors.providers import get_provider  # noqa: E402
 from predictors.round import public_view  # noqa: E402
 from predictors.signal_lab import Market  # noqa: E402
 
-ORDER = ["gap_and_go", "earnings_move", "breakout", "dip", "momentum", "random"]
+ORDER = ["gap_and_go", "short_gap_down", "earnings_move", "short_breakdown", "breakout", "dip",
+         "short_momentum_losers", "short_fade_runup", "momentum", "random"]
 
 
 def read_jsonl(p):
@@ -44,10 +45,11 @@ def settle(m, store):
         entry, exit_ = m.O[s, t + 1], m.C[s, t + r["hold"]]
         with np.errstate(all="ignore"):
             avg = float(np.nanmean(m.C[:, t + r["hold"]] / m.O[:, t + 1] - 1)) * 100
-        net = (exit_ / entry - 1) * 100 - 0.10
+        sd = -1 if r.get("side") == "SELL" else 1
+        net = sd * (exit_ / entry - 1) * 100 - 0.10 - (r["hold"] / 252 if sd < 0 else 0)
         if not np.isfinite(net):
             continue
-        done.append({**r, "net_pct": round(float(net), 3), "excess_pct": round(float(net - avg), 3),
+        done.append({**r, "net_pct": round(float(net), 3), "excess_pct": round(float(net - sd * avg), 3),
                      "settled_on": m.dates[t + r["hold"]]})
     with open(store / "settled.jsonl", "a") as f:
         for r in done:
@@ -60,7 +62,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("bars")
     ap.add_argument("--store", default="runs/live")
-    ap.add_argument("--max-ideas", type=int, default=6)
+    ap.add_argument("--max-ideas", type=int, default=8)
     ap.add_argument("--patrick", choices=["mock", "claude"], default="mock")
     ap.add_argument("--allow-spend", action="store_true")
     ap.add_argument("--claude-limit", type=float, default=0.25)
@@ -80,7 +82,7 @@ def main(argv=None):
     ideas, rng = [], np.random.default_rng(int(today.replace("-", "")))
     for name in ORDER:
         evs = sorted((e for e in setup_events(m, name, rng) if e.t == t), key=lambda e: -e.score)
-        for e in evs[:2]:
+        for e in evs[:1]:
             ideas.append((name, e))
     ideas = ideas[:a.max_ideas]
     print(f"{today}: {len(ideas)} idea(s): " + ", ".join(f"{n} {m.syms[e.sym]}" for n, e in ideas))
@@ -111,9 +113,13 @@ def main(argv=None):
         pub = public_view(case)
         pub["horizon"] = f"close of the {hold}th trading day"
         stats = clayton.predict(pub)
-        proposal = {"symbol": f_row["symbol"], "side": "BUY", "qty": 1, "entry_usd": pub["prior_closes_usd"][-1],
+        side = "SELL" if name.startswith("short_") else "BUY"
+        f_row["side"] = side
+        proposal = {"symbol": f_row["symbol"], "side": side, "qty": 1, "entry_usd": pub["prior_closes_usd"][-1],
                     "horizon": pub["horizon"], "stop_loss_pct": 5.0,
-                    "why": why + ". Judge whether THIS idea is likely to beat the market over the hold."}
+                    "why": why + (". Judge whether THIS idea is likely to beat the market over the hold." if side == "BUY"
+                                  else ". A short makes money only if the stock falls. Judge whether THIS short is "
+                                       "likely to make money over the hold.")}
         try:
             arg = patrick.argue(pub, proposal, stats)
         except (SpendCapError, ClaudeError) as err:

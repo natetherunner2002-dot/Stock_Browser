@@ -1,4 +1,4 @@
-# Live training reps: after each weekday's close, today's real setups (gap-and-go first) are judged by
+# Live training reps: after each weekday's close, today's real setups (longs and shorts) are judged by
 # Patrick and scored when their hold ends. No orders. Settings: examples/live_reps.env (PATRICK=claude is
 # PAID: DAY_LIMIT dollars a day, MONTH_LIMIT a month). Records are kept on the live-reps branch, and the
 # lessons are rebuilt from the past-trade reps (rule-judgment branch) plus the settled live ones.
@@ -47,6 +47,12 @@ jobs:
           if [ "${{ github.event_name }}" = "push" ]; then PATRICK=mock; fi
           python3 examples/live_reps.py runs/bars.json.gz --store runs/live --patrick "$PATRICK" --allow-spend \
             --claude-limit "$DAY_LIMIT" --month-limit "$MONTH_LIMIT" | tee runs/live/last_run.log
+          if [ "$PATRICK" = "claude" ] && [ -s runs/live/settled.jsonl ]; then
+            # every settled mistake becomes a warning sign (cheap Haiku post-mortem, capped)
+            python3 -c "import json;r=[json.loads(x) for x in open('runs/live/settled.jsonl') if x.strip()];json.dump({'rows':r},open('runs/live/settled.json','w'))"
+            python3 examples/practice_review.py runs/live/settled.json --allow-spend --claude-limit 0.05 \
+              --out runs/live/live_warning_signs.json > runs/live/last_review.log || true
+          fi
           if [ -s prev/reps.json ]; then
             python3 examples/training_lessons.py prev/reps.json --live runs/live/settled.jsonl --out runs/live/training_lessons.json > /dev/null
           fi
