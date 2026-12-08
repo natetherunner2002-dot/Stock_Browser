@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 'd5914c6136c31d5f63a986fbfe4c1b66582c58fc'
+          ref: 'b8a9db0e83981f858f68392de578e3ab3657687d'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
