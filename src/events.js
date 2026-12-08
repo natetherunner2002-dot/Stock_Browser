@@ -6,12 +6,14 @@
 // type "prediction": { agent, id, symbol, call, confidence, horizon, reasoning, evidence[], assumptions[], vote, vote_reason }
 // type "note":       { agent, id, kind, text, symbol, ref }   anything else an agent is thinking or posting
 //                    (kind e.g. "thought", "review", "vote", "skip"; ref = a trade id it is about)
+// type "chat":       { agent, id, room, title, symbol, kind, text, to[] }   one message in the team's group chat;
+//                    room = the conversation (one per round), to = who it is addressed to (empty = everyone)
 const OPEN = new Set(['open', 'pending', 'attempting', 'submitted', 'entered']);
 const WIN = new Set(['win', 'profit', 'won', 'gain']);
 const LOSS = new Set(['loss', 'lose', 'lost']);
 const CANCEL = new Set(['canceled', 'cancelled', 'cancel', 'rejected', 'expired']);
 const CLOSED = new Set(['closed', 'close', 'exit', 'filled_close', 'done']);
-const TYPES = new Set(['trade', 'research', 'prediction', 'note']);
+const TYPES = new Set(['trade', 'research', 'prediction', 'note', 'chat']);
 
 const str = (v, n) => (v === undefined || v === null || v === '' ? null : String(v).slice(0, n));
 const strList = (v, maxItems, n) => (Array.isArray(v) ? v.slice(0, maxItems).map((x) => str(x, n)).filter(Boolean) : []);
@@ -45,7 +47,7 @@ let autoId = 0;
 function normalizeEvent(raw) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { error: 'event must be a JSON object' };
   const type = String(raw.type || 'trade').toLowerCase();
-  if (!TYPES.has(type)) return { error: `unknown type "${type}" (use trade, research, prediction or note)` };
+  if (!TYPES.has(type)) return { error: `unknown type "${type}" (use trade, research, prediction, note or chat)` };
   const agent = raw.agent ?? raw.agent_id ?? raw.agentId;
   if (agent === undefined || agent === null || agent === '') return { error: 'missing "agent"' };
   let id = raw.id ?? raw.trade_id ?? raw.tradeId;
@@ -63,6 +65,14 @@ function normalizeEvent(raw) {
     id = id ?? `n${ts}-${++autoId}`;
     return { event: { ...base, id: String(id).slice(0, 128), kind: str(raw.kind, 24) || 'thought', text,
                       symbol: str(raw.symbol, 16), ref: str(raw.ref, 128) } };
+  }
+  if (type === 'chat') {
+    const text = str(raw.text ?? raw.message, 1500);
+    if (!text) return { error: 'chat needs "text"' };
+    const room = str(raw.room, 128) || 'team';
+    id = id ?? `c${ts}-${++autoId}`;
+    return { event: { ...base, id: String(id).slice(0, 128), room, title: str(raw.title, 120), symbol: str(raw.symbol, 16),
+                      kind: str(raw.kind, 24) || 'say', text, to: strList(raw.to, 8, 64) } };
   }
   if (type === 'prediction') {
     id = id ?? `p${ts}-${++autoId}`;

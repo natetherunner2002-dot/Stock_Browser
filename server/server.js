@@ -49,16 +49,20 @@ function safeEqual(a, b) {
   return x.length === y.length && crypto.timingSafeEqual(x, y);
 }
 
+// Group-chat messages are counted apart from each agent's own log, so a chatty round can't push
+// research, predictions or trades out of the history.
+const countKey = (ev) => (ev.type === 'chat' ? 'chat:' : '') + ev.agent;
 function remember(ev) {
-  const n = agentCounts.get(ev.agent);
+  const key = countKey(ev);
+  const n = agentCounts.get(key);
   if (n === undefined && agentCounts.size >= MAX_AGENTS) return false;
   history.push(ev);
-  agentCounts.set(ev.agent, (n || 0) + 1);
+  agentCounts.set(key, (n || 0) + 1);
   // drop the oldest event of any agent over its limit
-  if (agentCounts.get(ev.agent) > MAX_PER_AGENT) {
-    const i = history.findIndex((e) => e.agent === ev.agent);
+  if (agentCounts.get(key) > MAX_PER_AGENT) {
+    const i = history.findIndex((e) => countKey(e) === key);
     history.splice(i, 1);
-    agentCounts.set(ev.agent, agentCounts.get(ev.agent) - 1);
+    agentCounts.set(key, agentCounts.get(key) - 1);
   }
   dirty = true;
   return true;
@@ -92,7 +96,7 @@ const server = http.createServer(async (req, res) => {
   }
   const viewOk = !VIEW_KEY || safeEqual(url.searchParams.get('key') || '', VIEW_KEY);
 
-  if (req.method === 'GET' && url.pathname === '/health') return json(res, 200, { ok: true, viewers: viewers.size, agents: agentCounts.size, events: history.length, history: store.describe() });
+  if (req.method === 'GET' && url.pathname === '/health') return json(res, 200, { ok: true, viewers: viewers.size, agents: [...agentCounts.keys()].filter((k) => !k.startsWith('chat:')).length, events: history.length, history: store.describe() });
 
   if (url.pathname === '/operator' && ['GET', 'POST'].includes(req.method)) {
     if (!operator) return json(res, 404, {error: 'Operator controls are unavailable'});
@@ -152,7 +156,7 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  if (req.method === 'GET' && url.pathname === '/') {
+  if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/chat')) {
     if (!viewOk) { res.writeHead(403, { 'Content-Type': 'text/plain' }); return res.end('This link needs the right ?key='); }
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store',
       'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'",

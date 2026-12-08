@@ -152,6 +152,32 @@ input[type=file]{font-size:14px;color:var(--muted)}
   .run-grid{grid-template-columns:1fr;gap:6px}.run-card{padding:8px 10px;gap:4px}
   .switch-row{gap:0 14px}
 }
+/* group chat */
+.chathead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.chathead a{color:var(--res);font-size:14px}
+.rooms{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin:6px 0 10px}
+.room{flex:none;min-height:40px;border-radius:10px;padding:4px 12px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.25;text-align:left}
+.room b{font-size:14px;white-space:nowrap}.room span{color:var(--muted);font-size:12px;white-space:nowrap}
+.room[aria-selected=true]{background:#24305e;border-color:var(--open)}
+.room .new{color:#071022;background:var(--pred);border-radius:99px;padding:0 6px;margin-left:6px;font-size:11px;font-weight:700}
+.chatmeta{color:var(--muted);font-size:13px;margin:0 0 6px}
+.chatlist{max-height:640px;overflow-y:auto;padding:4px 4px 4px 0;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.cmsg{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start}
+.cmsg .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:800 15px Archivo,sans-serif;color:#071022;background:var(--muted)}
+.cmsg.research .av{background:var(--res)}.cmsg.predict .av{background:var(--pred)}.cmsg.manager .av{background:var(--win)}
+.cmsg .bub{background:#0d1428;border:1px solid var(--line);border-radius:4px 12px 12px 12px;padding:8px 12px;max-width:72ch}
+.cmsg.manager .bub{border-color:#1f5a3a}
+.cmsg .mh{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;font-size:13px;color:var(--muted)}
+.cmsg .mh b{color:var(--ink);font-size:14px}
+.cmsg .ck{font-size:11px;font-weight:600;border-radius:99px;padding:0 7px;color:#071022;background:#8b93a7}
+.ck.research{background:var(--res)}.ck.vote,.ck.case,.ck.stats{background:var(--pred)}.ck.debate{background:#ff9f6b}
+.ck.referee{background:#c9a7ff}.ck.review{background:#c9a7ff}.ck.decision,.ck.proposal{background:var(--win)}.ck.pass{background:#8b93a7}
+.cmsg .mt{margin-top:2px;overflow-wrap:anywhere}
+.chat-only>*:not(#chat):not(header):not(script){display:none!important}
+.chat-only header .legend,.chat-only header .sub{display:none}
+.chat-only .chatlist{max-height:calc(100vh - 260px);min-height:300px}
+@media(max-width:720px){.chatlist{max-height:70vh}.cmsg{grid-template-columns:30px minmax(0,1fr);gap:8px}.cmsg .av{width:30px;height:30px;font-size:13px}
+  .cmsg .bub{padding:7px 10px}.chat-only .chatlist{max-height:calc(100vh - 230px)}.chat-only #chat .card>.note{display:none}}
 </style>
 <!--LIVE-->
 </head>
@@ -167,7 +193,7 @@ input[type=file]{font-size:14px;color:var(--muted)}
   </div>
 </header>
 <nav class="band jump" aria-label="Dashboard sections">
-  <a href="#run-controls">Run</a><a href="#sky">Towers</a><a href="#trades">Trades</a><a href="#logs">Agent logs</a>
+  <a href="#run-controls">Run</a><a href="#sky">Towers</a><a href="#chat">Group chat</a><a href="#trades">Trades</a><a href="#logs">Agent logs</a>
   <a href="#paper" id="paper-jump" hidden>Paper account</a>
 </nav>
 <section class="band run-panel" id="run-controls" aria-label="Run controls">
@@ -213,6 +239,19 @@ input[type=file]{font-size:14px;color:var(--muted)}
   <div class="street"></div>
   <div class="ticker" id="ticker" aria-live="polite">Waiting for the next research run…</div>
 </div>
+
+<section class="band" id="chat">
+  <div class="card">
+    <div class="chathead"><h2 style="margin:0">Group chat</h2>
+      <div class="controls"><label class="switch"><input type="checkbox" id="chatfollow" checked> Follow the newest round</label>
+        <a id="chatpage" href="chat" hidden>Open the chat on its own page</a><a id="chatback" href="./" hidden>Full dashboard</a></div></div>
+    <p class="note" style="margin-top:0">Each round the whole team talks it over in one conversation: Cameron and Dillon bring research, Clayton the numbers, Taylor proposes, Patrick and Matthew argue and debate, everyone votes, and after the close they review how it went. Patrick and Matthew read this chat before they debate and vote.</p>
+    <div class="rooms" role="tablist" id="rooms" aria-label="Conversations"></div>
+    <p class="chatmeta" id="chatmeta"></p>
+    <div class="chatlist" id="chatlist" role="log" aria-live="polite"></div>
+    <p class="empty" id="chatempty">No group chat yet. The next round (the pre-market round or the all-day watch) opens one.</p>
+  </div>
+</section>
 
 <section class="band grid" id="trades">
   <div class="card">
@@ -322,12 +361,14 @@ input[type=file]{font-size:14px;color:var(--muted)}
 // type "prediction": { agent, id, symbol, call, confidence, horizon, reasoning, evidence[], assumptions[], vote, vote_reason }
 // type "note":       { agent, id, kind, text, symbol, ref }   anything else an agent is thinking or posting
 //                    (kind e.g. "thought", "review", "vote", "skip"; ref = a trade id it is about)
+// type "chat":       { agent, id, room, title, symbol, kind, text, to[] }   one message in the team's group chat;
+//                    room = the conversation (one per round), to = who it is addressed to (empty = everyone)
 const OPEN = new Set(['open', 'pending', 'attempting', 'submitted', 'entered']);
 const WIN = new Set(['win', 'profit', 'won', 'gain']);
 const LOSS = new Set(['loss', 'lose', 'lost']);
 const CANCEL = new Set(['canceled', 'cancelled', 'cancel', 'rejected', 'expired']);
 const CLOSED = new Set(['closed', 'close', 'exit', 'filled_close', 'done']);
-const TYPES = new Set(['trade', 'research', 'prediction', 'note']);
+const TYPES = new Set(['trade', 'research', 'prediction', 'note', 'chat']);
 
 const str = (v, n) => (v === undefined || v === null || v === '' ? null : String(v).slice(0, n));
 const strList = (v, maxItems, n) => (Array.isArray(v) ? v.slice(0, maxItems).map((x) => str(x, n)).filter(Boolean) : []);
@@ -361,7 +402,7 @@ let autoId = 0;
 function normalizeEvent(raw) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { error: 'event must be a JSON object' };
   const type = String(raw.type || 'trade').toLowerCase();
-  if (!TYPES.has(type)) return { error: `unknown type "${type}" (use trade, research, prediction or note)` };
+  if (!TYPES.has(type)) return { error: `unknown type "${type}" (use trade, research, prediction, note or chat)` };
   const agent = raw.agent ?? raw.agent_id ?? raw.agentId;
   if (agent === undefined || agent === null || agent === '') return { error: 'missing "agent"' };
   let id = raw.id ?? raw.trade_id ?? raw.tradeId;
@@ -379,6 +420,14 @@ function normalizeEvent(raw) {
     id = id ?? `n${ts}-${++autoId}`;
     return { event: { ...base, id: String(id).slice(0, 128), kind: str(raw.kind, 24) || 'thought', text,
                       symbol: str(raw.symbol, 16), ref: str(raw.ref, 128) } };
+  }
+  if (type === 'chat') {
+    const text = str(raw.text ?? raw.message, 1500);
+    if (!text) return { error: 'chat needs "text"' };
+    const room = str(raw.room, 128) || 'team';
+    id = id ?? `c${ts}-${++autoId}`;
+    return { event: { ...base, id: String(id).slice(0, 128), room, title: str(raw.title, 120), symbol: str(raw.symbol, 16),
+                      kind: str(raw.kind, 24) || 'say', text, to: strList(raw.to, 8, 64) } };
   }
   if (type === 'prediction') {
     id = id ?? `p${ts}-${++autoId}`;
@@ -502,6 +551,7 @@ const managers=()=>[...towers.values()].filter(t=>t.role==='manager').map(t=>t.n
 function say(parts){ticker.innerHTML='';for(const[p,bold]of parts)ticker.appendChild(bold?el('b',null,p):document.createTextNode(p))}
 
 function apply(ev,live=true){
+  if(ev.type==='chat'){chatAdd(ev,live);if(live)say([[ev.agent,1],[ev.to&&ev.to.length?` → ${ev.to.join(', ')}: `:': '],[ev.text]]);return}
   logAdd(ev);
   if(ev.type==='note'){
     const t=tower(ev.agent,'note');
@@ -689,7 +739,65 @@ function entry(ev){
 }
 addEventListener('hashchange',()=>{const n=[...tabsEl.children].find(b=>'#'+slug(b.dataset.agent)===location.hash.toLowerCase());if(n)openLog(n.dataset.agent,true)});
 
+// ---------- group chat ----------
+const rooms=new Map(),MAXROOMS=40,MAXMSG=400;let activeRoom=null,chatDirty=false,chatStick=true;
+const roomsEl=document.getElementById('rooms'),chatEl=document.getElementById('chatlist'),followEl=document.getElementById('chatfollow');
+const KIND={open:'Opens',research:'Research',stats:'Numbers',proposal:'Proposal',case:'Case',gate:'Worth a vote',pass:'Passes',
+  referee:'Referee',debate:'Debate',call:'Vote call',vote:'Vote',decision:'Decision',outcome:'Results',review:'Review'};
+const hm=ts=>new Date(ts).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+const dayhm=ts=>new Date(ts).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+function chatAdd(ev,live){
+  let r=rooms.get(ev.room);
+  if(!r){r={id:ev.room,title:null,symbol:ev.symbol,msgs:[],ids:new Set(),first:ev.ts,last:ev.ts,unread:0};rooms.set(ev.room,r);
+    if(rooms.size>MAXROOMS){const old=[...rooms.values()].sort((a,b)=>a.last-b.last)[0];if(old.id!==activeRoom)rooms.delete(old.id)}}
+  if(r.ids.has(ev.id))return;r.ids.add(ev.id);
+  if(ev.title)r.title=ev.title;if(ev.symbol)r.symbol=ev.symbol;
+  r.msgs.push(ev);if(r.msgs.length>MAXMSG)r.msgs.shift();r.last=Math.max(r.last,ev.ts);r.first=Math.min(r.first,ev.ts);
+  const newest=[...rooms.values()].reduce((a,b)=>b.first>a.first?b:a);
+  if(!activeRoom||(followEl.checked&&newest.id!==activeRoom&&r===newest))activeRoom=newest.id;
+  if(r.id!==activeRoom&&live)r.unread++;
+  chatStick=chatEl.scrollHeight-chatEl.scrollTop-chatEl.clientHeight<80||!live;
+  if(!chatDirty){chatDirty=true;requestAnimationFrame(renderChat)}
+}
+function openRoom(id){activeRoom=id;const r=rooms.get(id);if(r)r.unread=0;chatStick=true;renderChat()}
+function renderChat(){
+  chatDirty=false;
+  const list=[...rooms.values()].sort((a,b)=>b.first-a.first);
+  roomsEl.innerHTML='';
+  for(const r of list){
+    const b=el('button','room');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',r.id===activeRoom);b.tabIndex=r.id===activeRoom?0:-1;
+    const t=el('b',null,r.title||(r.symbol?r.symbol+' round':'Team chat'));if(r.unread&&r.id!==activeRoom)t.append(el('span','new',r.unread));
+    b.append(t,el('span',null,`${dayhm(r.first)} · ${r.msgs.length} message${r.msgs.length===1?'':'s'}`));
+    b.addEventListener('click',()=>{if(r.id!==list[0].id)followEl.checked=false;openRoom(r.id)});
+    b.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const all=[...roomsEl.children],i=all.indexOf(b),n=all[(i+(e.key==='ArrowRight'?1:all.length-1))%all.length];n.focus();n.click()});
+    roomsEl.append(b);
+  }
+  const r=rooms.get(activeRoom);if(r)r.unread=0;
+  document.getElementById('chatempty').hidden=!!r;
+  chatEl.innerHTML='';
+  const meta=document.getElementById('chatmeta');
+  if(!r){meta.textContent='';return}
+  const who=[...new Set(r.msgs.map(m=>m.agent))];
+  meta.textContent=`${r.title||r.symbol||'Team chat'} · started ${dayhm(r.first)} · ${who.length} agent${who.length===1?'':'s'}: ${who.join(', ')}`;
+  for(const m of r.msgs){
+    const role=roleOf(m.agent,'note'),row=el('div','cmsg '+role),bub=el('div','bub'),mh=el('div','mh');
+    row.append(el('div','av',m.agent.charAt(0).toUpperCase()),bub);
+    mh.append(el('b',null,m.agent));
+    if(m.to&&m.to.length)mh.append(el('span',null,'→ '+m.to.join(', ')));
+    if(m.kind&&m.kind!=='say')mh.append(el('span','ck '+m.kind,KIND[m.kind]||m.kind));
+    mh.append(el('span',null,hm(m.ts)));
+    bub.append(mh,el('div','mt',m.text));chatEl.append(row);
+  }
+  if(chatStick)chatEl.scrollTop=chatEl.scrollHeight;
+}
+followEl.addEventListener('change',()=>{if(followEl.checked&&rooms.size)openRoom([...rooms.values()].reduce((a,b)=>b.first>a.first?b:a).id)});
+function clearChat(){rooms.clear();activeRoom=null;renderChat()}
+{const q=location.search;const chatOnly=/\/chat\/?$/.test(location.pathname)||new URLSearchParams(q).get('view')==='chat';
+  if(chatOnly){document.body.classList.add('chat-only');const b=document.getElementById('chatback');b.hidden=false;b.href='./'+q.replace(/([?&])view=chat&?/,'$1').replace(/[?&]$/,'')}
+  else if(window.TOWERS_LIVE){const a=document.getElementById('chatpage');a.hidden=false;a.href='chat'+q}}
+
 function clearAll(){
+  clearChat();
   for(const t of towers.values())t.e.remove();towers.clear();trades.clear();logs.clear();tabsEl.innerHTML='';tbody.innerHTML='';selected=null;flow.innerHTML='';
   document.getElementById('sbody').hidden=true;document.getElementById('sempty').hidden=false;refreshEmpty();
   for(const m of TEAM)tower(m.name);
@@ -710,6 +818,10 @@ function cycle(){
   const x={type:'research',agent:'Cameron',source:'X',summary:pick(X).replace('{n}',n),symbols:[s],uncertainty:pick(['Few accounts, some may be bots.','No credible outlet has confirmed it yet.','Sentiment swings fast on X.'])};
   const [src,hl]=pick(NEWS);const d={type:'research',agent:'Dillon',source:src,summary:hl.replace('{n}',n),symbols:[s],uncertainty:pick(['Only one outlet so far.','Details of the deal are not public.','The market may already expect this.'])};
   later(()=>apply(normalizeEvent(x).event),0);later(()=>apply(normalizeEvent(d).event),500);
+  const room='demo-'+cycleNo,talk=(agent,text,kind,to,ms)=>later(()=>apply(normalizeEvent({type:'chat',agent,room,title:'Demo round: '+s,symbol:s,kind,text,to}).event),ms);
+  talk('Taylor',`New round on ${s}. Cameron and Dillon, what have you got?`,'open',['Cameron','Dillon'],0);
+  talk('Cameron',x.summary+'. '+x.uncertainty,'research',['Patrick','Matthew','Clayton'],250);
+  talk('Dillon',`From ${d.source}: ${d.summary}. ${d.uncertainty}`,'research',['Patrick','Matthew','Clayton'],700);
   const up=Math.random()<.55,names=['Patrick','Matthew','Clayton'];
   const preds=names.map(a=>{const dir=Math.random()<.75?up:!up,pctMove=(1+Math.random()*3).toFixed(1),days=pick([2,3,5]);
     return{agent:a,symbol:s,call:`${s} ${dir?'up':'down'} ${pctMove}% in ${days} days`,horizon:`${days} days`,confidence:+(.5+Math.random()*.35).toFixed(2),reasoning:`${pick(WHY)}; ${pick(WHY)}.`,
@@ -720,9 +832,12 @@ function cycle(){
   const top=Math.max(...Object.values(tally)),leaders=Object.keys(tally).filter(k=>tally[k]===top);
   const tiebreak=leaders.length>1,winner=tiebreak?preds.filter(p=>leaders.includes(p.agent)).sort((a,b)=>b.confidence-a.confidence)[0].agent:leaders[0];
   preds.forEach((p,i)=>later(()=>apply(normalizeEvent({type:'prediction',...p}).event),1500+i*450));
+  preds.forEach((p,i)=>talk(p.agent,`I call ${p.call} (${pct(p.confidence)}): ${p.reasoning}`,'case',[],1600+i*450));
+  preds.forEach((p,i)=>talk(p.agent,`My vote goes to ${p.vote}: ${p.vote_reason}.`,'vote',[p.vote],2900+i*150));
   const w=preds.find(p=>p.agent===winner);
-  if(w.confidence<.56){later(()=>apply(normalizeEvent({type:'note',agent:'Taylor',kind:'skip',symbol:s,text:`No trade on ${s}: ${winner}'s call won the vote but was only ${pct(w.confidence)} confident, below the 56% bar.`}).event),3400);return}
+  if(w.confidence<.56){talk('Taylor',`${winner} won the vote but at ${pct(w.confidence)} that's below my 56% bar. No trade on ${s}.`,'decision',[],3400);later(()=>apply(normalizeEvent({type:'note',agent:'Taylor',kind:'skip',symbol:s,text:`No trade on ${s}: ${winner}'s call won the vote but was only ${pct(w.confidence)} confident, below the 56% bar.`}).event),3400);return}
   const id=`T-${1000+cycleNo}`,side=w.dir?'BUY':'SELL',qty=1+Math.floor(Math.random()*5);
+  talk('Taylor',`Going with ${winner}'s call${tiebreak?' after a tie':''}: ${side} ${qty} ${s}.`,'decision',[],3400);
   later(()=>apply(normalizeEvent({agent:'Taylor',id,status:'open',symbol:s,side,qty,winner,tiebreak,
     reason:`${winner}'s case won${tiebreak?' after a tied vote':' the vote'} (${pct(w.confidence)} confident). ${w.reasoning.charAt(0).toUpperCase()+w.reasoning.slice(1)} Position kept small under the risk limits.`,
     research:[x,d].map(r=>({agent:r.agent,source:r.source,summary:r.summary,symbols:r.symbols})),
