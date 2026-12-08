@@ -219,11 +219,63 @@
    "headlines": 6,
    "big_news": [],
    "stopped": "daily cap"
+  },
+  {
+   "at": "2026-12-08T18:15:12+00:00",
+   "window": "scan",
+   "triggers": [
+    {
+     "ticker": "CMCSA",
+     "kinds": [
+      "stats"
+     ],
+     "score": 5.29,
+     "why": "moving +7.9% today, 5.3x its normal daily swing (1.5%)"
+    },
+    {
+     "ticker": "OTIS",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.97,
+     "why": "moving -4.2% today, 4.0x its normal daily swing (1.1%)"
+    },
+    {
+     "ticker": "AZO",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.87,
+     "why": "moving -5.7% today, 3.9x its normal daily swing (1.5%)"
+    },
+    {
+     "ticker": "JKHY",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.37,
+     "why": "moving -6.5% today, 3.4x its normal daily swing (1.9%)"
+    },
+    {
+     "ticker": "CHTR",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.3,
+     "why": "moving +13.7% today, 3.3x its normal daily swing (4.1%)"
+    }
+   ],
+   "woken": [],
+   "spend_usd": 0.0,
+   "scanned": 512,
+   "headlines": 1,
+   "big_news": [],
+   "stopped": "daily cap"
   }
  ],
  "woken": [
   "CMCSA",
   "T"
  ],
- "last_news_check": "2026-12-08T17:28:56+00:00"
+ "last_news_check": "2026-12-08T18:15:12+00:00"
 }
