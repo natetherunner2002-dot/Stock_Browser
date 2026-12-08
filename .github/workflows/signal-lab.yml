@@ -3,6 +3,8 @@
 # earlier finds on new days. Results are kept on the signal-search branch. No orders, no paid model calls.
 name: Signal lab
 on:
+  schedule:
+    - cron: "0 13 * * 6"   # Saturdays 8 AM ET (winter; 9 AM in summer)
   workflow_dispatch:
     inputs:
       code_ref:
@@ -34,7 +36,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.code_ref || github.ref }}
+          ref: ${{ inputs.code_ref || (github.event_name == 'push' && github.ref) || 'claude/signal-lab' }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
