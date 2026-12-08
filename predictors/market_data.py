@@ -320,8 +320,15 @@ def alpaca_cases(tickers=None, mode="replay", data=None, feed="iex", news=False,
         from .dillon_news import attach_news
         attach_news(cases, data)
     if scan:
-        scored = sorted(((scan_score(c, analyze(c["price_history_usd"], c.get("benchmark_history_usd"))), c) for c in cases),
-                        key=lambda x: -x[0])
+        scored, failed = [], []
+        for c in cases:  # one stock with odd data must not stop the whole scan
+            try:
+                scored.append((scan_score(c, analyze(c["price_history_usd"], c.get("benchmark_history_usd"))), c))
+            except (ValueError, ZeroDivisionError, KeyError) as e:
+                failed.append(f"{c['ticker']} ({e})")
+        if failed:
+            log(f"Clayton could not score {len(failed)} stock(s), skipped: " + ", ".join(failed[:10]))
+        scored.sort(key=lambda x: -x[0])
         log(f"Scanned {len(cases)} stocks ({scan})" + (f" ({len(missing)} had no prices)" if missing else "")
             + "; most promising: " + ", ".join(f"{c['ticker']} {sc:g}" for sc, c in scored[:top]))
         cases = [c for _, c in scored[:top]]
