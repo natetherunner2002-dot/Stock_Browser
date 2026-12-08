@@ -19,6 +19,7 @@ Guards against learning the wrong thing from one bad day:
   behind it, and lessons.json carries a version number that each round records.
 """
 import json
+import os
 from datetime import date
 
 from .clayton_stats import YEAR, analyze, bench_for, closes_for
@@ -43,6 +44,7 @@ Z_MIN_CALLS = 8          # calls under a candidate threshold, in each half, for 
 Z_COOLDOWN_DAYS = 7      # at most one change a week
 
 INJECT = {"Patrick", "Cameron", "Matthew"}  # agents whose prompts get their lessons
+BACKTEST_AGENTS = {"Patrick"}  # agents fed the backtest lessons
 PRACTICE_TICKERS = {"ACME", "ELM", "ORIN", "THIN"}
 WRONG_CATEGORIES = ("overlooked_information", "already_priced_in", "flawed_assumption")
 
@@ -394,6 +396,40 @@ def prompt_block(store, agent):
     lines = "\n".join(f"- {l['text']} ({l['cases']} cases)" for l in ls)
     return (f"Lessons from your own past calls (lessons v{store.get('version', 0)}; each is backed by several "
             f"real rounds, but they are tendencies to weigh, not rules; today's evidence comes first):\n{lines}")
+
+
+BACKTEST_FILE = os.path.join(os.path.dirname(__file__), "data", "backtest_lessons.json")
+
+
+def backtest_lessons(path=BACKTEST_FILE):
+    """{agent: [text, ...]} from the backtest on years of past prices (examples/backtest.py), or {}."""
+    try:
+        with open(path) as f:
+            return json.load(f).get("agents", {})
+    except (OSError, ValueError):
+        return {}
+
+
+def backtest_block(agent, path=BACKTEST_FILE):
+    """Lines from the backtest for an agent's prompt ('' when none or the agent isn't fed lessons).
+    Separate from prompt_block: these come from replayed history, not the agent's own live calls.
+    Only Patrick gets them (Matthew is Drew's agent, fed his own live lessons only)."""
+    if agent not in BACKTEST_AGENTS:
+        return ""
+    ls = backtest_lessons(path).get(agent) or []
+    if not ls:
+        return ""
+    return ("From the backtest on years of past prices (a tendency to weigh, not a rule):\n"
+            + "\n".join(f"- {_clip(t, 400)}" for t in ls[:2]))
+
+
+def backtest_note(path=BACKTEST_FILE):
+    """One towers note with what the backtest taught each agent, or None."""
+    ls = backtest_lessons(path)
+    if not ls:
+        return None
+    text = " ".join(f"{a}: {t[0]}" for a, t in sorted(ls.items()) if t)
+    return {"type": "note", "agent": "Clayton", "kind": "lessons", "text": _clip(f"Backtest lessons. {text}", 1400)}
 
 
 def towers_notes(store, changes):

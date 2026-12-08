@@ -205,7 +205,7 @@ def decide(args, state, data, provider, emit, cameron_provider=None, log=print, 
                 log(f"  Cameron skipped: {e}")
         try:
             bull, bear, clayton = council_agents(provider, lambda pub: clayton_forecast(pub, z_call=z_call))
-            bull.lessons = lessons.prompt_block(store, BULL)
+            bull.lessons = "\n\n".join(x for x in (lessons.prompt_block(store, BULL), lessons.backtest_block(BULL)) if x)
             use_openai = getattr(args, "matthew", "mock") == "openai"
             if use_openai:
                 bear.lessons = lessons.prompt_block(store, BEAR)
@@ -304,6 +304,8 @@ def main(argv=None, data=None, now=None):
     store, changes = lessons.update(state.root, today)
     for note in lessons.towers_notes(store, changes):
         emit(note)
+    if lessons.backtest_note():
+        emit(lessons.backtest_note())
     summary["lessons"] = lessons.summary(store, changes)
     for c in changes:
         print(f"Lessons v{store['version']}: {c['change']} {c['lesson']} ({c['why']})")

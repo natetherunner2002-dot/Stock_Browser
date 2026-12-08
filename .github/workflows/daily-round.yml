@@ -69,7 +69,7 @@ jobs:
       - name: Install the Anthropic SDK
         run: pip install "anthropic>=2.17,<3"
       - name: Tests (no paid calls)
-        run: python3 -m unittest discover -s tests
+        run: pip install -q numpy && python3 -m unittest discover -s tests
       - name: Load the records (daily-rounds branch)
         if: github.event_name != 'push'
         run: |

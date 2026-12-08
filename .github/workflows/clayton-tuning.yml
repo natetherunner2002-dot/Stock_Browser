@@ -26,7 +26,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Tests
-        run: python3 -m unittest discover -s tests
+        run: pip install -q numpy && python3 -m unittest discover -s tests
       - name: Download real daily closes (Alpaca, free)
         run: python3 examples/fetch_history.py --scan both --days "${{ inputs.days || '1000' }}" --out runs/history.json.gz
       - name: Walk-forward tuning report
