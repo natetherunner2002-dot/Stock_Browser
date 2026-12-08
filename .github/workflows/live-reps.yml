@@ -1,0 +1,58 @@
+# Live training reps: after each weekday's close, today's real setups (gap-and-go first) are judged by
+# Patrick and scored when their hold ends. No orders. Settings: examples/live_reps.env (PATRICK=claude is
+# PAID: DAY_LIMIT dollars a day, MONTH_LIMIT a month). Records are kept on the live-reps branch, and the
+# lessons are rebuilt from the past-trade reps (rule-judgment branch) plus the settled live ones.
+name: Live training reps
+on:
+  schedule:
+    - cron: "40 21 * * 1-5"   # 4:40 PM ET in winter (5:40 PM in summer)
+  workflow_dispatch:
+    inputs:
+      code_ref:
+        description: "Branch with the code"
+        default: "claude/rule-judgment"
+  push:
+    branches: [claude/rule-judgment]
+    paths: [examples/live_reps.py, examples/live_reps.env, .github/workflows/live-reps.yml]
+permissions:
+  contents: write   # only to save records on the live-reps branch
+concurrency: live-reps
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+      ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.code_ref || (github.event_name == 'push' && github.ref) || 'claude/rule-judgment' }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy "anthropic>=2.17,<3"
+      - name: Records so far
+        run: |
+          mkdir -p runs/live prev
+          if git fetch -q --depth 1 origin live-reps 2>/dev/null; then git --work-tree=runs/live checkout FETCH_HEAD -- . || true; fi
+          if git fetch -q --depth 1 origin rule-judgment 2>/dev/null; then git --work-tree=prev checkout FETCH_HEAD -- . || true; fi
+          ls runs/live prev
+      - name: Fresh bars (Alpaca, free)
+        run: python3 examples/fetch_bars.py --scan both --days 320 --out runs/bars.json.gz
+      - name: Settle and judge today's setups
+        run: |
+          set -a; . examples/live_reps.env; set +a
+          if [ "${{ github.event_name }}" = "push" ]; then PATRICK=mock; fi
+          python3 examples/live_reps.py runs/bars.json.gz --store runs/live --patrick "$PATRICK" --allow-spend \
+            --claude-limit "$DAY_LIMIT" --month-limit "$MONTH_LIMIT" | tee runs/live/last_run.log
+          if [ -s prev/reps.json ]; then
+            python3 examples/training_lessons.py prev/reps.json --live runs/live/settled.jsonl --out runs/live/training_lessons.json > /dev/null
+          fi
+      - name: Save on live-reps
+        if: always() && github.event_name != 'push'
+        run: |
+          cd runs/live && rm -rf .git && git init -q -b live-reps && git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -qm "Live reps ($(date -u +%F))" || exit 0
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" live-reps

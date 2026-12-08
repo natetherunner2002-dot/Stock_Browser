@@ -60,17 +60,20 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("reps")
     ap.add_argument("--split", default="2026-09-30", help="learn on days up to this one, check on later days")
+    ap.add_argument("--live", help="settled.jsonl from examples/live_reps.py (today's real setups, once settled)")
     ap.add_argument("--out", default="runs/training_lessons.json")
     a = ap.parse_args(argv)
-    rows = [r for r in json.loads(Path(a.reps).read_text())["rows"] if r.get("patrick", "claude") == "claude"
-            or "patrick" not in r]
+    rows = json.loads(Path(a.reps).read_text())["rows"]
+    if a.live and Path(a.live).exists():
+        rows += [json.loads(x) for x in Path(a.live).read_text().splitlines() if x.strip()]
+    rows = [r for r in rows if r.get("patrick", "claude") == "claude"]
     for r in rows:
         r.setdefault("setup", "gap_and_go")
     setups = sorted({r["setup"] for r in rows})
     learn = [r for r in rows if r["decided"] <= a.split]
     check = [r for r in rows if r["decided"] > a.split]
     lessons = lessons_from(learn, setups)
-    report = {"split": a.split, "rows": len(rows), "learn_rows": len(learn), "check_rows": len(check),
+    report = {"split": a.split, "rows": len(rows), "live_rows": sum(r.get("source") == "live" for r in rows), "learn_rows": len(learn), "check_rows": len(check),
               "by_setup": {s: {"all": judge_value([r for r in rows if r["setup"] == s]),
                                "learn": judge_value([r for r in learn if r["setup"] == s]),
                                "check": judge_value([r for r in check if r["setup"] == s])} for s in setups}}
