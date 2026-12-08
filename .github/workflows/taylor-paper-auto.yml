@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '462315093b3d0d7a189ea80e64ddb79c32675561'
+          ref: 'd5914c6136c31d5f63a986fbfe4c1b66582c58fc'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -35,6 +35,7 @@ jobs:
           TAYLOR_MAX_POSITION_USD: ${{ vars.TAYLOR_MAX_POSITION_USD || '500' }}
           TAYLOR_MIN_POSITION_USD: ${{ vars.TAYLOR_MIN_POSITION_USD || '50' }}
           TAYLOR_RISK_SIZING: ${{ vars.TAYLOR_RISK_SIZING || 'true' }}
+          TAYLOR_SPY_CORE: ${{ vars.TAYLOR_SPY_CORE || 'true' }}
           ALPACA_PAPER_KEY_ID: ${{ secrets.ALPACA_PAPER_KEY_ID || secrets.ALPACA_API_KEY_ID }}
           ALPACA_PAPER_SECRET_KEY: ${{ secrets.ALPACA_PAPER_SECRET_KEY || secrets.ALPACA_API_SECRET_KEY }}
           TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
