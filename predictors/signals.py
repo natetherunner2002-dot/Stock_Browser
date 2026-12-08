@@ -56,6 +56,11 @@ def _liquid(f, s, t, min_dollars=20e6):
 
 
 # ------------------------------------------------------------------------------------------- earnings
+def _seen(m, sym, r):
+    """First day the earnings release was known: the reaction day, or later if the headline came later."""
+    return max(r, getattr(m, "earnings_seen", {}).get(sym, {}).get(r, r))
+
+
 def earnings_drift(m, min_abn=2.0, confirm_close=0.6, side="both", wait=0, regime=None):
     """Post-earnings drift: on the earnings reaction day, a big move versus the market (|abn| >= min_abn
     volatilities) that closes near the day's high (low for a drop) is followed, entering at the next open
@@ -65,7 +70,7 @@ def earnings_drift(m, min_abn=2.0, confirm_close=0.6, side="both", wait=0, regim
     for sym, days in m.earnings.items():
         s = m.si[sym]
         for r in days:
-            t = r + wait
+            t = _seen(m, sym, r) + wait
             if t >= len(m.dates) or not _liquid(f, s, r):
                 continue
             a, pos = f["abn1"][s, r], f["rng_pos"][s, r]
@@ -93,7 +98,8 @@ def earnings_gap_go(m, min_gap=0.03, min_vratio=2.0, side="long", regime=None):
     for sym, days in m.earnings.items():
         s = m.si[sym]
         for r in days:
-            if r >= len(m.dates) or not _liquid(f, s, r):
+            d = _seen(m, sym, r)
+            if d >= len(m.dates) or not _liquid(f, s, r):
                 continue
             g, vr = f["gap"][s, r], f["vratio"][s, r]
             if not (np.isfinite(g) and np.isfinite(vr)) or vr < min_vratio:
@@ -101,15 +107,15 @@ def earnings_gap_go(m, min_gap=0.03, min_vratio=2.0, side="long", regime=None):
             if side in ("long", "both") and g >= min_gap and m.C[s, r] >= m.O[s, r]:
                 if regime and not regime_ok(m, r, regime):
                     continue
-                out.append(Event(r, s, +1, float(g / max(f["vol60"][s, r], 1e-4)), {"setup": "earnings_gap", "gap": round(float(g), 4)}))
+                out.append(Event(d, s, +1, float(g / max(f["vol60"][s, r], 1e-4)), {"setup": "earnings_gap", "gap": round(float(g), 4)}))
             if side in ("short", "both") and g <= -min_gap and m.C[s, r] <= m.O[s, r]:
-                out.append(Event(r, s, -1, float(-g / max(f["vol60"][s, r], 1e-4)), {"setup": "earnings_gap", "gap": round(float(g), 4)}))
+                out.append(Event(d, s, -1, float(-g / max(f["vol60"][s, r], 1e-4)), {"setup": "earnings_gap", "gap": round(float(g), 4)}))
     return out
 
 
 # ---------------------------------------------------------------------------------------------- news
-UPGRADE = re.compile(r"\b(upgrade[sd]?|raises? (?:price target|pt)|initiates? .*\b(?:buy|outperform|overweight))\b", re.I)
-DOWNGRADE = re.compile(r"\b(downgrade[sd]?|lowers? (?:price target|pt)|initiates? .*\b(?:sell|underperform|underweight))\b", re.I)
+UPGRADE = re.compile(r"\b(upgrades\b.*\bto\b|raises? (?:price target|pt)\b|initiates? .*\b(?:buy|outperform|overweight)\b)", re.I)
+DOWNGRADE = re.compile(r"\b(downgrades\b.*\bto\b|lowers? (?:price target|pt)\b|cuts? (?:price target|pt)\b|initiates? .*\b(?:sell|underperform|underweight)\b)", re.I)
 GUIDE_UP = re.compile(r"\b(raises?|boosts?|lifts?) (?:fy|full[- ]year|annual|q\d|quarterly)?\s*(?:\w+ )?(?:guidance|outlook|forecast)\b", re.I)
 GUIDE_DOWN = re.compile(r"\b(cuts?|lowers?|reduces?|slashes?) (?:fy|full[- ]year|annual|q\d|quarterly)?\s*(?:\w+ )?(?:guidance|outlook|forecast)\b", re.I)
 
@@ -222,9 +228,9 @@ def gap_go(m, min_gap=0.04, min_vratio=2.5, regime="sma200"):
 
 
 # ------------------------------------------------------------------- earnings dates from the headlines
-EPS_LINE = re.compile(r"\b(?:Q[1-4]|FY)\b.*\bEPS\b", re.I)
-EPS_BEAT = re.compile(r"\bEPS\b[^,]*\bBeats?\b", re.I)
-EPS_MISS = re.compile(r"\bEPS\b[^,]*\bMiss(?:es)?\b", re.I)
+EPS_LINE = re.compile(r"(?:\b(?:Q[1-4]|FY)\b.*\bEPS\b|\b(?:reports?|posts?|announces?|delivers?)\b.*\b(?:Q[1-4]|quarter|fiscal)\b.*\b(?:results|earnings)\b|\bearnings (?:beat|miss)\b|\b(?:beats?|tops?|misses) .*\b(?:estimates|consensus|expectations|forecasts?)\b)", re.I)
+EPS_BEAT = re.compile(r"\b(?:EPS\b[^,]*\bBeats?|beats?|tops?|exceeds?|surpass(?:es)?|strong|record|raises (?:full-year |annual )?(?:guidance|outlook|forecast))\b", re.I)
+EPS_MISS = re.compile(r"\b(?:EPS\b[^,]*\bMiss(?:es)?|miss(?:es)?|falls? short|disappointing|weak(?:er)?|lowers (?:full-year |annual )?(?:guidance|outlook|forecast)|cuts (?:guidance|outlook|forecast))\b", re.I)
 SALES_BEAT = re.compile(r"\b(?:Sales|Revenue)\b[^,]*\bBeats?\b", re.I)
 SALES_MISS = re.compile(r"\b(?:Sales|Revenue)\b[^,]*\bMiss(?:es)?\b", re.I)
 
@@ -234,10 +240,15 @@ def earnings_from_news(m, news_rows):
     Estimate, Sales $2.1B Miss $2.2B"), as {sym: {reaction day: {"eps": +1/-1/0, "sales": +1/-1/0}}}.
     Used when SEC dates are not available; also gives the surprise direction."""
     out = {}
-    for (s, t), head in news_days(m, news_rows, EPS_LINE, max_syms=1).items():
+    f = _features(m)
+    for (s, t0), head in news_days(m, news_rows, EPS_LINE, max_syms=1).items():
+        if re.search(r"\b(schedul|to report|to announce|will report|prepares|preview|date for|conference call)", head, re.I):
+            continue  # announcements of a coming release, not the release
+        w = np.nan_to_num(np.abs(f["abn1"][s, max(0, t0 - 3):t0 + 1]), nan=-1)
+        t = max(0, t0 - 3) + int(np.argmax(w)) if w.size else t0
         eps = 1 if EPS_BEAT.search(head) else -1 if EPS_MISS.search(head) else 0
         sales = 1 if SALES_BEAT.search(head) else -1 if SALES_MISS.search(head) else 0
-        out.setdefault(m.syms[s], {})[t] = {"eps": eps, "sales": sales, "headline": head[:160]}
+        out.setdefault(m.syms[s], {})[t] = {"eps": eps, "sales": sales, "headline": head[:160], "seen": t0}
     return out
 
 
@@ -245,6 +256,7 @@ def use_news_earnings(m, news_rows):
     """Set m.earnings from the headlines (reaction days) and keep the surprise flags on m.surprise."""
     found = earnings_from_news(m, news_rows)
     m.earnings = {sym: sorted(d) for sym, d in found.items()}
+    m.earnings_seen = {sym: {r: v["seen"] for r, v in d.items()} for sym, d in found.items()}
     m.surprise = found
     return found
 
@@ -262,12 +274,13 @@ def earnings_surprise(m, need="both_beat", min_abn=1.0, confirm_close=0.5, side=
             a, pos = f["abn1"][s, r], f["rng_pos"][s, r]
             if not (np.isfinite(a) and np.isfinite(pos)):
                 continue
-            beat = sp["eps"] > 0 and (sp["sales"] > 0 or need == "eps_beat")
-            miss = sp["eps"] < 0 and (sp["sales"] < 0 or need == "eps_beat")
+            beat = sp["eps"] > 0 and (sp["sales"] >= 0 or need == "eps_beat")
+            miss = sp["eps"] < 0 and (sp["sales"] <= 0 or need == "eps_beat")
+            d = max(r, sp.get("seen", r))  # cannot act before the headline existed
             if side in ("long", "both") and beat and a >= min_abn and pos >= confirm_close:
-                out.append(Event(r, s, +1, float(a), {"setup": "earnings_beat", "headline": sp["headline"]}))
+                out.append(Event(d, s, +1, float(a), {"setup": "earnings_beat", "headline": sp["headline"]}))
             if side in ("short", "both") and miss and a <= -min_abn and pos <= 1 - confirm_close:
-                out.append(Event(r, s, -1, float(-a), {"setup": "earnings_miss", "headline": sp["headline"]}))
+                out.append(Event(d, s, -1, float(-a), {"setup": "earnings_miss", "headline": sp["headline"]}))
     return out
 
 
