@@ -1,0 +1,235 @@
+{
+ "run_id": "WSM-2026-12-04-20261207T125711Z",
+ "case_id": "WSM-2026-12-04",
+ "ticker": "WSM",
+ "stats": {
+  "ticker": "WSM",
+  "horizon": "next session close",
+  "direction": "up",
+  "forecast_usd": 194.02,
+  "expected_return_pct": 0.33,
+  "probability": 0.51,
+  "expected_excess_return_pct": 0.28,
+  "supporting_evidence": [
+   "20-day trend line adds +0.18%.",
+   "Long-run market drift adds +0.15%.",
+   "S&p 500 yesterday adds +0.01%.",
+   "20-day average move adds +0.01%.",
+   "1-year average move adds +0.01%.",
+   "60-day average move adds +0.01%.",
+   "Likely range for the next close: 50% $189.86 to $198.16, 80% $186.12 to $201.9.",
+   "Method tested on a later year it never saw (26139 stock-days): average miss 1.71% vs 1.71% for no change; its buy/sell calls were right 55% of the time."
+  ],
+  "contradicting_evidence": [
+   "5-day average move adds -0.03%.",
+   "Daily volatility is 3.18%, so a one-day move of that size is ordinary noise."
+  ],
+  "assumptions": [
+   "Tomorrow's return comes from the same distribution as recent daily returns.",
+   "News and research are not used; only prices."
+  ],
+  "invalidation_conditions": [
+   "A close outside $186.12 to $201.9 (the 80% range) would show the volatility estimate is too low.",
+   "The trend line breaks: price closes back through its 20-day average."
+  ],
+  "action": "buy",
+  "summary": "WSM +0.33% expected (up, p=0.51), 50% range $189.86 to $198.16; vol 3.18%/day; buy (0.103 vols).",
+  "made_at": "2026-12-07T12:57:17Z"
+ },
+ "proposal": {
+  "symbol": "WSM",
+  "side": "BUY",
+  "qty": 0.5171,
+  "entry_usd": 193.38,
+  "horizon": "next session close",
+  "why": "research is neutral, so following Clayton's stats (up)",
+  "stop_loss_pct": 5.0
+ },
+ "arguments": {
+  "Patrick": {
+   "stance": "for",
+   "points": [
+    "Clayton's model points up: +0.33% expected to $194.02 vs a 0.05% S&P benchmark, so the expected excess return is about +0.28%.",
+    "Price momentum is consistent with that call: three rising closes (191.96, 192.85, 193.38). The 20-day trend line is the largest contributor at +0.18%.",
+    "Out of sample, the method's buy/sell direction calls were right 55% of the time over 26,139 stock-days, a modest but real directional edge.",
+    "Risk is bounded. The position is small (0.5171 shares, about $100), the hold is one session, and the -5% stop sits about 1.6 daily vols away, so tail loss is capped near $5.",
+    "No negative company news was found. Neutral research means there is no identified catalyst against the drift-plus-trend thesis."
+   ],
+   "risks": [
+    "The edge is tiny: p=0.51 and a signal of only 0.103 vols against 3.18% daily volatility. One-day noise dwarfs the expected gain.",
+    "The model's average miss (1.71%) equals the no-change baseline, so it shows no skill on magnitude.",
+    "All research is unverified promotional or spam X posts. Claims like 51-159% in 5 days are not credible and add no information.",
+    "The 50% range ($189.86 to $198.16) is wide and straddles the entry roughly symmetrically. A gap from macro or sector news could hit the stop."
+   ],
+   "assumptions": [
+    "Clayton's 55% out-of-sample direction accuracy carries over to WSM next session.",
+    "No undisclosed company or sector news emerges before the next close.",
+    "The trade fills near $193.38 with negligible slippage."
+   ],
+   "probability": 0.51,
+   "expected_return_pct": 0.25,
+   "confidence": 0.3,
+   "worth_voting": false,
+   "pass_reason": "Edge is near coin-flip (p=0.51, 0.1-vol signal, model no better than no-change on magnitude). Research is only unverified promo posts, so there is too little reliable information to justify a vote.",
+   "summary": "Weak bull case: mild uptrend and the stats model give about +0.3% expected with p=0.51, and risk is small and capped. But the signal is noise-level and the research is promotional spam, so I'd pass.",
+   "made_at": "2026-12-07T12:57:34Z"
+  },
+  "Matthew": {
+   "stance": "against",
+   "confidence": 0.8,
+   "worth_voting": true,
+   "pass_reason": "",
+   "points": [
+    "Cameron: Extremely low volume of posts; all from unverified promotional or low-engagement accounts; possible spam or bots; no official sources. (Source check: no fact is confirmed by a trusted outlet or official account.)"
+   ],
+   "risks": [
+    "Clayton's stats: WSM +0.33% expected (up, p=0.51), 50% range $189.86 to $198.16; vol 3.18%/day; buy (0.103 vols)."
+   ],
+   "assumptions": [
+    "Much of the good news is already expected by the market."
+   ],
+   "probability": 0.45,
+   "expected_return_pct": -0.3,
+   "summary": "Bear case against BUY WSM: 45% chance it profits, 1 point(s), 1 risk(s) admitted.",
+   "made_at": "2026-12-07T12:57:35Z"
+  }
+ },
+ "gate": {
+  "Patrick": {
+   "worth_voting": false,
+   "reason": "Pass (30% confident): Edge is near coin-flip (p=0.51, 0.1-vol signal, model no better than no-change on magnitude). Research is only unverified promo posts, so there is too little reliable information to justify a vote."
+  },
+  "Matthew": {
+   "worth_voting": true,
+   "reason": "Confident enough (80%)."
+  },
+  "Clayton": {
+   "worth_voting": true,
+   "reason": "Stats make a call: buy (up, p=51%)."
+  }
+ },
+ "votes": {
+  "Patrick": {
+   "vote": "no",
+   "reason": "My own bull case was weak and I flagged it as not worth voting. The edge is near a coin flip: p=0.51 and a 0.103-vol signal against 3.18% daily volatility. The model's average miss equals the no-change baseline, and the research is only unverified promo posts. The +0.33% expected gain is within one-day noise. Risk is small and capped, but there is no reliable edge. Matthew's skepticism about the sources is fair, though his -0.3% call is also unsupported. Net: skip."
+  },
+  "Matthew": {
+   "vote": "no",
+   "reason": "Both cases together give 48% odds the trade profits, below my 55% bar."
+  },
+  "Clayton": {
+   "vote": "yes",
+   "reason": "Stats call it: buy (up +0.33%, p=51%)."
+  }
+ },
+ "passed": false,
+ "risk_checks": [],
+ "trade": null,
+ "outcome": {
+  "ticker": "WSM",
+  "entry_usd": 193.38,
+  "close_usd": 189.1,
+  "return_pct": -2.21,
+  "benchmark_return_pct": -0.971,
+  "excess_return_pct": -1.24,
+  "events_after": [],
+  "open_usd": 194.53,
+  "proposed_trade_pnl_usd": -2.81,
+  "trade_return_pct": -2.79,
+  "date": "2026-12-07"
+ },
+ "scores": {
+  "Clayton": {
+   "actual_direction": "down",
+   "direction_correct": false,
+   "forecast_error_usd": 4.92,
+   "return_error_pct": 2.54,
+   "brier": 0.2601,
+   "vote": "yes",
+   "vote_correct": false
+  },
+  "Patrick": {
+   "vote": "no",
+   "trade_profitable": false,
+   "vote_correct": true,
+   "brier": 0.2601
+  },
+  "Matthew": {
+   "vote": "no",
+   "trade_profitable": false,
+   "vote_correct": true,
+   "brier": 0.2025
+  }
+ },
+ "reviews": {
+  "Clayton": {
+   "category": "undetermined",
+   "assumptions_held": [],
+   "assumptions_failed": [
+    "Tomorrow's return comes from the same distribution as recent daily returns.",
+    "News and research are not used; only prices."
+   ],
+   "what_was_missed": "Cannot tell from the available evidence.",
+   "confidence_justified": false,
+   "improvement_hypothesis": "Clayton overweights its main signal when evidence is thin.",
+   "proposed_experiment": "Re-run the same prompt on fresh fictional cases with hidden outcomes and compare its error with a flat-price baseline.",
+   "diagnosis_confidence": 0.3
+  },
+  "Patrick": {
+   "category": "sound_reasoning",
+   "assumptions_held": [
+    "No undisclosed company news emerged before the close (events_after is empty). The drop was not driven by an identifiable WSM catalyst.",
+    "Risk was small and capped. The loss was $2.81 on about $100, and the -2.79% move stayed inside the -5% stop.",
+    "The fill is recorded at the $193.38 entry, so slippage did not affect the measured result.",
+    "The core judgment held: the signal (0.103 vols, p=0.51) was noise-level. The realized -2.79% move, about 0.9 daily vols, swamped the +0.33% expected gain, which is why passing was right."
+   ],
+   "assumptions_failed": [
+    "The assumption that Clayton's 55% directional accuracy would carry over to WSM this session failed. The model called up and WSM fell. One observation cannot falsify a 55% hit rate, though."
+   ],
+   "what_was_missed": "Nothing clearly decisive. The market fell 0.97%, explaining part of the move, and WSM also underperformed by 1.24% with no identified news. It opened at $194.53, above entry, then reversed. Neither the market drop nor the reversal was foreseeable from the available data. My 0.51 probability leaned slightly the wrong way (Brier 0.26), but it was near coin-flip by design.",
+   "confidence_justified": true,
+   "improvement_hypothesis": "When Clayton's signal is below 0.15 daily vols and its average miss is no better than the no-change baseline, next-session direction accuracy is not distinguishable from 50%. Passing these setups, instead of voting yes, improves vote accuracy and Brier score.",
+   "proposed_experiment": "Bucket Clayton's 26,139 out-of-sample stock-days by signal size in vols (<0.15 vs \u22650.15). Compare direction accuracy in each bucket with a binomial 95% confidence interval. Reject the hypothesis if the <0.15-vol bucket shows accuracy of 53% or more with an interval that excludes 50%.",
+   "diagnosis_confidence": 0.6
+  },
+  "Matthew": {
+   "category": "lucky_outcome",
+   "assumptions_held": [
+    "Much of the good news is already expected by the market."
+   ],
+   "assumptions_failed": [],
+   "what_was_missed": "",
+   "confidence_justified": true,
+   "improvement_hypothesis": "Keep the current weighting; one case is not evidence of skill.",
+   "proposed_experiment": "Re-run the same prompt on fresh fictional cases with hidden outcomes and compare its error with a flat-price baseline.",
+   "diagnosis_confidence": 0.3
+  }
+ },
+ "rules": {
+  "budget_usd": 200.0,
+  "max_position_usd": 100.0,
+  "max_trades_per_day": 5,
+  "min_price_usd": 1.0,
+  "stop_loss_pct": 5.0,
+  "min_yes_votes": 2,
+  "min_confident": 2,
+  "min_confidence": 0.5,
+  "fractional_buys": true
+ },
+ "learning": {
+  "modes": {
+   "Patrick": "claude",
+   "Cameron": "grok",
+   "Matthew": "mock"
+  },
+  "lessons_version": 0,
+  "clayton_z": 0.103,
+  "clayton_enough": true,
+  "cameron": {
+   "items": 4,
+   "speculation": 4,
+   "unvetted": 4
+  },
+  "proposal_from": "stats"
+ }
+}

@@ -1,6 +1,25 @@
 {
  "lessons": {},
- "record": {},
+ "record": {
+  "Clayton": {
+   "2026-W50": {
+    "n": 10,
+    "right": 3
+   }
+  },
+  "Matthew": {
+   "2026-W50": {
+    "n": 4,
+    "right": 2
+   }
+  },
+  "Patrick": {
+   "2026-W50": {
+    "n": 7,
+    "right": 4
+   }
+  }
+ },
  "rules": {
   "activate_weight": 2.0,
   "half_life_days": 14,
@@ -14,12 +33,12 @@
    "changed": null,
    "history": [],
    "live_record": {
-    "calls": 0,
-    "right": 0
+    "calls": 6,
+    "right": 1
    },
    "z_call": 0.1
   }
  },
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "version": 0
 }

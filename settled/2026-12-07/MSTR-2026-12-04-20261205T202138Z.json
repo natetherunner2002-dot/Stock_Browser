@@ -1,0 +1,205 @@
+{
+ "run_id": "MSTR-2026-12-04-20261205T202138Z",
+ "case_id": "MSTR-2026-12-04",
+ "ticker": "MSTR",
+ "stats": {
+  "ticker": "MSTR",
+  "horizon": "next session close",
+  "direction": "down",
+  "forecast_usd": 63.7,
+  "expected_return_pct": -1.02,
+  "probability": 0.56,
+  "expected_excess_return_pct": -1.07,
+  "supporting_evidence": [
+   "Drift signal -0.60% a day.",
+   "Momentum signal -1.19% a day.",
+   "Regression signal -3.13% a day.",
+   "Walk-forward test over 39 days: average miss 4.73% vs 4.89% for the no-change baseline (+3.1%), right direction 59% of days.",
+   "Price -31.74% vs its 20-day average; -50.30% over 20 days, -21.18% over 5."
+  ],
+  "contradicting_evidence": [
+   "Daily volatility is 5.63%, so a one-day move of that size is ordinary noise."
+  ],
+  "assumptions": [
+   "Tomorrow's return comes from the same distribution as recent daily returns.",
+   "News and research are not used; only prices."
+  ],
+  "invalidation_conditions": [
+   "A move beyond 11.3% (two standard deviations) would show the volatility estimate is too low.",
+   "The trend line breaks: price closes back through its 20-day average."
+  ],
+  "action": "sell",
+  "summary": "MSTR -1.02% expected (down, p=0.56); vol 5.63%/day; method trust 62% after 39 test days.",
+  "made_at": "2026-12-05T20:21:39Z"
+ },
+ "proposal": {
+  "symbol": "MSTR",
+  "side": "BUY",
+  "qty": 1.5537,
+  "entry_usd": 64.36,
+  "horizon": "next session close",
+  "why": "research leans positive (+1 net signals)",
+  "stop_loss_pct": 5.0
+ },
+ "arguments": {
+  "Patrick": {
+   "stance": "for",
+   "confidence": 0.45,
+   "worth_voting": false,
+   "pass_reason": "Too little confirmed information to judge this trade.",
+   "points": [
+    "Cameron: Several retailers posted that MSTR's new product sold out in its first weekend."
+   ],
+   "risks": [
+    "Cameron: The reports are anecdotal.",
+    "Clayton's stats: MSTR -1.02% expected (down, p=0.56); vol 5.63%/day; method trust 62% after 39 test days."
+   ],
+   "assumptions": [
+    "The reported events are accurate and not yet fully priced in."
+   ],
+   "probability": 0.55,
+   "expected_return_pct": 0.3,
+   "summary": "Bull case for BUY MSTR: 55% chance it profits, 1 point(s), 2 risk(s) admitted.",
+   "made_at": "2026-12-05T20:21:41Z"
+  },
+  "Matthew": {
+   "stance": "against",
+   "confidence": 0.45,
+   "worth_voting": false,
+   "pass_reason": "Too little confirmed information to judge this trade.",
+   "points": [
+    "Cameron: The reports are anecdotal.",
+    "Clayton's stats: MSTR -1.02% expected (down, p=0.56); vol 5.63%/day; method trust 62% after 39 test days."
+   ],
+   "risks": [
+    "Cameron: Several retailers posted that MSTR's new product sold out in its first weekend."
+   ],
+   "assumptions": [
+    "Much of the good news is already expected by the market."
+   ],
+   "probability": 0.43,
+   "expected_return_pct": -0.42,
+   "summary": "Bear case against BUY MSTR: 43% chance it profits, 2 point(s), 1 risk(s) admitted.",
+   "made_at": "2026-12-05T20:21:42Z"
+  }
+ },
+ "gate": {
+  "Patrick": {
+   "worth_voting": false,
+   "reason": "Pass (45% confident): Too little confirmed information to judge this trade."
+  },
+  "Matthew": {
+   "worth_voting": false,
+   "reason": "Pass (45% confident): Too little confirmed information to judge this trade."
+  },
+  "Clayton": {
+   "worth_voting": true,
+   "reason": "Stats beat the baseline: down at 56%."
+  }
+ },
+ "votes": {},
+ "passed": null,
+ "risk_checks": [],
+ "trade": null,
+ "outcome": {
+  "ticker": "MSTR",
+  "entry_usd": 64.36,
+  "close_usd": 65.02,
+  "return_pct": 1.03,
+  "benchmark_return_pct": -0.971,
+  "excess_return_pct": 2.0,
+  "events_after": [],
+  "open_usd": 63.8,
+  "proposed_trade_pnl_usd": 1.9,
+  "trade_return_pct": 1.91,
+  "date": "2026-12-07"
+ },
+ "scores": {
+  "Clayton": {
+   "actual_direction": "up",
+   "direction_correct": false,
+   "forecast_error_usd": -1.32,
+   "return_error_pct": -2.05,
+   "brier": 0.3136,
+   "vote": "yes",
+   "vote_correct": true
+  },
+  "Patrick": {
+   "vote": "no",
+   "trade_profitable": true,
+   "vote_correct": false,
+   "brier": 0.2025
+  },
+  "Matthew": {
+   "vote": "no",
+   "trade_profitable": true,
+   "vote_correct": false,
+   "brier": 0.3249
+  }
+ },
+ "reviews": {
+  "Clayton": {
+   "category": "undetermined",
+   "assumptions_held": [],
+   "assumptions_failed": [
+    "Tomorrow's return comes from the same distribution as recent daily returns.",
+    "News and research are not used; only prices."
+   ],
+   "what_was_missed": "Cannot tell from the available evidence.",
+   "confidence_justified": false,
+   "improvement_hypothesis": "Clayton overweights its main signal when evidence is thin.",
+   "proposed_experiment": "Re-run the same prompt on fresh fictional cases with hidden outcomes and compare its error with a flat-price baseline.",
+   "diagnosis_confidence": 0.3
+  },
+  "Patrick": {
+   "category": "normal_uncertainty",
+   "assumptions_held": [
+    "The thesis direction held for this trade: MSTR returned +1.91% against a benchmark of -0.97%, about 2.0% excess. That is consistent with my 0.55 profit probability, though one trade proves little."
+   ],
+   "assumptions_failed": [
+    "The gate-pass logic assumed anecdotal sell-out reports were too thin to act on. The trade still won, so the pass cost a small gain. That is not evidence the pass was wrong in expectation.",
+    "Clayton's model leaned down (-1.02% expected, p=0.56). The stock rose, so that signal was wrong this time, which is within its stated 62% trust."
+   ],
+   "what_was_missed": "Nothing clearly identifiable. No post-entry events were recorded. A +1.9% move against 5.63% daily volatility is well under one standard deviation. I cannot tell whether the sell-out reports drove the gain or whether it was noise. Whether those reports were accurate or already priced in remains unverified.",
+   "confidence_justified": true,
+   "improvement_hypothesis": "Unverified retailer sell-out reports for a ticker predict positive next-day excess return. If so, passing on them with a profit probability of at least 0.55 is too conservative and a small-size 'yes' vote would be better.",
+   "proposed_experiment": "Collect at least 30 past paper-trade cases where the only bull evidence was anecdotal sell-out or product-demand reports. Measure the next-session excess return vs. benchmark. Reject the hypothesis if the mean excess return is not above 0 at p<0.10, or if the hit rate is 52% or lower.",
+   "diagnosis_confidence": 0.6
+  },
+  "Matthew": {
+   "category": "undetermined",
+   "assumptions_held": [],
+   "assumptions_failed": [
+    "Much of the good news is already expected by the market."
+   ],
+   "what_was_missed": "Cannot tell from the available evidence.",
+   "confidence_justified": false,
+   "improvement_hypothesis": "Matthew overweights its main signal when evidence is thin.",
+   "proposed_experiment": "Re-run the same prompt on fresh fictional cases with hidden outcomes and compare its error with a flat-price baseline.",
+   "diagnosis_confidence": 0.3
+  }
+ },
+ "rules": {
+  "budget_usd": 200.0,
+  "max_position_usd": 100.0,
+  "max_trades_per_day": 5,
+  "min_price_usd": 1.0,
+  "stop_loss_pct": 5.0,
+  "min_yes_votes": 2,
+  "min_confident": 2,
+  "min_confidence": 0.5,
+  "fractional_buys": true
+ },
+ "learning": {
+  "modes": {},
+  "lessons_version": null,
+  "clayton_z": 0.062,
+  "clayton_enough": false,
+  "cameron": {
+   "items": 0,
+   "speculation": 0,
+   "unvetted": 0
+  },
+  "proposal_from": "research"
+ }
+}
