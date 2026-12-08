@@ -101,8 +101,24 @@ def make_providers(args, state, emit):
     return provider, claude
 
 
-def settle(state, data, provider, emit, log=print, now=None):
-    """Finish every pending round whose next session has closed. Returns the settled results."""
+def make_review_providers(args, state, emit):
+    """Settling has its own Claude budget (low effort) so reviews never eat the morning's decision budget.
+    Returns (provider for rounds Patrick decided on Claude, free provider for everything else, claude or None)."""
+    free = get_provider("mock")
+    if args.patrick != "claude":
+        return free, free, None
+    claude = ClaudeProvider(effort=args.review_effort, allow_spend=args.allow_spend, emit=emit,
+                            max_tokens=min(args.max_tokens, 3000),
+                            cap=SpendCap(run_limit=args.review_limit, total_limit=args.claude_total,
+                                         log_path=str(state.claude_log)))
+    return RoutedProvider({BULL: claude}, default=free), free, claude
+
+
+def settle(state, data, provider, emit, log=print, now=None, free_provider=None):
+    """Finish every pending round whose next session has closed. Returns the settled results.
+    Rounds where Patrick did not decide on Claude (practice and test rounds) are reviewed by the free
+    provider; if the review budget runs out, the rest are reviewed free too (never left unsettled)."""
+    free_provider = free_provider or provider
     done = []
     files = state.pending()
     if not files:
@@ -126,7 +142,13 @@ def settle(state, data, provider, emit, log=print, now=None):
             spy_day = next((b for b in spy if b[0] == day), None)
             if spy_day and rec.get("benchmark_close_usd"):
                 outcome["benchmark_return_pct"] = round((spy_day[2] / rec["benchmark_close_usd"] - 1) * 100, 3)
-            result = settle_council_round(rec, outcome, provider, state.ledger, emit)
+            paid = (rec.get("modes") or {}).get("Patrick") == "claude"
+            try:
+                result = settle_council_round(rec, outcome, provider if paid else free_provider, state.ledger, emit)
+            except (SpendCapError, ClaudeError) as e:
+                log(f"Settle: Patrick's review budget is used up ({e}); reviewing the rest for free.")
+                provider = free_provider
+                result = settle_council_round(rec, outcome, free_provider, state.ledger, emit)
             result["learning"] = lessons.digest(rec)
             result["outcome"]["date"] = day
             state.settle_file(f, result, day)
@@ -213,6 +235,8 @@ def main(argv=None, data=None, now=None):
     ap.add_argument("--grok-total", type=float, default=15.0, help="USD cap on Grok across all daily runs")
     ap.add_argument("--claude-limit", type=float, default=0.50, help="USD cap on Claude per run")
     ap.add_argument("--claude-total", type=float, default=10.0, help="USD cap on Claude across all daily runs")
+    ap.add_argument("--review-limit", type=float, default=0.25, help="USD cap on Patrick's Claude reviews per run")
+    ap.add_argument("--review-effort", default="low", help="Claude effort for Patrick's reviews (default low)")
     ap.add_argument("--settle-only", action="store_true")
     ap.add_argument("--force", action="store_true", help="decide even if today already ran or it is the weekend")
     ap.add_argument("--feed", default="iex")
@@ -226,12 +250,13 @@ def main(argv=None, data=None, now=None):
     sender = TowersSender(pace=args.pace)
     emit = sender if sender.urls else (lambda event: None)
     provider, claude = make_providers(args, state, emit)
+    review_provider, free_provider, review_claude = make_review_providers(args, state, emit)
     summary = {"day": today, "ran_at": now.replace(microsecond=0).isoformat(), "settled": [], "decided": []}
     code = 0
 
     # 1. Settle yesterday's (or older) rounds.
     try:
-        settled = settle(state, data, provider, emit, now=now)
+        settled = settle(state, data, review_provider, emit, now=now, free_provider=free_provider)
     except (SpendCapError, ClaudeError) as e:
         print(f"Settle stopped: {e}")
         settled, code = [], 1
@@ -248,7 +273,6 @@ def main(argv=None, data=None, now=None):
 
     summary["settled"] = [{"ticker": r["ticker"], "run_id": r["run_id"], "trade": bool(r["trade"]),
                            "outcome": r["outcome"], "scores": r["scores"]} for r in settled]
-    settle_claude = claude.cap.run_spent if claude else 0.0
 
     # 2. Decide today's rounds (weekdays only, once a day).
     weekday = datetime.fromisoformat(today).weekday() < 5
@@ -283,10 +307,10 @@ def main(argv=None, data=None, now=None):
                               for r in rounds]
         summary["stopped"] = stopped
 
-    costs["Patrick"] = claude.cap.run_spent if claude else 0.0
+    costs["Patrick"] = (claude.cap.run_spent if claude else 0.0) + (review_claude.cap.run_spent if review_claude else 0.0)
     state.add_costs(today, costs)
     summary["costs_usd"] = {"Cameron": round(costs["Cameron"], 4), "Patrick": round(costs["Patrick"], 4),
-                            "Patrick_reviews_part": round(settle_claude, 4)}
+                            "Patrick_reviews_part": round(review_claude.cap.run_spent if review_claude else 0.0, 4)}
     if claude:
         summary["claude_total_spent_usd"] = round(claude.cap.total_spent(), 4)
     prev = json.loads(state.day_file(today).read_text()) if state.day_file(today).exists() else {}
