@@ -49,7 +49,8 @@ jobs:
       - name: Save results on the rule-judgment branch
         if: always()
         run: |
-          mkdir /tmp/out && cp prev/* /tmp/out/ 2>/dev/null; cp runs/reps* runs/training_lessons.json /tmp/out/ 2>/dev/null
+          mkdir /tmp/out && cp prev/* /tmp/out/ 2>/dev/null || true
+          cp runs/reps* runs/training_lessons.json /tmp/out/ 2>/dev/null || true
           cd /tmp/out && rm -rf .git && git init -q -b rule-judgment && git add -A
           git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" \
             commit -qm "Training reps ($(date -u +%F))" || exit 0
