@@ -175,11 +175,55 @@
     "T",
     "TRGP"
    ]
+  },
+  {
+   "at": "2026-12-08T17:28:56+00:00",
+   "window": "scan",
+   "triggers": [
+    {
+     "ticker": "CMCSA",
+     "kinds": [
+      "stats"
+     ],
+     "score": 4.46,
+     "why": "moving +6.7% today, 4.5x its normal daily swing (1.5%)"
+    },
+    {
+     "ticker": "JKHY",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.97,
+     "why": "moving -7.7% today, 4.0x its normal daily swing (1.9%)"
+    },
+    {
+     "ticker": "OTIS",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.62,
+     "why": "moving -3.8% today, 3.6x its normal daily swing (1.1%)"
+    },
+    {
+     "ticker": "CHTR",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.19,
+     "why": "moving +13.2% today, 3.2x its normal daily swing (4.1%)"
+    }
+   ],
+   "woken": [],
+   "spend_usd": 0.0,
+   "scanned": 512,
+   "headlines": 6,
+   "big_news": [],
+   "stopped": "daily cap"
   }
  ],
  "woken": [
   "CMCSA",
   "T"
  ],
- "last_news_check": "2026-12-08T16:16:28+00:00"
+ "last_news_check": "2026-12-08T17:28:56+00:00"
 }
