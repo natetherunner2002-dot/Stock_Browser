@@ -250,10 +250,11 @@ class DebateTests(unittest.TestCase):
             self.assertIn("The debate before the vote", b.prompt)
             self.assertIn("debate_probability", b.context)
         # The towers get a readable back-and-forth plus Clayton's referee notes.
-        notes = [e for e in events if e.get("kind") == "debate"]
+        notes = [e for e in events if e.get("type") == "note" and e.get("kind") == "debate"]
         self.assertEqual(len(notes), 3)
         self.assertTrue(notes[0]["text"].startswith("Matthew → Patrick, rebuttal (1/3)"))
-        self.assertEqual(sum(1 for e in events if e.get("kind") == "referee" and e["agent"] == "Clayton"), 2)
+        self.assertEqual(sum(1 for e in events if e.get("type") == "note" and e.get("kind") == "referee"
+                             and e["agent"] == "Clayton"), 2)
 
     def test_outcome_never_reaches_the_debate(self):
         _, _, _, provider = self.debate_run()
