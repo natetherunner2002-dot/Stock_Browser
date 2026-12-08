@@ -176,7 +176,8 @@ class DailyRoundTest(unittest.TestCase):
             mon = datetime(2026, 12, 7, 12, 40, tzinfo=timezone.utc)
             with patch.object(daily_round, "OpenAIProvider", RecordingMatthew):
                 code, out = self.run_main(["--state", tmp, "--tickers", "UPCO", "--pace", "0",
-                                           "--matthew", "openai", "--allow-spend"], FakeData("2026-12-04"), mon)
+                                           "--matthew", "openai", "--allow-spend", "--debate-turns", "0"],
+                                          FakeData("2026-12-04"), mon)
             self.assertEqual(code, 0, out)
             self.assertEqual([r.task for r in calls], ["argue", "ballot"])
             self.assertIn("MATTHEW-MARKER", calls[0].prompt)
@@ -184,6 +185,37 @@ class DailyRoundTest(unittest.TestCase):
             self.assertIn("Patrick's locked argument", calls[1].prompt)
             pending = json.loads(next(root.glob("pending/*.json")).read_text())
             self.assertEqual(pending["modes"]["Matthew"], "openai")
+
+    def test_openai_matthew_debates_instead_of_separate_rebuttal(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from predictors.providers import MockProvider
+        calls = []
+
+        class RecordingMatthew(MockProvider):
+            cap = SimpleNamespace(run_spent=0, total_spent=lambda: 0)
+            completed_calls = 0
+
+            def __init__(self, *args, **kwargs):
+                super().__init__()
+
+            def check_access(self):
+                pass
+
+            def generate(self, request):
+                calls.append(request)
+                return super().generate(request)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            mon = datetime(2026, 12, 7, 12, 40, tzinfo=timezone.utc)
+            with patch.object(daily_round, "OpenAIProvider", RecordingMatthew):
+                code, out = self.run_main(["--state", tmp, "--tickers", "UPCO", "--pace", "0",
+                                           "--matthew", "openai", "--allow-spend"], FakeData("2026-12-04"), mon)
+            self.assertEqual(code, 0, out)
+            kinds = [json.loads(line)["kind"] for line in Path(tmp, "ledger.jsonl").read_text().splitlines()]
+            self.assertNotIn("rebuttal", kinds)  # the debate's first turn is Matthew's rebuttal instead
+            if "debate" in kinds:
+                self.assertEqual([r.task for r in calls].count("ballot"), 1)
 
     def test_trade_filled_at_open(self):
         from predictors.council import Taylor

@@ -45,7 +45,18 @@ python3 examples/council_round.py --claude Patrick --allow-spend --case ACME   #
    thin; under 50% counts as a pass. Clayton passes whenever his stats abstain (no edge over the no-change
    baseline, or under 55%). Fewer than 2 of 3 confident means no vote and no trade. Each pass and its reason
    is posted to that agent's tower. (`examples/council_round.py` adds a THIN case, one unverified rumor, to show it.)
-6. Patrick and Matthew read each other's case and vote yes/no honestly (arguing a side is a role; the vote
+5b. **The debate** (added 2026-12-07; `debate_turns`, 0-3, default 3 in `council_round.py` and `daily_round.py`,
+   0 in `run_council_round` itself). Only when the idea goes to a vote. Matthew rebuts Patrick's case, Patrick
+   answers, Matthew gets the final word; each reply is about 120 words, may only use facts already in the case,
+   and ends with updated odds and whether the other side changed their mind. Clayton referees for free (plain
+   code, no model): before and after, a note saying whether his numbers back Patrick's side, Matthew's side, or
+   neither. Each turn is a `debate` note on the speaker's tower ("Matthew → Patrick, rebuttal (1/3): …"), the
+   referee notes are `referee` notes on Clayton's tower, and the transcript is in the ledger, the pending and
+   settled records (`debate`), and the ballot prompts. Model calls: Patrick 1, Matthew 2 per voted stock, on
+   whatever provider each agent already uses (Matthew on the free mock now, Drew's OpenAI provider when it is
+   routed to `Matthew`), so the existing spend caps cover them. A reply that fails validation twice ends the
+   debate early and the vote goes ahead. `--debate-turns 0` turns it off.
+6. Patrick and Matthew read each other's case (and the debate) and vote yes/no honestly (arguing a side is a role; the vote
    follows the stronger case). Clayton votes yes only when his stats point the trade's way, he isn't abstaining,
    and his probability is at least 55%.
 7. 2 of 3 yes passes. Taylor then runs fixed risk checks (`RiskRules`: $200 budget, $100 per trade, 5 trades a
@@ -151,6 +162,31 @@ fails. A workflow needs a repository-scoped `MATTHEW_BUDGET_TOKEN` with Contents
   retires; practice tickers and mock agents never count; each round records the lessons version it used.
 - Visible: a "lessons" note on each tower every morning, `lessons` in `days/<date>.json`, and
   `reports/report_card.py --lessons lessons.json` adds a Learning section (weekly trend, live lessons, changes).
+
+## All-day market watch (`predictors/intraday.py`, `examples/intraday_watch.py`)
+
+Every 15 minutes in market hours (workflow "All-day market watch"), two free triggers decide whether the
+paid agents are worth waking:
+
+| Trigger | Who | Fires when | Cost |
+|---|---|---|---|
+| Unusual move | Clayton (Python) | today's move is 3+ times the stock's normal daily swing (20-day sd) and 2.5%+ | free (Alpaca snapshots) |
+| Breaking news | Dillon's feed (Alpaca/Benzinga) | a single-stock headline with a big-news word (earnings, guidance, FDA, merger, downgrade, CEO, ...) and the stock moving 1.5+ swings or 1.5% | free |
+
+The best trigger that has not had a round today (morning picks count) gets the full council at today's
+price: Cameron on X, Patrick, Matthew, the debate, the vote, Taylor's rules. At most 1 per run and 4 a day.
+
+Money: `--daily-cap` (default $1.50) covers every paid call of the day, the 7:07 AM round included
+(read from costs.json). A round starts only if its worst case (Grok $0.15 + Claude $0.30) still fits, and
+Claude's and Grok's caps are cut to what is left. Month cap $35. Typical round: about $0.20-0.30.
+
+Trades stay simulated (status `pending_simulated`, which Taylor's Alpaca Paper pilot skips) until
+`--paper-eligible` is turned on, once Matthew runs on Drew's real model here. The 6:15 PM run scores the
+day's rounds on the close, filled at the price they were decided at.
+
+Why not wake on Clayton's buy calls? On the last six months of closes his surest "up" calls (z >= 0.15) were
+followed by below-average days (-0.58% next day, 32% up; all stocks averaged +0.16%). Big moves have no
+reliable direction either, but they are where the next day's swings are largest, so judgment can pay there.
 
 ## What happens in a round (`predictors/round.py`)
 

@@ -23,7 +23,7 @@ from dataclasses import dataclass, field
 @dataclass(frozen=True)
 class ModelRequest:
     agent: str           # "Patrick", "Matthew" or "Clayton"
-    task: str            # "predict", "vote" or "review"
+    task: str            # "predict", "vote", "review", "argue", "debate" or "ballot"
     system: str          # the agent's standing instructions
     prompt: str          # the task with its facts, as text
     schema: dict         # JSON Schema the reply must match
@@ -228,9 +228,41 @@ def mock_argue(ctx):
                        f"{p:.0%} chance it profits, {len(points)} point(s), {len(risks)} risk(s) admitted."}
 
 
+def mock_debate(ctx):
+    """One debate turn: answer the other side's first point (or their last reply) and move a little toward them."""
+    own, other, transcript = ctx["own"], ctx["other"], ctx["transcript"]
+    mine = [t for t in transcript if t["speaker"] != _other_speaker(ctx)]
+    theirs = [t for t in transcript if t["speaker"] == _other_speaker(ctx)]
+    my_p = mine[-1]["probability"] if mine else own["probability"]
+    their_p = theirs[-1]["probability"] if theirs else other["probability"]
+    target = theirs[-1]["answers_point"] if theirs else (other["points"] or ["their case"])[0]
+    my_point = own["points"][min(len(mine), len(own["points"]) - 1)] if own["points"] else "my case"
+    new_p = round(min(0.9, max(0.1, my_p + 0.25 * (their_p - my_p))), 2)
+    changed = (my_p >= 0.5) != (new_p >= 0.5)
+    if ctx["kind"] == "final word":
+        reply = (f"Last word: Patrick's answer is fair, but this still matters more to me: \"{my_point[:160]}\" "
+                 f"I'm at {new_p:.0%}." if ctx["role"] == "bear" else
+                 f"Last word: the worries are real, but \"{my_point[:160]}\" still carries it. I'm at {new_p:.0%}.")
+    elif ctx["role"] == "bull":
+        reply = (f"Fair worry, but it is not the whole picture. {my_point[:200]} Clayton's numbers don't rule "
+                 f"this out, so I'm at {new_p:.0%}.")
+    else:
+        reply = (f"That point carries less weight than it looks. {my_point[:200]} Until that is settled the "
+                 f"trade is a coin flip at best; I'm at {new_p:.0%}.")
+    return {"reply": reply, "answers_point": target[:300] or "their case", "probability": new_p,
+            "changed_mind": changed}
+
+
+def _other_speaker(ctx):
+    return "Matthew" if ctx["role"] == "bull" else "Patrick"
+
+
 def mock_ballot(ctx):
-    """Yes when the average of both sides' odds clears the bar (the bear's bar is higher)."""
-    avg = (ctx["own"]["probability"] + ctx["other"]["probability"]) / 2
+    """Yes when the average of both sides' odds clears the bar (the bear's bar is higher).
+    After a debate the newest odds from the debate are used."""
+    odds = ctx.get("debate_probability")
+    avg = (sum(odds.values()) / len(odds) if odds else
+           (ctx["own"]["probability"] + ctx["other"]["probability"]) / 2)
     bar = 0.5 if ctx["role"] == "bull" else 0.55
     vote = "yes" if avg >= bar else "no"
     return {"vote": vote, "reason": f"Both cases together give {avg:.0%} odds the trade profits, "
@@ -259,7 +291,7 @@ class MockProvider(ModelProvider):
         if fn is None:
             fn = {"predict": MOCK_PREDICTORS.get(request.agent, mock_patrick),
                   "vote": mock_vote, "review": mock_review,
-                  "argue": mock_argue, "ballot": mock_ballot}[request.task]
+                  "argue": mock_argue, "ballot": mock_ballot, "debate": mock_debate}[request.task]
         reply = fn(request.context)
         return reply if isinstance(reply, str) else json.dumps(reply)
 

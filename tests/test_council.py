@@ -12,8 +12,8 @@ sys.path.insert(0, str(ROOT))
 from predictors import providers  # noqa: E402
 from predictors.agents import AgentError  # noqa: E402
 from predictors.cases import practice_cases  # noqa: E402
-from predictors.council import (ARGUMENT_SCHEMA, BALLOT_SCHEMA, RiskRules, StatsAgent, Taylor,  # noqa: E402
-                                council_agents, run_council_round)
+from predictors.council import (ARGUMENT_SCHEMA, BALLOT_SCHEMA, DEBATE_SCHEMA, RiskRules, StatsAgent,  # noqa: E402
+                                Taylor, council_agents, referee_note, run_council_round, settle_council_round)
 from predictors.ledger import Ledger  # noqa: E402
 from predictors.providers import MockProvider  # noqa: E402
 from predictors.schema import validate  # noqa: E402
@@ -202,9 +202,6 @@ class CouncilTests(unittest.TestCase):
         self.assertEqual(r["votes"], {})
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class ClaytonCallCountsTests(unittest.TestCase):
     """Nathaniel 2026-12-05: Clayton's buy/sell call counts as confident and as a yes, at his honest odds."""
@@ -275,3 +272,91 @@ class RiskSizingTests(unittest.TestCase):
         from predictors.council import RiskRules
         p = self.Taylor(rules=RiskRules()).size_by_risk(self.proposal, self.case(0.005), [0.9], 3)
         self.assertIs(p, self.proposal)
+
+
+class DebateTests(unittest.TestCase):
+    """Nathaniel 2026-12-07: a short debate before the vote (Matthew rebuts, Patrick answers, Matthew's last word)."""
+
+    def debate_run(self, turns=3, provider=None, c=None, stats=None, defer=False):
+        provider = provider or MockProvider()
+        ledger, events = Ledger(), []
+        cc = c or case(close_usd=SECRET_CLOSE)
+        if defer:
+            cc = {k: v for k, v in cc.items() if k != "outcome"}
+        r = run_council_round(cc, provider, ledger, events.append, run_id="d", debate_turns=turns,
+                              stats_forecast=stats or stats_says("up"), defer_outcome=defer)
+        return r, ledger, events, provider
+
+    def test_off_by_default(self):
+        r, ledger, _, provider = run()
+        self.assertEqual(r["debate"], [])
+        self.assertFalse(ledger.records("debate"))
+        self.assertFalse(any(c.task == "debate" for c in provider.calls))
+
+    def test_three_turns_in_order_before_the_vote(self):
+        r, ledger, events, provider = self.debate_run()
+        self.assertEqual([(t["speaker"], t["to"], t["kind"]) for t in r["debate"]],
+                         [("Matthew", "Patrick", "rebuttal"), ("Patrick", "Matthew", "answer"),
+                          ("Matthew", "Patrick", "final word")])
+        for t in r["debate"]:
+            validate({k: t[k] for k in ("reply", "answers_point", "probability", "changed_mind")}, DEBATE_SCHEMA)
+        seq = lambda k: [x["seq"] for x in ledger.records(k)]
+        self.assertLess(max(seq("gate")), min(seq("debate")))
+        self.assertLess(max(seq("debate")), min(seq("vote")))
+        self.assertEqual(len(ledger.records("referee")), 2)
+        self.assertTrue(ledger.verify())
+        # Each turn sees the earlier turns; ballots see the whole debate.
+        turns = [c for c in provider.calls if c.task == "debate"]
+        self.assertEqual([len(c.context["transcript"]) for c in turns], [0, 1, 2])
+        for b in (c for c in provider.calls if c.task == "ballot"):
+            self.assertIn("The debate before the vote", b.prompt)
+            self.assertIn("debate_probability", b.context)
+        # The towers get a readable back-and-forth plus Clayton's referee notes.
+        notes = [e for e in events if e.get("type") == "note" and e.get("kind") == "debate"]
+        self.assertEqual(len(notes), 3)
+        self.assertTrue(notes[0]["text"].startswith("Matthew → Patrick, rebuttal (1/3)"))
+        self.assertEqual(sum(1 for e in events if e.get("type") == "note" and e.get("kind") == "referee"
+                             and e["agent"] == "Clayton"), 2)
+
+    def test_outcome_never_reaches_the_debate(self):
+        _, _, _, provider = self.debate_run()
+        for req in provider.calls:
+            if req.task == "debate":
+                self.assertNotIn(str(SECRET_CLOSE), req.prompt + json.dumps(req.context))
+
+    def test_turns_are_capped(self):
+        self.assertEqual(len(self.debate_run(turns=1)[0]["debate"]), 1)
+        self.assertEqual(len(self.debate_run(turns=9)[0]["debate"]), 3)
+
+    def test_no_debate_when_the_gate_stops_the_vote(self):
+        sys.path.insert(0, str(ROOT / "examples"))
+        from council_round import thin_case
+        r, _, _, provider = self.debate_run(c=thin_case(), stats=stats_says("up", 0.4, "abstain"))
+        self.assertEqual(r["debate"], [])
+        self.assertFalse(any(c.task == "debate" for c in provider.calls))
+
+    def test_bad_turn_ends_the_debate_but_the_vote_goes_on(self):
+        bad = MockProvider({("Patrick", "debate"): lambda ctx: {"reply": ""}})
+        r, _, events, _ = self.debate_run(provider=bad)
+        self.assertEqual(len(r["debate"]), 1)
+        self.assertEqual(len(r["votes"]), 3)
+        self.assertTrue(any(e.get("kind") == "debate" and "debate ends here" in e["text"] for e in events))
+
+    def test_debate_kept_in_pending_and_settled_records(self):
+        r, ledger, _, _ = self.debate_run(defer=True)
+        self.assertEqual(r["status"], "pending")
+        self.assertEqual(len(r["debate"]), 3)
+        done = settle_council_round(json.loads(json.dumps(r)), {"close_usd": 103.0}, MockProvider(), ledger)
+        self.assertEqual(len(done["debate"]), 3)
+
+    def test_referee_sides_with_the_numbers(self):
+        prop = {"side": "BUY"}
+        odds = {"Patrick": 0.6, "Matthew": 0.4}
+        s = {"direction": "up", "action": "buy", "expected_return_pct": 0.5, "probability": 0.45}
+        self.assertIn("back Patrick's side", referee_note(s, prop, odds))
+        self.assertIn("back Matthew's side", referee_note({**s, "direction": "down", "action": "sell"}, prop, odds))
+        self.assertIn("too weak", referee_note({**s, "action": "abstain"}, prop, odds))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -22,6 +22,7 @@ from datetime import datetime, timedelta, timezone
 
 DATA_URL = "https://data.alpaca.markets/v2/stocks/bars"
 NEWS_URL = "https://data.alpaca.markets/v1beta1/news"
+SNAPSHOT_URL = "https://data.alpaca.markets/v2/stocks/snapshots"
 DEFAULT_TICKERS = ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL"]  # large S&P 500 / Nasdaq-100 names
 BENCHMARK = "SPY"  # S&P 500 ETF
 HISTORY_DAYS = 260   # Clayton needs a year of closes (251+) to make a call; only he reads the long history
@@ -167,6 +168,23 @@ class AlpacaData:
             if not token:
                 break
             params["page_token"] = token
+        return out
+
+    def snapshots(self, symbols):
+        """Latest price for each symbol during the day: {symbol: {price_usd, at, prev_close_usd, open_usd,
+        volume, prev_volume}}. One request per 100 symbols; symbols with no trade are left out."""
+        out = {}
+        for i in range(0, len(symbols), 100):
+            page = self._get({"symbols": ",".join(symbols[i:i + 100]), "feed": self.feed}, url=SNAPSHOT_URL)
+            for sym, snap in (page or {}).items():
+                trade, day, prev = (snap or {}).get("latestTrade") or {}, (snap or {}).get("dailyBar") or {}, \
+                    (snap or {}).get("prevDailyBar") or {}
+                if not trade.get("p") or not prev.get("c"):
+                    continue
+                out[sym] = {"price_usd": float(trade["p"]), "at": trade.get("t", ""),
+                            "prev_close_usd": float(prev["c"]), "prev_day": (prev.get("t") or "")[:10],
+                            "open_usd": float(day.get("o") or 0) or None, "day": (day.get("t") or "")[:10],
+                            "volume": int(day.get("v") or 0), "prev_volume": int(prev.get("v") or 0)}
         return out
 
     def sessions_after(self, symbols, after_day, now=None):

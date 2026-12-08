@@ -4,9 +4,14 @@ Clayton checks the numbers, and all three vote yes or no.
     research -> Clayton's stats forecast (locked) -> Taylor proposes a trade
     -> Patrick (bull) argues FOR it, Matthew (bear) argues AGAINST it (both locked)
     -> the gate: each says whether the idea is worth a vote at all; fewer than 2 of 3 -> no vote, no trade
-    -> each sees the other's case and votes yes/no; Clayton votes from his stats
+    -> the debate (optional, debate_turns=1-3): Matthew rebuts, Patrick answers, Matthew has the final word;
+       Clayton referees with his stats (free, no model) before and after
+    -> each sees the other's case (and the debate) and votes yes/no; Clayton votes from his stats
     -> 2 of 3 yes passes -> Taylor's fixed risk checks -> simulated paper trade
     -> outcome revealed -> everyone reviews their own call
+
+Every step is also posted to the round's group chat (predictors.chat), which Patrick and Matthew read
+in their debate turns and ballots and which Agent Towers shows live in its Group chat tab.
 
 "Bull" and "bear" are relative to Taylor's proposed trade: Patrick makes the best
 honest case that the trade makes money, Matthew the best honest case that it
@@ -26,6 +31,7 @@ import os
 from dataclasses import asdict, dataclass
 
 from .agents import COMMON, PredictionAgent
+from .chat import GroupChat
 from .ledger import utc_now
 from .clayton_stats import forecast as clayton_forecast
 from .providers import _sentiment, mock_review, parse_json
@@ -66,7 +72,24 @@ BALLOT_SCHEMA = {
     },
 }
 
+DEBATE_SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["reply", "answers_point", "probability", "changed_mind"],
+    "properties": {
+        "reply": {"type": "string", "minLength": 1, "maxLength": 900},          # what is said to the other side
+        "answers_point": {"type": "string", "minLength": 1, "maxLength": 300},  # the opponent's point being answered
+        "probability": {"type": "number", "minimum": 0, "maximum": 1},          # updated odds the trade makes money
+        "changed_mind": {"type": "boolean"},                                     # did the other side move you?
+    },
+}
+
 BULL, BEAR, STATS = "Patrick", "Matthew", "Clayton"
+
+# The debate, in order. debate_turns caps how many of these happen (0 = no debate, 3 = all).
+DEBATE_TURNS = (("Matthew", "Patrick", "rebuttal"), ("Patrick", "Matthew", "answer"),
+                ("Matthew", "Patrick", "final word"))
+MAX_DEBATE_TURNS = len(DEBATE_TURNS)
 VOTERS = (BULL, BEAR, STATS)
 
 ROLES = {
@@ -243,12 +266,39 @@ class DebateAgent(PredictionAgent):
         ctx = {"role": self.role, "case": case, "proposal": proposal, "stats": stats}
         return self._ask("argue", prompt, ARGUMENT_SCHEMA, ctx, check)
 
-    def ballot(self, own, other_name, other, proposal, stats, *, rebuttal=False):
+    def debate(self, kind, own, other_name, other, transcript, referee, proposal, stats, chat=None):
+        """One debate turn: reply to the other side. transcript = earlier turns, oldest first.
+        chat = the round's group chat as text (everything the team has said), or None."""
+        last = transcript[-1]["reply"] if transcript else None
+        prompt = (
+            f"Debate before the vote on Taylor's trade ({proposal['side']} {proposal['qty']} {proposal['symbol']}). "
+            f"This is your {kind}.\n\n"
+            f"Your locked argument ({self.stance} the trade):\n{json.dumps(own, indent=2)}\n\n"
+            f"{other_name}'s locked argument:\n{json.dumps(other, indent=2)}\n\n"
+            f"Clayton (neutral referee, statistics only): {referee}\n\n"
+            f"Debate so far:\n{_transcript_text(transcript) or '(none yet)'}\n\n"
+            + (f"The team's group chat for this round (Cameron, Dillon, Clayton, Taylor and the two of you):\n"
+               f"{chat}\n\n" if chat else "")
+            + (f"Reply directly to {other_name}'s last message: \"{last}\"\n" if last else
+               f"Open by answering {other_name}'s strongest point.\n")
+            + "Rules: at most about 120 words in reply; name the point you answer in answers_point; use only facts "
+              "already in the case, the arguments or Clayton's numbers (no new facts); concede what is true. "
+              "Then give your honest updated probability (0-1) that the trade makes money and set changed_mind "
+              "true only if the other side moved you." + (" This is the last word before the vote."
+                                                          if kind == "final word" else "")
+        )
+        ctx = {"role": self.role, "kind": kind, "own": own, "other": other, "transcript": transcript,
+               "proposal": proposal, "stats": stats, "chat": chat}
+        return self._ask("debate", prompt, DEBATE_SCHEMA, ctx, lambda d: None)
+
+    def ballot(self, own, other_name, other, proposal, stats, debate=None, chat=None, *, rebuttal=False):
         prompt = (
             f"Your locked argument ({self.stance} the trade):\n{json.dumps(own, indent=2)}\n\n"
             f"{other_name}'s locked argument:\n{json.dumps(other, indent=2)}\n\n"
             f"Clayton's statistics forecast:\n{json.dumps(_stats_brief(stats), indent=2)}\n\n"
-            f"Now vote honestly on Taylor's trade ({proposal['side']} {proposal['qty']} {proposal['symbol']}): "
+            + (f"The debate before the vote:\n{_transcript_text(debate)}\n\n" if debate else "")
+            + (f"The team's group chat for this round:\n{chat}\n\n" if chat else "")
+            + f"Now vote honestly on Taylor's trade ({proposal['side']} {proposal['qty']} {proposal['symbol']}): "
             f"\"yes\" to place it, \"no\" to skip it. You argued one side by role; your vote should follow the "
             f"stronger case, even if that is {other_name}'s."
         )
@@ -258,7 +308,9 @@ class DebateAgent(PredictionAgent):
                 "in the locked cases, and say whether it changes your assessment. Acknowledge sound "
                 "claims and insufficient evidence. Your recommendation counts only if voting opens."
             )
-        ctx = {"role": self.role, "own": own, "other": other, "proposal": proposal, "stats": stats}
+        ctx = {"role": self.role, "own": own, "other": other, "proposal": proposal, "stats": stats, "chat": chat}
+        if debate:
+            ctx["debate_probability"] = _latest_probabilities(debate, own, other, self.name, other_name)
         return self._ask("ballot", prompt, BALLOT_SCHEMA, ctx, lambda b: None)
 
     def review_call(self, argument, vote, outcome):
@@ -321,6 +373,74 @@ def _stats_brief(s):
                               "supporting_evidence", "summary")}
 
 
+def _transcript_text(transcript):
+    return "\n".join(f"{t['speaker']} ({t['kind']}, now {t['probability']:.0%}): {t['reply']}" for t in transcript or [])
+
+
+def _latest_probabilities(debate, own, other, me, them):
+    """Each side's newest odds: from their last debate turn, else their locked argument."""
+    out = {me: own["probability"], them: other["probability"]}
+    for t in debate:
+        out[t["speaker"]] = t["probability"]
+    return out
+
+
+def referee_note(stats, proposal, odds, after=False):
+    """Clayton refereeing with numbers only (free). odds = {Patrick: p, Matthew: p}."""
+    want = "up" if proposal["side"] == "BUY" else "down"
+    leans = (f"lean {want}, the trade's way" if stats["direction"] == want else
+             "are flat" if stats["direction"] == "flat" else f"lean {stats['direction']}, against the trade")
+    called = stats["action"] != "abstain"
+    if stats["direction"] == want and called:
+        verdict = f"the numbers back {BULL}'s side"
+    elif stats["direction"] not in (want, "flat"):
+        verdict = f"the numbers back {BEAR}'s side"
+    else:
+        verdict = "the numbers are too weak to settle it, so it comes down to the research"
+    head = "After the debate" if after else "Referee check"
+    return (f"{head}: stats {leans} ({stats['expected_return_pct']:+.2f}%, p={stats['probability']:.0%}, "
+            f"{'a call' if called else 'no call'}). {BULL} puts the trade's odds at {odds[BULL]:.0%}, "
+            f"{BEAR} at {odds[BEAR]:.0%}; {verdict}.")
+
+
+def run_debate(bull, bear, arguments, proposal, stats, turns, ledger, run_id, emit, ticker, trade_id, chat=None):
+    """Up to `turns` debate turns (capped at MAX_DEBATE_TURNS). Returns the transcript. A turn that fails
+    validation twice ends the debate early (the vote still happens); spend-cap and API errors propagate."""
+    from .agents import AgentError
+    agents = {BULL: bull, BEAR: bear}
+    odds = {BULL: arguments[BULL]["probability"], BEAR: arguments[BEAR]["probability"]}
+    ref = referee_note(stats, proposal, odds)
+    ledger.append("referee", run_id, {"text": ref}, agent=STATS)
+    emit({"type": "note", "agent": STATS, "kind": "referee", "symbol": ticker, "ref": trade_id, "text": ref})
+    say = chat.post if chat else (lambda *a, **k: None)
+    say(STATS, ref, to=[BULL, BEAR], kind="referee")
+    transcript = []
+    for i, (speaker, listener, kind) in enumerate(DEBATE_TURNS[:max(0, min(turns, MAX_DEBATE_TURNS))]):
+        try:
+            d = agents[speaker].debate(kind, arguments[speaker], listener, arguments[listener], list(transcript), ref,
+                                       proposal, stats, chat=chat.transcript() if chat else None)
+        except AgentError as e:
+            emit({"type": "note", "agent": speaker, "kind": "debate", "symbol": ticker, "ref": trade_id,
+                  "text": f"(No valid {kind}; debate ends here.) {e}"[:600]})
+            break
+        turn = {"turn": i + 1, "speaker": speaker, "to": listener, "kind": kind, **d, "made_at": utc_now()}
+        transcript.append(turn)
+        odds[speaker] = d["probability"]
+        ledger.append("debate", run_id, turn, agent=speaker)
+        moved = " (changed my mind)" if d["changed_mind"] else ""
+        emit({"type": "note", "agent": speaker, "kind": "debate", "symbol": ticker, "ref": trade_id,
+              "text": f"{speaker} \u2192 {listener}, {kind} ({i + 1}/{len(DEBATE_TURNS[:turns])}): {d['reply']} "
+                      f"[now {d['probability']:.0%}{moved}]"})
+        say(speaker, f"{d['reply']} (Now {d['probability']:.0%} the trade makes money"
+                           f"{'; you changed my mind' if d['changed_mind'] else ''}.)", to=[listener], kind="debate")
+    if transcript:
+        after = referee_note(stats, proposal, odds, after=True)
+        ledger.append("referee", run_id, {"text": after}, agent=STATS)
+        emit({"type": "note", "agent": STATS, "kind": "referee", "symbol": ticker, "ref": trade_id, "text": after})
+        say(STATS, after, to=[BULL, BEAR], kind="referee")
+    return transcript
+
+
 def council_agents(provider, stats_forecast=None):
     return DebateAgent(BULL, provider), DebateAgent(BEAR, provider), StatsAgent(stats_forecast)
 
@@ -328,8 +448,10 @@ def council_agents(provider, stats_forecast=None):
 # ------------------------------------------------------------------ the round
 
 def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=None, taylor=None,
-                      stats_forecast=None, agents=None, defer_outcome=False, matthew_rebuttal=False):
-    """One council round. A case without an 'outcome' needs defer_outcome=True: the round stops after the
+                      stats_forecast=None, agents=None, defer_outcome=False, debate_turns=0, group_chat=True,
+                      chat_title=None, matthew_rebuttal=False):
+    """One council round. debate_turns (0-3) adds a short debate between the gate and the vote. group_chat posts
+    every step to the round's shared chat (free) and lets Patrick and Matthew read it before they debate and vote. matthew_rebuttal (Drew's OpenAI Matthew) has Matthew answer Patrick before the gate and uses that as his ballot; it is skipped when debate_turns > 0, since the debate already has him answer Patrick. A case without an 'outcome' needs defer_outcome=True: the round stops after the
     trade decision and returns a pending record (status 'pending'); settle_council_round finishes it once
     the session has closed."""
     from datetime import datetime, timezone
@@ -342,12 +464,19 @@ def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=No
     ticker, entry = pub["ticker"], pub["prior_closes_usd"][-1]
     trade_id = f"{run_id}-trade"
     ledger.append("case", run_id, pub)
+    chat = GroupChat(run_id, ticker, emit, title=chat_title) if group_chat else None
+    say = chat.post if chat else (lambda *a, **k: None)
+    names = sorted({r["agent"] for r in pub["research"]})
+    say(TAYLOR, f"New round on {ticker} (last close ${entry:g}). "
+                + (f"{' and '.join(names)}, what have you got?" if names else "No research came in, so we go on the numbers."),
+        to=names, kind="open")
 
     # 1. Research reaches the voters.
     for i, r in enumerate(pub["research"]):
         summary = r["finding"] + (f" Uncertainty: {r['uncertainty']}" if r.get("uncertainty") else "")
         emit({"type": "research", "agent": r["agent"], "id": f"{run_id}-research-{i}", "source": r.get("source"),
               "summary": summary, "links": r.get("links") or [], "symbols": [ticker], "to": list(VOTERS)})
+        say(r["agent"], (f"From {r['source']}: " if r.get("source") else "") + summary, to=list(VOTERS), kind="research")
 
     # 2. Clayton's stats forecast, locked before anything else.
     stats = clayton.predict(pub)
@@ -356,6 +485,7 @@ def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=No
     emit({"type": "prediction", "agent": STATS, "id": f"{run_id}-{STATS}", "symbol": ticker,
           "call": f"Stats: {call_text(stats)}", "confidence": stats["probability"], "horizon": stats["horizon"],
           "reasoning": stats["summary"], "evidence": evidence_lines(stats), "assumptions": stats["assumptions"]})
+    say(STATS, f"My numbers: {call_text(stats)}. {stats['summary']}", kind="stats")
 
     # 3. Taylor proposes.
     proposal = taylor.propose(pub, stats)
@@ -363,10 +493,16 @@ def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=No
     if proposal is None:
         emit({"type": "note", "agent": TAYLOR, "kind": "skip", "symbol": ticker, "ref": trade_id,
               "text": "No trade proposed: research is neutral and Clayton's stats are flat."})
-        return _end(run_id, case, pub, stats, None, {}, {}, None, [], None, ledger, clayton, None, emit, taylor, {})
+        say(TAYLOR, "Research is neutral and Clayton's numbers are flat, so I have nothing to propose. Round closed.",
+            kind="decision")
+        return _end(run_id, case, pub, stats, None, {}, {}, None, [], None, ledger, clayton, None, emit, taylor, {},
+                    chat=chat)
     emit({"type": "note", "agent": TAYLOR, "kind": "proposal", "symbol": ticker, "ref": trade_id,
           "text": f"Proposal: {proposal['side']} {proposal['qty']} {ticker} at ${entry:g}, stop -"
                   f"{proposal['stop_loss_pct']:g}%. Why: {proposal['why']}. Bull, bear and stats, please vote."})
+    say(TAYLOR, f"I propose {proposal['side']} {proposal['qty']} {ticker} at about ${entry:g}, stop -"
+                f"{proposal['stop_loss_pct']:g}%. Why: {proposal['why']}. Patrick, make the case for it; Matthew, "
+                f"against it; Clayton, check the numbers.", to=list(VOTERS), kind="proposal")
 
     # 4. Bull and bear arguments, each locked before either sees the other.
     arguments = {}
@@ -379,9 +515,13 @@ def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=No
               "call": f"{agent.role.capitalize()} case {a['stance']} {proposal['side']} {ticker}",
               "confidence": a["probability"], "horizon": proposal["horizon"], "reasoning": a["summary"],
               "evidence": (a["points"] + [f"Risk: {x}" for x in a["risks"]])[:8], "assumptions": a["assumptions"]})
+    for agent in (bull, bear):  # posted after both are locked, so neither saw the other's case first
+        a = arguments[agent.name]
+        say(agent.name, f"My case {a['stance']} the trade: {a['summary']} Main point: {a['points'][0]} "
+                        f"I put the odds it makes money at {a['probability']:.0%}.", to=[TAYLOR], kind="case")
 
     rebuttal = None
-    if matthew_rebuttal:
+    if matthew_rebuttal and not debate_turns:
         rebuttal = bear.ballot(arguments[BEAR], BULL, arguments[BULL], proposal, stats, rebuttal=True)
         ledger.append("rebuttal", run_id, rebuttal, agent=BEAR)
         emit({"type": "note", "agent": BEAR, "kind": "rebuttal", "symbol": ticker,
@@ -403,25 +543,38 @@ def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=No
         emit({"type": "note", "agent": n, "kind": "gate" if gate[n]["worth_voting"] else "pass", "symbol": ticker,
               "ref": trade_id, "text": f"Worth a vote? {'Yes' if gate[n]['worth_voting'] else 'No'}. "
                                        f"{gate[n]['reason']}"})
+        say(n, f"Worth a vote? {'Yes' if gate[n]['worth_voting'] else 'No'}. {gate[n]['reason']}", to=[TAYLOR],
+            kind="gate" if gate[n]["worth_voting"] else "pass")
     if len(confident) < taylor.rules.min_confident:
         why = (f"not enough confidence to vote ({len(confident)} of {len(VOTERS)} confident: "
                f"{', '.join(confident) or 'none'})")
         ledger.append("trade", run_id, {"agent": TAYLOR, "skipped": why, "proposal": proposal}, agent=TAYLOR)
         emit({"type": "note", "agent": TAYLOR, "kind": "skip", "symbol": ticker, "ref": trade_id,
               "text": f"No vote, no trade: {why}."})
+        say(TAYLOR, f"No vote, no trade: {why}. We'll see how it would have done when the session closes.",
+            kind="decision")
         return _end(run_id, case, pub, stats, proposal, arguments, {}, None, [], None, ledger, clayton,
-                    (bull, bear), emit, taylor, gate)
+                    (bull, bear), emit, taylor, gate, chat=chat)
 
-    # 6. Votes: yes/no from each, from the locked records only.
+    # 5b. The debate: a few short replies back and forth, Clayton refereeing with numbers.
+    debate = (run_debate(bull, bear, arguments, proposal, stats, debate_turns, ledger, run_id, emit, ticker,
+                         trade_id, chat) if debate_turns else [])
+    if chat:
+        say(TAYLOR, "Time to vote: yes to place it, no to skip it.", to=list(VOTERS), kind="call")
+    room = chat.transcript() if chat else None
+
+    # 6. Votes: yes/no from each, from the locked records (and the debate) only.
     votes = {
-        BULL: bull.ballot(arguments[BULL], BEAR, arguments[BEAR], proposal, stats),
-        BEAR: rebuttal if rebuttal is not None else bear.ballot(arguments[BEAR], BULL, arguments[BULL], proposal, stats),
+        BULL: bull.ballot(arguments[BULL], BEAR, arguments[BEAR], proposal, stats, debate, chat=room),
+        BEAR: rebuttal if rebuttal is not None else bear.ballot(arguments[BEAR], BULL, arguments[BULL], proposal, stats,
+                                                                debate, chat=room),
         STATS: clayton.ballot(stats, proposal),
     }
     for name, v in votes.items():
         ledger.append("vote", run_id, v, agent=name)
         emit({"type": "prediction", "agent": name, "id": f"{run_id}-{name}", "vote": v["vote"],
               "vote_reason": v["reason"]})
+        say(name, f"I vote {v['vote']}. {v['reason']}", to=[TAYLOR], kind="vote")
     yes = [n for n, v in votes.items() if v["vote"] == "yes"]
     passed = len(yes) >= taylor.rules.min_yes_votes
     tally_text = f"Vote {len(yes)}-{len(VOTERS) - len(yes)} " + ", ".join(f"{n} {votes[n]['vote']}" for n in VOTERS)
@@ -454,30 +607,34 @@ def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=No
                                "reasoning": arguments[BEAR]["summary"], "vote": votes[BEAR]["vote"]},
                               {"agent": STATS, "call": call_text(stats), "confidence": stats["probability"],
                                "reasoning": stats["summary"], "vote": votes[STATS]["vote"]}]})
+        say(TAYLOR, f"{tally_text}. Risk checks passed, placing {proposal['side']} {proposal['qty']} {ticker} "
+                    f"(simulated paper).", kind="decision")
     else:
         why = (f"vote failed ({tally_text})" if not passed else
                "risk check failed: " + "; ".join(name for name, ok in checks if not ok))
         ledger.append("trade", run_id, {"agent": TAYLOR, "skipped": why, "proposal": proposal}, agent=TAYLOR)
         emit({"type": "note", "agent": TAYLOR, "kind": "skip", "symbol": ticker, "ref": trade_id,
               "text": f"No trade: {why}."})
+        say(TAYLOR, f"No trade: {why}.", kind="decision")
     return _end(run_id, case, pub, stats, proposal, arguments, votes, trade, checks, passed, ledger,
-                clayton, (bull, bear), emit, taylor, gate)
+                clayton, (bull, bear), emit, taylor, gate, debate, chat=chat)
 
 
 def _end(run_id, case, pub, stats, proposal, arguments, votes, trade, checks, passed, ledger, clayton,
-         debaters, emit, taylor, gate):
+         debaters, emit, taylor, gate, debate=None, chat=None):
     """Finish now if the outcome is known; otherwise hand back everything settle_council_round needs."""
     if "outcome" in case:
         return _finish(run_id, case, pub, stats, proposal, arguments, votes, trade, checks, passed, ledger,
-                       clayton, debaters, emit, taylor, gate)
+                       clayton, debaters, emit, taylor, gate, debate, chat=chat)
     ledger.append("pending", run_id, {"waiting_for": "the next session close"}, agent=TAYLOR)
     return {"status": "pending", "run_id": run_id, "case": case, "pub": pub, "stats": stats, "proposal": proposal,
             "arguments": arguments, "gate": gate, "votes": votes, "passed": passed,
-            "risk_checks": [list(c) for c in checks], "trade": trade, "rules": asdict(taylor.rules)}
+            "risk_checks": [list(c) for c in checks], "trade": trade, "rules": asdict(taylor.rules),
+            "debate": debate or [], "chat": chat.messages if chat else [], "chat_title": chat.title if chat else None}
 
 
 def settle_council_round(pending, outcome, provider, ledger, emit=lambda event: None, stats_forecast=None,
-                         agents=None):
+                         agents=None, group_chat=True):
     """Finish a pending round once its session has closed: reveal the outcome, score and review every call,
     and close Taylor's simulated trade. outcome = {close_usd, date, [open_usd], [benchmark_return_pct]};
     with open_usd the trade is filled at the open (the decision was made before the market opened)."""
@@ -488,12 +645,15 @@ def settle_council_round(pending, outcome, provider, ledger, emit=lambda event: 
     return _finish(pending["run_id"], case, pending["pub"], pending["stats"], pending["proposal"],
                    pending["arguments"], pending["votes"], pending["trade"],
                    [tuple(c) for c in pending["risk_checks"]], pending["passed"], ledger, clayton, debaters,
-                   emit, taylor, pending["gate"])
+                   emit, taylor, pending["gate"], pending.get("debate") or [],
+                   chat=GroupChat(pending["run_id"], pending["pub"]["ticker"], emit, pending.get("chat"),
+                                  pending.get("chat_title")) if group_chat else None)
 
 
 def _finish(run_id, case, pub, stats, proposal, arguments, votes, trade, checks, passed, ledger, clayton,
-            debaters, emit, taylor, gate):
+            debaters, emit, taylor, gate, debate=None, chat=None):
     ticker, entry = pub["ticker"], pub["prior_closes_usd"][-1]
+    say = chat.post if chat else (lambda *a, **k: None)
     trade_id = f"{run_id}-trade"
 
     # 8. Only now reveal the outcome.
@@ -520,6 +680,10 @@ def _finish(run_id, case, pub, stats, proposal, arguments, votes, trade, checks,
         if trade:
             pnl = outcome["taylor_pnl_usd"] = would_pnl
     ledger.append("outcome", run_id, outcome)
+    say(TAYLOR, f"Results are in: {ticker} closed ${close:g} ({actual_pct:+.2f}% from ${entry:g})"
+                + (f"; the proposed {proposal['side']} would have made {outcome['trade_return_pct']:+.2f}%"
+                   f"{' and we took it' if trade else ', but we passed'}" if proposal else "")
+                + ". Everyone, how did your call do?", to=list(VOTERS), kind="outcome")
 
     # 9. Reviews: Clayton's forecast is scored like a prediction; the bull and bear on their votes
     #    (or, when there was no vote, on their gate call: "worth voting" counts as a yes).
@@ -552,6 +716,8 @@ def _finish(run_id, case, pub, stats, proposal, arguments, votes, trade, checks,
             head = f"Voted {s['vote']}, {'right' if s['vote_correct'] else 'wrong'} call"
         emit({"type": "note", "agent": name, "kind": "review", "symbol": ticker, "ref": trade_id,
               "text": f"{head}. {r['category'].replace('_', ' ').capitalize()}. Next: {r['improvement_hypothesis']}"})
+        say(name, f"{head}. {r['category'].replace('_', ' ').capitalize()}. Next time: {r['improvement_hypothesis']}",
+            to=[TAYLOR], kind="review")
 
     if trade:
         filled_at = f"Filled at the open ${outcome['open_usd']:g}. " if "open_usd" in outcome else ""
@@ -560,7 +726,9 @@ def _finish(run_id, case, pub, stats, proposal, arguments, votes, trade, checks,
                         f"{n} voted {s['vote']} ({'right' if s['vote_correct'] else 'wrong'})."
                         for n, s in scores.items() if "vote" in s))
         emit({"agent": TAYLOR, "id": trade_id, "status": "closed", "pnl": pnl, "feedback": feedback})
+        say(TAYLOR, f"Trade closed: {'+' if pnl >= 0 else '-'}${abs(pnl):.2f}. Thanks, team.", kind="decision")
 
     return {"run_id": run_id, "case_id": case["case_id"], "ticker": ticker, "stats": stats, "proposal": proposal,
             "arguments": arguments, "gate": gate, "votes": votes, "passed": passed, "risk_checks": checks, "trade": trade,
-            "outcome": outcome, "scores": scores, "reviews": reviews, "rules": asdict(taylor.rules)}
+            "outcome": outcome, "scores": scores, "reviews": reviews, "rules": asdict(taylor.rules),
+            "debate": debate or [], "chat": chat.messages if chat else []}
