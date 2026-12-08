@@ -1,0 +1,90 @@
+{
+ "source": "backtest",
+ "window": [
+  "2023-09-27",
+  "2026-12-07"
+ ],
+ "agents": {
+  "Patrick": [
+   "Backtest 2023-09 to 2026-12: 1675 trades taken on Clayton's buy/sell call alone averaged -0.15% each after costs (win rate 47%; account -61% vs SPY +76%). A stats call is not a reason to trade by itself: argue from independent, confirmed facts, and give low odds when the stats are all there is."
+  ],
+  "Clayton": [
+   "Backtest 2023-09 to 2026-12: walk-forward calls averaged -0.15% a trade after costs over 1675 trades (t -3.2); treat a call as weak evidence."
+  ]
+ },
+ "lessons": {},
+ "patterns": [
+  {
+   "key": "high_vol",
+   "pattern": "very volatile stocks (daily volatility over 3%)",
+   "trades": 326,
+   "avg_net_pct": -0.181,
+   "win_rate": 0.46,
+   "t": -1.03,
+   "vs_all_pct": -0.031
+  },
+  {
+   "key": "long",
+   "pattern": "buys",
+   "trades": 1623,
+   "avg_net_pct": -0.157,
+   "win_rate": 0.468,
+   "t": -3.19,
+   "vs_all_pct": -0.007
+  },
+  {
+   "key": "knife",
+   "pattern": "going against a stock that moved 8%+ the other way in 5 days",
+   "trades": 387,
+   "avg_net_pct": -0.002,
+   "win_rate": 0.494,
+   "t": -0.02,
+   "vs_all_pct": 0.147
+  },
+  {
+   "key": "gap_against_big",
+   "pattern": "trades where the stock opened 1%+ against us",
+   "trades": 143,
+   "avg_net_pct": 0.029,
+   "win_rate": 0.559,
+   "t": 0.13,
+   "vs_all_pct": 0.179
+  },
+  {
+   "key": "gap_with_big",
+   "pattern": "trades where the stock had already opened 1%+ in our direction",
+   "trades": 187,
+   "avg_net_pct": 0.054,
+   "win_rate": 0.433,
+   "t": 0.22,
+   "vs_all_pct": 0.204
+  },
+  {
+   "key": "spy_drop",
+   "pattern": "days after the S&P 500 fell 1%+",
+   "trades": 211,
+   "avg_net_pct": 0.076,
+   "win_rate": 0.54,
+   "t": 0.61,
+   "vs_all_pct": 0.226
+  },
+  {
+   "key": "spy_pop",
+   "pattern": "days after the S&P 500 rose 1%+",
+   "trades": 175,
+   "avg_net_pct": 0.089,
+   "win_rate": 0.589,
+   "t": 0.63,
+   "vs_all_pct": 0.239
+  },
+  {
+   "key": "short",
+   "pattern": "short sales",
+   "trades": 34,
+   "avg_net_pct": 0.18,
+   "win_rate": 0.471,
+   "t": 0.9,
+   "vs_all_pct": 0.33
+  }
+ ]
+}
