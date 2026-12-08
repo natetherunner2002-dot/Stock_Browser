@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import numpy as np  # noqa: E402
 
 from predictors.signal_lab import Market  # noqa: E402
-from predictors.signal_search import MENU, feature_matrix, forward_check, needed_t, search  # noqa: E402
+from predictors.signal_search import MENU, add_watch, feature_matrix, forward_check, needed_t, search  # noqa: E402
 
 
 def own_trades(m, ledger_rows, hold=1):
@@ -61,6 +61,7 @@ def main(argv=None):
         trades = own_trades(m, [json.loads(x) for x in open(a.ledger) if x.strip()])
     print(f"{len(trades)} of the agents' own proposals scored for hypotheses")
     seed = a.seed if a.seed is not None else random.randrange(1 << 30)
+    add_watch(reg)
     before = {k: v.get("status") for k, v in reg["rules"].items()}
     forward_check(m, reg)
     search(m, reg, n_new=a.new, seed=seed, own_trades=trades, today=m.dates[-1])

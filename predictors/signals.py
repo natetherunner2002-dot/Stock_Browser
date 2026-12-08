@@ -290,6 +290,8 @@ def candidates(m, news_rows=None):
     events, Rules kwargs, first_day). News/earnings-headline signals are only scored where headlines exist."""
     out = [
         ("gap-and-go (any big gap held on heavy volume)", "price", gap_go(m, regime=None), {"slots": 20, "hold": 10}, None),
+        ("gap-and-go + 12-month momentum above 0 (combo study 2026-12-08)", "price",
+         [e for e in gap_go(m, regime=None) if _features(m)["mom12_1"][e.sym, e.t] > 0], {"slots": 10, "hold": 10}, None),
         ("short-term reversal (5-day losers)", "price", reversal(m, regime=None), {"slots": 10, "hold": 5}, None),
         ("12-1 momentum (monthly top 10)", "price", momentum(m), {"slots": 10, "hold": 21}, None),
         ("52-week-high breakout", "price", breakout(m), {"slots": 10, "hold": 20}, None),

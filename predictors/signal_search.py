@@ -210,3 +210,26 @@ def forward_check(m, registry, log=print):
             e["status"] = "retired"
         log(f"  forward {rid} [{e['status']}] {res.trades} trades, ${res.final_equity:,.0f} vs SPY ${res.spy_equity:,.0f}")
     return registry
+
+
+# Rules a person or an earlier study asked to watch on new days, whatever the search finds. Each is
+# tracked from the date given (forward only), so it gets the same clean test as a search find.
+WATCH = [
+    ({"side": 1, "hold": 10, "when": [{"f": "gap", "op": ">=", "x": 0.04}, {"f": "mom12_1", "op": ">=", "x": 0.0},
+                                      {"f": "vratio", "op": ">=", "x": 3.0}]},
+     "combo study 2026-12-08: gap-and-go + 12-month momentum above 0", "2026-12-07"),
+    ({"side": 1, "hold": 10, "when": [{"f": "gap", "op": ">=", "x": 0.04}, {"f": "vratio", "op": ">=", "x": 3.0}]},
+     "signal lab 2026-12-08: gap-and-go", "2026-12-07"),
+]
+
+
+def add_watch(registry, watch=WATCH):
+    """Put the watched rules in the registry as forward candidates (once each; never counted as tries)."""
+    rules = registry.setdefault("rules", {})
+    for rule, why, since in watch:
+        rule = {**rule, "when": sorted(rule["when"], key=lambda c: c["f"])}
+        rid = rule_id(rule)
+        if rid not in rules:
+            rules[rid] = {"rule": rule, "text": describe(rule), "origin": why, "found": since, "status": "forward",
+                          "forward_from": since, "dev": {"excess_t": 0.0}}
+    return registry

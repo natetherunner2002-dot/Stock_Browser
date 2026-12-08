@@ -138,5 +138,18 @@ class TestLab(unittest.TestCase):
         self.assertTrue(any(c["f"] == "r5" and c["op"] == "<=" for r in rules for c in r["when"]))
 
 
+
+class TestWatch(unittest.TestCase):
+    def test_watch_rules_are_forward_and_not_counted(self):
+        reg = SS.add_watch({"tried": 3, "rules": {}})
+        self.assertEqual(reg["tried"], 3)
+        self.assertTrue(reg["rules"])
+        for r in reg["rules"].values():
+            self.assertEqual(r["status"], "forward")
+        n = len(reg["rules"])
+        SS.add_watch(reg)
+        self.assertEqual(len(reg["rules"]), n)
+
+
 if __name__ == "__main__":
     unittest.main()
