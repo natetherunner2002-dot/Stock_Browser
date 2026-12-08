@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import sys
 import time
 from datetime import datetime, timedelta
@@ -119,6 +120,57 @@ def reconcile(api, record, now, cutoff, pause=time.sleep, *, market_open=True):
     return {"status": "exit_filled_awaiting_reconciliation"}
 
 
+CORE = "SPY"
+CORE_PREFIX = "taylor-core-"
+
+
+def core_enabled():
+    """TAYLOR_SPY_CORE: keep the budget Taylor isn't using in SPY instead of cash."""
+    return os.environ.get("TAYLOR_SPY_CORE", "").strip().lower() in {"1", "true", "yes"}
+
+
+def trade_cost(record):
+    return Decimal(str(record["trade"]["qty"])) * Decimal(str(record["trade"]["entry_usd"]))
+
+
+def rebalance_core(api, root, now, budget, in_use, emit):
+    """Hold (budget - money in today's open Taylor trades) in SPY: sell a slice when a trade needs the money,
+    buy back after it exits. No stop and no sale before the close: the core is the long-term holding."""
+    if any(o.get("client_order_id", "").startswith(CORE_PREFIX)
+           for o in api.request("/orders?status=open&limit=500") or []):
+        return {"status": "core_order_working"}
+    position = api.request("/positions/" + CORE, allow_missing=True) or {}
+    held = Decimal(str(position.get("qty") or 0))
+    value = Decimal(str(position.get("market_value") or 0))
+    target = max(Decimal(0), budget - in_use)
+    diff = target - value
+    if abs(diff) < max(Decimal(25), budget / 100):
+        return {"status": "core_held", "value_usd": float(value), "target_usd": float(target)}
+    stamp = now.strftime("%Y%m%d%H%M")
+    if diff > 0:
+        notional = diff.quantize(Decimal("0.01"), rounding=ROUND_DOWN)
+        order = {"symbol": CORE, "notional": str(notional), "side": "buy", "type": "market",
+                 "time_in_force": "day", "client_order_id": f"{CORE_PREFIX}{stamp}-buy"}
+        text = f"SPY core: buying ${notional} so idle money stays invested (target ${target:.2f})."
+    else:
+        price = Decimal(str(position.get("current_price") or 0))
+        if held <= 0 or price <= 0:
+            return {"status": "core_held", "value_usd": float(value), "target_usd": float(target)}
+        qty = min(held, (-diff / price).quantize(Decimal("0.0001"), rounding=ROUND_DOWN))
+        if qty <= 0:
+            return {"status": "core_held", "value_usd": float(value), "target_usd": float(target)}
+        order = {"symbol": CORE, "qty": str(qty), "side": "sell", "type": "market",
+                 "time_in_force": "day", "client_order_id": f"{CORE_PREFIX}{stamp}-sell"}
+        text = f"SPY core: selling {qty} SPY (about ${-diff:.2f}) to fund today's trades (target ${target:.2f})."
+    result = submit(api, order)
+    log = root / "paper" / "core.jsonl"
+    log.parent.mkdir(parents=True, exist_ok=True)
+    with log.open("a", encoding="utf-8") as f:
+        f.write(json.dumps({"at": now.isoformat(), "order": order, "status": result.get("status")}) + "\n")
+    emit({"agent": "Taylor", "type": "note", "kind": "spy-core", "symbol": CORE, "text": text})
+    return {"status": "core_" + order["side"], "order": order}
+
+
 def max_open(records):
     """How many positions Taylor may hold at once: his budget divided by his per-trade limit."""
     rules = records[0]["rules"] if records else {}
@@ -149,8 +201,10 @@ def choose_records(api, records, now, *, allow_entry=True, batch=None, finished=
     stems = tuple(i.removesuffix("-buy") for i in existing)
     positions = api.request("/positions") or []
     open_orders = api.request("/orders?status=open&limit=500") or []
-    if any(p.get("symbol") not in held for p in positions) or \
-            any(not o.get("client_order_id", "").startswith(stems or ("\0",)) for o in open_orders):
+    mine = stems + ((CORE_PREFIX,) if core_enabled() else ())
+    allowed = held | ({CORE} if core_enabled() else set())
+    if any(p.get("symbol") not in allowed for p in positions) or \
+            any(not o.get("client_order_id", "").startswith(mine or ("\0",)) for o in open_orders):
         raise PaperError("An open position or order that Taylor does not manage exists. Check Alpaca Paper.")
     cost = lambda r: Decimal(str(r["trade"]["qty"])) * Decimal(str(r["trade"]["entry_usd"]))
     budget = Decimal(str(records[0]["rules"].get("budget_usd", 200)))
@@ -158,7 +212,8 @@ def choose_records(api, records, now, *, allow_entry=True, batch=None, finished=
     new = []
     for r in records:
         sym = r["trade"]["symbol"]
-        if r in managed or r.get("manual_batch") != batch or sym in held or in_use + cost(r) > budget:
+        if r in managed or r.get("manual_batch") != batch or sym in held or in_use + cost(r) > budget \
+                or (sym == CORE and core_enabled()):
             continue
         new.append(r)
         held.add(sym)
@@ -200,6 +255,7 @@ def settle_one(api, root, record, now, close, emit, market_open):
 
 def tick(api, root, emit, execute_orders, now=None, *, allow_entry=True, batch=None):
     now = (now or datetime.now(NY)).astimezone(NY)
+    core = core_enabled() and allow_entry
     records = []
     for path in sorted((root / "pending").glob("*.json")):
         rec = json.loads(path.read_text(encoding="utf-8"))
@@ -210,7 +266,7 @@ def tick(api, root, emit, execute_orders, now=None, *, allow_entry=True, batch=N
         except PaperError:
             continue
         records.append(rec)
-    if not records:
+    if not records and not (core and execute_orders):
         return {"status": "no_approved_long"}
     if not execute_orders:
         return {"status": "preview", "orders": [plan(r) for r in records]}
@@ -221,21 +277,32 @@ def tick(api, root, emit, execute_orders, now=None, *, allow_entry=True, batch=N
         next_open = datetime.fromisoformat(clock["next_open"]).astimezone(NY)
         if next_open.date() == now.date():
             return {"status": "awaiting_open"}
-    finished = {p.stem for p in (root / "paper").glob("*.json")}
-    chosen = choose_records(api, records, now, allow_entry=allow_entry, batch=batch, finished=finished)
-    if not chosen:
-        return {"status": "no_new_entry"}
-    results, errors = {}, []
-    for record in chosen:  # one broken symbol must not stop Taylor from protecting the others
-        try:
-            results[record["run_id"]] = settle_one(api, root, record, now, close, emit, market_open)
-        except (PaperError, KeyError, ValueError, ArithmeticError) as error:
-            errors.append(f"{record['trade']['symbol']}: {error}")
-    if errors:
-        raise PaperError("; ".join(errors))
-    if len(results) == 1:
-        return next(iter(results.values()))
-    return {"status": "several", "positions": results}
+        if not records:
+            return {"status": "market_closed"}
+    report, chosen = {"status": "no_approved_long"}, []
+    if records:
+        finished = {p.stem for p in (root / "paper").glob("*.json")}
+        chosen = choose_records(api, records, now, allow_entry=allow_entry, batch=batch, finished=finished)
+        report = {"status": "no_new_entry"}
+        results, errors = {}, []
+        for record in chosen:  # one broken symbol must not stop Taylor from protecting the others
+            try:
+                results[record["run_id"]] = settle_one(api, root, record, now, close, emit, market_open)
+            except (PaperError, KeyError, ValueError, ArithmeticError) as error:
+                errors.append(f"{record['trade']['symbol']}: {error}")
+        if errors:
+            raise PaperError("; ".join(errors))
+        if len(results) == 1:
+            report = next(iter(results.values()))
+        elif results:
+            report = {"status": "several", "positions": results}
+    if core and market_open:
+        budget = Decimal(os.environ.get("TAYLOR_BUDGET_USD", "").strip()
+                         or str(records[0]["rules"].get("budget_usd", 200) if records else 200))
+        finished = {p.stem for p in (root / "paper").glob("*.json")}
+        in_use = sum((trade_cost(r) for r in chosen if r["run_id"] not in finished), Decimal(0))
+        report = {**report, "core": rebalance_core(api, root, now, budget, in_use, emit)}
+    return report
 
 
 def main():

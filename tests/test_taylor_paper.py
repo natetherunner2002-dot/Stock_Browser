@@ -186,3 +186,64 @@ class TaylorSeveralPositionsTests(unittest.TestCase):
             choose_records(self.api(positions=[{"symbol": "ZZZ"}]), self.rounds("AAA"), now)
         with self.assertRaisesRegex(PaperError, "does not manage"):
             choose_records(self.api(open_orders=[{"client_order_id": "someone-else"}]), self.rounds("AAA"), now)
+
+
+class SpyCoreTests(unittest.TestCase):
+    def setUp(self):
+        import tempfile
+        from pathlib import Path
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.now = datetime.fromisoformat("2026-12-08T11:00:00-05:00")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def api(self, position=None, open_orders=()):
+        api = Mock()
+        sent = []
+        def request(path, payload=None, **k):
+            if payload is not None:
+                sent.append(payload)
+                return {"status": "accepted"}
+            if path.startswith("/orders?status=open"):
+                return list(open_orders)
+            if path == "/positions/SPY":
+                return position
+            if path.startswith("/orders:by_client_order_id"):
+                return None
+            return []
+        api.request.side_effect = request
+        return api, sent
+
+    def test_buys_idle_budget_then_sells_a_slice_for_a_trade(self):
+        from decimal import Decimal
+        from examples.taylor_auto import rebalance_core
+        api, sent = self.api(position=None)
+        r = rebalance_core(api, self.root, self.now, Decimal(1500), Decimal(0), lambda e: None)
+        self.assertEqual(r["status"], "core_buy")
+        self.assertEqual(sent[0]["notional"], "1500.00")
+        api, sent = self.api(position={"qty": "2", "market_value": "1500", "current_price": "750"})
+        r = rebalance_core(api, self.root, self.now, Decimal(1500), Decimal(300), lambda e: None)
+        self.assertEqual((r["status"], sent[0]["side"], Decimal(sent[0]["qty"])), ("core_sell", "sell", Decimal("0.4")))
+        self.assertTrue((self.root / "paper" / "core.jsonl").exists())
+
+    def test_small_drift_and_working_order_leave_it_alone(self):
+        from decimal import Decimal
+        from examples.taylor_auto import rebalance_core
+        api, sent = self.api(position={"qty": "2", "market_value": "1490", "current_price": "745"})
+        self.assertEqual(rebalance_core(api, self.root, self.now, Decimal(1500), Decimal(0), print)["status"], "core_held")
+        api, sent = self.api(open_orders=[{"client_order_id": "taylor-core-x-buy"}])
+        self.assertEqual(rebalance_core(api, self.root, self.now, Decimal(1500), Decimal(0), print)["status"],
+                         "core_order_working")
+        self.assertEqual(sent, [])
+
+    def test_core_position_does_not_block_entries_when_on(self):
+        rec = approved_round()
+        rec["rules"] = {"budget_usd": 1500, "max_position_usd": 500}
+        api = Mock()
+        api.request.side_effect = lambda path, *a, **k: [{"symbol": "SPY"}] if path == "/positions" else []
+        with patch.dict("os.environ", {"TAYLOR_SPY_CORE": "true"}):
+            self.assertEqual(choose_records(api, [rec], self.now), [rec])
+        with patch.dict("os.environ", {"TAYLOR_SPY_CORE": ""}), self.assertRaises(PaperError):
+            choose_records(api, [rec], self.now)
