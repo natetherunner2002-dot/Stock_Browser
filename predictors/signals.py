@@ -310,3 +310,69 @@ def candidates(m, news_rows=None):
             ("guidance cut, stock agreed (short)", "news", news_signal(m, news_rows, "guide_down"), {"slots": 20, "hold": 10}, first),
         ]
     return out
+
+
+# --------------------------------------------------------------------------------------------- shorts
+def bear_ok(m, t):
+    """SPY closed below its 200-day average (a down-trending market)."""
+    f = _features(m)
+    return bool(np.isfinite(f["spy_sma200"][t]) and m.spy_C[t] < f["spy_sma200"][t])
+
+
+def gap_down(m, min_gap=0.04, min_vratio=2.5, bear=False):
+    """Short a big gap down that stayed down into the close (close <= open) on heavy volume."""
+    f = _features(m)
+    mask = (f["gap"] <= -min_gap) & (m.C <= m.O) & (f["vratio"] >= min_vratio) & (f["advol20"] >= 20e6)
+    out = []
+    for s, t in zip(*np.nonzero(np.nan_to_num(mask, nan=0).astype(bool))):
+        if t < 260 or (bear and not bear_ok(m, t)):
+            continue
+        out.append(Event(int(t), int(s), -1, float(-f["gap"][s, t]), {"setup": "gap_down"}))
+    return out
+
+
+def breakdown(m, min_vratio=1.5, bear=False):
+    """Short a new 52-week closing low on above-average volume, below the 50-day average."""
+    f = _features(m)
+    lo = -rolling_max(-m.C, 252)
+    mask = (m.C < lag(lo, 1)) & (f["vratio"] >= min_vratio) & (m.C < f["sma50"]) & (f["advol20"] >= 20e6)
+    out = []
+    for s, t in zip(*np.nonzero(np.nan_to_num(mask, nan=0).astype(bool))):
+        if t < 260 or (bear and not bear_ok(m, t)):
+            continue
+        out.append(Event(int(t), int(s), -1, float(f["vratio"][s, t]), {"setup": "breakdown"}))
+    return out
+
+
+def fade_runup(m, lookback=5, pct=0.05, bear=False):
+    """Short the biggest gainers of the last `lookback` days (top pct), expecting a pullback."""
+    f = _features(m)
+    r = ret(m.C, lookback)
+    out = []
+    for t in range(260, len(m.dates)):
+        if bear and not bear_ok(m, t):
+            continue
+        col = r[:, t]
+        ok = np.isfinite(col) & (np.nan_to_num(f["advol20"][:, t]) >= 20e6)
+        if ok.sum() < 50:
+            continue
+        cut = np.quantile(col[ok], 1 - pct)
+        for s in np.nonzero(ok & (col >= cut))[0]:
+            out.append(Event(t, int(s), -1, float(col[s] / max(f["vol60"][s, t], 1e-4)), {"setup": "fade_runup"}))
+    return out
+
+
+def momentum_losers(m, bottom=10, every=21, bear=False):
+    """Once a month short the weakest stocks by last year's return skipping the last month."""
+    f = _features(m)
+    out = []
+    for t in range(260, len(m.dates), every):
+        if bear and not bear_ok(m, t):
+            continue
+        col = f["mom12_1"][:, t]
+        ok = np.isfinite(col) & (np.nan_to_num(f["advol20"][:, t]) >= 20e6)
+        idx = np.argsort(np.where(ok, col, np.inf))[:bottom]
+        for s in idx:
+            if ok[s]:
+                out.append(Event(t, int(s), -1, float(-col[s]), {"setup": "momentum_losers"}))
+    return out

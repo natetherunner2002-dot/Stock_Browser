@@ -175,6 +175,7 @@ class Rules:
     ai_cost_per_day: float = 0.0    # dollars a trading day (signals here are free; set for paid confirmation)
     max_new_per_day: int | None = None
     spy_hedge: bool = False         # short the same dollars of SPY against every long (and the reverse)
+    borrow_pct_year: float = 1.0    # cost of borrowing shares to short, % a year (large caps are usually 0.25-0.5%)
     park: str | None = None         # idle cash: None stays cash; "spy" holds SPY; "spy_trend" holds SPY only
                                     # while SPY closed above its 200-day average the day before
 
@@ -280,6 +281,8 @@ def simulate(mkt: Market, events, rules: Rules, start: int, end: int, capital=12
             gross = side * (px - p["entry"]) * p["shares"]
             fee = (px if side > 0 else p["entry"]) * p["shares"] * rules.sell_fee_pct / 100
             pnl = gross - fee
+            if side < 0:
+                pnl -= p["alloc"] * rules.borrow_pct_year / 100 * (t - p["t0"] + 1) / 252
             if "hedge_entry" in p and np.isfinite(mkt.spy_C[t]):
                 h_exit = mkt.spy_C[t] * (1 + slip * side)
                 pnl += -side * (h_exit / p["hedge_entry"] - 1) * p["alloc"]
