@@ -1,0 +1,112 @@
+{
+ "day": "2026-12-08",
+ "runs": [
+  {
+   "at": "2026-12-08T15:12:49+00:00",
+   "window": "scan",
+   "triggers": [
+    {
+     "ticker": "CMCSA",
+     "kinds": [
+      "stats"
+     ],
+     "score": 4.52,
+     "why": "moving +6.7% today, 4.5x its normal daily swing (1.5%)"
+    },
+    {
+     "ticker": "F",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.93,
+     "why": "breaking news (investigation, recall): Ford Under Investigation Following Large-Scale Vehicle Recall and Sales Decline; stock -2.5%"
+    },
+    {
+     "ticker": "INTU",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.81,
+     "why": "breaking news (partnership): Intuit Expands Anthropic Partnership with QuickBooks Integration in Claude; stock +2.8%"
+    },
+    {
+     "ticker": "TSLA",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.56,
+     "why": "breaking news (approval): Tesla Receives Partial Regulatory Approval for Advanced Driver-Assistance Features in China; stock -2.6%"
+    },
+    {
+     "ticker": "PDD",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.5,
+     "why": "breaking news (upgrades): PDD Holdings Upgrades Merchant Payment Services; stock +1.6%"
+    },
+    {
+     "ticker": "COIN",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.33,
+     "why": "breaking news (fraud): Coinbase Participates in Collaborative Anti-Fraud Sprint with UK Law Enforcement and Financial Institutions; stock -1.6%"
+    },
+    {
+     "ticker": "T",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.09,
+     "why": "moving -3.4% today, 3.1x its normal daily swing (1.1%)"
+    }
+   ],
+   "woken": [
+    {
+     "ticker": "CMCSA",
+     "kinds": [
+      "stats"
+     ],
+     "cost_usd": 0.1172,
+     "run_id": "CMCSA-2026-12-08-intraday-20261208T151332Z",
+     "trade_open": false,
+     "stopped": null
+    }
+   ],
+   "spend_usd": 0.117164,
+   "scanned": 512,
+   "headlines": 125,
+   "big_news": [
+    "AEP",
+    "AIZ",
+    "AON",
+    "COIN",
+    "CVX",
+    "DGX",
+    "DVA",
+    "F",
+    "GILD",
+    "IFF",
+    "INTU",
+    "IR",
+    "KEYS",
+    "LHX",
+    "NKE",
+    "PAYX",
+    "PDD",
+    "SYF",
+    "SYK",
+    "TSLA",
+    "TT",
+    "TTWO",
+    "WAT",
+    "WELL"
+   ]
+  }
+ ],
+ "woken": [
+  "CMCSA"
+ ],
+ "last_news_check": "2026-12-08T15:12:49+00:00"
+}
