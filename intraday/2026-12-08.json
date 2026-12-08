@@ -103,10 +103,83 @@
     "WAT",
     "WELL"
    ]
+  },
+  {
+   "at": "2026-12-08T16:16:28+00:00",
+   "window": "scan",
+   "triggers": [
+    {
+     "ticker": "T",
+     "kinds": [
+      "news"
+     ],
+     "score": 4.94,
+     "why": "breaking news (ceo, outlook): AT&T CEO John Stankey Discusses Competitive Outlook Against Starlink; stock -2.1%"
+    },
+    {
+     "ticker": "CMCSA",
+     "kinds": [
+      "stats"
+     ],
+     "score": 4.77,
+     "why": "moving +7.1% today, 4.8x its normal daily swing (1.5%)"
+    },
+    {
+     "ticker": "JKHY",
+     "kinds": [
+      "stats"
+     ],
+     "score": 4.12,
+     "why": "moving -8.0% today, 4.1x its normal daily swing (1.9%)"
+    },
+    {
+     "ticker": "DE",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.79,
+     "why": "breaking news (partnership): John Deere Renews Partnership with National Thoroughbred Racing Association; stock -1.8%"
+    },
+    {
+     "ticker": "OTIS",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.17,
+     "why": "moving -3.4% today, 3.2x its normal daily swing (1.1%)"
+    }
+   ],
+   "woken": [
+    {
+     "ticker": "T",
+     "kinds": [
+      "news"
+     ],
+     "cost_usd": 0.1252,
+     "run_id": "T-2026-12-08-intraday-20261208T161721Z",
+     "trade_open": false,
+     "stopped": null
+    }
+   ],
+   "spend_usd": 0.125196,
+   "scanned": 512,
+   "headlines": 45,
+   "big_news": [
+    "BDX",
+    "D",
+    "DE",
+    "KEYS",
+    "NEE",
+    "O",
+    "PFE",
+    "T",
+    "TRGP"
+   ]
   }
  ],
  "woken": [
-  "CMCSA"
+  "CMCSA",
+  "T"
  ],
- "last_news_check": "2026-12-08T15:12:49+00:00"
+ "last_news_check": "2026-12-08T16:16:28+00:00"
 }
