@@ -364,11 +364,72 @@
     "UBER"
    ],
    "stopped": "daily cap"
+  },
+  {
+   "at": "2026-12-08T20:23:30+00:00",
+   "window": "late",
+   "triggers": [
+    {
+     "ticker": "CMCSA",
+     "kinds": [
+      "stats"
+     ],
+     "score": 5.45,
+     "why": "moving +8.1% today, 5.5x its normal daily swing (1.5%)"
+    },
+    {
+     "ticker": "OTIS",
+     "kinds": [
+      "stats"
+     ],
+     "score": 4.34,
+     "why": "moving -4.6% today, 4.3x its normal daily swing (1.1%)"
+    },
+    {
+     "ticker": "UNP",
+     "kinds": [
+      "news"
+     ],
+     "score": 4.14,
+     "why": "breaking news (merger): Union Pacific Files Response to STB Regarding Merger Proceeding Integrity; stock -1.6%"
+    },
+    {
+     "ticker": "BR",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.43,
+     "why": "moving +5.5% today, 3.4x its normal daily swing (1.6%)"
+    },
+    {
+     "ticker": "AZO",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.34,
+     "why": "moving -4.9% today, 3.3x its normal daily swing (1.5%)"
+    },
+    {
+     "ticker": "JKHY",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.11,
+     "why": "moving -6.0% today, 3.1x its normal daily swing (1.9%)"
+    }
+   ],
+   "woken": [],
+   "spend_usd": 0.0,
+   "scanned": 513,
+   "headlines": 9,
+   "big_news": [
+    "UNP"
+   ]
   }
  ],
  "woken": [
   "CMCSA",
   "T"
  ],
- "last_news_check": "2026-12-08T19:17:12+00:00"
+ "last_news_check": "2026-12-08T20:23:30+00:00"
 }
