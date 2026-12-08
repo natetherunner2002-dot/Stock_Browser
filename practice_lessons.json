@@ -1,0 +1,346 @@
+{
+ "summary": {
+  "ideas": 45,
+  "backed": 0,
+  "backed_avg_pct": 0.0,
+  "skipped_avg_pct": 0.343,
+  "mistakes": 22,
+  "reviewed": 22,
+  "cost_usd": 0.0025
+ },
+ "groups": [
+  {
+   "setup": "breakout",
+   "mistake": "turned it down and it made money",
+   "cases": 4,
+   "main_cause": "too_cautious",
+   "causes": {
+    "too_cautious": 4
+   },
+   "warning_signs": [
+    "When a breakout signal is clean on price and volume, don't pass on an unverified headline alone; a single unconfirmed rumor shouldn't override a setup that already meets your criteria.",
+    "When a high-volume breakout to a 52-week high has a positive edge over the average stock, don't pass on a near-coin-flip call; a modest favorable edge with normal costs is still worth taking at small size.",
+    "When a setup has confirmed volume and trend signals, don't skip it just because one-session edge looks small; check whether your own probability estimate is anchored to a weak or abstaining model rather than the setup's base rate."
+   ],
+   "trust": "repeat"
+  },
+  {
+   "setup": "dip",
+   "mistake": "turned it down and it made money",
+   "cases": 5,
+   "main_cause": "too_cautious",
+   "causes": {
+    "too_cautious": 5
+   },
+   "warning_signs": [
+    "When the model edge is near zero but the setup's historical bounce pattern holds, a skip forfeits real expected value; size a small position rather than passing outright on a near coin-flip.",
+    "When the edge is small but positive and the setup matches a known pattern, a near-coin-flip probability alone is not grounds to skip; weigh expected value after costs against the cost of missing the trade.",
+    "When a dip-buy setup's expected edge is small but positive and the signal is consistent, don't abstain on volatility alone; size the position down rather than skipping the reversal bounce."
+   ],
+   "trust": "repeat"
+  },
+  {
+   "setup": "gap_and_go",
+   "mistake": "turned it down and it made money",
+   "cases": 1,
+   "main_cause": "too_cautious",
+   "causes": {
+    "too_cautious": 1
+   },
+   "warning_signs": [
+    "When a gap-and-go setup holds into the close on heavy volume and your own tilt is bullish, skipping on low confidence alone forfeits edge; size a small position instead of passing outright."
+   ],
+   "trust": "one-off"
+  },
+  {
+   "setup": "short_breakdown",
+   "mistake": "turned it down and it made money",
+   "cases": 2,
+   "main_cause": "too_cautious",
+   "causes": {
+    "too_cautious": 2
+   },
+   "warning_signs": [
+    "When a breakdown is on heavy volume and the stats model's edge is marginal, a skip with near-even odds forfeits the trade; size the position smaller instead of passing on the setup.",
+    "When volume-confirmed breakdowns to new lows show a near-coin-flip estimate, don't skip on a slight edge deficit alone; a high-volatility name can still move enough to justify taking the trade with sized risk."
+   ],
+   "trust": "repeat"
+  },
+  {
+   "setup": "short_fade_runup",
+   "mistake": "turned it down and it made money",
+   "cases": 3,
+   "main_cause": "too_cautious",
+   "causes": {
+    "too_cautious": 3
+   },
+   "warning_signs": [
+    "When a short setup has a clear rule-based edge and a fresh downgrade, don't skip on a near-coin-flip probability; a 0.51 estimate with a stated mild lean is still worth sizing rather than passing.",
+    "When the edge is near zero but the trade is a clear contrarian setup with volatility manageable, don't skip on a thin 47% estimate; size down and take it rather than default to no.",
+    "When a short-the-run-up setup has a clear mean-reversion edge and low confidence is the only objection, don't skip it on a near-coin-flip; size small instead of passing outright."
+   ],
+   "trust": "repeat"
+  },
+  {
+   "setup": "short_gap_down",
+   "mistake": "turned it down and it made money",
+   "cases": 2,
+   "main_cause": "too_cautious",
+   "causes": {
+    "too_cautious": 2
+   },
+   "warning_signs": [
+    "When a high-volume gap-down stays down into the close, continuation tends to persist; don't skip a setup just because the stock is oversold and the stop is near one day's volatility.",
+    "A high-volume gap-down that holds into the close with regulatory overhang has historically favored continuation; if your edge is slightly negative only because the stock looks oversold, don't skip on that alone."
+   ],
+   "trust": "repeat"
+  },
+  {
+   "setup": "short_momentum_losers",
+   "mistake": "turned it down and it made money",
+   "cases": 5,
+   "main_cause": "too_cautious",
+   "causes": {
+    "too_cautious": 3,
+    "overlooked_information": 2
+   },
+   "warning_signs": [
+    "When a near-coin-flip edge is backed by a clear factor signal like a deep laggard short, don't skip on a small expected edge alone; weigh the factor tilt and the cost of missing it.",
+    "When a short-laggard setup is a near coin flip with weak conviction, still weigh the factor's documented edge against costs before passing; a skip forfeits upside you can't observe ahead of time.",
+    "When a short-laggard signal is backed by a clear momentum reversal edge, don't dismiss it as noise just because the model's probability sits near 0.50; check the historical hit rate for this signal before skipping."
+   ],
+   "trust": "repeat"
+  }
+ ],
+ "reviews": [
+  {
+   "setup": "gap_and_go",
+   "side": "BUY",
+   "symbol": "FFIV",
+   "decided": "2026-12-03",
+   "mistake": "turned it down and it made money",
+   "net_pct": 1.421,
+   "category": "too_cautious",
+   "warning_sign": "When a gap-and-go setup holds into the close on heavy volume and your own tilt is bullish, skipping on low confidence alone forfeits edge; size a small position instead of passing outright."
+  },
+  {
+   "setup": "dip",
+   "side": "BUY",
+   "symbol": "ADSK",
+   "decided": "2026-11-30",
+   "mistake": "turned it down and it made money",
+   "net_pct": 3.368,
+   "category": "too_cautious",
+   "warning_sign": "When the model edge is near zero but the setup's historical bounce pattern holds, a skip forfeits real expected value; size a small position rather than passing outright on a near coin-flip."
+  },
+  {
+   "setup": "dip",
+   "side": "BUY",
+   "symbol": "CASY",
+   "decided": "2026-11-30",
+   "mistake": "turned it down and it made money",
+   "net_pct": 1.073,
+   "category": "too_cautious",
+   "warning_sign": "When the edge is small but positive and the setup matches a known pattern, a near-coin-flip probability alone is not grounds to skip; weigh expected value after costs against the cost of missing the trade."
+  },
+  {
+   "setup": "dip",
+   "side": "BUY",
+   "symbol": "BAX",
+   "decided": "2026-12-02",
+   "mistake": "turned it down and it made money",
+   "net_pct": 1.782,
+   "category": "too_cautious",
+   "warning_sign": "When a dip-buy setup's expected edge is small but positive and the signal is consistent, don't abstain on volatility alone; size the position down rather than skipping the reversal bounce."
+  },
+  {
+   "setup": "dip",
+   "side": "BUY",
+   "symbol": "HCA",
+   "decided": "2026-12-02",
+   "mistake": "turned it down and it made money",
+   "net_pct": 1.676,
+   "category": "too_cautious",
+   "warning_sign": "When a dip-buy setup's edge is only slightly above benchmark but the mean-reversion logic is sound, a near-coin-flip estimate alone is not reason to skip; size small rather than pass on a positive expected value."
+  },
+  {
+   "setup": "dip",
+   "side": "BUY",
+   "symbol": "NVDA",
+   "decided": "2026-12-04",
+   "mistake": "turned it down and it made money",
+   "net_pct": 0.818,
+   "category": "too_cautious",
+   "warning_sign": "When a short-term loser's bounce has a positive model edge and a non-fundamental headline, a near-coin-flip call should lean toward the dip-buy setup rather than skipping it on low confidence alone."
+  },
+  {
+   "setup": "breakout",
+   "side": "BUY",
+   "symbol": "ZS",
+   "decided": "2026-11-30",
+   "mistake": "turned it down and it made money",
+   "net_pct": 1.037,
+   "category": "too_cautious",
+   "warning_sign": "When a breakout signal is clean on price and volume, don't pass on an unverified headline alone; a single unconfirmed rumor shouldn't override a setup that already meets your criteria."
+  },
+  {
+   "setup": "breakout",
+   "side": "BUY",
+   "symbol": "VRSN",
+   "decided": "2026-11-30",
+   "mistake": "turned it down and it made money",
+   "net_pct": 1.575,
+   "category": "too_cautious",
+   "warning_sign": "When a high-volume breakout to a 52-week high has a positive edge over the average stock, don't pass on a near-coin-flip call; a modest favorable edge with normal costs is still worth taking at small size."
+  },
+  {
+   "setup": "breakout",
+   "side": "BUY",
+   "symbol": "APD",
+   "decided": "2026-12-02",
+   "mistake": "turned it down and it made money",
+   "net_pct": 1.351,
+   "category": "too_cautious",
+   "warning_sign": "When a setup has confirmed volume and trend signals, don't skip it just because one-session edge looks small; check whether your own probability estimate is anchored to a weak or abstaining model rather than the setup's base rate."
+  },
+  {
+   "setup": "breakout",
+   "side": "BUY",
+   "symbol": "PANW",
+   "decided": "2026-12-03",
+   "mistake": "turned it down and it made money",
+   "net_pct": 1.054,
+   "category": "too_cautious",
+   "warning_sign": "When a breakout is backed by heavy volume and a fresh news catalyst, don't default to p\u22480.50; a skip with near-coin-flip odds forfeits a positive expected edge, so decide on the setup's historical hit rate."
+  },
+  {
+   "setup": "short_gap_down",
+   "side": "SELL",
+   "symbol": "MSTR",
+   "decided": "2026-12-03",
+   "mistake": "turned it down and it made money",
+   "net_pct": 8.315,
+   "category": "too_cautious",
+   "warning_sign": "When a high-volume gap-down stays down into the close, continuation tends to persist; don't skip a setup just because the stock is oversold and the stop is near one day's volatility."
+  },
+  {
+   "setup": "short_gap_down",
+   "side": "SELL",
+   "symbol": "COIN",
+   "decided": "2026-12-03",
+   "mistake": "turned it down and it made money",
+   "net_pct": 4.173,
+   "category": "too_cautious",
+   "warning_sign": "A high-volume gap-down that holds into the close with regulatory overhang has historically favored continuation; if your edge is slightly negative only because the stock looks oversold, don't skip on that alone."
+  },
+  {
+   "setup": "short_breakdown",
+   "side": "SELL",
+   "symbol": "COIN",
+   "decided": "2026-12-03",
+   "mistake": "turned it down and it made money",
+   "net_pct": 4.173,
+   "category": "too_cautious",
+   "warning_sign": "When a breakdown is on heavy volume and the stats model's edge is marginal, a skip with near-even odds forfeits the trade; size the position smaller instead of passing on the setup."
+  },
+  {
+   "setup": "short_breakdown",
+   "side": "SELL",
+   "symbol": "MSTR",
+   "decided": "2026-12-03",
+   "mistake": "turned it down and it made money",
+   "net_pct": 8.315,
+   "category": "too_cautious",
+   "warning_sign": "When volume-confirmed breakdowns to new lows show a near-coin-flip estimate, don't skip on a slight edge deficit alone; a high-volatility name can still move enough to justify taking the trade with sized risk."
+  },
+  {
+   "setup": "short_fade_runup",
+   "side": "SELL",
+   "symbol": "NXPI",
+   "decided": "2026-12-03",
+   "mistake": "turned it down and it made money",
+   "net_pct": 3.138,
+   "category": "too_cautious",
+   "warning_sign": "When a short setup has a clear rule-based edge and a fresh downgrade, don't skip on a near-coin-flip probability; a 0.51 estimate with a stated mild lean is still worth sizing rather than passing."
+  },
+  {
+   "setup": "short_fade_runup",
+   "side": "SELL",
+   "symbol": "FLEX",
+   "decided": "2026-12-03",
+   "mistake": "turned it down and it made money",
+   "net_pct": 2.949,
+   "category": "too_cautious",
+   "warning_sign": "When the edge is near zero but the trade is a clear contrarian setup with volatility manageable, don't skip on a thin 47% estimate; size down and take it rather than default to no."
+  },
+  {
+   "setup": "short_fade_runup",
+   "side": "SELL",
+   "symbol": "IBM",
+   "decided": "2026-12-04",
+   "mistake": "turned it down and it made money",
+   "net_pct": 3.817,
+   "category": "too_cautious",
+   "warning_sign": "When a short-the-run-up setup has a clear mean-reversion edge and low confidence is the only objection, don't skip it on a near-coin-flip; size small instead of passing outright."
+  },
+  {
+   "setup": "short_momentum_losers",
+   "side": "SELL",
+   "symbol": "CSGP",
+   "decided": "2026-11-30",
+   "mistake": "turned it down and it made money",
+   "net_pct": 2.104,
+   "category": "too_cautious",
+   "warning_sign": "When a near-coin-flip edge is backed by a clear factor signal like a deep laggard short, don't skip on a small expected edge alone; weigh the factor tilt and the cost of missing it."
+  },
+  {
+   "setup": "short_momentum_losers",
+   "side": "SELL",
+   "symbol": "APP",
+   "decided": "2026-12-01",
+   "mistake": "turned it down and it made money",
+   "net_pct": 1.677,
+   "category": "overlooked_information",
+   "warning_sign": "Before skipping a short on a laggard, check whether the stock just had a huge one-month surge; a reversal setup there can still pay, so weigh that bounce-risk signal rather than treating the trade as a coin flip."
+  },
+  {
+   "setup": "short_momentum_losers",
+   "side": "SELL",
+   "symbol": "CSGP",
+   "decided": "2026-12-01",
+   "mistake": "turned it down and it made money",
+   "net_pct": 1.468,
+   "category": "too_cautious",
+   "warning_sign": "When a short-laggard setup is a near coin flip with weak conviction, still weigh the factor's documented edge against costs before passing; a skip forfeits upside you can't observe ahead of time."
+  },
+  {
+   "setup": "short_momentum_losers",
+   "side": "SELL",
+   "symbol": "APP",
+   "decided": "2026-12-03",
+   "mistake": "turned it down and it made money",
+   "net_pct": 2.537,
+   "category": "too_cautious",
+   "warning_sign": "When a short-laggard signal is backed by a clear momentum reversal edge, don't dismiss it as noise just because the model's probability sits near 0.50; check the historical hit rate for this signal before skipping."
+  },
+  {
+   "setup": "short_momentum_losers",
+   "side": "SELL",
+   "symbol": "TTD",
+   "decided": "2026-12-03",
+   "mistake": "turned it down and it made money",
+   "net_pct": 7.773,
+   "category": "overlooked_information",
+   "warning_sign": "Before skipping a short on a long-run loser, check whether the stock has had a recent bounce or relief rally and whether shorting into it has a clear edge, rather than dismissing it as a coin flip."
+  }
+ ],
+ "agents": {
+  "Patrick": [
+   "breakout: When a breakout signal is clean on price and volume, don't pass on an unverified headline alone; a single unconfirmed rumor shouldn't override a setup that already meets your criteria.",
+   "dip: When the model edge is near zero but the setup's historical bounce pattern holds, a skip forfeits real expected value; size a small position rather than passing outright on a near coin-flip.",
+   "short breakdown: When a breakdown is on heavy volume and the stats model's edge is marginal, a skip with near-even odds forfeits the trade; size the position smaller instead of passing on the setup.",
+   "short fade runup: When a short setup has a clear rule-based edge and a fresh downgrade, don't skip on a near-coin-flip probability; a 0.51 estimate with a stated mild lean is still worth sizing rather than passing.",
+   "short gap down: When a high-volume gap-down stays down into the close, continuation tends to persist; don't skip a setup just because the stock is oversold and the stop is near one day's volatility."
+  ]
+ }
+}

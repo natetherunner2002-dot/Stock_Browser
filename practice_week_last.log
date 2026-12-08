@@ -1,0 +1,54 @@
+0 rows reused from earlier runs
+gap_and_go: 4 ideas after 2026-11-30, 0 already judged, judging 4
+  gap_and_go            BUY  2026-11-30 MRNA   -1.53% (vs avg  -1.78%)  Patrick no  p=0.53
+  gap_and_go            BUY  2026-12-03 FFIV   +1.42% (vs avg  +1.83%)  Patrick no  p=0.47
+  gap_and_go            BUY  2026-12-03 IBM    -2.20% (vs avg  -1.79%)  Patrick no  p=0.47
+  gap_and_go            BUY  2026-12-03 BIIB   -2.20% (vs avg  -1.78%)  Patrick no  p=0.39
+dip: 130 ideas after 2026-11-30, 0 already judged, judging 8
+  dip                   BUY  2026-11-30 ADSK   +3.37% (vs avg  +3.12%)  Patrick no  p=0.45
+  dip                   BUY  2026-11-30 CASY   +1.07% (vs avg  +0.83%)  Patrick no  p=0.53
+  dip                   BUY  2026-12-01 ORCL   -0.42% (vs avg  -0.66%)  Patrick no  p=0.53
+  dip                   BUY  2026-12-02 BAX    +1.78% (vs avg  +0.77%)  Patrick no  p=0.53
+  dip                   BUY  2026-12-02 HCA    +1.68% (vs avg  +0.66%)  Patrick no  p=0.53
+  dip                   BUY  2026-12-04 NVDA   +0.82% (vs avg  +1.84%)  Patrick no  p=0.53
+  dip                   BUY  2026-12-04 NOW    -2.93% (vs avg  -1.91%)  Patrick no  p=0.29
+  dip                   BUY  2026-12-04 WYNN   +0.11% (vs avg  +1.13%)  Patrick no  p=0.53
+breakout: 11 ideas after 2026-11-30, 0 already judged, judging 8
+  breakout              BUY  2026-11-30 ZS     +1.04% (vs avg  +0.79%)  Patrick no  p=0.53
+  breakout              BUY  2026-11-30 VRSN   +1.57% (vs avg  +1.33%)  Patrick no  p=0.47
+  breakout              BUY  2026-12-01 TECH   -0.10% (vs avg  -0.34%)  Patrick no  p=0.47
+  breakout              BUY  2026-12-02 APD    +1.35% (vs avg  +0.34%)  Patrick no  p=0.53
+  breakout              BUY  2026-12-03 OKTA   -1.33% (vs avg  -0.92%)  Patrick no  p=0.53
+  breakout              BUY  2026-12-03 PANW   +1.05% (vs avg  +1.47%)  Patrick no  p=0.47
+  breakout              BUY  2026-12-03 BIIB   -2.20% (vs avg  -1.78%)  Patrick no  p=0.39
+  breakout              BUY  2026-12-03 ZS     -1.37% (vs avg  -0.96%)  Patrick no  p=0.47
+short_gap_down: 4 ideas after 2026-11-30, 0 already judged, judging 4
+  short_gap_down        SELL 2026-12-03 MSTR   +8.31% (vs avg  +7.90%)  Patrick no  p=0.47
+  short_gap_down        SELL 2026-12-03 HRL    -3.04% (vs avg  -3.46%)  Patrick no  p=0.47
+  short_gap_down        SELL 2026-12-03 DXCM   -1.45% (vs avg  -1.86%)  Patrick no  p=0.55
+  short_gap_down        SELL 2026-12-03 COIN   +4.17% (vs avg  +3.76%)  Patrick YES p=0.55
+short_breakdown: 5 ideas after 2026-11-30, 0 already judged, judging 5
+  short_breakdown       SELL 2026-12-03 COIN   +4.17% (vs avg  +3.76%)  Patrick YES p=0.55
+  short_breakdown       SELL 2026-12-03 MSTR   +8.31% (vs avg  +7.90%)  Patrick no  p=0.47
+  short_breakdown       SELL 2026-12-04 MSTR   -1.98% (vs avg  -3.00%)  Patrick no  p=0.55
+  short_breakdown       SELL 2026-12-04 COIN   -8.70% (vs avg  -9.72%)  Patrick YES p=0.55
+  short_breakdown       SELL 2026-12-04 ORCL   -0.46% (vs avg  -1.49%)  Patrick no  p=0.39
+short_fade_runup: 130 ideas after 2026-11-30, 0 already judged, judging 8
+  short_fade_runup      SELL 2026-11-30 COHR   -6.52% (vs avg  -6.27%)  Patrick no  p=0.47
+  short_fade_runup      SELL 2026-11-30 TER    -3.37% (vs avg  -3.12%)  Patrick no  p=0.47
+  short_fade_runup      SELL 2026-12-01 HOOD   -3.83% (vs avg  -3.59%)  Patrick no  p=0.47
+  short_fade_runup      SELL 2026-12-01 CIEN   -1.07% (vs avg  -0.82%)  Patrick no  p=0.47
+  short_fade_runup      SELL 2026-12-01 NCLH   -1.27% (vs avg  -1.02%)  Patrick no  p=0.47
+  short_fade_runup      SELL 2026-12-03 NXPI   +3.14% (vs avg  +2.73%)  Patrick no  p=0.55
+  short_fade_runup      SELL 2026-12-03 FLEX   +2.95% (vs avg  +2.54%)  Patrick no  p=0.47
+  short_fade_runup      SELL 2026-12-04 IBM    +3.82% (vs avg  +2.79%)  Patrick no  p=0.47
+short_momentum_losers: 50 ideas after 2026-11-30, 0 already judged, judging 8
+  short_momentum_losers SELL 2026-11-30 ROL    -0.48% (vs avg  -0.23%)  Patrick no  p=0.53
+  short_momentum_losers SELL 2026-11-30 CSGP   +2.10% (vs avg  +2.35%)  Patrick no  p=0.47
+  short_momentum_losers SELL 2026-12-01 APP    +1.68% (vs avg  +1.92%)  Patrick no  p=0.47
+  short_momentum_losers SELL 2026-12-01 CSGP   +1.47% (vs avg  +1.71%)  Patrick no  p=0.47
+  short_momentum_losers SELL 2026-12-02 CSGP   -2.56% (vs avg  -1.55%)  Patrick no  p=0.47
+  short_momentum_losers SELL 2026-12-03 APP    +2.54% (vs avg  +2.12%)  Patrick no  p=0.47
+  short_momentum_losers SELL 2026-12-03 TTD    +7.77% (vs avg  +7.36%)  Patrick no  p=0.47
+  short_momentum_losers SELL 2026-12-04 APP    -1.26% (vs avg  -2.28%)  Patrick no  p=0.47
+45 rows, this run cost $0.00
