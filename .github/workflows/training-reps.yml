@@ -6,7 +6,7 @@ name: Training reps
 on:
   push:
     branches: [claude/rule-judgment]
-    paths: [examples/training_reps.py, examples/training_lessons.py, examples/training_reps.env, .github/workflows/training-reps.yml]
+    paths: [examples/training_reps.py, examples/training_lessons.py, examples/practice_review.py, examples/training_reps.env, .github/workflows/training-reps.yml]
 permissions:
   contents: write   # only to save results on the rule-judgment branch
 concurrency: rule-vs-agents
@@ -45,6 +45,10 @@ jobs:
             --per-setup "$PER_SETUP" --patrick "$PATRICK" --allow-spend --claude-limit "$LIMIT" $PRIOR \
             --after "${AFTER:-2026-07-01}" --before "${BEFORE:-9999-12-31}" ${HOLD:+--hold "$HOLD"} --tag "${TAG:-}" \
             --out "$OUT" | tee "runs/${NAME}_last.log"
+          if [ "$PATRICK" = "claude" ] && [ "$NAME" = "practice_week" ]; then
+            python3 examples/practice_review.py "$OUT" --allow-spend --claude-limit 0.30 \
+              --out runs/practice_lessons.json | tee -a "runs/${NAME}_last.log"
+          fi
           if [ "$PATRICK" = "claude" ] && [ "$NAME" = "reps" ]; then
             cp runs/reps_last.log runs/reps.log
             python3 examples/training_lessons.py runs/reps.json --out runs/training_lessons.json | tee -a runs/reps.log
