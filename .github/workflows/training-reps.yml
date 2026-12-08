@@ -38,10 +38,14 @@ jobs:
           set -a; . examples/training_reps.env; set +a
           PRIOR=""
           for f in prev/rule_vs_agents.json prev/reps.json; do [ -s "$f" ] && PRIOR="$PRIOR --prior $f"; done
+          if [ "$PATRICK" = "claude" ]; then OUT=runs/reps.json; else OUT=runs/reps_mock.json; fi  # a free test never replaces paid rows
           python3 examples/training_reps.py runs/bars.json.gz --news runs/news.json.gz --setups "$SETUPS" \
             --per-setup "$PER_SETUP" --patrick "$PATRICK" --allow-spend --claude-limit "$LIMIT" $PRIOR \
-            --out runs/reps.json | tee runs/reps.log
-          python3 examples/training_lessons.py runs/reps.json --out runs/training_lessons.json | tee -a runs/reps.log
+            --out "$OUT" | tee runs/reps_last.log
+          if [ "$PATRICK" = "claude" ]; then
+            cp runs/reps_last.log runs/reps.log
+            python3 examples/training_lessons.py runs/reps.json --out runs/training_lessons.json | tee -a runs/reps.log
+          fi
       - name: Save results on the rule-judgment branch
         if: always()
         run: |
