@@ -1,0 +1,72 @@
+# Free: the signal lab and the weekly self-search. Scores the registered candidate signals (price, earnings,
+# news) on the tuning years and the holdout vs SPY and random twins, then tries new rules and re-checks
+# earlier finds on new days. Results are kept on the signal-search branch. No orders, no paid model calls.
+name: Signal lab
+on:
+  schedule:
+    - cron: "0 13 * * 6"   # Saturdays 8 AM ET (winter; 9 AM in summer)
+  workflow_dispatch:
+    inputs:
+      code_ref:
+        description: "Branch with the code"
+        default: "claude/signal-lab"
+      new_rules:
+        description: "New rules to try"
+        default: "150"
+      refetch:
+        description: "Download fresh bars (needed for forward checks)"
+        type: boolean
+        default: true
+  push:
+    branches: [claude/signal-lab]
+    paths: [predictors/signal_lab.py, predictors/signals.py, predictors/signal_search.py, examples/signal_lab.py,
+            examples/signal_search.py, tests/test_signal_lab.py, .github/workflows/signal-lab.yml]
+permissions:
+  contents: write   # only to save results on the signal-search branch
+concurrency:
+  group: signal-lab
+  cancel-in-progress: false
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+      ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.code_ref || (github.event_name == 'push' && github.ref) || 'claude/signal-lab' }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - name: Tests
+        run: python3 -m unittest tests.test_signal_lab
+      - name: Data (bars, headlines, earlier search results, the agents' ledger)
+        run: |
+          mkdir -p runs
+          git fetch -q --depth 1 origin backtest-data && git show FETCH_HEAD:bars.json.gz > runs/bars.json.gz
+          if git fetch -q --depth 1 origin signal-news 2>/dev/null; then git show FETCH_HEAD:news.json.gz > runs/news.json.gz; fi
+          if git fetch -q --depth 1 origin signal-search 2>/dev/null; then git show FETCH_HEAD:signal_registry.json > runs/signal_registry.json || true; fi
+          if git fetch -q --depth 1 origin daily-rounds 2>/dev/null; then git show FETCH_HEAD:ledger.jsonl > runs/ledger.jsonl || true; fi
+          ls -la runs
+      - name: Fresh bars (Alpaca, free)
+        if: ${{ github.event_name == 'push' || inputs.refetch }}
+        run: python3 examples/fetch_bars.py --scan both --days 1300 --out runs/bars.json.gz
+      - name: Signal lab (registered candidates)
+        run: |
+          python3 examples/signal_lab.py --bars runs/bars.json.gz --news runs/news.json.gz --out runs/lab
+          cat runs/lab/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Self-search (new rules, forward checks, own proposals)
+        run: |
+          python3 examples/signal_search.py --bars runs/bars.json.gz --registry runs/signal_registry.json \
+            --ledger runs/ledger.jsonl --new "${{ inputs.new_rules || '150' }}" --report runs/search_report.md
+          cat runs/search_report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Save on signal-search
+        run: |
+          mkdir /tmp/data && cp runs/signal_registry.json runs/search_report.md runs/lab/report.md runs/lab/results.json /tmp/data/
+          mv /tmp/data/report.md /tmp/data/lab_report.md && mv /tmp/data/results.json /tmp/data/lab_results.json
+          cd /tmp/data && git init -q -b signal-search && git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -qm "Signal lab + search ($(date -u +%F))"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" signal-search
