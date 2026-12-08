@@ -60,7 +60,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.code_ref || (vars.TAYLOR_PAPER_VERIFIED == 'true' && '8960e57d819973d2b3d0f90b0e8d89b15afe25ac') || 'claude/daily-premarket' }}
+          ref: ${{ inputs.code_ref || (vars.TAYLOR_PAPER_VERIFIED == 'true' && 'd5914c6136c31d5f63a986fbfe4c1b66582c58fc') || 'claude/daily-premarket' }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -81,6 +81,10 @@ jobs:
       - name: Daily round
         if: true
         env:
+          TAYLOR_BUDGET_USD: ${{ vars.TAYLOR_BUDGET_USD || '1500' }}
+          TAYLOR_MAX_POSITION_USD: ${{ vars.TAYLOR_MAX_POSITION_USD || '500' }}
+          TAYLOR_MIN_POSITION_USD: ${{ vars.TAYLOR_MIN_POSITION_USD || '50' }}
+          TAYLOR_RISK_SIZING: ${{ vars.TAYLOR_RISK_SIZING || 'true' }}
           ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
           ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

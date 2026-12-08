@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '8960e57d819973d2b3d0f90b0e8d89b15afe25ac'
+          ref: 'd5914c6136c31d5f63a986fbfe4c1b66582c58fc'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -31,6 +31,11 @@ jobs:
           git worktree add -b daily-rounds data/daily FETCH_HEAD
       - name: Reconcile Alpaca Paper
         env:
+          TAYLOR_BUDGET_USD: ${{ vars.TAYLOR_BUDGET_USD || '1500' }}
+          TAYLOR_MAX_POSITION_USD: ${{ vars.TAYLOR_MAX_POSITION_USD || '500' }}
+          TAYLOR_MIN_POSITION_USD: ${{ vars.TAYLOR_MIN_POSITION_USD || '50' }}
+          TAYLOR_RISK_SIZING: ${{ vars.TAYLOR_RISK_SIZING || 'true' }}
+          TAYLOR_SPY_CORE: ${{ vars.TAYLOR_SPY_CORE || 'true' }}
           ALPACA_PAPER_KEY_ID: ${{ secrets.ALPACA_PAPER_KEY_ID || secrets.ALPACA_API_KEY_ID }}
           ALPACA_PAPER_SECRET_KEY: ${{ secrets.ALPACA_PAPER_SECRET_KEY || secrets.ALPACA_API_SECRET_KEY }}
           TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
