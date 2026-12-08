@@ -49,6 +49,8 @@ def main(argv=None):
     ap.add_argument("--effort", help="Claude effort: low, medium, high (default), xhigh or max")
     ap.add_argument("--run-limit", type=float, default=1.00, help="USD cap on Claude for this run")
     ap.add_argument("--total-limit", type=float, default=10.00, help="USD cap on Claude across logged runs")
+    ap.add_argument("--debate-turns", type=int, default=3, choices=range(0, 4), metavar="0-3",
+                    help="debate before the vote: Matthew rebuts, Patrick answers, Matthew's final word (0 = off)")
     ap.add_argument("--case", action="append", help="case id or ticker to run (default: all)")
     add_source_args(ap)
     ap.add_argument("--ledger", default="runs/ledger.jsonl")
@@ -82,7 +84,8 @@ def main(argv=None):
     results, stopped = [], None
     for case in cases:
         try:
-            results.append(run_council_round(case, provider, ledger, emit, taylor=taylor))
+            results.append(run_council_round(case, provider, ledger, emit, taylor=taylor,
+                                             debate_turns=args.debate_turns))
         except (SpendCapError, ClaudeError) as e:
             stopped = f"{case['case_id']}: stopped, {e}"
             break
@@ -107,6 +110,9 @@ def main(argv=None):
             if not r["votes"]:
                 print("  No vote: not enough of them were confident. No trade.")
                 continue
+            for t in r.get("debate") or []:
+                print(f"  debate {t['turn']}: {t['speaker']} -> {t['to']} ({t['kind']}, now {t['probability']:.0%}"
+                      f"{', changed mind' if t['changed_mind'] else ''}): {t['reply']}")
             for n in (BULL, BEAR):
                 a = r["arguments"][n]
                 print(f"  {n:8} {a['stance']:7} p(profit)={a['probability']:.2f}  vote {r['votes'][n]['vote']}")
