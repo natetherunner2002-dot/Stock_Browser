@@ -188,7 +188,7 @@ def main(argv=None):
                 break
             want = "up" if t["side"] == "BUY" else "down"
             row = {**t, "tag": a.tag, "patrick": a.patrick,
-                   "clayton_agrees": stats.get("direction") == want and stats.get("call") not in (None, "abstain"), "headlines": len(case["research"]), "confidence": arg["confidence"],
+                   "clayton_agrees": stats.get("direction") == want and stats.get("action") not in (None, "abstain"), "headlines": len(case["research"]), "confidence": arg["confidence"],
                    "worth_voting": arg["worth_voting"], "probability": arg["probability"],
                    "through": lets_through(arg), "summary": arg["summary"],
                    "review": arg.get("risks") or arg.get("assumptions")}
