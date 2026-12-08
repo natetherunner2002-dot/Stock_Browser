@@ -118,16 +118,18 @@ def news_days(m, news_rows, pattern, max_syms=2):
     """{(stock index, decision day)} for headlines matching pattern, about at most max_syms stocks.
     A headline counts on the first session whose close comes after it (UTC time -> US Eastern)."""
     from .signal_lab import reaction_index
-    from datetime import datetime, timedelta
+    from datetime import datetime, timezone
+    from zoneinfo import ZoneInfo
+    ny = ZoneInfo("America/New_York")
     hits = {}
     for created, headline, syms in news_rows:
         if not syms or len(syms) > max_syms or not pattern.search(headline):
             continue
         try:
-            ts = datetime.fromisoformat(created)
+            ts = datetime.fromisoformat(created.replace("Z", "")).replace(tzinfo=timezone.utc)
         except ValueError:
             continue
-        et = ts - timedelta(hours=5 if ts.month in (1, 2, 12) or (ts.month == 11 and ts.day > 7) or (ts.month == 3 and ts.day < 10) else 4)
+        et = ts.astimezone(ny)
         t = reaction_index(m.dates, et.strftime("%Y-%m-%d"), after_close=et.strftime("%H:%M") >= "16:00")
         if t is None:
             continue
@@ -216,4 +218,80 @@ def gap_go(m, min_gap=0.04, min_vratio=2.5, regime="sma200"):
         if t < 260 or (regime and not regime_ok(m, t, regime)):
             continue
         out.append(Event(int(t), int(s), +1, float(f["gap"][s, t]), {"setup": "gap_go"}))
+    return out
+
+
+# ------------------------------------------------------------------- earnings dates from the headlines
+EPS_LINE = re.compile(r"\b(?:Q[1-4]|FY)\b.*\bEPS\b", re.I)
+EPS_BEAT = re.compile(r"\bEPS\b[^,]*\bBeats?\b", re.I)
+EPS_MISS = re.compile(r"\bEPS\b[^,]*\bMiss(?:es)?\b", re.I)
+SALES_BEAT = re.compile(r"\b(?:Sales|Revenue)\b[^,]*\bBeats?\b", re.I)
+SALES_MISS = re.compile(r"\b(?:Sales|Revenue)\b[^,]*\bMiss(?:es)?\b", re.I)
+
+
+def earnings_from_news(m, news_rows):
+    """Earnings releases found in Benzinga's results headlines ("XYZ Q3 2025 Adj. EPS $1.10 Beats $1.02
+    Estimate, Sales $2.1B Miss $2.2B"), as {sym: {reaction day: {"eps": +1/-1/0, "sales": +1/-1/0}}}.
+    Used when SEC dates are not available; also gives the surprise direction."""
+    out = {}
+    for (s, t), head in news_days(m, news_rows, EPS_LINE, max_syms=1).items():
+        eps = 1 if EPS_BEAT.search(head) else -1 if EPS_MISS.search(head) else 0
+        sales = 1 if SALES_BEAT.search(head) else -1 if SALES_MISS.search(head) else 0
+        out.setdefault(m.syms[s], {})[t] = {"eps": eps, "sales": sales, "headline": head[:160]}
+    return out
+
+
+def use_news_earnings(m, news_rows):
+    """Set m.earnings from the headlines (reaction days) and keep the surprise flags on m.surprise."""
+    found = earnings_from_news(m, news_rows)
+    m.earnings = {sym: sorted(d) for sym, d in found.items()}
+    m.surprise = found
+    return found
+
+
+def earnings_surprise(m, need="both_beat", min_abn=1.0, confirm_close=0.5, side="long"):
+    """Beat-and-raise drift: EPS and sales both beat (or both miss, for shorts), the stock agreed on the
+    day (abnormal move >= min_abn volatilities, close in the upper part of the range)."""
+    f = _features(m)
+    out = []
+    for sym, days in getattr(m, "surprise", {}).items():
+        s = m.si[sym]
+        for r, sp in days.items():
+            if r >= len(m.dates) or not _liquid(f, s, r):
+                continue
+            a, pos = f["abn1"][s, r], f["rng_pos"][s, r]
+            if not (np.isfinite(a) and np.isfinite(pos)):
+                continue
+            beat = sp["eps"] > 0 and (sp["sales"] > 0 or need == "eps_beat")
+            miss = sp["eps"] < 0 and (sp["sales"] < 0 or need == "eps_beat")
+            if side in ("long", "both") and beat and a >= min_abn and pos >= confirm_close:
+                out.append(Event(r, s, +1, float(a), {"setup": "earnings_beat", "headline": sp["headline"]}))
+            if side in ("short", "both") and miss and a <= -min_abn and pos <= 1 - confirm_close:
+                out.append(Event(r, s, -1, float(-a), {"setup": "earnings_miss", "headline": sp["headline"]}))
+    return out
+
+
+# ------------------------------------------------------------------------- the registered candidates
+def candidates(m, news_rows=None):
+    """The candidate list, fixed BEFORE the holdout is looked at (2026-12-08). Each: (name, family,
+    events, Rules kwargs, first_day). News/earnings-headline signals are only scored where headlines exist."""
+    out = [
+        ("gap-and-go (any big gap held on heavy volume)", "price", gap_go(m, regime=None), {"slots": 20, "hold": 10}, None),
+        ("short-term reversal (5-day losers)", "price", reversal(m, regime=None), {"slots": 10, "hold": 5}, None),
+        ("12-1 momentum (monthly top 10)", "price", momentum(m), {"slots": 10, "hold": 21}, None),
+        ("52-week-high breakout", "price", breakout(m), {"slots": 10, "hold": 20}, None),
+    ]
+    if news_rows:
+        first = news_rows[0][0][:10]
+        use_news_earnings(m, news_rows)
+        out += [
+            ("earnings beat (EPS + sales) and the stock agreed", "earnings", earnings_surprise(m), {"slots": 20, "hold": 20}, first),
+            ("earnings miss (EPS + sales), short", "earnings", earnings_surprise(m, side="short"), {"slots": 20, "hold": 10}, first),
+            ("post-earnings drift (big move vs market, both sides)", "earnings", earnings_drift(m), {"slots": 20, "hold": 20}, first),
+            ("earnings gap continuation", "earnings", earnings_gap_go(m), {"slots": 20, "hold": 10}, first),
+            ("analyst upgrade, stock agreed", "news", news_signal(m, news_rows, "upgrade"), {"slots": 20, "hold": 10}, first),
+            ("analyst downgrade, stock agreed (short)", "news", news_signal(m, news_rows, "downgrade"), {"slots": 20, "hold": 10}, first),
+            ("guidance raised, stock agreed", "news", news_signal(m, news_rows, "guide_up"), {"slots": 20, "hold": 20}, first),
+            ("guidance cut, stock agreed (short)", "news", news_signal(m, news_rows, "guide_down"), {"slots": 20, "hold": 10}, first),
+        ]
     return out

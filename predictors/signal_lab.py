@@ -175,6 +175,8 @@ class Rules:
     ai_cost_per_day: float = 0.0    # dollars a trading day (signals here are free; set for paid confirmation)
     max_new_per_day: int | None = None
     spy_hedge: bool = False         # short the same dollars of SPY against every long (and the reverse)
+    park: str | None = None         # idle cash: None stays cash; "spy" holds SPY; "spy_trend" holds SPY only
+                                    # while SPY closed above its 200-day average the day before
 
 
 def events_from_mask(mask, score, side):
@@ -196,6 +198,8 @@ class Result:
     win_rate: float
     avg_net_pct: float
     t_stat: float
+    excess_pct_avg: float   # average trade minus the average stock over the same days (survivorship-free-ish)
+    excess_t: float
     final_equity: float
     spy_equity: float
     excess_pct: float
@@ -209,7 +213,7 @@ class Result:
     def line(self):
         flag = "PASS" if self.passed else "fail"
         return (f"{flag} {self.name:<34} {self.start}..{self.end} trades {self.trades:>4}  win {self.win_rate:5.1f}%  "
-                f"avg {self.avg_net_pct:+.2f}% (t {self.t_stat:+.1f})  ${self.final_equity:,.0f} vs SPY ${self.spy_equity:,.0f}  "
+                f"avg {self.avg_net_pct:+.2f}% (t {self.t_stat:+.1f}) vs avg stock {self.excess_pct_avg:+.2f}% (t {self.excess_t:+.1f})  ${self.final_equity:,.0f} vs SPY ${self.spy_equity:,.0f}  "
                 f"DD {self.max_dd_pct:.1f}% (SPY {self.spy_max_dd_pct:.1f}%)")
 
 
@@ -225,6 +229,11 @@ def simulate(mkt: Market, events, rules: Rules, start: int, end: int, capital=12
     realized, open_pos, closed = capital, [], []
     equity, invested_days = [], 0
     peak, max_dd = capital, 0.0
+    spy_sma = None
+    if rules.park:
+        c = mkt.spy_C
+        spy_sma = np.array([c[max(0, i - 199):i + 1].mean() if i >= 199 else np.nan for i in range(len(c))])
+    parked_prev = False
     for t in range(start, end + 1):
         # 1) enter yesterday's signals at today's open
         todays = sorted(by_day.get(t - 1, []), key=lambda e: -e.score)
@@ -275,12 +284,24 @@ def simulate(mkt: Market, events, rules: Rules, start: int, end: int, capital=12
                 h_exit = mkt.spy_C[t] * (1 + slip * side)
                 pnl += -side * (h_exit / p["hedge_entry"] - 1) * p["alloc"]
             realized += pnl
+            with np.errstate(all="ignore"):
+                univ = float(np.nanmean(mkt.C[:, t] / mkt.O[:, p["t0"]] - 1)) * 100  # the average stock, same days
+            net = pnl / p["alloc"] * 100
             rec = {"sym": mkt.syms[i], "side": side, "entry_day": mkt.dates[p["t0"]], "exit_day": mkt.dates[t],
-                   "net_pct": pnl / p["alloc"] * 100, "exit": kind, **p["info"]}
+                   "net_pct": net, "excess_pct": net - side * univ, "exit": kind, **p["info"]}
             closed.append(rec)
         open_pos = still
         # 3) mark to market at the close
         realized -= rules.ai_cost_per_day
+        if rules.park and t > start:
+            # idle money (decided at yesterday's close) earns SPY's move from yesterday's close to today's
+            on = rules.park == "spy" or (np.isfinite(spy_sma[t - 1]) and mkt.spy_C[t - 1] > spy_sma[t - 1])
+            idle = max(0.0, (equity[-1] if equity else capital) - sum(q["alloc"] for q in open_pos))
+            if on:
+                realized += idle * (mkt.spy_C[t] / mkt.spy_C[t - 1] - 1)
+            if on != parked_prev:
+                realized -= idle * slip  # buying or selling the parked SPY
+            parked_prev = on
         mtm = realized
         for p in open_pos:
             c = mkt.C[p["sym"], t]
@@ -302,6 +323,8 @@ def simulate(mkt: Market, events, rules: Rules, start: int, end: int, capital=12
     nets = np.array([c["net_pct"] for c in closed]) if closed else np.array([0.0])
     n = len(closed)
     t_stat = float(nets.mean() / (nets.std(ddof=1) / math.sqrt(n))) if n > 2 and nets.std() > 0 else 0.0
+    exc = np.array([c["excess_pct"] for c in closed]) if closed else np.array([0.0])
+    excess_t = float(exc.mean() / (exc.std(ddof=1) / math.sqrt(n))) if n > 2 and exc.std() > 0 else 0.0
     years = (end - start + 1) / 252
     final = equity[-1] if equity else capital
     why = []
@@ -312,24 +335,28 @@ def simulate(mkt: Market, events, rules: Rules, start: int, end: int, capital=12
     if max_dd >= BAR["max_drawdown_pct"]:
         why.append(f"drawdown {max_dd:.1f}% (limit {BAR['max_drawdown_pct']:.0f}%)")
     return Result(name, mkt.dates[start], mkt.dates[end], n, float((nets > 0).mean() * 100) if closed else 0.0,
-                  float(nets.mean()) if closed else 0.0, t_stat, round(final, 2), round(spy, 2),
+                  float(nets.mean()) if closed else 0.0, t_stat, float(exc.mean()) if closed else 0.0, excess_t,
+                  round(final, 2), round(spy, 2),
                   round((final / spy - 1) * 100, 2), round(max_dd, 2), round(spy_dd, 2),
                   round(((final / capital) ** (1 / years) - 1) * 100, 2) if final > 0 else -100.0,
                   round(invested_days / max(1, end - start + 1) * 100, 1), not why, why)
 
 
 # ------------------------------------------------------------------------------------------- the split
-def periods(mkt: Market, warmup=260, holdout_frac=0.4):
-    """(dev_start, dev_end, hold_start, hold_end) day indexes. The first `warmup` days only feed features."""
+def periods(mkt: Market, warmup=260, holdout_frac=0.4, first_day=None):
+    """(dev_start, dev_end, hold_start, hold_end) day indexes. The first `warmup` days only feed features;
+    first_day (YYYY-MM-DD) starts later, e.g. where the headlines begin."""
     T = len(mkt.dates)
     start = warmup
+    if first_day:
+        start = max(start, next((i for i, d in enumerate(mkt.dates) if d >= first_day), T - 1))
     cut = start + int((T - 1 - start) * (1 - holdout_frac))
     return start, cut, cut + 1, T - 1
 
 
-def evaluate(mkt, name, events, rules, capital=12000.0, holdout=True):
+def evaluate(mkt, name, events, rules, capital=12000.0, holdout=True, first_day=None):
     """Dev result, and the holdout result when asked. Both must pass for a signal to go live."""
-    ds, de, hs, he = periods(mkt)
+    ds, de, hs, he = periods(mkt, first_day=first_day)
     dev = simulate(mkt, events, rules, ds, de, capital, name)
     hold = simulate(mkt, events, rules, hs, he, capital, name) if holdout else None
     return dev, hold
