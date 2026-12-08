@@ -39,8 +39,10 @@ def sec_get(url, tries=5):
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return None
+            print(f"  {url}: HTTP {e.code} {e.read()[:200]!r}", flush=True)
             time.sleep(2 * (i + 1))
-        except urllib.error.URLError:
+        except urllib.error.URLError as e:
+            print(f"  {url}: {e.reason}", flush=True)
             time.sleep(2 * (i + 1))
     return None
 
@@ -58,6 +60,8 @@ def _earnings_rows(block):
 
 def earnings(symbols, since="2019-01-01"):
     tickers = sec_get("https://www.sec.gov/files/company_tickers.json") or {}
+    if not tickers:
+        raise SystemExit("SEC ticker list unreachable (see the errors above)")
     cik = {}
     for row in tickers.values():
         cik.setdefault(row["ticker"].upper(), int(row["cik_str"]))
