@@ -9,7 +9,8 @@ earnings: every 8-K with item 2.02 ("Results of Operations and Financial Conditi
           Eastern wall time even though it ends in "Z". Output {"earnings": {SYM: ["YYYY-MM-DDTHH:MM:SS", ...]}}.
 news:     Alpaca/Benzinga headlines (no article bodies), compact: {"news": [[created_utc, headline, [syms]], ...]}.
 
-The sandbox proxy blocks both hosts, so this runs in the "Signal data" workflow.
+The sandbox proxy blocks both hosts. SEC EDGAR also refuses GitHub runners (HTTP 403), so the "Signal data"
+workflow only downloads news; earnings dates come from the headlines (predictors/signals.py).
 """
 import argparse
 import gzip
