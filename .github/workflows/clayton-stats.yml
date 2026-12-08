@@ -36,7 +36,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.explain
         run: pip install "anthropic>=2.17,<3"
       - name: Tests (no paid calls)
-        run: python3 -m unittest discover -s tests -v
+        run: pip install -q numpy && python3 -m unittest discover -s tests -v
       - name: Restore spend log
         if: github.event_name == 'workflow_dispatch' && inputs.explain
         uses: actions/cache/restore@v4

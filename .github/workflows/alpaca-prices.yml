@@ -40,7 +40,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Tests
-        run: python3 -m unittest discover -s tests
+        run: pip install -q numpy && python3 -m unittest discover -s tests
       - name: Alpaca keys check and Clayton's forecast on real prices
         run: |
           if [ -z "$ALPACA_API_KEY_ID" ] || [ -z "$ALPACA_API_SECRET_KEY" ]; then

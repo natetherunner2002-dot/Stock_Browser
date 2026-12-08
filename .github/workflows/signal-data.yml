@@ -1,0 +1,42 @@
+# Free: downloads headlines (Alpaca news, read-only) for the signal lab and saves them on the signal-news
+# branch so the lab can run offline. Earnings dates are read from the headlines: SEC EDGAR refuses
+# GitHub's runners (HTTP 403), so `fetch_events.py earnings` only works from elsewhere. No orders.
+name: Signal data
+on:
+  workflow_dispatch:
+    inputs:
+      news_years:
+        description: "Years of headlines to download"
+        default: "2"
+  push:
+    branches: [claude/signal-lab]
+    paths: [examples/fetch_events.py, .github/workflows/signal-data.yml]
+permissions:
+  contents: write   # only to save the data on the signal-news branch
+concurrency:
+  group: signal-data
+  cancel-in-progress: true
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    env:
+      ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+      ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Stock list from the backtest bars
+        run: mkdir -p runs && git fetch -q --depth 1 origin backtest-data && git show FETCH_HEAD:bars.json.gz > runs/bars.json.gz
+      - name: Headlines (Alpaca news)
+        run: python3 examples/fetch_events.py news --bars runs/bars.json.gz --years "${{ inputs.news_years || '2' }}" --minutes 85 --out runs/news.json.gz
+      - name: Save on signal-news
+        if: always()
+        run: |
+          test -s runs/news.json.gz || exit 0
+          mkdir /tmp/data && cp runs/news.json.gz /tmp/data/ && cd /tmp/data
+          git init -q -b signal-news && git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -qm "Headlines ($(date -u +%F))"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" signal-news
