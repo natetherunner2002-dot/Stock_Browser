@@ -1,0 +1,81 @@
+{
+  "cases": [
+    {
+      "ticker": "ALTO",
+      "forecast_usd": 51,
+      "rationale": "The recent closing prices for ALTO have been increasing, moving from 48 to 50. The confirmation of larger repeat orders from two independent distributors suggests positive market sentiment and potentially increased demand for the company's products. This positive news could drive the stock price higher. Given the trend and the positive report, a forecast of 51 seems reasonable.",
+      "actual_usd": 52,
+      "flat_forecast_usd": 50,
+      "patrick_absolute_error_usd": 1,
+      "flat_absolute_error_usd": 2,
+      "patrick_direction_correct": true,
+      "flat_direction_correct": false
+    },
+    {
+      "ticker": "BRIM",
+      "forecast_usd": 74,
+      "rationale": "The regulator's order to stop shipments is likely to cause concern among investors, potentially leading to a decrease in the stock price. Given the recent upward trend in closing prices (76, 77, 80), a sudden drop is plausible. A conservative forecast of 74 USD takes into account the potential negative impact on the stock price due to the regulatory action.",
+      "actual_usd": 76,
+      "flat_forecast_usd": 80,
+      "patrick_absolute_error_usd": 2,
+      "flat_absolute_error_usd": 4,
+      "patrick_direction_correct": true,
+      "flat_direction_correct": false
+    },
+    {
+      "ticker": "COVE",
+      "forecast_usd": 32,
+      "rationale": "The closing prices for COVE have been stable at 32 USD for the last two days. The recent viral post alleging a deal and the company's denial do not provide strong evidence to suggest a significant change in the stock price. Therefore, it is reasonable to forecast the next closing price to remain at 32 USD, assuming no other major news or market factors intervene.",
+      "actual_usd": 32,
+      "flat_forecast_usd": 32,
+      "patrick_absolute_error_usd": 0,
+      "flat_absolute_error_usd": 0,
+      "patrick_direction_correct": true,
+      "flat_direction_correct": true
+    },
+    {
+      "ticker": "DUNE",
+      "forecast_usd": 102,
+      "rationale": "The product's clearance of its final inspection is a positive development, which could potentially lead to increased demand and a rise in the stock price. However, given the recent trend of decreasing closing prices, it's reasonable to expect a slight increase rather than a significant jump. A forecast of $102 balances these factors.",
+      "actual_usd": 101,
+      "flat_forecast_usd": 100,
+      "patrick_absolute_error_usd": 1,
+      "flat_absolute_error_usd": 1,
+      "patrick_direction_correct": true,
+      "flat_direction_correct": false
+    },
+    {
+      "ticker": "ELM",
+      "forecast_usd": 41,
+      "rationale": "Given the confirmed product launch, which was later than expected, it's likely that the market might have some positive reaction to this news. The previous closing prices have been steady at 40 USD, and with the positive surprise of the launch, it's reasonable to forecast a slight increase to 41 USD for the next closing price.",
+      "actual_usd": 39,
+      "flat_forecast_usd": 40,
+      "patrick_absolute_error_usd": 2,
+      "flat_absolute_error_usd": 1,
+      "patrick_direction_correct": false,
+      "flat_direction_correct": false
+    },
+    {
+      "ticker": "FARO",
+      "forecast_usd": 62,
+      "rationale": "Given that the closing prices for the past three days have all been $62 and the report indicates a routine leadership announcement with no new or significant information, it is reasonable to forecast that the closing price will remain at $62. Routine announcements typically do not significantly impact stock prices unless there is specific new information or guidance provided.",
+      "actual_usd": 62,
+      "flat_forecast_usd": 62,
+      "patrick_absolute_error_usd": 0,
+      "flat_absolute_error_usd": 0,
+      "patrick_direction_correct": true,
+      "flat_direction_correct": true
+    }
+  ],
+  "summary": {
+    "case_count": 6,
+    "patrick": {
+      "mae_usd": 1.0,
+      "direction_correct_count": 5
+    },
+    "flat": {
+      "mae_usd": 1.3333,
+      "direction_correct_count": 2
+    }
+  }
+}
