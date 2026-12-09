@@ -1,0 +1,1180 @@
+{
+ "status": "pending",
+ "run_id": "KO-2026-12-08-20261209T124656Z",
+ "case": {
+  "case_id": "KO-2026-12-08",
+  "ticker": "KO",
+  "source": "Alpaca market data (real)",
+  "as_of": "2026-12-08",
+  "horizon": "next session close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.05,
+  "prior_closes_usd": [
+   95.71,
+   96.36,
+   97.03
+  ],
+  "price_history_usd": [
+   70.33,
+   70.6,
+   70.83,
+   70.24,
+   68.94,
+   69.08,
+   68.73,
+   68.26,
+   68.56,
+   68.4,
+   68.5,
+   67.43,
+   68.81,
+   69.25,
+   68.66,
+   68.94,
+   68.66,
+   68.36,
+   68.48,
+   68.14,
+   68.38,
+   68.17,
+   68.43,
+   68.38,
+   68.22,
+   67.42,
+   66.32,
+   66.19,
+   65.89,
+   67.66,
+   68.8,
+   68.75,
+   69.47,
+   69.67,
+   68.75,
+   68.7,
+   70.01,
+   70.25,
+   70.13,
+   71.09,
+   70.8,
+   71.74,
+   71.26,
+   71.6,
+   73.02,
+   73.51,
+   75.01,
+   75.45,
+   76.6,
+   77.1,
+   76.03,
+   74.93,
+   76.69,
+   77.05,
+   76.73,
+   77.65,
+   77.53,
+   76.96,
+   77.89,
+   78.6,
+   78.75,
+   78.5,
+   78.51,
+   79.55,
+   78.23,
+   77.42,
+   76.16,
+   75.12,
+   75.17,
+   75.94,
+   76.0,
+   75.71,
+   75.7,
+   75.97,
+   76.48,
+   76.21,
+   74.62,
+   74.24,
+   73.44,
+   73.78,
+   73.36,
+   73.93,
+   73.37,
+   74.32,
+   74.92,
+   74.71,
+   74.76,
+   75.36,
+   75.87,
+   74.58,
+   75.95,
+   76.79,
+   76.1,
+   75.04,
+   74.57,
+   73.96,
+   73.81,
+   74.39,
+   74.15,
+   73.38,
+   73.3,
+   74.95,
+   75.26,
+   74.1,
+   76.99,
+   77.5,
+   77.37,
+   77.18,
+   76.79,
+   77.12,
+   77.78,
+   77.06,
+   77.03,
+   77.29,
+   78.68,
+   78.84,
+   79.05,
+   79.4,
+   79.79,
+   80.49,
+   80.11,
+   79.71,
+   80.04,
+   79.09,
+   80.18,
+   79.01,
+   77.61,
+   77.23,
+   77.04,
+   77.39,
+   75.48,
+   78.09,
+   78.12,
+   79.88,
+   82.11,
+   81.06,
+   81.15,
+   80.01,
+   79.39,
+   79.03,
+   78.45,
+   78.65,
+   79.4,
+   79.7,
+   79.53,
+   81.67,
+   81.68,
+   80.31,
+   80.39,
+   83.0,
+   82.02,
+   83.04,
+   82.45,
+   81.68,
+   82.53,
+   83.31,
+   82.14,
+   81.52,
+   83.97,
+   80.63,
+   81.17,
+   81.02,
+   81.26,
+   80.16,
+   81.3,
+   83.14,
+   87.28,
+   88.15,
+   87.51,
+   86.58,
+   85.89,
+   85.57,
+   85.82,
+   85.87,
+   86.06,
+   85.89,
+   85.52,
+   85.74,
+   86.46,
+   86.71,
+   86.0,
+   87.82,
+   89.33,
+   89.51,
+   90.06,
+   90.91,
+   90.58,
+   89.06,
+   88.04,
+   88.62,
+   87.69,
+   87.0,
+   87.42,
+   87.83,
+   87.06,
+   87.45,
+   86.57,
+   86.84,
+   87.25,
+   88.34,
+   88.2,
+   87.36,
+   87.58,
+   87.66,
+   86.66,
+   88.13,
+   87.61,
+   87.61,
+   87.32,
+   86.71,
+   86.39,
+   85.6,
+   85.64,
+   85.19,
+   86.04,
+   85.7,
+   85.33,
+   87.29,
+   87.57,
+   89.28,
+   89.61,
+   91.3,
+   91.39,
+   93.34,
+   92.91,
+   92.99,
+   92.16,
+   94.81,
+   92.19,
+   92.2,
+   90.68,
+   91.3,
+   92.33,
+   93.6,
+   95.33,
+   94.26,
+   95.34,
+   95.23,
+   95.14,
+   95.49,
+   96.37,
+   97.01,
+   96.88,
+   98.7,
+   99.05,
+   98.25,
+   97.55,
+   95.58,
+   96.46,
+   95.46,
+   97.19,
+   97.11,
+   96.98,
+   95.43,
+   94.01,
+   94.6,
+   94.82,
+   95.71,
+   96.36,
+   97.03
+  ],
+  "benchmark_history_usd": [
+   739.16,
+   738.85,
+   739.03,
+   728.16,
+   721.09,
+   724.57
+  ],
+  "research": [
+   {
+    "agent": "Cameron",
+    "ticker": "KO",
+    "source": "X via Grok x_search",
+    "timestamp": "2026-12-09T12:46:56Z",
+    "finding": "Sparse posts note recent $KO gains and technical setups with positive but unverified tone.",
+    "uncertainty": "Few relevant posts overall; all from unverified individual accounts, no official sources or news wires. (Source check: no fact is confirmed by a trusted outlet or official account.)",
+    "links": [
+     "https://x.com/ChartSignalCo/status/2130239687478657078",
+     "https://x.com/Derek__Whitmore/status/2130495649837690901",
+     "https://x.com/MNGG33G7LP/status/2130360603961446485",
+     "https://x.com/Fin_Eng_Net/status/2130218679422063050"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "KO",
+    "source": "X post by @ChartSignalCo (small or unverified account)",
+    "timestamp": "2026-12-08T09:54:54Z",
+    "finding": "Speculation: $KO hit bull flag scanner, back at $96.47 watching for breakout.",
+    "links": [
+     "https://x.com/ChartSignalCo/status/2130239687478657078"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "KO",
+    "source": "X post by @Derek__Whitmore (small or unverified account)",
+    "timestamp": "2026-12-09T02:52:00Z",
+    "finding": "Speculation: $KO up 43.63% this year, approaching $100 and new high.",
+    "links": [
+     "https://x.com/Derek__Whitmore/status/2130495649837690901"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "KO",
+    "source": "X post by @MNGG33G7LP (small or unverified account)",
+    "timestamp": "2026-12-08T17:55:22Z",
+    "finding": "Speculation: $KO up over 40% above 200 day MAs as fund managers chase bonuses.",
+    "links": [
+     "https://x.com/MNGG33G7LP/status/2130360603961446485"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "KO",
+    "source": "X post by @Fin_Eng_Net (small or unverified account)",
+    "timestamp": "2026-12-08T08:31:25Z",
+    "finding": "Speculation: $KO +35% since June 2025 vs $PEP +6%.",
+    "links": [
+     "https://x.com/Fin_Eng_Net/status/2130218679422063050"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "KO",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-09T03:01:38Z",
+    "finding": "The Coca-Cola Company and American Airlines Announce $50,000 Donation to Wings Foundation. The Coca-Cola Company and American Airlines have partnered to donate $50,000 to the Wings Foundation, supported by rebates from onboard aluminum can recycling.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://travelprnews.com/tag/coca-cola-partnership-gives-american-airlines-flight-attendant-relief-program-a-50k-boost/"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "KO",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-08T21:31:25Z",
+    "finding": "The Coca-Cola System Announces $126 Million Investment in Mauritius, Seychelles, and La R\u00e9union. The Coca-Cola system has committed to a $126 million investment across three island markets through 2030 to bolster local production, distribution, and sustainable development.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://africa.com/apo/the-cocacola-system-announces-usd-126-million-investment-supporting-economic-growth-across-mauritius-seychelles-and-la-reunion"
+    ]
+   }
+  ]
+ },
+ "pub": {
+  "case_id": "KO-2026-12-08",
+  "ticker": "KO",
+  "source": "Alpaca market data (real)",
+  "as_of": "2026-12-08",
+  "horizon": "next session close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.05,
+  "prior_closes_usd": [
+   95.71,
+   96.36,
+   97.03
+  ],
+  "price_history_usd": [
+   70.33,
+   70.6,
+   70.83,
+   70.24,
+   68.94,
+   69.08,
+   68.73,
+   68.26,
+   68.56,
+   68.4,
+   68.5,
+   67.43,
+   68.81,
+   69.25,
+   68.66,
+   68.94,
+   68.66,
+   68.36,
+   68.48,
+   68.14,
+   68.38,
+   68.17,
+   68.43,
+   68.38,
+   68.22,
+   67.42,
+   66.32,
+   66.19,
+   65.89,
+   67.66,
+   68.8,
+   68.75,
+   69.47,
+   69.67,
+   68.75,
+   68.7,
+   70.01,
+   70.25,
+   70.13,
+   71.09,
+   70.8,
+   71.74,
+   71.26,
+   71.6,
+   73.02,
+   73.51,
+   75.01,
+   75.45,
+   76.6,
+   77.1,
+   76.03,
+   74.93,
+   76.69,
+   77.05,
+   76.73,
+   77.65,
+   77.53,
+   76.96,
+   77.89,
+   78.6,
+   78.75,
+   78.5,
+   78.51,
+   79.55,
+   78.23,
+   77.42,
+   76.16,
+   75.12,
+   75.17,
+   75.94,
+   76.0,
+   75.71,
+   75.7,
+   75.97,
+   76.48,
+   76.21,
+   74.62,
+   74.24,
+   73.44,
+   73.78,
+   73.36,
+   73.93,
+   73.37,
+   74.32,
+   74.92,
+   74.71,
+   74.76,
+   75.36,
+   75.87,
+   74.58,
+   75.95,
+   76.79,
+   76.1,
+   75.04,
+   74.57,
+   73.96,
+   73.81,
+   74.39,
+   74.15,
+   73.38,
+   73.3,
+   74.95,
+   75.26,
+   74.1,
+   76.99,
+   77.5,
+   77.37,
+   77.18,
+   76.79,
+   77.12,
+   77.78,
+   77.06,
+   77.03,
+   77.29,
+   78.68,
+   78.84,
+   79.05,
+   79.4,
+   79.79,
+   80.49,
+   80.11,
+   79.71,
+   80.04,
+   79.09,
+   80.18,
+   79.01,
+   77.61,
+   77.23,
+   77.04,
+   77.39,
+   75.48,
+   78.09,
+   78.12,
+   79.88,
+   82.11,
+   81.06,
+   81.15,
+   80.01,
+   79.39,
+   79.03,
+   78.45,
+   78.65,
+   79.4,
+   79.7,
+   79.53,
+   81.67,
+   81.68,
+   80.31,
+   80.39,
+   83.0,
+   82.02,
+   83.04,
+   82.45,
+   81.68,
+   82.53,
+   83.31,
+   82.14,
+   81.52,
+   83.97,
+   80.63,
+   81.17,
+   81.02,
+   81.26,
+   80.16,
+   81.3,
+   83.14,
+   87.28,
+   88.15,
+   87.51,
+   86.58,
+   85.89,
+   85.57,
+   85.82,
+   85.87,
+   86.06,
+   85.89,
+   85.52,
+   85.74,
+   86.46,
+   86.71,
+   86.0,
+   87.82,
+   89.33,
+   89.51,
+   90.06,
+   90.91,
+   90.58,
+   89.06,
+   88.04,
+   88.62,
+   87.69,
+   87.0,
+   87.42,
+   87.83,
+   87.06,
+   87.45,
+   86.57,
+   86.84,
+   87.25,
+   88.34,
+   88.2,
+   87.36,
+   87.58,
+   87.66,
+   86.66,
+   88.13,
+   87.61,
+   87.61,
+   87.32,
+   86.71,
+   86.39,
+   85.6,
+   85.64,
+   85.19,
+   86.04,
+   85.7,
+   85.33,
+   87.29,
+   87.57,
+   89.28,
+   89.61,
+   91.3,
+   91.39,
+   93.34,
+   92.91,
+   92.99,
+   92.16,
+   94.81,
+   92.19,
+   92.2,
+   90.68,
+   91.3,
+   92.33,
+   93.6,
+   95.33,
+   94.26,
+   95.34,
+   95.23,
+   95.14,
+   95.49,
+   96.37,
+   97.01,
+   96.88,
+   98.7,
+   99.05,
+   98.25,
+   97.55,
+   95.58,
+   96.46,
+   95.46,
+   97.19,
+   97.11,
+   96.98,
+   95.43,
+   94.01,
+   94.6,
+   94.82,
+   95.71,
+   96.36,
+   97.03
+  ],
+  "benchmark_history_usd": [
+   739.16,
+   738.85,
+   739.03,
+   728.16,
+   721.09,
+   724.57
+  ],
+  "research": [
+   {
+    "agent": "Cameron",
+    "ticker": "KO",
+    "source": "X via Grok x_search",
+    "timestamp": "2026-12-09T12:46:56Z",
+    "finding": "Sparse posts note recent $KO gains and technical setups with positive but unverified tone.",
+    "uncertainty": "Few relevant posts overall; all from unverified individual accounts, no official sources or news wires. (Source check: no fact is confirmed by a trusted outlet or official account.)",
+    "links": [
+     "https://x.com/ChartSignalCo/status/2130239687478657078",
+     "https://x.com/Derek__Whitmore/status/2130495649837690901",
+     "https://x.com/MNGG33G7LP/status/2130360603961446485",
+     "https://x.com/Fin_Eng_Net/status/2130218679422063050"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "KO",
+    "source": "X post by @ChartSignalCo (small or unverified account)",
+    "timestamp": "2026-12-08T09:54:54Z",
+    "finding": "Speculation: $KO hit bull flag scanner, back at $96.47 watching for breakout.",
+    "links": [
+     "https://x.com/ChartSignalCo/status/2130239687478657078"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "KO",
+    "source": "X post by @Derek__Whitmore (small or unverified account)",
+    "timestamp": "2026-12-09T02:52:00Z",
+    "finding": "Speculation: $KO up 43.63% this year, approaching $100 and new high.",
+    "links": [
+     "https://x.com/Derek__Whitmore/status/2130495649837690901"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "KO",
+    "source": "X post by @MNGG33G7LP (small or unverified account)",
+    "timestamp": "2026-12-08T17:55:22Z",
+    "finding": "Speculation: $KO up over 40% above 200 day MAs as fund managers chase bonuses.",
+    "links": [
+     "https://x.com/MNGG33G7LP/status/2130360603961446485"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "KO",
+    "source": "X post by @Fin_Eng_Net (small or unverified account)",
+    "timestamp": "2026-12-08T08:31:25Z",
+    "finding": "Speculation: $KO +35% since June 2025 vs $PEP +6%.",
+    "links": [
+     "https://x.com/Fin_Eng_Net/status/2130218679422063050"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "KO",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-09T03:01:38Z",
+    "finding": "The Coca-Cola Company and American Airlines Announce $50,000 Donation to Wings Foundation. The Coca-Cola Company and American Airlines have partnered to donate $50,000 to the Wings Foundation, supported by rebates from onboard aluminum can recycling.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://travelprnews.com/tag/coca-cola-partnership-gives-american-airlines-flight-attendant-relief-program-a-50k-boost/"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "KO",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-08T21:31:25Z",
+    "finding": "The Coca-Cola System Announces $126 Million Investment in Mauritius, Seychelles, and La R\u00e9union. The Coca-Cola system has committed to a $126 million investment across three island markets through 2030 to bolster local production, distribution, and sustainable development.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://africa.com/apo/the-cocacola-system-announces-usd-126-million-investment-supporting-economic-growth-across-mauritius-seychelles-and-la-reunion"
+    ]
+   }
+  ]
+ },
+ "stats": {
+  "ticker": "KO",
+  "horizon": "next session close",
+  "direction": "up",
+  "forecast_usd": 97.15,
+  "expected_return_pct": 0.12,
+  "probability": 0.46,
+  "expected_excess_return_pct": 0.07,
+  "supporting_evidence": [
+   "Long-run market drift adds +0.05%.",
+   "S&p 500 last 5 days adds +0.04%.",
+   "1-year average move adds +0.03%.",
+   "5-day average move adds +0.01%.",
+   "20-day trend line adds +0.01%.",
+   "Likely range for the next close: 50% $96.4 to $97.9, 80% $95.72 to $98.57.",
+   "Method tested on a later year it never saw (26139 stock-days): average miss 1.71% vs 1.71% for no change; its buy/sell calls were right 55% of the time.",
+   "Price +0.52% vs its 20-day average; +1.61% over 20 days, +3.21% over 5, +41.86% over a year."
+  ],
+  "contradicting_evidence": [
+   "Yesterday's move adds -0.01%.",
+   "S&p 500 yesterday adds -0.01%.",
+   "Daily volatility is 1.15%, so a one-day move of that size is ordinary noise."
+  ],
+  "assumptions": [
+   "Tomorrow's return comes from the same distribution as recent daily returns.",
+   "News and research are not used; only prices."
+  ],
+  "invalidation_conditions": [
+   "A close outside $95.72 to $98.57 (the 80% range) would show the volatility estimate is too low.",
+   "The trend line breaks: price closes back through its 20-day average."
+  ],
+  "action": "buy",
+  "summary": "KO +0.12% expected (up, p=0.46), 50% range $96.4 to $97.9; vol 1.15%/day; buy (0.107 vols).",
+  "made_at": "2026-12-09T12:47:13Z"
+ },
+ "proposal": {
+  "symbol": "KO",
+  "side": "BUY",
+  "qty": 5.153,
+  "entry_usd": 97.03,
+  "horizon": "next session close",
+  "why": "research is neutral, so following Clayton's stats (up)",
+  "stop_loss_pct": 5.0
+ },
+ "arguments": {
+  "Patrick": {
+   "stance": "for",
+   "points": [
+    "Momentum is real and verifiable from the provided closes: KO rose from 95.71 to 97.03 over three sessions. Clayton's figures show +3.21% over 5 days, +1.61% over 20 days and +41.86% over a year. Short-horizon momentum in a defensive megacap is a mild tailwind.",
+    "Clayton's model leans up (+0.12% expected vs the S&P's +0.05%), and every listed component is positive: drift, S&P trend, 1-year and 5-day averages, and the 20-day trend.",
+    "The news flow is benign. The $126M island investment and the $50K donation are minor but contain no negative catalyst, so headline risk for one session looks low.",
+    "KO's low volatility (1.15%/day) means the -5% stop is roughly 4+ sigma away and will very likely not trigger in one session. Downside is mostly limited to normal daily noise."
+   ],
+   "risks": [
+    "The edge is tiny: +0.12% expected against a ~1.15% daily standard deviation, and Clayton's own p=0.46 is below a coin flip. Costs can erase it.",
+    "The backtest shows stats-only calls averaged -0.15% per trade after costs with a 47% win rate. This trade is exactly that setup.",
+    "All bullish chatter comes from unverified small X accounts. The 'bull flag' and 'new high' claims are speculation, not confirmed facts.",
+    "KO is extended (+40% above long-run averages per unverified posts, +41.86% YoY per stats), so mean reversion or profit-taking near $100 is plausible.",
+    "The stop at -5% is too wide to cap a meaningful amount of risk on a one-day hold, and a one-day hold is not long enough for momentum to express itself."
+   ],
+   "assumptions": [
+    "The provided closes are accurate, and the entry fills near $97.03.",
+    "No earnings, dividend or macro shock occurs before the next close.",
+    "Clayton's forecast is unbiased but carries very little predictive power beyond drift."
+   ],
+   "probability": 0.48,
+   "expected_return_pct": 0.02,
+   "confidence": 0.3,
+   "worth_voting": false,
+   "pass_reason": "Only the stats call supports this. The research is unverified X chatter plus immaterial PR, the model's own p=0.46 is below a coin flip, and the backtest shows stats-only trades lose after costs.",
+   "summary": "The bull case rests on KO's steady momentum and a mildly positive stats lean, but the edge (+0.12%) is swamped by noise and costs, and there is no confirmed catalyst. Odds are roughly a coin flip, so this is not worth a vote.",
+   "made_at": "2026-12-09T12:47:29Z"
+  },
+  "Matthew": {
+   "stance": "against",
+   "confidence": 0.9,
+   "worth_voting": true,
+   "pass_reason": "",
+   "points": [
+    "Cameron: Few relevant posts overall; all from unverified individual accounts, no official sources or news wires. (Source check: no fact is confirmed by a trusted outlet or official account.)",
+    "Dillon: Headline only; Dillon has not checked it against other sources.",
+    "Dillon: Headline only; Dillon has not checked it against other sources."
+   ],
+   "risks": [
+    "Clayton's stats: KO +0.12% expected (up, p=0.46), 50% range $96.4 to $97.9; vol 1.15%/day; buy (0.107 vols)."
+   ],
+   "assumptions": [
+    "Much of the good news is already expected by the market."
+   ],
+   "probability": 0.34,
+   "expected_return_pct": -0.96,
+   "summary": "Bear case against BUY KO: 34% chance it profits, 3 point(s), 1 risk(s) admitted.",
+   "made_at": "2026-12-09T12:47:30Z"
+  }
+ },
+ "gate": {
+  "Patrick": {
+   "worth_voting": false,
+   "reason": "Pass (30% confident): Only the stats call supports this. The research is unverified X chatter plus immaterial PR, the model's own p=0.46 is below a coin flip, and the backtest shows stats-only trades lose after costs."
+  },
+  "Matthew": {
+   "worth_voting": true,
+   "reason": "Confident enough (90%)."
+  },
+  "Clayton": {
+   "worth_voting": true,
+   "reason": "Stats make a call: buy (up, p=46%)."
+  }
+ },
+ "votes": {
+  "Patrick": {
+   "vote": "no",
+   "reason": "Even as the bull, my honest odds are 48%, below a coin flip. The edge is +0.12% expected against roughly 1.15%/day of noise, and Clayton's own p=0.46. The backtest shows stats-only calls averaged -0.15% after costs with a 47% win rate, and this trade is exactly that setup. The research adds nothing: unverified X posts and immaterial PR. Momentum is real but too weak for a one-day hold. Matthew's 41% has a weak basis, but the expected value is still about zero or negative after costs. Skip."
+  },
+  "Matthew": {
+   "vote": "no",
+   "reason": "Both cases together give 44% odds the trade profits, below my 55% bar."
+  },
+  "Clayton": {
+   "vote": "yes",
+   "reason": "Stats call it: buy (up +0.12%, p=46%)."
+  }
+ },
+ "passed": false,
+ "risk_checks": [],
+ "trade": null,
+ "rules": {
+  "budget_usd": 1500.0,
+  "max_position_usd": 500.0,
+  "max_trades_per_day": 5,
+  "min_price_usd": 1.0,
+  "stop_loss_pct": 5.0,
+  "min_yes_votes": 2,
+  "min_confident": 2,
+  "min_confidence": 0.5,
+  "fractional_buys": true,
+  "risk_sizing": true,
+  "min_position_usd": 50.0
+ },
+ "debate": [
+  {
+   "turn": 1,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "rebuttal",
+   "reply": "That point carries less weight than it looks. Cameron: Few relevant posts overall; all from unverified individual accounts, no official sources or news wires. (Source check: no fact is confirmed by a trusted outlet or official account.) Until that is settled the trade is a coin flip at best; I'm at 38%.",
+   "answers_point": "Momentum is real and verifiable from the provided closes: KO rose from 95.71 to 97.03 over three sessions. Clayton's figures show +3.21% over 5 days, +1.61% over 20 days and +41.86% over a year. Short-horizon momentum in a defensive megacap is a mild tailwind.",
+   "probability": 0.38,
+   "changed_mind": false,
+   "made_at": "2026-12-09T12:47:43Z"
+  },
+  {
+   "turn": 2,
+   "speaker": "Patrick",
+   "to": "Matthew",
+   "kind": "answer",
+   "reply": "Conceded: every X post is unverified, and Dillon's two headlines are immaterial PR. I never leaned on them. My case rests on the provided closes (95.71 to 97.03 over three sessions) and Clayton's stats (+0.12% expected, every component positive). Unverified chatter makes the research neutral, not bearish. It removes a tailwind but adds no headwind. That supports 'coin flip', which is my 48%, not 38%. Your -0.96% expected return has no number behind it, and Clayton says the stats back my side. Still, I agree this is not worth voting on: p=0.46, a tiny edge against 1.15%/day of noise, and the backtest shows stats-only trades lose after costs.",
+   "answers_point": "Matthew: the research is all unverified X accounts, so the trade is a coin flip at best (38%).",
+   "probability": 0.48,
+   "changed_mind": false,
+   "made_at": "2026-12-09T12:47:52Z"
+  },
+  {
+   "turn": 3,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "final word",
+   "reply": "Last word: Patrick's answer is fair, but this still matters more to me: \"Dillon: Headline only; Dillon has not checked it against other sources.\" I'm at 41%.",
+   "answers_point": "Matthew: the research is all unverified X accounts, so the trade is a coin flip at best (38%).",
+   "probability": 0.41,
+   "changed_mind": false,
+   "made_at": "2026-12-09T12:47:54Z"
+  }
+ ],
+ "chat": [
+  {
+   "seq": 1,
+   "agent": "Taylor",
+   "to": [
+    "Cameron",
+    "Dillon"
+   ],
+   "kind": "open",
+   "text": "New round on KO (last close $97.03). Cameron and Dillon, what have you got?",
+   "at": "2026-12-09T12:46:56Z"
+  },
+  {
+   "seq": 2,
+   "agent": "Cameron",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From X via Grok x_search: Sparse posts note recent $KO gains and technical setups with positive but unverified tone. Uncertainty: Few relevant posts overall; all from unverified individual accounts, no official sources or news wires. (Source check: no fact is confirmed by a trusted outlet or official account.)",
+   "at": "2026-12-09T12:46:58Z"
+  },
+  {
+   "seq": 3,
+   "agent": "Cameron",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From X post by @ChartSignalCo (small or unverified account): Speculation: $KO hit bull flag scanner, back at $96.47 watching for breakout.",
+   "at": "2026-12-09T12:47:00Z"
+  },
+  {
+   "seq": 4,
+   "agent": "Cameron",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From X post by @Derek__Whitmore (small or unverified account): Speculation: $KO up 43.63% this year, approaching $100 and new high.",
+   "at": "2026-12-09T12:47:03Z"
+  },
+  {
+   "seq": 5,
+   "agent": "Cameron",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From X post by @MNGG33G7LP (small or unverified account): Speculation: $KO up over 40% above 200 day MAs as fund managers chase bonuses.",
+   "at": "2026-12-09T12:47:05Z"
+  },
+  {
+   "seq": 6,
+   "agent": "Cameron",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From X post by @Fin_Eng_Net (small or unverified account): Speculation: $KO +35% since June 2025 vs $PEP +6%.",
+   "at": "2026-12-09T12:47:07Z"
+  },
+  {
+   "seq": 7,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: The Coca-Cola Company and American Airlines Announce $50,000 Donation to Wings Foundation. The Coca-Cola Company and American Airlines have partnered to donate $50,000 to the Wings Foundation, supported by rebates from onboard aluminum can recycling. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-09T12:47:09Z"
+  },
+  {
+   "seq": 8,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: The Coca-Cola System Announces $126 Million Investment in Mauritius, Seychelles, and La R\u00e9union. The Coca-Cola system has committed to a $126 million investment across three island markets through 2030 to bolster local production, distribution, and sustainable development. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-09T12:47:12Z"
+  },
+  {
+   "seq": 9,
+   "agent": "Clayton",
+   "to": [],
+   "kind": "stats",
+   "text": "My numbers: KO up +0.1% to $97.15 (next session close), buy. KO +0.12% expected (up, p=0.46), 50% range $96.4 to $97.9; vol 1.15%/day; buy (0.107 vols).",
+   "at": "2026-12-09T12:47:14Z"
+  },
+  {
+   "seq": 10,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "proposal",
+   "text": "I propose BUY 5.153 KO at about $97.03, stop -5%. Why: research is neutral, so following Clayton's stats (up). Patrick, make the case for it; Matthew, against it; Clayton, check the numbers.",
+   "at": "2026-12-09T12:47:16Z"
+  },
+  {
+   "seq": 11,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case for the trade: The bull case rests on KO's steady momentum and a mildly positive stats lean, but the edge (+0.12%) is swamped by noise and costs, and there is no confirmed catalyst. Odds are roughly a coin flip, so this is not worth a vote. Main point: Momentum is real and verifiable from the provided closes: KO rose from 95.71 to 97.03 over three sessions. Clayton's figures show +3.21% over 5 days, +1.61% over 20 days and +41.86% over a year. Short-horizon momentum in a defensive megacap is a mild tailwind. I put the odds it makes money at 48%.",
+   "at": "2026-12-09T12:47:31Z"
+  },
+  {
+   "seq": 12,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case against the trade: Bear case against BUY KO: 34% chance it profits, 3 point(s), 1 risk(s) admitted. Main point: Cameron: Few relevant posts overall; all from unverified individual accounts, no official sources or news wires. (Source check: no fact is confirmed by a trusted outlet or official account.) I put the odds it makes money at 34%.",
+   "at": "2026-12-09T12:47:32Z"
+  },
+  {
+   "seq": 13,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "pass",
+   "text": "Worth a vote? No. Pass (30% confident): Only the stats call supports this. The research is unverified X chatter plus immaterial PR, the model's own p=0.46 is below a coin flip, and the backtest shows stats-only trades lose after costs.",
+   "at": "2026-12-09T12:47:35Z"
+  },
+  {
+   "seq": 14,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "gate",
+   "text": "Worth a vote? Yes. Confident enough (90%).",
+   "at": "2026-12-09T12:47:37Z"
+  },
+  {
+   "seq": 15,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "gate",
+   "text": "Worth a vote? Yes. Stats make a call: buy (up, p=46%).",
+   "at": "2026-12-09T12:47:39Z"
+  },
+  {
+   "seq": 16,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "Referee check: stats lean up, the trade's way (+0.12%, p=46%, a call). Patrick puts the trade's odds at 48%, Matthew at 34%; the numbers back Patrick's side.",
+   "at": "2026-12-09T12:47:41Z"
+  },
+  {
+   "seq": 17,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "That point carries less weight than it looks. Cameron: Few relevant posts overall; all from unverified individual accounts, no official sources or news wires. (Source check: no fact is confirmed by a trusted outlet or official account.) Until that is settled the trade is a coin flip at best; I'm at 38%. (Now 38% the trade makes money.)",
+   "at": "2026-12-09T12:47:44Z"
+  },
+  {
+   "seq": 18,
+   "agent": "Patrick",
+   "to": [
+    "Matthew"
+   ],
+   "kind": "debate",
+   "text": "Conceded: every X post is unverified, and Dillon's two headlines are immaterial PR. I never leaned on them. My case rests on the provided closes (95.71 to 97.03 over three sessions) and Clayton's stats (+0.12% expected, every component positive). Unverified chatter makes the research neutral, not bearish. It removes a tailwind but adds no headwind. That supports 'coin flip', which is my 48%, not 38%. Your -0.96% expected return has no number behind it, and Clayton says the stats back my side. Still, I agree this is not worth voting on: p=0.46, a tiny edge against 1.15%/day of noise, and the backtest shows stats-only trades lose after costs. (Now 48% the trade makes money.)",
+   "at": "2026-12-09T12:47:53Z"
+  },
+  {
+   "seq": 19,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "Last word: Patrick's answer is fair, but this still matters more to me: \"Dillon: Headline only; Dillon has not checked it against other sources.\" I'm at 41%. (Now 41% the trade makes money.)",
+   "at": "2026-12-09T12:47:55Z"
+  },
+  {
+   "seq": 20,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "After the debate: stats lean up, the trade's way (+0.12%, p=46%, a call). Patrick puts the trade's odds at 48%, Matthew at 41%; the numbers back Patrick's side.",
+   "at": "2026-12-09T12:47:57Z"
+  },
+  {
+   "seq": 21,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "call",
+   "text": "Time to vote: yes to place it, no to skip it.",
+   "at": "2026-12-09T12:47:58Z"
+  },
+  {
+   "seq": 22,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. Even as the bull, my honest odds are 48%, below a coin flip. The edge is +0.12% expected against roughly 1.15%/day of noise, and Clayton's own p=0.46. The backtest shows stats-only calls averaged -0.15% after costs with a 47% win rate, and this trade is exactly that setup. The research adds nothing: unverified X posts and immaterial PR. Momentum is real but too weak for a one-day hold. Matthew's 41% has a weak basis, but the expected value is still about zero or negative after costs. Skip.",
+   "at": "2026-12-09T12:48:03Z"
+  },
+  {
+   "seq": 23,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. Both cases together give 44% odds the trade profits, below my 55% bar.",
+   "at": "2026-12-09T12:48:06Z"
+  },
+  {
+   "seq": 24,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote yes. Stats call it: buy (up +0.12%, p=46%).",
+   "at": "2026-12-09T12:48:08Z"
+  },
+  {
+   "seq": 25,
+   "agent": "Taylor",
+   "to": [],
+   "kind": "decision",
+   "text": "No trade: vote failed (Vote 1-2 Patrick no, Matthew no, Clayton yes).",
+   "at": "2026-12-09T12:48:10Z"
+  }
+ ],
+ "chat_title": "Pre-market round: KO",
+ "benchmark_close_usd": 724.57,
+ "decided_at": "2026-12-09T12:48:11+00:00",
+ "modes": {
+  "Patrick": "claude",
+  "Cameron": "grok",
+  "Matthew": "mock"
+ },
+ "lessons_version": 0
+}

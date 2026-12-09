@@ -3,14 +3,14 @@
  "record": {
   "Clayton": {
    "2026-W50": {
-    "n": 6,
-    "right": 1
+    "n": 11,
+    "right": 4
    }
   },
   "Patrick": {
    "2026-W50": {
-    "n": 3,
-    "right": 2
+    "n": 8,
+    "right": 3
    }
   }
  },
@@ -27,12 +27,12 @@
    "changed": null,
    "history": [],
    "live_record": {
-    "calls": 5,
-    "right": 1
+    "calls": 8,
+    "right": 2
    },
    "z_call": 0.1
   }
  },
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "version": 0
 }

@@ -1,0 +1,283 @@
+{
+ "run_id": "CI-2026-12-07-20261208T125852Z",
+ "case_id": "CI-2026-12-07",
+ "ticker": "CI",
+ "stats": {
+  "ticker": "CI",
+  "horizon": "next session close",
+  "direction": "up",
+  "forecast_usd": 270.26,
+  "expected_return_pct": 0.21,
+  "probability": 0.49,
+  "expected_excess_return_pct": 0.16,
+  "supporting_evidence": [
+   "Long-run market drift adds +0.08%.",
+   "20-day trend line adds +0.06%.",
+   "S&p 500 last 5 days adds +0.03%.",
+   "Yesterday's move adds +0.02%.",
+   "S&p 500 yesterday adds +0.01%.",
+   "Likely range for the next close: 50% $267.19 to $273.33, 80% $264.42 to $276.09.",
+   "Method tested on a later year it never saw (26139 stock-days): average miss 1.71% vs 1.71% for no change; its buy/sell calls were right 55% of the time.",
+   "Price -3.67% vs its 20-day average; -7.62% over 20 days, -0.03% over 5, +4.65% over a year."
+  ],
+  "contradicting_evidence": [
+   "Daily volatility is 1.69%, so a one-day move of that size is ordinary noise."
+  ],
+  "assumptions": [
+   "Tomorrow's return comes from the same distribution as recent daily returns.",
+   "News and research are not used; only prices."
+  ],
+  "invalidation_conditions": [
+   "A close outside $264.42 to $276.09 (the 80% range) would show the volatility estimate is too low.",
+   "The trend line breaks: price closes back through its 20-day average."
+  ],
+  "action": "buy",
+  "summary": "CI +0.21% expected (up, p=0.49), 50% range $267.19 to $273.33; vol 1.69%/day; buy (0.124 vols).",
+  "made_at": "2026-12-08T12:58:55Z"
+ },
+ "proposal": {
+  "symbol": "CI",
+  "side": "SELL",
+  "qty": 0,
+  "entry_usd": 269.69,
+  "horizon": "next session close",
+  "why": "research leans negative (-1 net signals)",
+  "stop_loss_pct": 5.0
+ },
+ "arguments": {
+  "Patrick": {
+   "stance": "for",
+   "points": [
+    "Price momentum is weak: CI is -7.62% over 20 days and -3.67% below its 20-day average. Intermediate downtrend continuation is the best honest argument for a one-day short.",
+    "Yesterday's close fell from $273.87 to $269.69 (about -1.5%), giving up the prior day's gain. Sellers remain active near $274.",
+    "Clayton's edge for the long side is tiny: +0.21% expected and p=0.49 for up. That is essentially a coin flip, so a short is not strongly contradicted.",
+    "The executive retirement (EVP and special advisor, effective Dec 31) is a mild leadership-churn headline. It could add marginal negative sentiment, though it is likely already priced in."
+   ],
+   "risks": [
+    "The statistical forecast points up (+0.21%), which is the opposite of the trade. The modest positive drift works against a short.",
+    "The research is very thin. The X content is mostly spam or unverified, and the only possibly relevant post (no more layoffs) is mildly positive if anything. The retirement is a routine, non-operational headline.",
+    "The -1 net signal is not real evidence, so the trade has no identifiable edge over a coin flip after costs.",
+    "The proposed quantity is 0, so the trade as stated has no exposure and makes no practical sense.",
+    "After a 7.6% 20-day drop, mean reversion or a bounce could hit the short."
+   ],
+   "assumptions": [
+    "'SELL' means opening a short, held to the next session close with a -5% stop.",
+    "Daily volatility is about 1.69%, so the -5% stop is unlikely to trigger in one session.",
+    "The exec retirement headline is accurate but immaterial to fundamentals."
+   ],
+   "probability": 0.48,
+   "expected_return_pct": -0.15,
+   "confidence": 0.25,
+   "worth_voting": false,
+   "pass_reason": "Quantity is 0. The research is spam or immaterial and unconfirmed, and the stats forecast slightly favors up. There is no real edge to vote on.",
+   "summary": "The best short case is the 20-day downtrend, but the stats lean up (+0.21%), the news is thin or immaterial, and the size is 0. It is roughly a coin flip with a slightly negative expectation, so I pass.",
+   "made_at": "2026-12-08T12:59:10Z"
+  },
+  "Matthew": {
+   "stance": "against",
+   "confidence": 0.6,
+   "worth_voting": true,
+   "pass_reason": "",
+   "points": [
+    "Cameron: Very few relevant posts, mostly bots/spam accounts, no verified news sources or official accounts, potential coordinated promo. (Source check: no fact is confirmed by a trusted outlet or official account.)",
+    "Dillon: Headline only; Dillon has not checked it against other sources.",
+    "Clayton's stats: CI +0.21% expected (up, p=0.49), 50% range $267.19 to $273.33; vol 1.69%/day; buy (0.124 vols)."
+   ],
+   "risks": [
+    "Dillon: Cigna Executive Vice President Everett Neville to Retire. Everett Neville, Executive Vice President and Special Advisor to the CEO at The Cigna Group, has announced his retirement effective December 31, 2026."
+   ],
+   "assumptions": [
+    "Much of the good news is already expected by the market."
+   ],
+   "probability": 0.39,
+   "expected_return_pct": -0.66,
+   "summary": "Bear case against SELL CI: 39% chance it profits, 3 point(s), 1 risk(s) admitted.",
+   "made_at": "2026-12-08T12:59:11Z"
+  }
+ },
+ "gate": {
+  "Patrick": {
+   "worth_voting": false,
+   "reason": "Pass (25% confident): Quantity is 0. The research is spam or immaterial and unconfirmed, and the stats forecast slightly favors up. There is no real edge to vote on."
+  },
+  "Matthew": {
+   "worth_voting": true,
+   "reason": "Confident enough (60%)."
+  },
+  "Clayton": {
+   "worth_voting": true,
+   "reason": "Stats make a call: buy (up, p=49%)."
+  }
+ },
+ "votes": {
+  "Patrick": {
+   "vote": "no",
+   "reason": "Even as the bull, I can't back this. The quantity is 0, so the trade has no exposure. The only short case is the 20-day downtrend (-7.62%). Clayton's stats lean slightly up (+0.21%, p=0.49). The news is thin: a routine exec retirement plus spam-heavy, unverified X posts. Matthew's bear case (39% chance of profit) is stronger than my 0.48. There is no edge after costs, and a mean-reversion bounce is a real risk, so I vote to skip."
+  },
+  "Matthew": {
+   "vote": "no",
+   "reason": "Both cases together give 44% odds the trade profits, below my 55% bar."
+  },
+  "Clayton": {
+   "vote": "no",
+   "reason": "Stats point up (+0.21%), not down."
+  }
+ },
+ "passed": false,
+ "risk_checks": [],
+ "trade": null,
+ "outcome": {
+  "ticker": "CI",
+  "entry_usd": 269.69,
+  "close_usd": 267.58,
+  "return_pct": -0.78,
+  "benchmark_return_pct": 0.483,
+  "excess_return_pct": -1.26,
+  "events_after": [],
+  "open_usd": 269.26,
+  "proposed_trade_pnl_usd": 0.0,
+  "trade_return_pct": 0.62,
+  "date": "2026-12-08"
+ },
+ "scores": {
+  "Clayton": {
+   "actual_direction": "down",
+   "direction_correct": false,
+   "forecast_error_usd": 2.68,
+   "return_error_pct": 0.99,
+   "brier": 0.2401,
+   "vote": "no",
+   "vote_correct": true
+  },
+  "Patrick": {
+   "vote": "no",
+   "trade_profitable": false,
+   "vote_correct": true,
+   "brier": 0.2304
+  },
+  "Matthew": {
+   "vote": "no",
+   "trade_profitable": false,
+   "vote_correct": true,
+   "brier": 0.1521
+  }
+ },
+ "reviews": {
+  "Clayton": {
+   "category": "normal_uncertainty",
+   "assumptions_held": [],
+   "assumptions_failed": [
+    "Tomorrow's return comes from the same distribution as recent daily returns.",
+    "News and research are not used; only prices."
+   ],
+   "what_was_missed": "Cannot tell from the available evidence.",
+   "confidence_justified": false,
+   "improvement_hypothesis": "Clayton overweights its main signal when evidence is thin.",
+   "proposed_experiment": "Re-run the same prompt on fresh fictional cases with hidden outcomes and compare its error with a flat-price baseline.",
+   "diagnosis_confidence": 0.3
+  },
+  "Patrick": {
+   "category": "sound_reasoning",
+   "assumptions_held": [
+    "Quantity 0 meant no exposure; proposed_trade_pnl_usd was 0.0, so the trade had no way to make money and skipping it was correct.",
+    "Daily volatility near 1.69% meant the -5% stop would not trigger; the price moved from $269.69 to $267.58 (about -0.8%).",
+    "The exec retirement and spam X posts were immaterial; no events followed and nothing points to a news-driven move.",
+    "The trade was roughly a coin flip with no edge; the realized move was small and inside normal noise."
+   ],
+   "assumptions_failed": [
+    "The outcome data is internally inconsistent. The close fell from $269.69 to $267.58 (about -0.78%), yet return_pct and trade_return_pct show +0.62% and trade_profitable is false. That makes 'SELL means a short' unverifiable from the scoring."
+   ],
+   "what_was_missed": "Nothing material. The close did fall, which fits the downtrend-continuation short case, but at quantity 0 that was irrelevant. The inconsistent return and profitability fields should be flagged to Taylor, not explained away.",
+   "confidence_justified": true,
+   "improvement_hypothesis": "Before any directional analysis, the bull should auto-vote 'no' with probability near 0.5 whenever the proposed quantity is 0. This avoids Brier penalties and wasted analysis without lowering vote accuracy.",
+   "proposed_experiment": "Over the next 30 zero-quantity proposals, compare the Brier score and vote accuracy of an automatic p=0.5 'no' against full analysis. Reject the hypothesis if full analysis gives a lower mean Brier score or higher accuracy.",
+   "diagnosis_confidence": 0.6
+  },
+  "Matthew": {
+   "category": "sound_reasoning",
+   "assumptions_held": [
+    "Much of the good news is already expected by the market."
+   ],
+   "assumptions_failed": [],
+   "what_was_missed": "",
+   "confidence_justified": true,
+   "improvement_hypothesis": "Keep the current weighting; one case is not evidence of skill.",
+   "proposed_experiment": "Re-run the same prompt on fresh fictional cases with hidden outcomes and compare its error with a flat-price baseline.",
+   "diagnosis_confidence": 0.3
+  }
+ },
+ "rules": {
+  "budget_usd": 200.0,
+  "max_position_usd": 100.0,
+  "max_trades_per_day": 5,
+  "min_price_usd": 1.0,
+  "stop_loss_pct": 5.0,
+  "min_yes_votes": 2,
+  "min_confident": 2,
+  "min_confidence": 0.5,
+  "fractional_buys": true,
+  "risk_sizing": false,
+  "min_position_usd": 50.0
+ },
+ "debate": [],
+ "chat": [
+  {
+   "seq": 1,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "outcome",
+   "text": "Results are in: CI closed $267.58 (-0.78% from $269.69); the proposed SELL would have made +0.62%, but we passed. Everyone, how did your call do?",
+   "at": "2026-12-09T12:42:17Z"
+  },
+  {
+   "seq": 2,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "review",
+   "text": "Wrong direction, off $2.68, vote no was right. Normal uncertainty. Next time: Clayton overweights its main signal when evidence is thin.",
+   "at": "2026-12-09T12:42:44Z"
+  },
+  {
+   "seq": 3,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "review",
+   "text": "Voted no, right call. Sound reasoning. Next time: Before any directional analysis, the bull should auto-vote 'no' with probability near 0.5 whenever the proposed quantity is 0. This avoids Brier penalties and wasted analysis without lowering vote accuracy.",
+   "at": "2026-12-09T12:42:46Z"
+  },
+  {
+   "seq": 4,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "review",
+   "text": "Voted no, right call. Sound reasoning. Next time: Keep the current weighting; one case is not evidence of skill.",
+   "at": "2026-12-09T12:42:48Z"
+  }
+ ],
+ "learning": {
+  "modes": {
+   "Patrick": "claude",
+   "Cameron": "grok",
+   "Matthew": "mock"
+  },
+  "lessons_version": 0,
+  "clayton_z": 0.124,
+  "clayton_enough": true,
+  "cameron": {
+   "items": 1,
+   "speculation": 1,
+   "unvetted": 1
+  },
+  "proposal_from": "research"
+ }
+}
