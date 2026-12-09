@@ -114,6 +114,112 @@
    "scanned": 513,
    "headlines": 1,
    "big_news": []
+  },
+  {
+   "at": "2026-12-09T20:00:35+00:00",
+   "window": "late",
+   "triggers": [
+    {
+     "ticker": "NTRS",
+     "kinds": [
+      "stats",
+      "news"
+     ],
+     "score": 7.52,
+     "why": "moving -5.3% today, 3.5x its normal daily swing (1.5%); breaking news (outlook): Northern Trust Asset Management Releases 2027 Market Outlook"
+    },
+    {
+     "ticker": "SJM",
+     "kinds": [
+      "news"
+     ],
+     "score": 4.9,
+     "why": "breaking news (results): The J. M. Smucker Co. Announces Expiration and Results of Cash Tender Offers for Senior Notes; stock -3.1%"
+    },
+    {
+     "ticker": "CRM",
+     "kinds": [
+      "news"
+     ],
+     "score": 4.53,
+     "why": "breaking news (partnership): Google Cloud and Salesforce Announce 'Geminiforce' Strategic Partnership; stock -4.6%"
+    },
+    {
+     "ticker": "TFC",
+     "kinds": [
+      "news"
+     ],
+     "score": 4.45,
+     "why": "breaking news (acquisition): Truist Securities Serves as Financial Advisor for The Ensign Group's Acquisition; stock -1.9%"
+    },
+    {
+     "ticker": "HONA",
+     "kinds": [
+      "news"
+     ],
+     "score": 4.37,
+     "why": "breaking news (upgrades): Evercore ISI Upgrades Honeywell Aerospace Inc. Rating; stock +3.5%"
+    },
+    {
+     "ticker": "BKNG",
+     "kinds": [
+      "news"
+     ],
+     "score": 4.23,
+     "why": "breaking news (ceo): Booking Holdings CEO Discusses AI Adoption in Travel; stock +2.0%"
+    },
+    {
+     "ticker": "PEP",
+     "kinds": [
+      "news"
+     ],
+     "score": 4.18,
+     "why": "breaking news (halts): PepsiCo Halts Supply Chain Integration and Announces North American Leadership Changes; stock -1.6%"
+    },
+    {
+     "ticker": "CSCO",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.7,
+     "why": "breaking news (partnership): Airtel Africa and Cisco Announce Strategic IoT Partnership; stock +2.4%"
+    },
+    {
+     "ticker": "TDG",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.42,
+     "why": "moving +5.6% today, 3.4x its normal daily swing (1.6%)"
+    },
+    {
+     "ticker": "CMG",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.2,
+     "why": "moving +5.7% today, 3.2x its normal daily swing (1.8%)"
+    }
+   ],
+   "woken": [],
+   "spend_usd": 0.0,
+   "scanned": 513,
+   "headlines": 74,
+   "big_news": [
+    "AFL",
+    "BKNG",
+    "CRM",
+    "CSCO",
+    "HCA",
+    "HONA",
+    "LHX",
+    "NTRS",
+    "PEP",
+    "PG",
+    "SJM",
+    "TFC",
+    "TROW"
+   ]
   }
  ],
  "woken": [
@@ -121,5 +227,5 @@
   "CMG",
   "T"
  ],
- "last_news_check": "2026-12-09T18:47:26+00:00"
+ "last_news_check": "2026-12-09T20:00:35+00:00"
 }
