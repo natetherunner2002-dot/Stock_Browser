@@ -1,0 +1,44 @@
+# Free: crowded-trade study. Downloads FINRA's twice-monthly short interest (no key), then tests
+# "fade the crowd once momentum weakens" on the tuning years and the holdout vs SPY and random twins.
+# Results and the short interest file are kept on the crowding-data branch. No orders, no model calls.
+name: Crowding study
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/crowding-signal]
+    paths: [predictors/crowding.py, examples/crowding_study.py, examples/fetch_short_interest.py, .github/workflows/crowding-study.yml]
+permissions:
+  contents: write   # only to save results on the crowding-data branch
+concurrency:
+  group: crowding-study
+  cancel-in-progress: false
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - name: Data (bars, earlier short interest)
+        run: |
+          mkdir -p runs
+          git fetch -q --depth 1 origin backtest-data && git show FETCH_HEAD:bars.json.gz > runs/bars.json.gz
+          if git fetch -q --depth 1 origin crowding-data 2>/dev/null; then git show FETCH_HEAD:short_interest.json.gz > runs/short_interest.json.gz || true; fi
+      - name: FINRA short interest (free)
+        run: |
+          if [ ! -s runs/short_interest.json.gz ]; then
+            python3 examples/fetch_short_interest.py --bars runs/bars.json.gz --start 2021-06-01 --out runs/short_interest.json.gz
+          fi
+      - name: Study
+        run: |
+          python3 examples/crowding_study.py --bars runs/bars.json.gz --si runs/short_interest.json.gz --out runs/crowding
+          cat runs/crowding/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Save on crowding-data
+        run: |
+          mkdir /tmp/data && cp runs/short_interest.json.gz runs/crowding/report.md runs/crowding/results.json /tmp/data/
+          cd /tmp/data && git init -q -b crowding-data && git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -qm "Crowding study ($(date -u +%F))"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" crowding-data
