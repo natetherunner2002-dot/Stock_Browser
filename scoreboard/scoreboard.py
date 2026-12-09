@@ -28,7 +28,8 @@ def get(base, path):
 def spy_closes(start, end):
     for feed in ("sip", "iex"):
         try:
-            q = urlencode({"timeframe": "1Day", "start": start.isoformat(), "end": (end + timedelta(days=1)).isoformat(),
+            q = urlencode({"timeframe": "1Day", "start": start.isoformat(), "end": min(datetime.combine(end + timedelta(days=1), datetime.min.time(), NY),
+                                                           datetime.now(NY) - timedelta(minutes=16)).isoformat(),
                            "feed": feed, "adjustment": "all", "limit": 50})
             bars = get(DATA, "/stocks/SPY/bars?" + q).get("bars") or []
             if bars:
