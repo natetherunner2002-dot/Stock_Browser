@@ -44,10 +44,43 @@
     "T",
     "VZ"
    ]
+  },
+  {
+   "at": "2026-12-09T17:54:09+00:00",
+   "window": "scan",
+   "triggers": [
+    {
+     "ticker": "CMG",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.31,
+     "why": "moving +5.9% today, 3.3x its normal daily swing (1.8%)"
+    }
+   ],
+   "woken": [
+    {
+     "ticker": "CMG",
+     "kinds": [
+      "stats"
+     ],
+     "cost_usd": 0.1111,
+     "run_id": "CMG-2026-12-09-intraday-20261209T175453Z",
+     "trade_open": false,
+     "stopped": null
+    }
+   ],
+   "spend_usd": 0.111088,
+   "scanned": 513,
+   "headlines": 7,
+   "big_news": [
+    "JCI"
+   ]
   }
  ],
  "woken": [
-  "VZ"
+  "VZ",
+  "CMG"
  ],
- "last_news_check": "2026-12-09T16:19:23+00:00"
+ "last_news_check": "2026-12-09T17:54:09+00:00"
 }
