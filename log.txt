@@ -1,0 +1,123 @@
+cross/exit ema/long/open/1pd/etfs                       tune $    7,926 vs SPY $16,044 DD 20.9% n 1029 avg -0.045% gross -0.005% t -6.79
+cross/exit ema/long/open/1pd/all                        tune $      872 vs SPY $16,044 DD 91.3% n 10980 avg -0.110% gross +0.003% t -20.84
+cross/exit ema/long/open/3pd/etfs                       tune $    6,741 vs SPY $16,044 DD 33.0% n 1751 avg -0.045% gross -0.005% t -9.18
+cross/exit ema/long/open/3pd/all                        tune $      213 vs SPY $16,044 DD 97.9% n 18329 avg -0.104% gross +0.003% t -28.76
+cross/exit ema/long/skip15/1pd/etfs                     tune $    7,839 vs SPY $16,044 DD 21.8% n 1026 avg -0.047% gross -0.007% t -7.33
+cross/exit ema/long/skip15/1pd/all                      tune $      957 vs SPY $16,044 DD 90.5% n 10931 avg -0.107% gross +0.004% t -20.11
+cross/exit ema/long/skip15/3pd/etfs                     tune $    6,705 vs SPY $16,044 DD 33.3% n 1741 avg -0.046% gross -0.006% t -9.52
+cross/exit ema/long/skip15/3pd/all                      tune $      248 vs SPY $16,044 DD 97.5% n 18118 avg -0.101% gross +0.004% t -27.8
+cross/exit ema/long+short/open/1pd/etfs                 tune $    8,386 vs SPY $16,044 DD 17.7% n 1130 avg -0.031% gross +0.009% t -4.16
+cross/exit ema/long+short/open/1pd/all                  tune $      544 vs SPY $16,044 DD 94.6% n 10810 avg -0.134% gross +0.005% t -23.93
+cross/exit ema/long+short/open/3pd/etfs                 tune $    6,061 vs SPY $16,044 DD 40.0% n 2531 avg -0.039% gross +0.001% t -8.33
+cross/exit ema/long+short/open/3pd/all                  tune $       22 vs SPY $16,044 DD 99.8% n 25232 avg -0.120% gross +0.003% t -38.32
+cross/exit ema/long+short/skip15/1pd/etfs               tune $    8,265 vs SPY $16,044 DD 18.9% n 1128 avg -0.034% gross +0.006% t -4.59
+cross/exit ema/long+short/skip15/1pd/all                tune $      665 vs SPY $16,044 DD 93.4% n 10762 avg -0.125% gross +0.010% t -22.41
+cross/exit ema/long+short/skip15/3pd/etfs               tune $    6,015 vs SPY $16,044 DD 40.5% n 2523 avg -0.040% gross -0.000% t -8.54
+cross/exit ema/long+short/skip15/3pd/all                tune $       29 vs SPY $16,044 DD 99.7% n 25027 avg -0.116% gross +0.005% t -37.11
+cross/exit vwap/long/open/1pd/etfs                      tune $    8,844 vs SPY $16,044 DD 12.2% n 1029 avg -0.023% gross +0.017% t -2.02
+cross/exit vwap/long/open/1pd/all                       tune $    1,592 vs SPY $16,044 DD 84.9% n 8625 avg -0.105% gross +0.024% t -10.72
+cross/exit vwap/long/open/3pd/etfs                      tune $    8,217 vs SPY $16,044 DD 21.9% n 1751 avg -0.022% gross +0.018% t -2.54
+cross/exit vwap/long/open/3pd/all                       tune $    1,019 vs SPY $16,044 DD 90.1% n 11841 avg -0.095% gross +0.025% t -12.14
+cross/exit vwap/long/skip15/1pd/etfs                    tune $    8,858 vs SPY $16,044 DD 12.0% n 1026 avg -0.023% gross +0.017% t -1.99
+cross/exit vwap/long/skip15/1pd/all                     tune $    1,841 vs SPY $16,044 DD 82.7% n 8541 avg -0.097% gross +0.026% t -9.73
+cross/exit vwap/long/skip15/3pd/etfs                    tune $    8,210 vs SPY $16,044 DD 21.7% n 1741 avg -0.022% gross +0.018% t -2.56
+cross/exit vwap/long/skip15/3pd/all                     tune $    1,199 vs SPY $16,044 DD 88.5% n 11637 avg -0.089% gross +0.026% t -11.2
+cross/exit vwap/long+short/open/1pd/etfs                tune $    8,886 vs SPY $16,044 DD 14.9% n 1130 avg -0.020% gross +0.020% t -1.83
+cross/exit vwap/long+short/open/1pd/all                 tune $      758 vs SPY $16,044 DD 92.5% n 8824 avg -0.144% gross +0.019% t -15.0
+cross/exit vwap/long+short/open/3pd/etfs                tune $    7,172 vs SPY $16,044 DD 29.9% n 2522 avg -0.026% gross +0.014% t -3.43
+cross/exit vwap/long+short/open/3pd/all                 tune $      167 vs SPY $16,044 DD 98.4% n 15018 avg -0.135% gross +0.017% t -20.14
+cross/exit vwap/long+short/skip15/1pd/etfs              tune $    8,809 vs SPY $16,044 DD 15.0% n 1128 avg -0.022% gross +0.018% t -1.96
+cross/exit vwap/long+short/skip15/1pd/all               tune $      866 vs SPY $16,044 DD 91.4% n 8742 avg -0.138% gross +0.022% t -14.22
+cross/exit vwap/long+short/skip15/3pd/etfs              tune $    7,150 vs SPY $16,044 DD 30.1% n 2514 avg -0.026% gross +0.014% t -3.46
+cross/exit vwap/long+short/skip15/3pd/all               tune $      179 vs SPY $16,044 DD 98.2% n 14773 avg -0.135% gross +0.018% t -20.32
+cross/exit 2R/long/open/1pd/etfs                        tune $    7,966 vs SPY $16,044 DD 20.7% n 1029 avg -0.044% gross -0.004% t -5.3
+cross/exit 2R/long/open/1pd/all                         tune $      980 vs SPY $16,044 DD 90.4% n 11233 avg -0.102% gross +0.013% t -16.45
+cross/exit 2R/long/open/3pd/etfs                        tune $    6,956 vs SPY $16,044 DD 31.0% n 1713 avg -0.042% gross -0.002% t -7.17
+cross/exit 2R/long/open/3pd/all                         tune $      294 vs SPY $16,044 DD 97.1% n 17744 avg -0.099% gross +0.010% t -22.65
+cross/exit 2R/long/skip15/1pd/etfs                      tune $    7,985 vs SPY $16,044 DD 20.5% n 1026 avg -0.044% gross -0.004% t -5.28
+cross/exit 2R/long/skip15/1pd/all                       tune $    1,077 vs SPY $16,044 DD 89.4% n 11211 avg -0.098% gross +0.013% t -15.84
+cross/exit 2R/long/skip15/3pd/etfs                      tune $    6,956 vs SPY $16,044 DD 31.0% n 1703 avg -0.042% gross -0.002% t -7.22
+cross/exit 2R/long/skip15/3pd/all                       tune $      340 vs SPY $16,044 DD 96.7% n 17597 avg -0.095% gross +0.011% t -21.82
+cross/exit 2R/long+short/open/1pd/etfs                  tune $    8,355 vs SPY $16,044 DD 17.3% n 1130 avg -0.032% gross +0.009% t -3.63
+cross/exit 2R/long+short/open/1pd/all                   tune $      820 vs SPY $16,044 DD 91.9% n 11199 avg -0.111% gross +0.013% t -16.04
+cross/exit 2R/long+short/open/3pd/etfs                  tune $    6,034 vs SPY $16,044 DD 40.2% n 2437 avg -0.041% gross -0.001% t -7.54
+cross/exit 2R/long+short/open/3pd/all                   tune $      102 vs SPY $16,044 DD 99.0% n 22324 avg -0.102% gross +0.010% t -24.57
+cross/exit 2R/long+short/skip15/1pd/etfs                tune $    8,245 vs SPY $16,044 DD 18.4% n 1128 avg -0.034% gross +0.006% t -3.94
+cross/exit 2R/long+short/skip15/1pd/all                 tune $    1,008 vs SPY $16,044 DD 90.1% n 11215 avg -0.101% gross +0.016% t -14.85
+cross/exit 2R/long+short/skip15/3pd/etfs                tune $    6,001 vs SPY $16,044 DD 40.5% n 2429 avg -0.042% gross -0.002% t -7.65
+cross/exit 2R/long+short/skip15/3pd/all                 tune $      113 vs SPY $16,044 DD 98.9% n 22298 avg -0.100% gross +0.010% t -24.27
+pullback/exit ema/long/open/1pd/etfs                    tune $    8,108 vs SPY $16,044 DD 19.7% n 1108 avg -0.038% gross +0.002% t -6.51
+pullback/exit ema/long/open/1pd/all                     tune $      425 vs SPY $16,044 DD 95.8% n 13356 avg -0.118% gross -0.008% t -29.9
+pullback/exit ema/long/open/3pd/etfs                    tune $    5,525 vs SPY $16,044 DD 45.1% n 3086 avg -0.038% gross +0.002% t -12.97
+pullback/exit ema/long/open/3pd/all                     tune $        6 vs SPY $16,044 DD 99.9% n 31384 avg -0.117% gross -0.002% t -51.32
+pullback/exit ema/long/skip15/1pd/etfs                  tune $    8,198 vs SPY $16,044 DD 18.8% n 1105 avg -0.036% gross +0.004% t -6.2
+pullback/exit ema/long/skip15/1pd/all                   tune $      458 vs SPY $16,044 DD 95.4% n 13159 avg -0.117% gross -0.007% t -29.92
+pullback/exit ema/long/skip15/3pd/etfs                  tune $    5,722 vs SPY $16,044 DD 43.2% n 3076 avg -0.036% gross +0.004% t -12.04
+pullback/exit ema/long/skip15/3pd/all                   tune $        7 vs SPY $16,044 DD 99.9% n 31066 avg -0.116% gross -0.001% t -51.26
+pullback/exit ema/long+short/open/1pd/etfs              tune $    7,759 vs SPY $16,044 DD 23.6% n 1250 avg -0.040% gross -0.000% t -6.69
+pullback/exit ema/long+short/open/1pd/all               tune $      230 vs SPY $16,044 DD 97.7% n 12854 avg -0.146% gross -0.004% t -29.75
+pullback/exit ema/long+short/open/3pd/etfs              tune $    4,875 vs SPY $16,044 DD 51.4% n 3750 avg -0.038% gross +0.002% t -12.78
+pullback/exit ema/long+short/open/3pd/all               tune $        1 vs SPY $16,044 DD 100.0% n 31959 avg -0.151% gross +0.000% t -62.64
+pullback/exit ema/long+short/skip15/1pd/etfs            tune $    7,934 vs SPY $16,044 DD 21.1% n 1250 avg -0.037% gross +0.003% t -6.22
+pullback/exit ema/long+short/skip15/1pd/all             tune $      224 vs SPY $16,044 DD 97.8% n 12584 avg -0.150% gross -0.004% t -32.21
+pullback/exit ema/long+short/skip15/3pd/etfs            tune $    4,908 vs SPY $16,044 DD 51.1% n 3750 avg -0.038% gross +0.002% t -12.79
+pullback/exit ema/long+short/skip15/3pd/all             tune $        1 vs SPY $16,044 DD 100.0% n 31719 avg -0.151% gross +0.001% t -64.47
+pullback/exit vwap/long/open/1pd/etfs                   tune $    9,104 vs SPY $16,044 DD 13.0% n 1108 avg -0.016% gross +0.024% t -1.42
+pullback/exit vwap/long/open/1pd/all                    tune $      812 vs SPY $16,044 DD 92.0% n 9076 avg -0.137% gross +0.019% t -15.66
+pullback/exit vwap/long/open/3pd/etfs                   tune $    8,164 vs SPY $16,044 DD 24.4% n 2240 avg -0.018% gross +0.022% t -2.34
+pullback/exit vwap/long/open/3pd/all                    tune $      272 vs SPY $16,044 DD 97.3% n 13808 avg -0.129% gross +0.026% t -19.78
+pullback/exit vwap/long/skip15/1pd/etfs                 tune $    9,281 vs SPY $16,044 DD 11.3% n 1105 avg -0.013% gross +0.027% t -1.09
+pullback/exit vwap/long/skip15/1pd/all                  tune $      947 vs SPY $16,044 DD 90.7% n 8797 avg -0.132% gross +0.018% t -14.66
+pullback/exit vwap/long/skip15/3pd/etfs                 tune $    8,255 vs SPY $16,044 DD 23.2% n 2216 avg -0.017% gross +0.023% t -2.22
+pullback/exit vwap/long/skip15/3pd/all                  tune $      363 vs SPY $16,044 DD 96.5% n 13350 avg -0.122% gross +0.027% t -17.89
+pullback/exit vwap/long+short/open/1pd/etfs             tune $    9,398 vs SPY $16,044 DD 13.9% n 1250 avg -0.009% gross +0.031% t -0.77
+pullback/exit vwap/long+short/open/1pd/all              tune $      327 vs SPY $16,044 DD 96.8% n 8726 avg -0.194% gross +0.026% t -19.64
+pullback/exit vwap/long+short/open/3pd/etfs             tune $    6,910 vs SPY $16,044 DD 37.5% n 3228 avg -0.022% gross +0.018% t -3.42
+pullback/exit vwap/long+short/open/3pd/all              tune $       21 vs SPY $16,044 DD 99.8% n 17518 avg -0.174% gross +0.018% t -29.31
+pullback/exit vwap/long+short/skip15/1pd/etfs           tune $    9,773 vs SPY $16,044 DD 10.9% n 1250 avg -0.003% gross +0.037% t -0.24
+pullback/exit vwap/long+short/skip15/1pd/all            tune $      361 vs SPY $16,044 DD 96.5% n 8305 avg -0.198% gross +0.022% t -20.24
+pullback/exit vwap/long+short/skip15/3pd/etfs           tune $    6,986 vs SPY $16,044 DD 36.8% n 3202 avg -0.022% gross +0.018% t -3.36
+pullback/exit vwap/long+short/skip15/3pd/all            tune $       24 vs SPY $16,044 DD 99.8% n 16988 avg -0.175% gross +0.017% t -29.73
+pullback/exit 2R/long/open/1pd/etfs                     tune $    8,962 vs SPY $16,044 DD 13.9% n 1108 avg -0.019% gross +0.021% t -2.3
+pullback/exit 2R/long/open/1pd/all                      tune $      811 vs SPY $16,044 DD 92.1% n 11986 avg -0.104% gross +0.022% t -16.22
+pullback/exit 2R/long/open/3pd/etfs                     tune $    7,322 vs SPY $16,044 DD 29.8% n 2539 avg -0.024% gross +0.016% t -4.14
+pullback/exit 2R/long/open/3pd/all                      tune $      159 vs SPY $16,044 DD 98.5% n 19212 avg -0.106% gross +0.019% t -21.98
+pullback/exit 2R/long/skip15/1pd/etfs                   tune $    8,914 vs SPY $16,044 DD 13.4% n 1105 avg -0.021% gross +0.019% t -2.46
+pullback/exit 2R/long/skip15/1pd/all                    tune $    1,002 vs SPY $16,044 DD 90.2% n 11791 avg -0.097% gross +0.021% t -14.86
+pullback/exit 2R/long/skip15/3pd/etfs                   tune $    7,267 vs SPY $16,044 DD 29.7% n 2528 avg -0.025% gross +0.015% t -4.3
+pullback/exit 2R/long/skip15/3pd/all                    tune $      217 vs SPY $16,044 DD 97.9% n 19002 avg -0.100% gross +0.020% t -20.49
+pullback/exit 2R/long+short/open/1pd/etfs               tune $    8,707 vs SPY $16,044 DD 17.8% n 1250 avg -0.022% gross +0.018% t -2.49
+pullback/exit 2R/long+short/open/1pd/all                tune $      630 vs SPY $16,044 DD 93.8% n 11372 avg -0.120% gross +0.019% t -15.81
+pullback/exit 2R/long+short/open/3pd/etfs               tune $    7,013 vs SPY $16,044 DD 37.0% n 3469 avg -0.020% gross +0.020% t -3.71
+pullback/exit 2R/long+short/open/3pd/all                tune $       39 vs SPY $16,044 DD 99.6% n 22484 avg -0.122% gross +0.018% t -24.93
+pullback/exit 2R/long+short/skip15/1pd/etfs             tune $    8,657 vs SPY $16,044 DD 18.2% n 1250 avg -0.023% gross +0.017% t -2.65
+pullback/exit 2R/long+short/skip15/1pd/all              tune $      735 vs SPY $16,044 DD 92.8% n 11144 avg -0.116% gross +0.016% t -15.24
+pullback/exit 2R/long+short/skip15/3pd/etfs             tune $    6,842 vs SPY $16,044 DD 36.8% n 3456 avg -0.021% gross +0.018% t -4.07
+pullback/exit 2R/long+short/skip15/3pd/all              tune $       50 vs SPY $16,044 DD 99.5% n 22260 avg -0.117% gross +0.017% t -24.05
+# VWAP + EMA9 3-minute rule (2026-12-09)
+
+Symbols: SPY, QQQ, AAPL, MSFT, NVDA, AMZN, META, GOOGL, TSLA, AMD, NFLX, AVGO, COIN, PLTR, MU, INTC, BA, JPM, XOM, UBER, SHOP, CRM, ORCL, DIS, BAC, WMT, LLY, COST, UNH, MARA. Tuning 2022-10-03..2025-03-31, holdout 2025-04-01..2026-12-08. $10,000 start each period, slippage 2 bps/side ETFs, 5 bps/side stocks, next-bar-open fills.
+96 versions, luck bar t > 3.02. Passed tuning: 0.
+
+| version | tuning $ | SPY $ | DD | trades | avg/trade | gross | t |
+|---|---|---|---|---|---|---|---|
+| pullback/exit vwap/long+short/skip15/1pd/etfs | 9,773 | 16,044 | 10.9% | 1250 | -0.003% | +0.037% | -0.24 |
+| pullback/exit vwap/long+short/open/1pd/etfs | 9,398 | 16,044 | 13.9% | 1250 | -0.009% | +0.031% | -0.77 |
+| pullback/exit vwap/long/skip15/1pd/etfs | 9,281 | 16,044 | 11.3% | 1105 | -0.013% | +0.027% | -1.09 |
+| pullback/exit vwap/long/open/1pd/etfs | 9,104 | 16,044 | 13.0% | 1108 | -0.016% | +0.024% | -1.42 |
+| pullback/exit 2R/long/open/1pd/etfs | 8,962 | 16,044 | 13.9% | 1108 | -0.019% | +0.021% | -2.3 |
+| pullback/exit 2R/long/skip15/1pd/etfs | 8,914 | 16,044 | 13.4% | 1105 | -0.021% | +0.019% | -2.46 |
+| cross/exit vwap/long+short/open/1pd/etfs | 8,886 | 16,044 | 14.9% | 1130 | -0.020% | +0.020% | -1.83 |
+| cross/exit vwap/long/skip15/1pd/etfs | 8,858 | 16,044 | 12.0% | 1026 | -0.023% | +0.017% | -1.99 |
+| cross/exit vwap/long/open/1pd/etfs | 8,844 | 16,044 | 12.2% | 1029 | -0.023% | +0.017% | -2.02 |
+| cross/exit vwap/long+short/skip15/1pd/etfs | 8,809 | 16,044 | 15.0% | 1128 | -0.022% | +0.018% | -1.96 |
+| pullback/exit 2R/long+short/open/1pd/etfs | 8,707 | 16,044 | 17.8% | 1250 | -0.022% | +0.018% | -2.49 |
+| pullback/exit 2R/long+short/skip15/1pd/etfs | 8,657 | 16,044 | 18.2% | 1250 | -0.023% | +0.017% | -2.65 |
+| cross/exit ema/long+short/open/1pd/etfs | 8,386 | 16,044 | 17.7% | 1130 | -0.031% | +0.009% | -4.16 |
+| cross/exit 2R/long+short/open/1pd/etfs | 8,355 | 16,044 | 17.3% | 1130 | -0.032% | +0.009% | -3.63 |
+| cross/exit ema/long+short/skip15/1pd/etfs | 8,265 | 16,044 | 18.9% | 1128 | -0.034% | +0.006% | -4.59 |
+
+## Holdout (scored once)
+
+- **best on tuning**: pullback/exit vwap/long+short/skip15/1pd/etfs. Holdout $8,685 vs SPY $13,210, DD 15.5%, 850 trades, avg -0.033%, win 24%, t -2.47. Twins beaten: tuning 100%, holdout 66%. Double slippage: $7,327. With PDT limit (3 per 5 days): $9,412 (255 trades). PASSES: False
+- **closest to the reel**: cross/exit ema/long+short/open/3pd/etfs. Holdout $7,220 vs SPY $13,210, DD 28.3%, 1668 trades, avg -0.039%, win 30%, t -6.77. Twins beaten: tuning 58%, holdout 71%. Double slippage: $5,169. With PDT limit (3 per 5 days): $9,937 (251 trades). PASSES: False
