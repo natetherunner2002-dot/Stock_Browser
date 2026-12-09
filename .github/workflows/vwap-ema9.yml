@@ -32,7 +32,7 @@ jobs:
         run: mkdir -p runs && python3 examples/fetch_intraday.py --start 2022-09-01 --out runs/intraday.npz $SYMBOLS
       - name: Study
         run: |
-          python3 examples/vwap_ema_study.py runs/intraday.npz runs/vwap | tee runs/vwap/log.txt
+          mkdir -p runs/vwap && python3 examples/vwap_ema_study.py runs/intraday.npz runs/vwap | tee runs/vwap/log.txt
           cat runs/vwap/report.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
