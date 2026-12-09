@@ -1,131 +1,7 @@
 {
  "day": "2026-12-09",
- "ran_at": "2026-12-09T12:42:17+00:00",
- "settled": [
-  {
-   "ticker": "CI",
-   "run_id": "CI-2026-12-07-20261208T125852Z",
-   "trade": false,
-   "outcome": {
-    "ticker": "CI",
-    "entry_usd": 269.69,
-    "close_usd": 267.58,
-    "return_pct": -0.78,
-    "benchmark_return_pct": 0.483,
-    "excess_return_pct": -1.26,
-    "events_after": [],
-    "open_usd": 269.26,
-    "proposed_trade_pnl_usd": 0.0,
-    "trade_return_pct": 0.62,
-    "date": "2026-12-08"
-   },
-   "scores": {
-    "Clayton": {
-     "actual_direction": "down",
-     "direction_correct": false,
-     "forecast_error_usd": 2.68,
-     "return_error_pct": 0.99,
-     "brier": 0.2401,
-     "vote": "no",
-     "vote_correct": true
-    },
-    "Patrick": {
-     "vote": "no",
-     "trade_profitable": false,
-     "vote_correct": true,
-     "brier": 0.2304
-    },
-    "Matthew": {
-     "vote": "no",
-     "trade_profitable": false,
-     "vote_correct": true,
-     "brier": 0.1521
-    }
-   }
-  },
-  {
-   "ticker": "JNJ",
-   "run_id": "JNJ-2026-12-07-20261208T125802Z",
-   "trade": false,
-   "outcome": {
-    "ticker": "JNJ",
-    "entry_usd": 267.88,
-    "close_usd": 267.66,
-    "return_pct": -0.08,
-    "benchmark_return_pct": 0.483,
-    "excess_return_pct": -0.56,
-    "events_after": [],
-    "open_usd": 265.25,
-    "proposed_trade_pnl_usd": 0.9,
-    "trade_return_pct": 0.91,
-    "date": "2026-12-08"
-   },
-   "scores": {
-    "Clayton": {
-     "actual_direction": "flat",
-     "direction_correct": false,
-     "forecast_error_usd": 0.68,
-     "return_error_pct": 0.25,
-     "brier": 0.2304,
-     "vote": "yes",
-     "vote_correct": true
-    },
-    "Patrick": {
-     "vote": "no",
-     "trade_profitable": true,
-     "vote_correct": false,
-     "brier": 0.2704
-    },
-    "Matthew": {
-     "vote": "no",
-     "trade_profitable": true,
-     "vote_correct": false,
-     "brier": 0.36
-    }
-   }
-  },
-  {
-   "ticker": "MS",
-   "run_id": "MS-2026-12-07-20261208T125701Z",
-   "trade": false,
-   "outcome": {
-    "ticker": "MS",
-    "entry_usd": 167.28,
-    "close_usd": 168.4,
-    "return_pct": 0.67,
-    "benchmark_return_pct": 0.483,
-    "excess_return_pct": 0.19,
-    "events_after": [],
-    "open_usd": 167.97,
-    "proposed_trade_pnl_usd": 0.26,
-    "trade_return_pct": 0.26,
-    "date": "2026-12-08"
-   },
-   "scores": {
-    "Clayton": {
-     "actual_direction": "up",
-     "direction_correct": true,
-     "forecast_error_usd": -0.77,
-     "return_error_pct": -0.46,
-     "brier": 0.2601,
-     "vote": "yes",
-     "vote_correct": true
-    },
-    "Patrick": {
-     "vote": "no",
-     "trade_profitable": true,
-     "vote_correct": false,
-     "brier": 0.25
-    },
-    "Matthew": {
-     "vote": "no",
-     "trade_profitable": true,
-     "vote_correct": false,
-     "brier": 0.5776
-    }
-   }
-  }
- ],
+ "ran_at": "2026-12-09T13:39:21+00:00",
+ "settled": [],
  "decided": [
   {
    "ticker": "PNW",
@@ -265,11 +141,15 @@
   "clayton_z_call": 0.1,
   "changes": []
  },
- "stopped": null,
  "costs_usd": {
-  "Cameron": 0.2316,
-  "Patrick": 0.2636,
-  "Patrick_reviews_part": 0.0694
+  "Cameron": 0.0,
+  "Patrick": 0.0,
+  "Patrick_reviews_part": 0.0
  },
- "claude_total_spent_usd": 1.0334
+ "claude_total_spent_usd": 1.0334,
+ "matthew_openai": {
+  "completed_calls": 0,
+  "reserved_usd": 0.0,
+  "total_reserved_usd": 0.06802
+ }
 }
