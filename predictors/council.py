@@ -35,6 +35,7 @@ from .chat import GroupChat
 from .ledger import utc_now
 from .clayton_stats import forecast as clayton_forecast
 from .providers import _sentiment, mock_review, parse_json
+from .setups import BREAKOUT, GAP_AND_GO
 from .round import TAYLOR, call_text, evidence_lines, public_view, score
 from .schema import FAILURE_CATEGORIES, PREDICTION_SCHEMA, REVIEW_SCHEMA, validate
 
@@ -121,6 +122,13 @@ class RiskRules:
     fractional_buys: bool = True        # buy part of a share (Alpaca allows it); short sells stay whole shares
     risk_sizing: bool = False           # size each trade by how sure the voters are and how jumpy the stock is
     min_position_usd: float = 50.0      # with risk_sizing: the size of a barely-passing, iffy trade
+    # Unfreezing the council (Nate, 2026-12-08; paper only). Each one can be turned off on its own.
+    setup_rules: bool = True            # gap-and-go goes ahead on the tested rule; Patrick's yes alone passes a breakout
+    setup_stop_pct: float = 15.0        # stop for the 10-day setup trades (a 5% stop sells volatile gappers on noise)
+    setup_same_risk: bool = True        # shrink setup trades so a stop-out loses no more than a 5%-stop trade would
+    starter_usd: float = 50.0           # near coin-flip vote that failed: a small starter instead of a skip (0 = off)
+    starter_min_odds: float = 0.45      # Patrick's and Matthew's average odds the trade makes money, for a starter
+    max_starters_per_day: int = 2
 
     @classmethod
     def from_env(cls):
@@ -135,11 +143,24 @@ class RiskRules:
                     raise ValueError(f"{env} must be a positive number")
                 kw[field] = value
         kw["risk_sizing"] = os.environ.get("TAYLOR_RISK_SIZING", "").strip().lower() in {"1", "true", "yes"}
+        if os.environ.get("TAYLOR_SETUP_RULES", "").strip().lower() in {"0", "false", "no", "off"}:
+            kw["setup_rules"] = False
+        for field, env in (("starter_usd", "TAYLOR_STARTER_USD"), ("setup_stop_pct", "TAYLOR_SETUP_STOP_PCT")):
+            raw = os.environ.get(env, "").strip()
+            if raw:
+                value = float(raw)
+                if not (math.isfinite(value) and value >= 0):
+                    raise ValueError(f"{env} must be zero or a positive number")
+                kw[field] = value
         rules = cls(**kw)
         if rules.min_position_usd > rules.max_position_usd:
             raise ValueError("TAYLOR_MIN_POSITION_USD can't be more than TAYLOR_MAX_POSITION_USD")
         if rules.max_position_usd > rules.budget_usd:
             raise ValueError("TAYLOR_MAX_POSITION_USD can't be more than TAYLOR_BUDGET_USD")
+        if not 0 < rules.setup_stop_pct < 50:
+            raise ValueError("TAYLOR_SETUP_STOP_PCT must be between 0 and 50")
+        if rules.starter_usd > rules.max_position_usd:
+            raise ValueError("TAYLOR_STARTER_USD can't be more than TAYLOR_MAX_POSITION_USD")
         return rules
 
 
@@ -150,6 +171,7 @@ class Taylor:
         self.rules = rules or RiskRules()
         self.cash_usd = self.rules.budget_usd if cash_usd is None else cash_usd
         self.trades_today = trades_today
+        self.starters_today = 0
 
     def propose(self, case, stats):
         """Side from the research's net signal; if the research is neutral, from Clayton's stats.
@@ -157,7 +179,10 @@ class Taylor:
         Returns None when neither gives a direction. Size fills the position limit: fractional
         shares for buys when fractional_buys is on, whole shares for short sells."""
         signal = sum(_sentiment(r["finding"]) for r in case["research"])
-        if signal > 0:
+        setup = case.get("setup") if self.rules.setup_rules else None
+        if setup:  # a tested setup is a long idea held for its tested period
+            side, why = "BUY", setup["why"]
+        elif signal > 0:
             side, why = "BUY", f"research leans positive ({signal:+d} net signals)"
         elif signal < 0:
             side, why = "SELL", f"research leans negative ({signal:+d} net signals)"
@@ -173,8 +198,47 @@ class Taylor:
             qty = math.floor(self.rules.max_position_usd / price * 10000) / 10000
         else:
             qty = max(0, math.floor(self.rules.max_position_usd / price))
-        return {"symbol": case["ticker"], "side": side, "qty": qty, "entry_usd": price,
-                "horizon": case["horizon"], "why": why, "stop_loss_pct": self.rules.stop_loss_pct}
+        proposal = {"symbol": case["ticker"], "side": side, "qty": qty, "entry_usd": price,
+                    "horizon": case["horizon"], "why": why, "stop_loss_pct": self.rules.stop_loss_pct, "hold_days": 1}
+        if setup:
+            proposal.update(setup=setup["name"], hold_days=setup["hold_days"], stop_loss_pct=self.rules.setup_stop_pct,
+                            horizon=f"up to {setup['hold_days']} sessions (the tested hold)")
+            proposal = self.resize(proposal, self.rules.max_position_usd, "")
+        return proposal
+
+    def setup_cap_usd(self):
+        """Most a setup trade may hold: with setup_same_risk, small enough that its wider stop loses no more than
+        a full-size trade at the normal stop (for $500 and 5% vs 15%: about $166)."""
+        r = self.rules
+        if not r.setup_same_risk or r.setup_stop_pct <= r.stop_loss_pct:
+            return r.max_position_usd
+        return r.max_position_usd * r.stop_loss_pct / r.setup_stop_pct
+
+    def resize(self, proposal, usd, why):
+        """The proposal at `usd` (never above the setup cap for a setup trade, nor above cash)."""
+        if proposal.get("setup"):
+            usd = min(usd, self.setup_cap_usd())
+        usd = max(0.0, min(usd, self.cash_usd))
+        price = proposal["entry_usd"]
+        if price <= 0:
+            qty = 0
+        elif proposal["side"] == "BUY" and self.rules.fractional_buys:
+            qty = math.floor(usd / price * 10000) / 10000
+        else:
+            qty = max(0, math.floor(usd / price))
+        out = {**proposal, "qty": qty}
+        if why:
+            out.update(size_usd=round(usd, 2), size_why=why)
+        return out
+
+    def starter(self, proposal, odds):
+        """A small starter position for a near coin-flip that failed the vote, or None."""
+        r = self.rules
+        if r.starter_usd <= 0 or self.starters_today >= r.max_starters_per_day or odds is None \
+                or odds < r.starter_min_odds:
+            return None
+        return self.resize(proposal, r.starter_usd, f"${r.starter_usd:g} starter: the vote was close to a coin flip "
+                                                    f"(Patrick and Matthew put the odds at {odds:.0%} on average)")
 
     def size_by_risk(self, proposal, case, confidences, yes_votes):
         """Risk-based size (rules.risk_sizing): from min_position_usd for an iffy trade up to max_position_usd for a
@@ -192,6 +256,8 @@ class Taylor:
         vol = (sum((x - sum(rets) / len(rets)) ** 2 for x in rets) / (len(rets) - 1)) ** 0.5 if len(rets) > 2 else 0.0
         calm = min(1.0, max(0.3, 0.02 / vol)) if vol > 0 else 1.0
         usd = r.min_position_usd + (r.max_position_usd - r.min_position_usd) * sure * unanimity * calm
+        if proposal.get("setup"):
+            usd = min(usd, self.setup_cap_usd())
         usd = min(usd, self.cash_usd)
         usd = max(0.0, math.floor(usd / 10) * 10)
         price = proposal["entry_usd"]
@@ -214,12 +280,15 @@ class Taylor:
             (f"position ${cost:g} <= ${self.cash_usd:g} cash", cost <= self.cash_usd),
             (f"price ${proposal['entry_usd']:g} >= ${r.min_price_usd:g}", proposal["entry_usd"] >= r.min_price_usd),
             (f"trades today {self.trades_today} < {r.max_trades_per_day}", self.trades_today < r.max_trades_per_day),
-        ]
+        ] + ([(f"setup trade ${cost:g} <= ${self.setup_cap_usd():.2f} (same risk at a -{r.setup_stop_pct:g}% stop)",
+               cost <= round(self.setup_cap_usd(), 2) + 0.01)] if proposal.get("setup") else []) \
+          + ([(f"starter ${cost:g} <= ${r.starter_usd:g}", cost <= r.starter_usd + 0.01)]
+             if proposal.get("approved_by") == "starter" else [])
 
     def pnl(self, proposal, close):
         """Simulated P&L with the stop-loss applied."""
         move = (close - proposal["entry_usd"]) * (1 if proposal["side"] == "BUY" else -1)
-        worst = -proposal["entry_usd"] * self.rules.stop_loss_pct / 100
+        worst = -proposal["entry_usd"] * proposal.get("stop_loss_pct", self.rules.stop_loss_pct) / 100
         return round(max(move, worst) * proposal["qty"], 2)
 
 
@@ -467,7 +536,7 @@ def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=No
     chat = GroupChat(run_id, ticker, emit, title=chat_title) if group_chat else None
     say = chat.post if chat else (lambda *a, **k: None)
     names = sorted({r["agent"] for r in pub["research"]})
-    say(TAYLOR, f"New round on {ticker} (last close ${entry:g}). "
+    say(TAYLOR, f"New round on {ticker} (last close ${entry:g}). Our goal is $1,000,000, one sound trade at a time. "
                 + (f"{' and '.join(names)}, what have you got?" if names else "No research came in, so we go on the numbers."),
         to=names, kind="open")
 
@@ -545,7 +614,18 @@ def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=No
                                        f"{gate[n]['reason']}"})
         say(n, f"Worth a vote? {'Yes' if gate[n]['worth_voting'] else 'No'}. {gate[n]['reason']}", to=[TAYLOR],
             kind="gate" if gate[n]["worth_voting"] else "pass")
-    if len(confident) < taylor.rules.min_confident:
+    setup = proposal.get("setup") if taylor.rules.setup_rules else None
+    odds = round((arguments[BULL]["probability"] + arguments[BEAR]["probability"]) / 2, 3)
+    close_call = taylor.starter(proposal, odds) is not None
+    if len(confident) < taylor.rules.min_confident and (setup or close_call):
+        reason = ({GAP_AND_GO: "this is a gap-and-go, so it goes to a vote, but the tested rule decides",
+                   BREAKOUT: "this is a breakout, so it goes to a vote: Patrick's yes is enough"}.get(setup)
+                  or f"the odds are close to a coin flip ({odds:.0%}), so we vote; if it fails I'll take a small starter")
+        ledger.append("gate_override", run_id, {"reason": reason, "setup": setup, "odds": odds}, agent=TAYLOR)
+        emit({"type": "note", "agent": TAYLOR, "kind": "gate", "symbol": ticker, "ref": trade_id,
+              "text": f"Not enough confidence for a normal vote, but {reason}."})
+        say(TAYLOR, f"Not enough confidence for a normal vote, but {reason}.", to=list(VOTERS), kind="gate")
+    elif len(confident) < taylor.rules.min_confident:
         why = (f"not enough confidence to vote ({len(confident)} of {len(VOTERS)} confident: "
                f"{', '.join(confident) or 'none'})")
         ledger.append("trade", run_id, {"agent": TAYLOR, "skipped": why, "proposal": proposal}, agent=TAYLOR)
@@ -576,11 +656,29 @@ def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=No
               "vote_reason": v["reason"]})
         say(name, f"I vote {v['vote']}. {v['reason']}", to=[TAYLOR], kind="vote")
     yes = [n for n, v in votes.items() if v["vote"] == "yes"]
-    passed = len(yes) >= taylor.rules.min_yes_votes
     tally_text = f"Vote {len(yes)}-{len(VOTERS) - len(yes)} " + ", ".join(f"{n} {votes[n]['vote']}" for n in VOTERS)
+    # Who approved the trade: the vote, the gap-and-go rule (Patrick's no is not a veto there), Patrick alone on a
+    # breakout (his proven strength), or a small starter when the vote failed close to a coin flip.
+    if len(yes) >= taylor.rules.min_yes_votes:
+        approved_by = "vote"
+    elif setup == GAP_AND_GO:
+        approved_by = "gap_and_go_rule"
+        tally_text += ". Gap-and-go: the tested rule takes it, the vote is recorded for learning"
+    elif setup == BREAKOUT and votes[BULL]["vote"] == "yes":
+        approved_by = "patrick_breakout"
+        tally_text += ". Breakout: Patrick's yes is enough"
+    elif (started := taylor.starter(proposal, odds)) is not None:
+        approved_by, proposal = "starter", started
+        tally_text += f". Close to a coin flip ({odds:.0%}): {started['size_why'].split(':')[0]}"
+        ledger.append("sizing", run_id, {"qty": proposal["qty"], "why": proposal["size_why"]}, agent=TAYLOR)
+    else:
+        approved_by = None
+    passed = approved_by is not None
+    if passed:
+        proposal = {**proposal, "approved_by": approved_by}
 
     # 7. Taylor's risk checks, then the simulated trade.
-    if passed:
+    if passed and approved_by != "starter":
         sure = [arguments[n]["confidence"] for n in (BULL, BEAR) if n in yes] + \
                ([stats["probability"]] if STATS in yes else [])
         sized = taylor.size_by_risk(proposal, pub, sure, len(yes))
@@ -594,6 +692,7 @@ def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=No
     if passed and all(ok for _, ok in checks):
         trade = {"id": trade_id, "agent": TAYLOR, **proposal, "mode": "simulated paper", "votes": votes}
         taylor.trades_today += 1
+        taylor.starters_today += approved_by == "starter"
         taylor.cash_usd -= round(proposal["qty"] * proposal["entry_usd"], 2)  # the budget carries across the day
         ledger.append("trade", run_id, trade, agent=TAYLOR)
         emit({"agent": TAYLOR, "id": trade_id, "status": "open", "symbol": ticker, "side": proposal["side"],

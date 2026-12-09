@@ -196,7 +196,7 @@ def decide(args, state, data, provider, emit, cameron_provider=None, log=print, 
     store = store or lessons.empty_store()
     tickers = tickers_arg(args.tickers)
     cases = alpaca_cases(tickers, mode="live", data=data, news=True, scan=None if tickers else args.scan,
-                         top=args.top, log=log)
+                         top=args.top, log=log, setups=True)
     spy = dict(data.daily_closes([BENCHMARK], days=3).get(BENCHMARK) or [])
     return run_cases(args, state, cases, provider, emit, cameron_provider, log=log, store=store,
                      benchmark=lambda case: spy.get(case["as_of"]))
@@ -220,6 +220,8 @@ def run_cases(args, state, cases, provider, emit, cameron_provider=None, log=pri
                 if case.get("intraday") else
                 f"decide before the open, last close {case['as_of']} ${case['prior_closes_usd'][-1]:g}")
         log(f"{case['ticker']}: {when}, {sum(r['agent'] == 'Dillon' for r in case['research'])} Dillon headline(s)")
+        if case.get("setup"):
+            log(f"  Setup: {case['setup']['why']}")
         if cameron_provider:
             try:
                 cam = cameron_provider(case["ticker"])

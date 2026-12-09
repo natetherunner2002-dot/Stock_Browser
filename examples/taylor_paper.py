@@ -42,6 +42,37 @@ class PaperAlpaca:
             raise PaperError("Alpaca Paper did not confirm the request. Check the order before retrying.") from error
 
 
+MAX_HOLD_DAYS = 10
+
+
+def approved(record):
+    """Who approved the trade, checked against the record itself (council.py sets trade["approved_by"]):
+    vote = two yes votes; gap_and_go_rule = a gap-and-go with the setup rules on; patrick_breakout = a breakout
+    with Patrick's yes; starter = a small position no bigger than the round's starter_usd."""
+    trade, votes, rules = record["trade"], record.get("votes", {}), record.get("rules", {})
+    kind = trade.get("approved_by", "vote")
+    yes = sum(votes.get(agent, {}).get("vote") == "yes" for agent in ("Patrick", "Matthew", "Clayton"))
+    hold = trade.get("hold_days", 1)
+    if not isinstance(hold, int) or not 1 <= hold <= MAX_HOLD_DAYS:
+        raise PaperError(f"Hold days must be a whole number from 1 to {MAX_HOLD_DAYS}.")
+    if kind == "vote":
+        ok = yes >= 2
+    elif kind == "gap_and_go_rule":
+        ok = rules.get("setup_rules") is True and trade.get("setup") == "gap_and_go"
+    elif kind == "patrick_breakout":
+        ok = (rules.get("setup_rules") is True and trade.get("setup") == "breakout"
+              and votes.get("Patrick", {}).get("vote") == "yes")
+    elif kind == "starter":
+        cap = Decimal(str(rules.get("starter_usd", 0)))
+        ok = cap > 0 and Decimal(str(trade["qty"])) * Decimal(str(trade["entry_usd"])) <= cap + Decimal("0.01")
+    else:
+        ok = False
+    if not ok:
+        raise PaperError("The trade needs at least two yes votes." if kind == "vote" else
+                         f"The trade's approval ({kind}) does not match the round's record.")
+    return kind
+
+
 def plan(record):
     if record.get("status") != "pending" or record.get("passed") is not True:
         raise PaperError("Use a pending round with a passed council vote.")
@@ -50,8 +81,7 @@ def plan(record):
     votes = record.get("votes", {})
     if not trade or not checks or any(ok is not True for _, ok in checks):
         raise PaperError("Taylor must have approved the trade and passed all risk checks.")
-    if sum(votes.get(agent, {}).get("vote") == "yes" for agent in ("Patrick", "Matthew", "Clayton")) < 2:
-        raise PaperError("The trade needs at least two yes votes.")
+    approved(record)
     symbol = trade["symbol"]
     if trade["side"] != "BUY" or not re.fullmatch(r"[A-Z][A-Z.]{0,9}", symbol):
         raise PaperError("This pilot supports long equity buys only.")

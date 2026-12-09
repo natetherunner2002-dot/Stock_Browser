@@ -25,6 +25,7 @@ NEWS_URL = "https://data.alpaca.markets/v1beta1/news"
 SNAPSHOT_URL = "https://data.alpaca.markets/v2/stocks/snapshots"
 DEFAULT_TICKERS = ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL"]  # large S&P 500 / Nasdaq-100 names
 BENCHMARK = "SPY"  # S&P 500 ETF
+SETUP_DAYS = 260     # a 52-week high needs 253 sessions
 HISTORY_DAYS = 260   # Clayton needs a year of closes (251+) to make a call; only he reads the long history
 BENCH_DAYS = 6       # SPY closes given to Clayton (his model uses SPY's last 1 and 5 days)
 
@@ -121,11 +122,16 @@ class AlpacaData:
 
     def daily_closes(self, symbols, days=HISTORY_DAYS + 1, now=None):
         """{symbol: [(YYYY-MM-DD, close), ...]} oldest first, only finished sessions, last `days` of them."""
+        return {s: [(b[0], b[4]) for b in bars] for s, bars in self.daily_bars(symbols, days, now).items()}
+
+    def daily_bars(self, symbols, days=HISTORY_DAYS + 1, now=None, feed=None):
+        """{symbol: [(YYYY-MM-DD, open, high, low, close, volume), ...]}, like daily_closes. feed overrides
+        the default feed (the setup check uses "sip": full-market volume, free for bars older than 15 minutes)."""
         now = now or datetime.now(timezone.utc)
         end = now - timedelta(minutes=16)
         start = end - timedelta(days=int(days * 1.6) + 10)
         params = {"symbols": ",".join(symbols), "timeframe": "1Day", "start": start.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                  "end": end.strftime("%Y-%m-%dT%H:%M:%SZ"), "adjustment": "all", "feed": self.feed, "limit": 10000}
+                  "end": end.strftime("%Y-%m-%dT%H:%M:%SZ"), "adjustment": "all", "feed": feed or self.feed, "limit": 10000}
         out = {s: [] for s in symbols}
         for i in range(0, len(symbols), 100):  # 100 symbols per request keeps URLs short
             params["symbols"] = ",".join(symbols[i:i + 100])
@@ -133,7 +139,9 @@ class AlpacaData:
             while True:
                 page = self._get(params)
                 for sym, bars in (page.get("bars") or {}).items():
-                    out.setdefault(sym, []).extend((b["t"][:10], float(b["c"])) for b in bars)
+                    out.setdefault(sym, []).extend((b["t"][:10], float(b.get("o", b["c"])), float(b.get("h", b["c"])),
+                                                    float(b.get("l", b["c"])), float(b["c"]), float(b.get("v") or 0))
+                                                   for b in bars)
                 token = page.get("next_page_token")
                 if not token:
                     break
@@ -296,8 +304,29 @@ def bars_through(bars, decide_on):
     return bars[:i + 2]
 
 
+def attach_setups(cases, data, log=lambda msg: None, feed="sip"):
+    """Mark each live case whose last session was a gap-and-go or a breakout (predictors/setups.py):
+    case["setup"] = {"name", "why", "hold_days", ...}. Needs a year of full bars (open, volume); one extra free
+    request per 100 stocks. Returns the number found; on a data error the check is skipped (logged)."""
+    from .setups import detect
+    if not cases or not hasattr(data, "daily_bars"):
+        return 0
+    try:
+        bars = data.daily_bars(sorted({c["ticker"] for c in cases}), days=SETUP_DAYS, feed=feed)
+    except MarketDataError as e:
+        log(f"Setup check skipped (no full bars): {e}")
+        return 0
+    found = 0
+    for c in cases:
+        b = [x for x in bars.get(c["ticker"]) or [] if x[0] <= c["as_of"]]
+        if b and b[-1][0] == c["as_of"] and (setup := detect(b)):
+            c["setup"] = setup
+            found += 1
+    return found
+
+
 def alpaca_cases(tickers=None, mode="replay", data=None, feed="iex", news=False, scan=None, top=5, log=None,
-                 decide_on=None):
+                 decide_on=None, setups=False):
     """Real cases. decide_on='YYYY-MM-DD' replays a past day: the agents decide at that close and the
     outcome is the next session's close (nothing after the decision close is put in the case). scan='nasdaq100', 'sp500' or 'both' looks at every stock in the index and keeps the `top` most
     promising (scan_score); news=True has Dillon attach the session's headlines from Alpaca."""
@@ -346,6 +375,11 @@ def alpaca_cases(tickers=None, mode="replay", data=None, feed="iex", news=False,
     if news:
         from .dillon_news import attach_news
         attach_news(cases, data)
+    if setups and mode == "live":
+        n = attach_setups(cases, data, log)
+        log(f"Setups found: {n} ("
+            + (", ".join(f"{c['ticker']} {c['setup']['name']}" for c in cases if c.get("setup"))[:400] or "none")
+            + ")")
     if scan:
         scored, failed = [], []
         for c in cases:  # one stock with odd data must not stop the whole scan
@@ -355,7 +389,10 @@ def alpaca_cases(tickers=None, mode="replay", data=None, feed="iex", news=False,
                 failed.append(f"{c['ticker']} ({e})")
         if failed:
             log(f"Clayton could not score {len(failed)} stock(s), skipped: " + ", ".join(failed[:10]))
-        scored.sort(key=lambda x: -x[0])
+        # A tested setup goes first (gap-and-go, then breakouts by volume), then Clayton's scan score.
+        rank = {"gap_and_go": 2, "breakout": 1}
+        scored.sort(key=lambda x: (-rank.get((x[1].get("setup") or {}).get("name"), 0),
+                                   -(x[1].get("setup") or {}).get("volume_x", 0), -x[0]))
         log(f"Scanned {len(cases)} stocks ({scan})" + (f" ({len(missing)} had no prices)" if missing else "")
             + "; most promising: " + ", ".join(f"{c['ticker']} {sc:g}" for sc, c in scored[:top]))
         cases = [c for _, c in scored[:top]]
