@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-09T11:45:37-05:00",
+  "generated_at": "2026-12-09T16:34:38-05:00",
   "baseline": "2026-12-09",
-  "baseline_equity": 99994.22,
+  "baseline_equity": 99995.32,
   "budget_usd": 1500.0,
-  "spy_feed": "iex",
-  "account_equity": 99994.22,
+  "spy_feed": "sip",
+  "account_equity": 99995.32,
   "days": [
     {
       "date": "2026-12-09",
-      "equity": 99994.22,
+      "equity": 99995.32,
       "book_pnl_usd": 0.0,
       "book_pct": 0.0,
-      "spy_close": 724.27,
+      "spy_close": 724.75,
       "spy_pct": 0.0,
       "edge_pct": 0.0
     }
@@ -20,9 +20,9 @@
     {
       "symbol": "SPY",
       "qty": "2.062976206",
-      "value": 1494.213666,
-      "unrealized_pl": -5.776333,
-      "change_today_pct": -0.01
+      "value": 1495.307043,
+      "unrealized_pl": -4.682956,
+      "change_today_pct": 0.07
     }
   ],
   "fills_since_baseline": []
