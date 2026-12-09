@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-12-09T11:45:37-05:00",
+  "baseline": "2026-12-09",
+  "baseline_equity": 99994.22,
+  "budget_usd": 1500.0,
+  "spy_feed": "iex",
+  "account_equity": 99994.22,
+  "days": [
+    {
+      "date": "2026-12-09",
+      "equity": 99994.22,
+      "book_pnl_usd": 0.0,
+      "book_pct": 0.0,
+      "spy_close": 724.27,
+      "spy_pct": 0.0,
+      "edge_pct": 0.0
+    }
+  ],
+  "positions": [
+    {
+      "symbol": "SPY",
+      "qty": "2.062976206",
+      "value": 1494.213666,
+      "unrealized_pl": -5.776333,
+      "change_today_pct": -0.01
+    }
+  ],
+  "fills_since_baseline": []
+}
