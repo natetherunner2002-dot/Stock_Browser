@@ -17,7 +17,7 @@ jobs:
   paper-tick:
     if: github.event_name == 'workflow_dispatch' || vars.TAYLOR_PAPER_VERIFIED == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,11 +48,34 @@ jobs:
             if [ "$ALLOW_ENTRIES" != "true" ]; then args+=(--reconcile-only); fi
             if [ -n "$TOWERS_KEY" ]; then export TOWERS_URL=https://agent-towers.onrender.com/events; fi
           fi
-          python -m examples.taylor_auto --state data/daily "${args[@]}"
+          # GitHub's 5-minute cron often fires only every 1-2 hours. So a run that starts in a critical window
+          # keeps ticking every 2 minutes until the window ends: 9:30-10:15 AM ET (entries fill, stops get
+          # placed) and 3:30-3:59 PM ET (the before-close sale). Outside those windows it ticks once.
+          # Broker-side stops protect positions between ticks.
+          hm=$(TZ=America/New_York date +%H%M); hm=$((10#$hm))
+          until=0
+          if [ "$EXECUTE" = "true" ]; then
+            if [ $hm -ge 930 ] && [ $hm -lt 1015 ]; then until=1015; fi
+            if [ $hm -ge 1530 ] && [ $hm -lt 1559 ]; then until=1559; fi
+          fi
+          failed=0; n=0
+          while :; do
+            n=$((n+1)); echo "--- tick $n at $(TZ=America/New_York date +%H:%M:%S) ET"
+            python -m examples.taylor_auto --state data/daily "${args[@]}" || failed=1
+            hm=$(TZ=America/New_York date +%H%M); hm=$((10#$hm))
+            if [ $until -eq 0 ] || [ $hm -ge $until ]; then break; fi
+            sleep 120
+          done
+          exit $failed
       - name: Save confirmed broker fills
+        if: always()
         run: |
           cd data/daily
           if [ -d paper ]; then git add -- paper; fi
           if git diff --cached --quiet; then exit 0; fi
           git -c user.name="Taylor paper bot" -c user.email="actions@users.noreply.github.com" commit -m "Record Alpaca Paper outcome"
-          git push origin daily-rounds
+          for i in 1 2 3; do
+            git push origin HEAD:daily-rounds && exit 0
+            git pull --rebase --depth=1 origin daily-rounds || git pull --rebase origin daily-rounds
+          done
+          exit 1
