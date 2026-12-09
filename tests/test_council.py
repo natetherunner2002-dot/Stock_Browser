@@ -48,7 +48,9 @@ def ballots(bull, bear):
 def run(c=None, provider=None, stats=None, taylor=None):
     provider = provider or MockProvider()
     ledger, events = Ledger(), []
-    r = run_council_round(c or case(), provider, ledger, events.append, run_id="t", taylor=taylor,
+    # The classic gate/vote tests run without the coin-flip starter; UnfreezeTests cover it.
+    r = run_council_round(c or case(), provider, ledger, events.append, run_id="t",
+                          taylor=taylor or Taylor(RiskRules(starter_usd=0)),
                           stats_forecast=stats)
     return r, ledger, events, provider
 
@@ -284,6 +286,7 @@ class DebateTests(unittest.TestCase):
         if defer:
             cc = {k: v for k, v in cc.items() if k != "outcome"}
         r = run_council_round(cc, provider, ledger, events.append, run_id="d", debate_turns=turns,
+                              taylor=Taylor(RiskRules(starter_usd=0)),
                               stats_forecast=stats or stats_says("up"), defer_outcome=defer)
         return r, ledger, events, provider
 
@@ -360,3 +363,124 @@ class DebateTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def odds(bull_p, bear_p, worth=True):
+    """Patrick and Matthew argue with fixed odds (and are, or are not, confident enough for the gate)."""
+    def make(p):
+        return lambda ctx: {**providers.mock_argue(ctx), "probability": p, "worth_voting": worth,
+                            "confidence": 0.7 if worth else 0.3, "pass_reason": "" if worth else "thin"}
+    return {("Patrick", "argue"): make(bull_p), ("Matthew", "argue"): make(bear_p)}
+
+
+def setup_case(name):
+    c = case()
+    c["setup"] = {"name": name, "hold_days": 10, "volume_x": 3.0, "why": f"{name}: test setup"}
+    return c
+
+
+class UnfreezeTests(unittest.TestCase):
+    """Nate 2026-12-08: no Patrick veto on gap-and-go, Patrick's yes passes a breakout, $50 starters on coin flips."""
+
+    def taylor(self, **kw):
+        return Taylor(RiskRules(**{"budget_usd": 1500, "max_position_usd": 500, **kw}))
+
+    def test_gap_and_go_goes_ahead_over_two_no_votes(self):
+        p = MockProvider({**odds(0.3, 0.3, worth=False), **ballots("no", "no")})
+        r, ledger, events, provider = run(setup_case("gap_and_go"), p, stats_says("down"), self.taylor(starter_usd=0))
+        self.assertTrue(r["passed"])
+        self.assertEqual(r["trade"]["approved_by"], "gap_and_go_rule")
+        self.assertEqual(r["trade"]["side"], "BUY")
+        self.assertEqual(r["trade"]["hold_days"], 10)
+        self.assertEqual(r["trade"]["stop_loss_pct"], 15.0)
+        self.assertEqual(len(r["votes"]), 3)  # the vote still happens, for learning
+        self.assertTrue(any(c.task == "ballot" for c in provider.calls))
+        # Same risk as a full-size 5%-stop trade: $500 x 5% / 15% = $166.67 at most.
+        self.assertLessEqual(r["trade"]["qty"] * r["trade"]["entry_usd"], 166.67)
+        self.assertTrue(all(ok for _, ok in r["risk_checks"]))
+
+    def test_setup_rules_can_be_turned_off(self):
+        p = MockProvider({**odds(0.3, 0.3), **ballots("no", "no")})
+        r, *_ = run(setup_case("gap_and_go"), p, stats_says("down"), self.taylor(setup_rules=False, starter_usd=0))
+        self.assertIsNone(r["trade"])
+
+    def test_patrick_alone_passes_a_breakout(self):
+        p = MockProvider({**odds(0.6, 0.3), **ballots("yes", "no")})
+        r, *_ = run(setup_case("breakout"), p, stats_says("down"), self.taylor(starter_usd=0))
+        self.assertEqual(r["trade"]["approved_by"], "patrick_breakout")
+
+    def test_breakout_without_patrick_is_skipped(self):
+        p = MockProvider({**odds(0.3, 0.3), **ballots("no", "yes")})
+        r, *_ = run(setup_case("breakout"), p, stats_says("down"), self.taylor(starter_usd=0))
+        self.assertIsNone(r["trade"])
+
+    def test_coin_flip_gets_a_50_dollar_starter(self):
+        p = MockProvider({**odds(0.5, 0.45, worth=False), **ballots("yes", "no")})
+        r, ledger, events, _ = run(case(), p, stats_says("down"), self.taylor())
+        self.assertEqual(r["trade"]["approved_by"], "starter")
+        self.assertLessEqual(r["trade"]["qty"] * r["trade"]["entry_usd"], 50)
+        self.assertEqual(r["trade"]["hold_days"], 1)
+        self.assertTrue(all(ok for _, ok in r["risk_checks"]))
+        self.assertTrue(ledger.records("gate_override"))
+
+    def test_no_starter_when_the_odds_are_poor(self):
+        p = MockProvider({**odds(0.45, 0.3), **ballots("yes", "no")})
+        r, *_ = run(case(), p, stats_says("down"), self.taylor())
+        self.assertIsNone(r["trade"])
+
+    def test_starters_are_capped_per_day(self):
+        t = self.taylor(max_starters_per_day=1)
+        p = MockProvider({**odds(0.55, 0.5), **ballots("no", "no")})
+        first, *_ = run(case(), p, stats_says("down"), t)
+        second, *_ = run(case(), p, stats_says("down"), t)
+        self.assertEqual(first["trade"]["approved_by"], "starter")
+        self.assertIsNone(second["trade"])
+
+    def test_a_passed_vote_is_not_shrunk_to_a_starter(self):
+        p = MockProvider({**odds(0.6, 0.55), **ballots("yes", "yes")})
+        r, *_ = run(case(), p, stats_says("up"), self.taylor())
+        self.assertEqual(r["trade"]["approved_by"], "vote")
+
+    def test_env_settings(self):
+        import os
+        from unittest import mock
+        with mock.patch.dict(os.environ, {"TAYLOR_STARTER_USD": "0", "TAYLOR_SETUP_RULES": "off",
+                                          "TAYLOR_SETUP_STOP_PCT": "12"}):
+            r = RiskRules.from_env()
+        self.assertEqual((r.starter_usd, r.setup_rules, r.setup_stop_pct), (0, False, 12))
+
+    def test_every_model_agent_hears_the_million_dollar_goal(self):
+        from predictors.agents import COMMON
+        from predictors.council import DebateAgent
+        self.assertIn("$1,000,000", COMMON)
+        self.assertIn("$1,000,000", DebateAgent("Patrick", MockProvider()).system)
+        self.assertIn("risk rules", COMMON)
+
+
+class SetupDetectTests(unittest.TestCase):
+    def bars(self, n=260, last=None):
+        out = [(f"d{i:03d}", 100.0, 101.0, 99.0, 100.0 + (i % 5) * 0.1, 300_000.0) for i in range(n - 1)]
+        return out + [last or ("d999", 100.0, 101.0, 99.0, 100.2, 300_000.0)]
+
+    def test_gap_and_go(self):
+        from predictors.setups import detect
+        s = detect(self.bars(last=("d999", 106.0, 110.0, 105.0, 108.0, 1_000_000.0)))
+        self.assertEqual(s["name"], "gap_and_go")
+        self.assertEqual(s["hold_days"], 10)
+
+    def test_gap_that_fades_is_not_gap_and_go(self):
+        from predictors.setups import detect
+        s = detect(self.bars(last=("d999", 106.0, 107.0, 101.0, 102.0, 1_000_000.0)))
+        self.assertNotEqual((s or {}).get("name"), "gap_and_go")
+
+    def test_breakout(self):
+        from predictors.setups import detect
+        s = detect(self.bars(last=("d999", 100.5, 103.0, 100.4, 102.5, 600_000.0)))
+        self.assertEqual(s["name"], "breakout")
+
+    def test_quiet_day_and_illiquid_stock(self):
+        from predictors.setups import detect
+        self.assertIsNone(detect(self.bars()))
+        thin = [(d, o, h, l, c, v / 100) for d, o, h, l, c, v in
+                self.bars(last=("d999", 106.0, 110.0, 105.0, 108.0, 1_000_000.0))]
+        self.assertIsNone(detect(thin))

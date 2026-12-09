@@ -196,3 +196,35 @@ class MarketDataTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SetupScanTests(unittest.TestCase):
+    def test_setups_are_attached_and_ranked_first(self):
+        from predictors.market_data import attach_setups
+        quiet = [(f"2026-01-{i:03d}", 100.0, 101.0, 99.0, 100.0 + (i % 5) * 0.1, 300_000.0) for i in range(259)]
+        gap = quiet + [("2026-12-07", 106.0, 110.0, 105.0, 108.0, 1_000_000.0)]
+        calm = quiet + [("2026-12-07", 100.0, 101.0, 99.0, 100.2, 300_000.0)]
+
+        class Data:
+            feed_used = None
+
+            def daily_bars(self, symbols, days, feed=None):
+                Data.feed_used = feed
+                return {"GAP": gap, "CALM": calm}
+
+        cases = [{"ticker": "CALM", "as_of": "2026-12-07"}, {"ticker": "GAP", "as_of": "2026-12-07"}]
+        self.assertEqual(attach_setups(cases, Data()), 1)
+        self.assertEqual(cases[1]["setup"]["name"], "gap_and_go")
+        self.assertNotIn("setup", cases[0])
+        self.assertEqual(Data.feed_used, "sip")
+
+    def test_no_full_bars_means_no_setups(self):
+        from predictors.market_data import MarketDataError, attach_setups
+
+        class Data:
+            def daily_bars(self, symbols, days, feed=None):
+                raise MarketDataError("HTTP 403")
+
+        logs = []
+        self.assertEqual(attach_setups([{"ticker": "X", "as_of": "2026-12-07"}], Data(), logs.append), 0)
+        self.assertIn("skipped", logs[0])

@@ -3,7 +3,7 @@ from datetime import datetime
 from unittest.mock import Mock, patch
 
 from examples.taylor_paper import PaperError, execute, plan
-from examples.taylor_auto import choose_record, choose_records, max_open, reconcile
+from examples.taylor_auto import choose_record, choose_records, max_open, reconcile, reconcile_held
 
 
 def approved_round():
@@ -247,3 +247,140 @@ class SpyCoreTests(unittest.TestCase):
             self.assertEqual(choose_records(api, [rec], self.now), [rec])
         with patch.dict("os.environ", {"TAYLOR_SPY_CORE": ""}), self.assertRaises(PaperError):
             choose_records(api, [rec], self.now)
+
+
+class UnfreezeApprovalTests(unittest.TestCase):
+    """council.py's new approvals (Nate 2026-12-08) are re-checked from the record before any paper order."""
+
+    def rec(self, **trade):
+        r = approved_round()
+        r["votes"] = {"Patrick": {"vote": "no"}, "Matthew": {"vote": "no"}, "Clayton": {"vote": "no"}}
+        r["rules"] = {"max_position_usd": 100, "setup_rules": True, "starter_usd": 50}
+        r["trade"].update(trade)
+        return r
+
+    def test_gap_and_go_rule_needs_the_setup(self):
+        self.assertTrue(plan(self.rec(approved_by="gap_and_go_rule", setup="gap_and_go", hold_days=10)))
+        with self.assertRaisesRegex(PaperError, "approval"):
+            plan(self.rec(approved_by="gap_and_go_rule", setup="breakout"))
+        r = self.rec(approved_by="gap_and_go_rule", setup="gap_and_go")
+        r["rules"]["setup_rules"] = False
+        with self.assertRaisesRegex(PaperError, "approval"):
+            plan(r)
+
+    def test_breakout_needs_patricks_yes(self):
+        r = self.rec(approved_by="patrick_breakout", setup="breakout")
+        with self.assertRaisesRegex(PaperError, "approval"):
+            plan(r)
+        r["votes"]["Patrick"]["vote"] = "yes"
+        self.assertTrue(plan(r))
+
+    def test_starter_must_be_small(self):
+        self.assertTrue(plan(self.rec(approved_by="starter", qty=0.25)))  # $48.75
+        with self.assertRaisesRegex(PaperError, "approval"):
+            plan(self.rec(approved_by="starter", qty=0.5))  # $97.50
+
+    def test_bad_hold_and_unknown_approval(self):
+        with self.assertRaisesRegex(PaperError, "Hold days"):
+            plan(self.rec(approved_by="gap_and_go_rule", setup="gap_and_go", hold_days=30))
+        with self.assertRaisesRegex(PaperError, "approval"):
+            plan(self.rec(approved_by="hunch"))
+        with self.assertRaisesRegex(PaperError, "two yes"):
+            plan(self.rec())
+
+
+class HeldTradeTests(unittest.TestCase):
+    """Gap-and-go and breakout trades are held up to 10 sessions with a fresh day stop each session."""
+
+    def rec(self):
+        r = approved_round()
+        r["rules"] = {"max_position_usd": 100, "budget_usd": 200, "setup_rules": True}
+        r["trade"].update(approved_by="gap_and_go_rule", setup="gap_and_go", hold_days=10, stop_loss_pct=15)
+        return r
+
+    def api(self, sells=(), position=None):
+        api = Mock()
+        api.request.side_effect = lambda path, *a, **k: (list(sells) if path.startswith("/orders?") else position)
+        return api
+
+    def stem(self):
+        return plan(self.rec())["client_order_id"].removesuffix("-buy")
+
+    def test_day_two_places_a_new_day_stop(self):
+        now = datetime.fromisoformat("2026-12-08T10:00:00-05:00")
+        cutoff = datetime.fromisoformat("2026-12-08T15:35:00-05:00")
+        buy = {"status": "filled", "filled_qty": "0.5", "filled_avg_price": "200.00"}
+        old = {"client_order_id": self.stem() + "-stop", "status": "expired", "filled_qty": "0"}
+        with patch("examples.taylor_auto.order_by_id", return_value=buy), \
+                patch("examples.taylor_auto.sell", return_value={"status": "accepted"}) as sell:
+            report = reconcile_held(self.api([old]), self.rec(), now, cutoff)
+        self.assertEqual(report["status"], "protected")
+        self.assertEqual(sell.call_args.args[3], self.stem() + "-stop-20261208")
+        self.assertEqual(sell.call_args.kwargs, {"type": "stop", "stop_price": "170.00"})
+
+    def test_not_due_after_the_close_is_just_held(self):
+        now = datetime.fromisoformat("2026-12-08T16:30:00-05:00")
+        buy = {"status": "filled", "filled_qty": "0.5", "filled_avg_price": "200.00"}
+        with patch("examples.taylor_auto.order_by_id", return_value=buy):
+            report = reconcile_held(self.api(), self.rec(), now, now, market_open=False)
+        self.assertEqual(report["status"], "held")
+
+    def test_not_due_near_the_close_keeps_the_stop(self):
+        cutoff = datetime.fromisoformat("2026-12-08T15:35:00-05:00")
+        buy = {"status": "filled", "filled_qty": "0.5", "filled_avg_price": "200.00"}
+        stop = {"client_order_id": self.stem() + "-stop-20261208", "status": "accepted", "filled_qty": "0"}
+        with patch("examples.taylor_auto.order_by_id", return_value=buy), \
+                patch("examples.taylor_auto.sell") as sell:
+            report = reconcile_held(self.api([stop]), self.rec(), cutoff, cutoff)
+        self.assertEqual(report["status"], "protected")
+        sell.assert_not_called()
+
+    def test_last_session_sells_at_the_close(self):
+        cutoff = datetime.fromisoformat("2026-12-08T15:35:00-05:00")
+        buy = {"status": "filled", "filled_qty": "0.5", "filled_avg_price": "200.00"}
+        stop = {"client_order_id": self.stem() + "-stop-20261208", "status": "accepted", "filled_qty": "0"}
+        with patch("examples.taylor_auto.order_by_id", return_value=buy), \
+                patch("examples.taylor_auto.cancel", return_value={**stop, "status": "canceled"}), \
+                patch("examples.taylor_auto.sell") as sell:
+            report = reconcile_held(self.api([stop]), self.rec(), cutoff, cutoff, exit_due=True)
+        self.assertEqual(report["status"], "exit_working")
+        self.assertEqual((str(sell.call_args.args[2]), sell.call_args.kwargs), ("0.5", {"type": "market"}))
+
+    def test_closed_after_a_stop_on_an_earlier_day(self):
+        now = datetime.fromisoformat("2026-12-10T10:00:00-05:00")
+        buy = {"status": "filled", "filled_qty": "0.5", "filled_avg_price": "200.00"}
+        stop = {"client_order_id": self.stem() + "-stop-20261209", "status": "filled", "filled_qty": "0.5",
+                "filled_avg_price": "170.00"}
+        with patch("examples.taylor_auto.order_by_id", return_value=buy):
+            report = reconcile_held(self.api([stop]), self.rec(), now, now)
+        self.assertEqual((report["status"], report["pnl_usd"]), ("closed", -15.0))
+
+    def test_holdings_are_managed_and_count_against_the_budget(self):
+        now = datetime.fromisoformat("2026-12-09T10:00:00-05:00")
+        held = self.rec()
+        new = approved_round()
+        new["run_id"], new["trade"] = "NEW-test", {**new["trade"], "symbol": "NEW"}
+        new["rules"] = {"budget_usd": 150, "max_position_usd": 100}
+        api = Mock()
+        api.request.side_effect = lambda path, *a, **k: ([{"symbol": "XYZ"}] if path == "/positions" else [])
+        chosen = choose_records(api, [new], now, holdings=[held])
+        self.assertEqual([r["run_id"] for r in chosen], ["XYZ-test"])  # $97.50 held + $97.50 new > $150 budget
+        new["rules"]["budget_usd"] = 200
+        chosen = choose_records(api, [new], now, holdings=[held])
+        self.assertEqual([r["run_id"] for r in chosen], ["XYZ-test", "NEW-test"])
+
+
+class HoldingFilesTests(unittest.TestCase):
+    def test_finished_holdings_are_dropped(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from examples.taylor_auto import load_holdings
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "paper" / "holding").mkdir(parents=True)
+            for rid in ("A-test", "B-test"):
+                (root / "paper" / "holding" / f"{rid}.json").write_text(json.dumps({"run_id": rid}))
+            (root / "paper" / "A-test.json").write_text("{}")
+            self.assertEqual([h["run_id"] for h in load_holdings(root)], ["B-test"])
+            self.assertFalse((root / "paper" / "holding" / "A-test.json").exists())

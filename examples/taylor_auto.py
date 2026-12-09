@@ -120,6 +120,119 @@ def reconcile(api, record, now, cutoff, pause=time.sleep, *, market_open=True):
     return {"status": "exit_filled_awaiting_reconciliation"}
 
 
+def hold_days(record):
+    return int(record["trade"].get("hold_days", 1))
+
+
+def sessions_held(api, record, now):
+    """Trading sessions from the entry day through today, counting both (Alpaca's market calendar)."""
+    start = datetime.fromisoformat(record["decided_at"]).astimezone(NY).date()
+    days = api.request("/calendar?" + urlencode({"start": start.isoformat(), "end": now.date().isoformat()})) or []
+    return sum(1 for d in days if d.get("date", "") <= now.date().isoformat())
+
+
+def reconcile_held(api, record, now, cutoff, pause=time.sleep, *, market_open=True, exit_due=False):
+    """A trade held for several sessions (record["trade"]["hold_days"] > 1, the tested setups).
+
+    Entry as in reconcile(). Each session gets its own day stop (stem-stop-YYYYMMDD; day orders expire at the
+    close, and fractional orders can't be good-till-canceled) at the approved stop below the entry fill. On the
+    last session (exit_due) the stop is cancelled near the close and the rest is sold at market. Between
+    sessions the position is simply held."""
+    target = plan(record)
+    symbol, buy = target["symbol"], target["client_order_id"]
+    stem = buy.removesuffix("-buy")
+    exit_id = stem + "-exit"
+    entry = order_by_id(api, buy)
+    if not entry:
+        entered_today = datetime.fromisoformat(record["decided_at"]).astimezone(NY).date() == now.date()
+        if now >= cutoff or not market_open or not entered_today:
+            return {"status": "entry_window_closed"}
+        entry = execute(api, record, "enter", now=now)
+    if entry["status"] not in TERMINAL and not filled(entry) and now < cutoff:
+        for _ in range(8):
+            pause(2)
+            entry = order_by_id(api, buy) or entry
+            if filled(entry) or entry["status"] in TERMINAL:
+                break
+    if entry["status"] not in TERMINAL:
+        if not market_open:
+            raise PaperError("Market closed before the paper entry reached a terminal status.")
+        entry = cancel(api, entry, pause)
+    bought = filled(entry)
+    if not bought:
+        return {"status": "unfilled" if entry["status"] in TERMINAL else "entry_working"}
+
+    after = datetime.fromisoformat(record["decided_at"]).astimezone(NY) - timedelta(days=1)
+    sells = [o for o in api.request("/orders?" + urlencode({"status": "all", "symbols": symbol, "limit": 500,
+                                                             "after": after.isoformat(), "direction": "asc"})) or []
+             if o.get("client_order_id", "").startswith(stem + "-") and o.get("client_order_id") != buy]
+    remaining = bought - sum((filled(o) for o in sells), Decimal(0))
+    if remaining < 0:
+        raise PaperError("Paper sale fills exceed the entry. Check Alpaca Paper.")
+    if remaining == 0:
+        if api.request("/positions/" + quote(symbol), allow_missing=True):
+            raise PaperError("Paper fills net to zero but the position is still open.")
+        average = Decimal(entry["filled_avg_price"])
+        proceeds = sum(filled(o) * Decimal(o["filled_avg_price"]) for o in sells if filled(o))
+        return {"status": "closed", "qty": str(bought), "entry_price": str(average),
+                "exit_price": str(proceeds / bought), "pnl_usd": float(proceeds - average * bought),
+                "hold_days": hold_days(record)}
+    if not market_open:
+        if exit_due:
+            raise PaperError("The hold ended but shares are still open. Check Alpaca Paper.")
+        return {"status": "held", "qty": str(remaining)}
+    exit_order = next((o for o in sells if o["client_order_id"] == exit_id), None)
+    if exit_order:
+        if exit_order["status"] in TERMINAL:
+            raise PaperError("The paper exit finished with shares still open.")
+        return {"status": "exit_working"}
+    stop_id = f"{stem}-stop-{now:%Y%m%d}"
+    stop = next((o for o in sells if o["client_order_id"] == stop_id), None)
+    if not (exit_due and now >= cutoff):
+        if stop is None:
+            for old in sells:  # an earlier session's stop should have expired; make sure before a new one
+                if old["status"] not in TERMINAL:
+                    cancel(api, old, pause)
+                    return {"status": "old_stop_cancelled"}  # recount the fills on the next tick
+            pct = Decimal(str(record["trade"]["stop_loss_pct"]))
+            if not 0 < pct < 100:
+                raise PaperError("Invalid approved stop-loss percentage.")
+            price = (Decimal(entry["filled_avg_price"]) * (1 - pct / 100)).quantize(
+                Decimal("0.01"), rounding=ROUND_DOWN)
+            try:
+                stop = sell(api, symbol, remaining, stop_id, type="stop", stop_price=str(price))
+            except PaperError:
+                stop = order_by_id(api, stop_id)
+                if not stop:
+                    sell(api, symbol, remaining, exit_id, type="market")
+                    return {"status": "emergency_exit"}
+        if stop["status"] in STOP_WORKING:
+            return {"status": "protected", "exit_due": exit_due}
+    stop = cancel(api, stop, pause)
+    remaining -= filled(stop)
+    if remaining > 0:
+        sell(api, symbol, remaining, exit_id, type="market")
+        return {"status": "exit_working" if exit_due and now >= cutoff else "emergency_exit"}
+    return {"status": "exit_filled_awaiting_reconciliation"}
+
+
+def holding_dir(root):
+    return root / "paper" / "holding"
+
+
+def load_holdings(root):
+    """Multi-day trades still open: copies saved at entry, since the round itself is settled the next morning."""
+    finished = {p.stem for p in (root / "paper").glob("*.json")}
+    out = []
+    for path in sorted(holding_dir(root).glob("*.json")):
+        rec = json.loads(path.read_text(encoding="utf-8"))
+        if rec["run_id"] in finished:
+            path.unlink()
+        else:
+            out.append(rec)
+    return out
+
+
 CORE = "SPY"
 CORE_PREFIX = "taylor-core-"
 
@@ -179,7 +292,7 @@ def max_open(records):
     return max(1, int(budget // per_trade)) if per_trade > 0 else 1
 
 
-def choose_records(api, records, now, *, allow_entry=True, batch=None, finished=frozenset()):
+def choose_records(api, records, now, *, allow_entry=True, batch=None, finished=frozenset(), holdings=()):
     """Today's Taylor orders to manage, plus new entries while their dollars fit his budget (positions still open).
 
     Several positions may be open at once (one per symbol). Any position or open order that is not one of
@@ -194,11 +307,12 @@ def choose_records(api, records, now, *, allow_entry=True, batch=None, finished=
     unknown = existing - set(by_id)
     if unknown:
         raise PaperError("A Taylor order today does not match any pending round. Check Alpaca Paper.")
-    managed = [by_id[i] for i in sorted(existing)]
+    managed = list(holdings) + [by_id[i] for i in sorted(existing)]
     if not allow_entry:
         return managed
     held = {r["trade"]["symbol"] for r in managed}
-    stems = tuple(i.removesuffix("-buy") for i in existing)
+    stems = tuple(i.removesuffix("-buy") for i in existing) + tuple(
+        plan(r)["client_order_id"].removesuffix("-buy") for r in holdings)
     positions = api.request("/positions") or []
     open_orders = api.request("/orders?status=open&limit=500") or []
     mine = stems + ((CORE_PREFIX,) if core_enabled() else ())
@@ -207,7 +321,7 @@ def choose_records(api, records, now, *, allow_entry=True, batch=None, finished=
             any(not o.get("client_order_id", "").startswith(mine or ("\0",)) for o in open_orders):
         raise PaperError("An open position or order that Taylor does not manage exists. Check Alpaca Paper.")
     cost = lambda r: Decimal(str(r["trade"]["qty"])) * Decimal(str(r["trade"]["entry_usd"]))
-    budget = Decimal(str(records[0]["rules"].get("budget_usd", 200)))
+    budget = Decimal(str((records or holdings)[0]["rules"].get("budget_usd", 200)))
     in_use = sum((cost(r) for r in managed if r["run_id"] not in finished), Decimal(0))
     new = []
     for r in records:
@@ -234,7 +348,16 @@ def settle_one(api, root, record, now, close, emit, market_open):
     path = root / "paper" / f"{run_id}.json"
     if path.exists():
         return json.loads(path.read_text(encoding="utf-8"))
-    result = reconcile(api, record, now, close - timedelta(minutes=25), market_open=market_open)
+    if hold_days(record) > 1:
+        due = sessions_held(api, record, now) >= hold_days(record)
+        result = reconcile_held(api, record, now, close - timedelta(minutes=25), market_open=market_open,
+                                exit_due=due)
+        held = holding_dir(root) / f"{run_id}.json"
+        if result["status"] not in {"closed", "unfilled", "entry_window_closed", "entry_working"} and not held.exists():
+            held.parent.mkdir(parents=True, exist_ok=True)
+            held.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    else:
+        result = reconcile(api, record, now, close - timedelta(minutes=25), market_open=market_open)
     event = {"agent": "Taylor", "id": f"{run_id}-alpaca-paper", "symbol": record["trade"]["symbol"]}
     if result["status"] in {"closed", "unfilled"}:
         if result["status"] == "closed":
@@ -245,6 +368,10 @@ def settle_one(api, root, record, now, close, emit, market_open):
         emit(event)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+        (holding_dir(root) / f"{run_id}.json").unlink(missing_ok=True)
+    elif result["status"] == "protected" and hold_days(record) > 1:
+        emit({**event, "status": "open", "side": "buy",
+              "reason": f"Alpaca Paper position held with today's stop (hold up to {hold_days(record)} sessions)."})
     elif result["status"] == "protected":
         emit({**event, "status": "open", "side": "buy", "reason": "Alpaca Paper entry filled and stop confirmed."})
     elif result["status"] == "emergency_exit":
@@ -266,10 +393,12 @@ def tick(api, root, emit, execute_orders, now=None, *, allow_entry=True, batch=N
         except PaperError:
             continue
         records.append(rec)
-    if not records and not (core and execute_orders):
+    holdings = [h for h in load_holdings(root) if h["run_id"] not in {r["run_id"] for r in records}]
+    if not records and not holdings and not (core and execute_orders):
         return {"status": "no_approved_long"}
     if not execute_orders:
-        return {"status": "preview", "orders": [plan(r) for r in records]}
+        return {"status": "preview", "orders": [plan(r) for r in records],
+                "holding": [h["trade"]["symbol"] for h in holdings]}
     clock = api.request("/clock")
     close = datetime.fromisoformat(clock["next_close"]).astimezone(NY)
     market_open = clock.get("is_open") and close.date() == now.date()
@@ -277,12 +406,13 @@ def tick(api, root, emit, execute_orders, now=None, *, allow_entry=True, batch=N
         next_open = datetime.fromisoformat(clock["next_open"]).astimezone(NY)
         if next_open.date() == now.date():
             return {"status": "awaiting_open"}
-        if not records:
+        if not records and not holdings:
             return {"status": "market_closed"}
     report, chosen = {"status": "no_approved_long"}, []
-    if records:
+    if records or holdings:
         finished = {p.stem for p in (root / "paper").glob("*.json")}
-        chosen = choose_records(api, records, now, allow_entry=allow_entry, batch=batch, finished=finished)
+        chosen = choose_records(api, records, now, allow_entry=allow_entry, batch=batch, finished=finished,
+                                holdings=holdings)
         report = {"status": "no_new_entry"}
         results, errors = {}, []
         for record in chosen:  # one broken symbol must not stop Taylor from protecting the others
@@ -297,8 +427,8 @@ def tick(api, root, emit, execute_orders, now=None, *, allow_entry=True, batch=N
         elif results:
             report = {"status": "several", "positions": results}
     if core and market_open:
-        budget = Decimal(os.environ.get("TAYLOR_BUDGET_USD", "").strip()
-                         or str(records[0]["rules"].get("budget_usd", 200) if records else 200))
+        rules_from = (records or holdings or [{"rules": {}}])[0]["rules"]
+        budget = Decimal(os.environ.get("TAYLOR_BUDGET_USD", "").strip() or str(rules_from.get("budget_usd", 200)))
         finished = {p.stem for p in (root / "paper").glob("*.json")}
         in_use = sum((trade_cost(r) for r in chosen if r["run_id"] not in finished), Decimal(0))
         report = {**report, "core": rebalance_core(api, root, now, budget, in_use, emit)}
