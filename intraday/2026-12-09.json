@@ -1,0 +1,53 @@
+{
+ "day": "2026-12-09",
+ "runs": [
+  {
+   "at": "2026-12-09T16:19:23+00:00",
+   "window": "scan",
+   "triggers": [
+    {
+     "ticker": "VZ",
+     "kinds": [
+      "news"
+     ],
+     "score": 5.03,
+     "why": "breaking news (ceo): Verizon CEO Dan Schulman Discusses Future Strategy and Workforce at WSJ Executive Edge Summit; stock -2.0%"
+    },
+    {
+     "ticker": "T",
+     "kinds": [
+      "news"
+     ],
+     "score": 4.95,
+     "why": "breaking news (ceo): AT&T CEO John Stankey Discusses Satellite Broadband Competition; stock -2.1%"
+    }
+   ],
+   "woken": [
+    {
+     "ticker": "VZ",
+     "kinds": [
+      "news"
+     ],
+     "cost_usd": 0.1196,
+     "run_id": "VZ-2026-12-09-intraday-20261209T162009Z",
+     "trade_open": false,
+     "stopped": null
+    }
+   ],
+   "spend_usd": 0.119576,
+   "scanned": 513,
+   "headlines": 31,
+   "big_news": [
+    "DHR",
+    "LMT",
+    "MRK",
+    "T",
+    "VZ"
+   ]
+  }
+ ],
+ "woken": [
+  "VZ"
+ ],
+ "last_news_check": "2026-12-09T16:19:23+00:00"
+}
