@@ -1,0 +1,116 @@
+{
+ "n_tried": 304,
+ "need_t": 3.381428012365847,
+ "final": [
+  {
+   "part": "wait",
+   "setup": "breakout",
+   "variant": "wait instead of yes: held_gap, 1d",
+   "tuning": 18234.35,
+   "tuning_dd": 14.46,
+   "holdout": 16216.06,
+   "holdout_dd": 23.17,
+   "holdout_trades": 308,
+   "holdout_avg": 1.1189401517844704,
+   "today_tuning": 16756.79,
+   "today_holdout": 20325.62,
+   "spy_tuning": 17687.14,
+   "spy_holdout": 16812.82,
+   "twins": [
+    1.0,
+    0.9
+   ],
+   "excess_t": 1.6622126745672838,
+   "beats_today": 0.0,
+   "passes_bar": false
+  },
+  {
+   "part": "wait",
+   "setup": "gap-and-go",
+   "variant": "buy now + wait on near misses: held_gap, 2d",
+   "tuning": 21463.01,
+   "tuning_dd": 9.65,
+   "holdout": 14181.52,
+   "holdout_dd": 16.02,
+   "holdout_trades": 490,
+   "holdout_avg": 0.7781877768090261,
+   "today_tuning": 18181.25,
+   "today_holdout": 14379.6,
+   "spy_tuning": 17687.14,
+   "spy_holdout": 16812.82,
+   "twins": [
+    1.0,
+    0.65
+   ],
+   "excess_t": 3.014928275015239,
+   "beats_today": 0.0,
+   "passes_bar": false
+  },
+  {
+   "part": "wait",
+   "setup": "gap-and-go + 12m momentum",
+   "variant": "wait instead of yes: held_gap, 2d",
+   "tuning": 19260.21,
+   "tuning_dd": 8.82,
+   "holdout": 13337.33,
+   "holdout_dd": 10.36,
+   "holdout_trades": 124,
+   "holdout_avg": 0.9336208798618222,
+   "today_tuning": 22152.33,
+   "today_holdout": 15432.24,
+   "spy_tuning": 17687.14,
+   "spy_holdout": 16812.82,
+   "twins": [
+    1.0,
+    0.95
+   ],
+   "excess_t": 2.3009341547382705,
+   "beats_today": 0.0,
+   "passes_bar": false
+  },
+  {
+   "part": "plan",
+   "setup": "breakout",
+   "variant": "entry market, stop day_low, target r3",
+   "tuning": 21179.48,
+   "tuning_dd": 14.99,
+   "holdout": 16901.44,
+   "holdout_dd": 17.37,
+   "holdout_trades": 495,
+   "holdout_avg": 0.7392711966894829,
+   "today_tuning": 16756.79,
+   "today_holdout": 20325.62,
+   "spy_tuning": 17687.14,
+   "spy_holdout": 16812.82,
+   "twins": [
+    1.0,
+    1.0
+   ],
+   "excess_t": 2.3180443818804726,
+   "beats_today": 0.0,
+   "passes_bar": false
+  },
+  {
+   "part": "plan",
+   "setup": "gap-and-go",
+   "variant": "entry market, stop none, target atr5",
+   "tuning": 19591.62,
+   "tuning_dd": 7.96,
+   "holdout": 14636.26,
+   "holdout_dd": 6.31,
+   "holdout_trades": 297,
+   "holdout_avg": 1.3820019930792067,
+   "today_tuning": 18181.25,
+   "today_holdout": 14379.6,
+   "spy_tuning": 17687.14,
+   "spy_holdout": 16812.82,
+   "twins": [
+    1.0,
+    1.0
+   ],
+   "excess_t": 3.079103578248423,
+   "beats_today": 1.0,
+   "passes_bar": false
+  }
+ ]
+}
