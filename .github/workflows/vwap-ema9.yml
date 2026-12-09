@@ -1,0 +1,49 @@
+# Free study: the reel's VWAP + EMA9 3-minute day-trade rule on real Alpaca SIP bars (2022-09 .. now).
+# No orders, no paid model calls. Results are kept on the vwap-ema9-results branch.
+name: VWAP + EMA9 study
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/vwap-ema9]
+    paths: [predictors/vwap_ema.py, examples/vwap_ema_study.py, examples/fetch_intraday.py, tests/test_vwap_ema.py,
+            .github/workflows/vwap-ema9.yml]
+permissions:
+  contents: write   # only to save results on the vwap-ema9-results branch
+concurrency: vwap-ema9
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+      ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+      SYMBOLS: >-
+        SPY QQQ AAPL MSFT NVDA AMZN META GOOGL TSLA AMD NFLX AVGO COIN PLTR MU INTC BA JPM XOM UBER
+        SHOP CRM ORCL DIS BAC WMT LLY COST UNH MARA
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy numba
+      - name: Tests
+        run: python3 -m unittest tests.test_vwap_ema
+      - name: 3-minute bars (Alpaca SIP, free)
+        run: mkdir -p runs && python3 examples/fetch_intraday.py --start 2022-09-01 --out runs/intraday.npz $SYMBOLS
+      - name: Study
+        run: |
+          python3 examples/vwap_ema_study.py runs/intraday.npz runs/vwap | tee runs/vwap/log.txt
+          cat runs/vwap/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: intraday-bars
+          path: runs/intraday.npz
+          retention-days: 30
+      - name: Save on vwap-ema9-results
+        if: always()
+        run: |
+          mkdir /tmp/out && cp runs/vwap/* /tmp/out/ 2>/dev/null; cd /tmp/out
+          git init -q -b vwap-ema9-results && git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" \
+            commit -qm "VWAP + EMA9 study ($(date -u +%F))" || exit 0
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" vwap-ema9-results
