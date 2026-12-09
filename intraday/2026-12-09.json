@@ -76,11 +76,50 @@
    "big_news": [
     "JCI"
    ]
+  },
+  {
+   "at": "2026-12-09T18:47:26+00:00",
+   "window": "scan",
+   "triggers": [
+    {
+     "ticker": "CMG",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.24,
+     "why": "moving +5.7% today, 3.2x its normal daily swing (1.8%)"
+    },
+    {
+     "ticker": "T",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.02,
+     "why": "moving -3.3% today, 3.0x its normal daily swing (1.1%)"
+    }
+   ],
+   "woken": [
+    {
+     "ticker": "T",
+     "kinds": [
+      "stats"
+     ],
+     "cost_usd": 0.0911,
+     "run_id": "T-2026-12-09-intraday-20261209T184752Z",
+     "trade_open": false,
+     "stopped": null
+    }
+   ],
+   "spend_usd": 0.091056,
+   "scanned": 513,
+   "headlines": 1,
+   "big_news": []
   }
  ],
  "woken": [
   "VZ",
-  "CMG"
+  "CMG",
+  "T"
  ],
- "last_news_check": "2026-12-09T17:54:09+00:00"
+ "last_news_check": "2026-12-09T18:47:26+00:00"
 }
