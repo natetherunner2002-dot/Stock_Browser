@@ -330,6 +330,99 @@
     "VMC"
    ],
    "stopped": "daily cap"
+  },
+  {
+   "at": "2026-12-10T20:37:26+00:00",
+   "window": "late",
+   "triggers": [
+    {
+     "ticker": "PRU",
+     "kinds": [
+      "stats"
+     ],
+     "score": 7.32,
+     "why": "moving -7.1% today, 7.3x its normal daily swing (1.0%)"
+    },
+    {
+     "ticker": "MET",
+     "kinds": [
+      "stats"
+     ],
+     "score": 5.64,
+     "why": "moving -7.1% today, 5.6x its normal daily swing (1.2%)"
+    },
+    {
+     "ticker": "PFG",
+     "kinds": [
+      "stats"
+     ],
+     "score": 5.62,
+     "why": "moving -8.0% today, 5.6x its normal daily swing (1.4%)"
+    },
+    {
+     "ticker": "AFL",
+     "kinds": [
+      "stats"
+     ],
+     "score": 5.06,
+     "why": "moving -3.9% today, 5.1x its normal daily swing (0.8%)"
+    },
+    {
+     "ticker": "CBRE",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.63,
+     "why": "moving -5.5% today, 3.6x its normal daily swing (1.5%)"
+    },
+    {
+     "ticker": "GL",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.58,
+     "why": "moving -3.9% today, 3.6x its normal daily swing (1.1%)"
+    },
+    {
+     "ticker": "AIG",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.43,
+     "why": "moving -3.6% today, 3.4x its normal daily swing (1.1%)"
+    },
+    {
+     "ticker": "MMM",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.36,
+     "why": "moving -4.0% today, 3.4x its normal daily swing (1.2%)"
+    },
+    {
+     "ticker": "FTV",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.36,
+     "why": "moving -4.2% today, 3.4x its normal daily swing (1.2%)"
+    },
+    {
+     "ticker": "TRV",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.36,
+     "why": "moving -3.5% today, 3.4x its normal daily swing (1.0%)"
+    }
+   ],
+   "woken": [],
+   "spend_usd": 0.0,
+   "scanned": 513,
+   "headlines": 6,
+   "big_news": [
+    "COST"
+   ]
   }
  ],
  "woken": [
@@ -337,5 +430,5 @@
   "BX",
   "PRU"
  ],
- "last_news_check": "2026-12-10T19:14:12+00:00"
+ "last_news_check": "2026-12-10T20:37:26+00:00"
 }
