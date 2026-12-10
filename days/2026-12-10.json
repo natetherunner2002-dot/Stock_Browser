@@ -1,0 +1,309 @@
+{
+ "day": "2026-12-10",
+ "ran_at": "2026-12-10T13:50:50+00:00",
+ "settled": [
+  {
+   "ticker": "CI",
+   "run_id": "CI-2026-12-08-20261209T124822Z",
+   "trade": false,
+   "outcome": {
+    "ticker": "CI",
+    "entry_usd": 267.58,
+    "close_usd": 268.11,
+    "return_pct": 0.2,
+    "benchmark_return_pct": 0.006,
+    "excess_return_pct": 0.19,
+    "events_after": [],
+    "open_usd": 265.88,
+    "proposed_trade_pnl_usd": 4.17,
+    "trade_return_pct": 0.84,
+    "date": "2026-12-09"
+   },
+   "scores": {
+    "Clayton": {
+     "actual_direction": "flat",
+     "direction_correct": false,
+     "forecast_error_usd": -0.02,
+     "return_error_pct": -0.01,
+     "brier": 0.2401,
+     "vote": "yes",
+     "vote_correct": true
+    },
+    "Patrick": {
+     "vote": "no",
+     "trade_profitable": true,
+     "vote_correct": false,
+     "brier": 0.2704
+    },
+    "Matthew": {
+     "vote": "no",
+     "trade_profitable": true,
+     "vote_correct": false,
+     "brier": 0.36
+    }
+   }
+  },
+  {
+   "ticker": "KO",
+   "run_id": "KO-2026-12-08-20261209T124656Z",
+   "trade": false,
+   "outcome": {
+    "ticker": "KO",
+    "entry_usd": 97.03,
+    "close_usd": 96.08,
+    "return_pct": -0.98,
+    "benchmark_return_pct": 0.006,
+    "excess_return_pct": -0.99,
+    "events_after": [],
+    "open_usd": 97.03,
+    "proposed_trade_pnl_usd": -4.9,
+    "trade_return_pct": -0.98,
+    "date": "2026-12-09"
+   },
+   "scores": {
+    "Clayton": {
+     "actual_direction": "down",
+     "direction_correct": false,
+     "forecast_error_usd": 1.07,
+     "return_error_pct": 1.1,
+     "brier": 0.2116,
+     "vote": "yes",
+     "vote_correct": false
+    },
+    "Patrick": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.2304
+    },
+    "Matthew": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.1156
+    }
+   }
+  },
+  {
+   "ticker": "PNW",
+   "run_id": "PNW-2026-12-08-20261209T124524Z",
+   "trade": false,
+   "outcome": {
+    "ticker": "PNW",
+    "entry_usd": 101.47,
+    "close_usd": 101.57,
+    "return_pct": 0.1,
+    "benchmark_return_pct": 0.006,
+    "excess_return_pct": 0.09,
+    "events_after": [],
+    "open_usd": 102.06,
+    "proposed_trade_pnl_usd": -2.41,
+    "trade_return_pct": -0.48,
+    "date": "2026-12-09"
+   },
+   "scores": {
+    "Clayton": {
+     "actual_direction": "flat",
+     "direction_correct": false,
+     "forecast_error_usd": 0.04,
+     "return_error_pct": 0.04,
+     "brier": 0.2116,
+     "vote": "yes",
+     "vote_correct": false
+    },
+    "Patrick": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.2704
+    },
+    "Matthew": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.3025
+    }
+   }
+  }
+ ],
+ "decided": [
+  {
+   "ticker": "SNPS",
+   "run_id": "SNPS-2026-12-09-20261210T135359Z",
+   "as_of": "2026-12-09",
+   "proposal": {
+    "symbol": "SNPS",
+    "side": "BUY",
+    "qty": 0.1093,
+    "entry_usd": 457.18,
+    "horizon": "up to 10 sessions (the tested hold)",
+    "why": "gap-and-go: opened +7.4% above the prior close, held the gap into the close on 2.6x normal volume (tested rule: hold 10 sessions)",
+    "stop_loss_pct": 15.0,
+    "hold_days": 10,
+    "setup": "gap_and_go",
+    "approved_by": "gap_and_go_rule",
+    "size_usd": 50,
+    "size_why": "$50 risk-sized: voters 40% sure, 1 of 3 yes, stock moves 0.0% a day"
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (40% confident): below the confidence bar"
+    },
+    "Matthew": {
+     "worth_voting": false,
+     "reason": "Pass (65% confident): Primary catalyst evidence comes from small/unverified social posts; information is too thin and unconfirmed to justify a confident vote."
+    },
+    "Clayton": {
+     "worth_voting": false,
+     "reason": "Sitting out: SNPS +0.11% expected (up, p=0.48), 50% range $447.01 to $468.38; vol 3.47%/day; abstain (0.033 vols, needs 0.1)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "yes",
+     "reason": "A narrow yes. The entry follows Taylor's tested price/volume rule, and its trigger is observed fact: a +7.4% gap held into the close on 2.6x volume. Matthew's -5% expected return assumes the -15% stop is the likely outcome, which nothing shown supports. Clayton's one-session forecast, on which he abstained, says little about a 10-session hold. Real weaknesses: the catalyst is unverified, the X posts conflict, and the rule's backtest isn't shown. I put it at about 53% with roughly +0.8% expected. It's a small, rule-based paper trade that adds a data point to the 50-trade record."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "I vote no. The purported catalyst is unconfirmed (only small social posts) so the gap may be hype/squeeze or already priced; Clayton\u2019s model shows essentially zero edge (+0.11%, p=0.48) and high short-term vol (3.47%/day). With a -15% stop, asymmetric downside, liquidity/slippage at a new high, and no shown backtest for the rule, the tiny expected upside doesn\u2019t justify the risk."
+    },
+    "Clayton": {
+     "vote": "no",
+     "reason": "Stats lean up (+0.11%) but too weakly to make a call."
+    }
+   },
+   "trade_open": true,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.11,
+    "probability": 0.48
+   }
+  },
+  {
+   "ticker": "LH",
+   "run_id": "LH-2026-12-09-20261210T135606Z",
+   "as_of": "2026-12-09",
+   "proposal": {
+    "symbol": "LH",
+    "side": "BUY",
+    "qty": 0.1811,
+    "entry_usd": 386.44,
+    "horizon": "up to 10 sessions (the tested hold)",
+    "why": "breakout: closed at a new 52-week high (above $384.33) on 1.6x normal volume, above its 50-day average (tested rule: hold 10 sessions)",
+    "stop_loss_pct": 15.0,
+    "hold_days": 10,
+    "setup": "breakout",
+    "approved_by": "vote",
+    "size_usd": 70,
+    "size_why": "$70 risk-sized: voters 52% sure, 2 of 3 yes, stock moves 0.0% a day"
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (45% confident): below the confidence bar"
+    },
+    "Matthew": {
+     "worth_voting": false,
+     "reason": "Pass (60% confident): Information is thin and partially unverified (small/untrusted social posts, one headline-only item). The signal edge is weak and model abstains; not enough reliable evidence to justify a confident vote."
+    },
+    "Clayton": {
+     "worth_voting": false,
+     "reason": "Sitting out: LH +0.12% expected (up, p=0.47), 50% range $383.03 to $390.78; vol 1.49%/day; abstain (0.081 vols, needs 0.1)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "yes",
+     "reason": "Narrow yes. LH made a volume-backed (1.6x) 52-week-high breakout in a strong uptrend, and the 10-session hold is the rule's tested setting. Matthew conceded that Clayton's one-day neutral forecast doesn't test a 10-session rule and that the -15% stop is about 3 sigma away, so a failed breakout most likely costs a small amount, not 15%. The position is small and paper-only. The edge is thin, though: stats are neutral, the X posts don't count and the ChatGPT PR is minor. I put it at about 53% to make money and about +0.6% expected. That is a modest positive, not high conviction."
+    },
+    "Matthew": {
+     "vote": "yes",
+     "reason": "I remain unconvinced the incremental edge justifies risk: Clayton\u2019s model is essentially neutral (p\u22480.47, +0.12% expected, abstain for low vol), the only extra catalysts are thin/unverified, and prior closes show minimal follow-through. That said, LH did close at a volume-backed 52-week high and the proposed -15% stop is ~3\u03c3 vs 10-session vol, so catastrophic noise-trigger is unlikely. Patrick\u2019s breakout rule and limited position size tip the balance into a marginal, low-conviction yes. Monitor for confirmed catalysts and tight execution."
+    },
+    "Clayton": {
+     "vote": "no",
+     "reason": "Stats lean up (+0.12%) but too weakly to make a call."
+    }
+   },
+   "trade_open": true,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.12,
+    "probability": 0.47
+   }
+  },
+  {
+   "ticker": "ICE",
+   "run_id": "ICE-2026-12-09-20261210T135826Z",
+   "as_of": "2026-12-09",
+   "proposal": {
+    "symbol": "ICE",
+    "side": "BUY",
+    "qty": 0.9054,
+    "entry_usd": 184.08,
+    "horizon": "up to 10 sessions (the tested hold)",
+    "why": "breakout: closed at a new 52-week high (above $181.1) on 1.5x normal volume, above its 50-day average (tested rule: hold 10 sessions)",
+    "stop_loss_pct": 15.0,
+    "hold_days": 10,
+    "setup": "breakout"
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (40% confident): below the confidence bar"
+    },
+    "Matthew": {
+     "worth_voting": false,
+     "reason": "Pass (62% confident): Information thin and reliant on unverified social posts; the quantified edge is tiny and likely swamped by costs, so this idea lacks sufficient reliable evidence to justify a vote."
+    },
+    "Clayton": {
+     "worth_voting": false,
+     "reason": "Sitting out: ICE +0.09% expected (up, p=0.46), 50% range $182.31 to $186.19; vol 1.56%/day; abstain (0.060 vols, needs 0.1)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "no",
+     "reason": "Honestly, my bull case is thin. A volume-confirmed 52-week breakout in a steady uptrend is real, and Matthew's -3.5% overstates the downside because the stop sits about 3 sigma away. But I end at only 52% odds with 40% confidence and already said pass. Clayton's numbers are neutral, the news is unverified, and the breakout rule's own win rate wasn't shown. A coin flip whose small edge costs can erase doesn't help us beat the S&P over 50+ trades. Skip it and wait for a clearer setup."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "Decline. The confirmed 52-week-high on 1.5x volume confirms price action, not a durable catalyst; Clayton models only +0.09% next-close (p=0.46) and a 50% range that straddles the current price, so upside is essentially noise vs daily vol 1.56%. Social \u2018spin-off\u2019 and large-buy rumors are unverified and likely already priced into the run; a -15% stop is highly asymmetric versus this tiny edge, and realistic slippage/fees will likely flip expected net return negative. Opportunity cost and selection/overfit risk further weaken the case."
+    },
+    "Clayton": {
+     "vote": "no",
+     "reason": "Stats lean up (+0.09%) but too weakly to make a call."
+    }
+   },
+   "trade_open": false,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.09,
+    "probability": 0.46
+   }
+  }
+ ],
+ "lessons": {
+  "version": 1,
+  "active": {
+   "Cameron": []
+  },
+  "clayton_z_call": 0.1,
+  "changes": [
+   "new Cameron:hype: 2 case(s) on 1 day(s), weight 1.903"
+  ]
+ },
+ "stopped": null,
+ "costs_usd": {
+  "Cameron": 0.2472,
+  "Patrick": 0.3855,
+  "Patrick_reviews_part": 0.064
+ },
+ "claude_total_spent_usd": 1.4189,
+ "matthew_openai": {
+  "completed_calls": 13,
+  "reserved_usd": 0.114855,
+  "total_reserved_usd": 0.182875
+ }
+}

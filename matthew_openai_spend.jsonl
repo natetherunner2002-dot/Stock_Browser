@@ -6,3 +6,16 @@
 {"at": "2026-12-07T17:47:42Z", "cost_usd": 0.00854, "agent": "Matthew", "task": "ballot", "model": "gpt-5-mini"}
 {"at": "2026-12-07T17:48:27Z", "cost_usd": 0.008579, "agent": "Matthew", "task": "argue", "model": "gpt-5-mini"}
 {"at": "2026-12-07T17:49:07Z", "cost_usd": 0.008491, "agent": "Matthew", "task": "ballot", "model": "gpt-5-mini"}
+{"at": "2026-12-10T13:54:35Z", "cost_usd": 0.008476, "agent": "Matthew", "task": "argue", "model": "gpt-5-mini"}
+{"at": "2026-12-10T13:55:03Z", "cost_usd": 0.008771, "agent": "Matthew", "task": "debate", "model": "gpt-5-mini"}
+{"at": "2026-12-10T13:55:22Z", "cost_usd": 0.008987, "agent": "Matthew", "task": "debate", "model": "gpt-5-mini"}
+{"at": "2026-12-10T13:55:41Z", "cost_usd": 0.009063, "agent": "Matthew", "task": "ballot", "model": "gpt-5-mini"}
+{"at": "2026-12-10T13:56:37Z", "cost_usd": 0.008429, "agent": "Matthew", "task": "argue", "model": "gpt-5-mini"}
+{"at": "2026-12-10T13:57:09Z", "cost_usd": 0.008763, "agent": "Matthew", "task": "debate", "model": "gpt-5-mini"}
+{"at": "2026-12-10T13:57:27Z", "cost_usd": 0.008971, "agent": "Matthew", "task": "debate", "model": "gpt-5-mini"}
+{"at": "2026-12-10T13:57:45Z", "cost_usd": 0.009019, "agent": "Matthew", "task": "ballot", "model": "gpt-5-mini"}
+{"at": "2026-12-10T13:57:52Z", "cost_usd": 0.009024, "agent": "Matthew", "task": "ballot", "model": "gpt-5-mini"}
+{"at": "2026-12-10T13:59:00Z", "cost_usd": 0.00848, "agent": "Matthew", "task": "argue", "model": "gpt-5-mini"}
+{"at": "2026-12-10T13:59:27Z", "cost_usd": 0.008803, "agent": "Matthew", "task": "debate", "model": "gpt-5-mini"}
+{"at": "2026-12-10T13:59:47Z", "cost_usd": 0.009018, "agent": "Matthew", "task": "debate", "model": "gpt-5-mini"}
+{"at": "2026-12-10T14:00:07Z", "cost_usd": 0.009051, "agent": "Matthew", "task": "ballot", "model": "gpt-5-mini"}
