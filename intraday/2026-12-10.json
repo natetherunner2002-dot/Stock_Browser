@@ -1,0 +1,63 @@
+{
+ "day": "2026-12-10",
+ "runs": [
+  {
+   "at": "2026-12-10T14:47:40+00:00",
+   "window": "scan",
+   "triggers": [
+    {
+     "ticker": "SYK",
+     "kinds": [
+      "news"
+     ],
+     "score": 4.39,
+     "why": "breaking news (fda): Stryker Receives FDA 510(k) Clearance for Amplified IVL; stock -2.4%"
+    },
+    {
+     "ticker": "CNC",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.67,
+     "why": "breaking news (partnership): Canada Nickel Welcomes Federal Recognition of Proposed Swiss Steel Group Partnership; stock -2.0%"
+    }
+   ],
+   "woken": [
+    {
+     "ticker": "SYK",
+     "kinds": [
+      "news"
+     ],
+     "cost_usd": 0.109,
+     "run_id": "SYK-2026-12-10-intraday-20261210T144828Z",
+     "trade_open": false,
+     "stopped": null
+    }
+   ],
+   "spend_usd": 0.109044,
+   "scanned": 503,
+   "headlines": 73,
+   "big_news": [
+    "ABBV",
+    "AZN",
+    "CNC",
+    "CPAY",
+    "EOG",
+    "GS",
+    "HIG",
+    "JPM",
+    "LDOS",
+    "MGM",
+    "NOW",
+    "NVDA",
+    "PWR",
+    "SPG",
+    "SYK"
+   ]
+  }
+ ],
+ "woken": [
+  "SYK"
+ ],
+ "last_news_check": "2026-12-10T14:47:40+00:00"
+}
