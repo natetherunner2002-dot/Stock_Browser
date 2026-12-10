@@ -54,10 +54,104 @@
     "SPG",
     "SYK"
    ]
+  },
+  {
+   "at": "2026-12-10T16:28:20+00:00",
+   "window": "scan",
+   "triggers": [
+    {
+     "ticker": "BX",
+     "kinds": [
+      "news"
+     ],
+     "score": 5.17,
+     "why": "breaking news (acquires, stake): Blackstone Energy Transition Partners Acquires a Majority Stake in Eckart Supply; stock -4.6%"
+    },
+    {
+     "ticker": "PRU",
+     "kinds": [
+      "stats"
+     ],
+     "score": 4.93,
+     "why": "moving -4.8% today, 4.9x its normal daily swing (1.0%)"
+    },
+    {
+     "ticker": "KKR",
+     "kinds": [
+      "news"
+     ],
+     "score": 4.85,
+     "why": "breaking news (outlook): KKR Releases 2027 Global Macro Outlook; stock -3.5%"
+    },
+    {
+     "ticker": "CSX",
+     "kinds": [
+      "news"
+     ],
+     "score": 4.41,
+     "why": "breaking news (downgrades): Deutsche Bank Downgrades CSX to Hold from Sell; stock -2.0%"
+    },
+    {
+     "ticker": "MS",
+     "kinds": [
+      "news"
+     ],
+     "score": 4.17,
+     "why": "breaking news (upgrades): Morgan Stanley Upgrades Verisk Analytics to Overweight; stock -2.5%"
+    },
+    {
+     "ticker": "MET",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.55,
+     "why": "moving -4.5% today, 3.5x its normal daily swing (1.2%)"
+    },
+    {
+     "ticker": "AFL",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.39,
+     "why": "moving -2.6% today, 3.4x its normal daily swing (0.8%)"
+    },
+    {
+     "ticker": "PFG",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.37,
+     "why": "moving -4.8% today, 3.4x its normal daily swing (1.4%)"
+    }
+   ],
+   "woken": [
+    {
+     "ticker": "BX",
+     "kinds": [
+      "news"
+     ],
+     "cost_usd": 0.2014,
+     "run_id": "BX-2026-12-10-intraday-20261210T162905Z",
+     "trade_open": false,
+     "stopped": null
+    }
+   ],
+   "spend_usd": 0.201384,
+   "scanned": 512,
+   "headlines": 34,
+   "big_news": [
+    "BKNG",
+    "BX",
+    "CSX",
+    "KKR",
+    "MS",
+    "VMRK"
+   ]
   }
  ],
  "woken": [
-  "SYK"
+  "SYK",
+  "BX"
  ],
- "last_news_check": "2026-12-10T14:47:40+00:00"
+ "last_news_check": "2026-12-10T16:28:20+00:00"
 }
