@@ -70,7 +70,7 @@ def main():
         print(f"sip feed refused ({e}); using iex")
         feed = "iex"
         bars = daily_bars(AlpacaData(feed=feed), symbols, a.days)
-    bars = {s: b for s, b in bars.items() if len(b) >= 300}
+    bars = {s: b for s, b in bars.items() if len(b) >= min(300, int(a.days * 0.9))}  # skip new listings
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     with gzip.open(a.out, "wt") as f:
         json.dump({"feed": feed, "fetched_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
