@@ -396,3 +396,25 @@ class HoldingFilesTests(unittest.TestCase):
             (root / "paper" / "A-test.json").write_text("{}")
             self.assertEqual([h["run_id"] for h in load_holdings(root)], ["B-test"])
             self.assertFalse((root / "paper" / "holding" / "A-test.json").exists())
+
+
+class CoreAndSlackFixTests(unittest.TestCase):
+    """2026-12-10: the SPY core's own buy (taylor-core-...-buy) stopped every later tick; SNPS never filled."""
+
+    def test_core_buy_is_not_an_unknown_trade(self):
+        now = datetime.fromisoformat("2026-12-10T14:36:00-05:00")
+        rec = approved_round()
+        rec["rules"] = {"budget_usd": 1500, "max_position_usd": 500}
+        orders = [{"client_order_id": plan(rec)["client_order_id"]},
+                  {"client_order_id": "taylor-core-202612101308-buy"}]
+        api = Mock()
+        api.request.side_effect = lambda path, *a, **k: orders if path.startswith("/orders?") else []
+        self.assertEqual(choose_records(api, [rec], now, allow_entry=False), [rec])
+
+    def test_setup_limit_sits_above_the_close(self):
+        rec = approved_round()
+        rec["trade"].update(limit_slack_pct=3, qty=0.4)
+        self.assertEqual(plan(rec)["limit_price"], "200.85")
+        rec["trade"]["limit_slack_pct"] = 9
+        with self.assertRaisesRegex(PaperError, "slack"):
+            plan(rec)
