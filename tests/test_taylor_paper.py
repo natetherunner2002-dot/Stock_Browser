@@ -248,6 +248,18 @@ class SpyCoreTests(unittest.TestCase):
         with patch.dict("os.environ", {"TAYLOR_SPY_CORE": ""}), self.assertRaises(PaperError):
             choose_records(api, [rec], self.now)
 
+    def test_core_buy_back_today_is_not_an_unknown_trade(self):
+        # 2026-12-10: a SPY core buy-back (taylor-core-...-buy) made every later tick fail with
+        # "A Taylor order today does not match any pending round".
+        rec = approved_round()
+        rec["rules"] = {"budget_usd": 1500, "max_position_usd": 500}
+        core_buy = {"client_order_id": "taylor-core-202612101308-buy", "symbol": "SPY"}
+        api = Mock()
+        api.request.side_effect = lambda path, *a, **k: (
+            [{"symbol": "SPY"}] if path == "/positions" else [] if path.startswith("/orders?status=open") else [core_buy])
+        with patch.dict("os.environ", {"TAYLOR_SPY_CORE": "true"}):
+            self.assertEqual(choose_records(api, [rec], self.now), [rec])
+
 
 class UnfreezeApprovalTests(unittest.TestCase):
     """council.py's new approvals (Nate 2026-12-08) are re-checked from the record before any paper order."""

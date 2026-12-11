@@ -303,7 +303,7 @@ def choose_records(api, records, now, *, allow_entry=True, batch=None, finished=
         raise PaperError("Too many paper orders to check the daily limit.")
     existing = {o["client_order_id"] for o in orders
                 if o["client_order_id"].startswith("taylor-") and o["client_order_id"].endswith("-buy")
-                and not o["client_order_id"].startswith(CORE_PREFIX)}  # the SPY core's buys are not trades
+                and not o["client_order_id"].startswith(CORE_PREFIX)}  # SPY core buy-backs are not trades
     by_id = {plan(r)["client_order_id"]: r for r in records}
     unknown = existing - set(by_id)
     if unknown:
