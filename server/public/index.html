@@ -9,7 +9,7 @@
 <style>
 /* VOICE: a night trading floor, calm and focused; the lights do the talking.
    IDEA: the agent team is a city block at night; findings, predictions and trades switch on windows, and signals arc between rooftops.
-   PICTURE: skyline with two research towers, three prediction towers and Taylor's tall trading tower; click a trade window for the story behind it.
+   PICTURE: skyline with two research towers, Chase's paper-picks tower, three prediction towers and Taylor's tall trading tower; click a trade window for the story behind it.
    COLOUR and TYPE: deep night blue in both themes; blue for research, amber for predictions, white/green/red for trades; Archivo 800 + Inter.
    LAYOUT: title and legend, controls, skyline with activity ticker, then trade log, trade story panel, replay and format. */
 :root{color-scheme:dark;--bg:#0a0f1e;--sky:#111a33;--panel:#141d36;--line:#26324f;--ink:#e9edf6;--muted:#97a2bd;
@@ -39,6 +39,7 @@ label.inline{display:flex;gap:8px;align-items:center;color:var(--muted);font-siz
 .glabel{position:absolute;top:-40px;left:0;font-size:13px;color:var(--muted);white-space:nowrap}
 .tower{flex:1 1 0;min-width:96px;max-width:170px;display:flex;flex-direction:column;justify-content:flex-end}
 .tower.manager{flex:1 1 0;min-width:180px;max-width:340px}
+.tower.watch .bldg{outline:1px dashed rgba(108,195,255,.45);outline-offset:-1px}
 .bldg{position:relative;background:linear-gradient(90deg,#1d2850,#141c38 55%,#101731);border:1px solid #2b3a66;border-bottom:0;border-radius:6px 6px 0 0;
   padding:14px 10px 10px;display:flex;flex-wrap:wrap-reverse;align-content:flex-start;justify-content:center;gap:5px;flex:1;min-height:70px;overflow:hidden;box-shadow:inset -10px 0 0 rgba(0,0,0,.18)}
 .manager .bldg{background:linear-gradient(90deg,#24305e,#18214a 55%,#121a3c);border-color:#3a4c85;gap:6px;padding:18px 14px 12px}
@@ -55,6 +56,7 @@ label.inline{display:flex;gap:8px;align-items:center;color:var(--muted);font-siz
 .w.win{background:var(--win);box-shadow:0 0 8px rgba(43,212,107,.6)}
 .w.loss{background:var(--loss);box-shadow:0 0 8px rgba(255,77,77,.6)}
 .manager .w:hover{outline:2px solid var(--open)}
+.watch .w{cursor:pointer}.watch .w:hover{outline:2px solid var(--open)}
 .base{cursor:pointer}.base:hover .name{text-decoration:underline}
 .w.sel{outline:2px solid var(--open);outline-offset:1px}
 .base{background:var(--panel);border:1px solid var(--line);border-radius:0 0 8px 8px;padding:8px 10px;font-size:13px}
@@ -96,7 +98,7 @@ input[type=file]{font-size:14px;color:var(--muted)}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin:4px 0 12px}
 .tab{flex:none;min-height:40px;border-radius:99px;padding:0 14px;display:flex;align-items:center;gap:8px}
 .tab .dot{width:9px;height:9px;border-radius:50%;background:var(--muted)}
-.tab.research .dot{background:var(--res)}.tab.predict .dot{background:var(--pred)}.tab.manager .dot{background:var(--win)}
+.tab.research .dot{background:var(--res)}.tab.predict .dot{background:var(--pred)}.tab.manager .dot{background:var(--win)}.tab.watch .dot{background:var(--res)}
 .tab[aria-selected=true]{background:#24305e;border-color:var(--open)}
 .tab .n{color:var(--muted);font-size:13px}
 .logbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:8px}
@@ -172,7 +174,7 @@ input[type=file]{font-size:14px;color:var(--muted)}
 .chatlist{max-height:640px;overflow-y:auto;padding:4px 4px 4px 0;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
 .cmsg{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start}
 .cmsg .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:800 15px Archivo,sans-serif;color:#071022;background:var(--muted)}
-.cmsg.research .av{background:var(--res)}.cmsg.predict .av{background:var(--pred)}.cmsg.manager .av{background:var(--win)}
+.cmsg.research .av{background:var(--res)}.cmsg.predict .av{background:var(--pred)}.cmsg.manager .av{background:var(--win)}.cmsg.watch .av{background:var(--res)}
 .cmsg .bub{background:#0d1428;border:1px solid var(--line);border-radius:4px 12px 12px 12px;padding:8px 12px;max-width:72ch}
 .cmsg.manager .bub{border-color:#1f5a3a}
 .cmsg .mh{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;font-size:13px;color:var(--muted)}
@@ -193,7 +195,7 @@ input[type=file]{font-size:14px;color:var(--muted)}
 <header class="band top">
   <div>
     <h1>Agent Towers</h1>
-    <p class="sub">Cameron and Dillon research, Patrick, Matthew and Clayton predict and vote, and Taylor places the trades. Click any window on Taylor's tower, or a row in the trade log, to see why that trade happened.</p>
+    <p class="sub">Cameron and Dillon research, Chase follows what Congress buys (paper picks only, never real orders), Patrick, Matthew and Clayton predict and vote, and Taylor places the trades. Click any window on Taylor's tower, or a row in the trade log, to see why that trade happened.</p>
   </div>
   <div class="legend" aria-label="Legend">
     <span><i class="lg res"></i>Research report</span><span><i class="lg pred"></i>Prediction</span><span><i class="lg pick"></i>Prediction that won the vote</span>
@@ -239,7 +241,7 @@ input[type=file]{font-size:14px;color:var(--muted)}
 </section>
 <div class="wrap">
   <main class="skyline" id="sky">
-    <div class="group" style="--f:2"><span class="glabel">Research</span><div class="slot" id="g-research" style="display:contents"></div></div>
+    <div class="group" style="--f:3"><span class="glabel">Research</span><div class="slot" id="g-research" style="display:contents"></div></div>
     <div class="group" style="--f:3"><span class="glabel">Prediction and vote</span><div class="slot" id="g-predict" style="display:contents"></div></div>
     <div class="group" style="--f:2"><span class="glabel">Master manager, places trades</span><div class="slot" id="g-manager" style="display:contents"></div></div>
     <svg class="flow" id="flow" aria-hidden="true"></svg>
@@ -507,6 +509,7 @@ if (typeof window !== 'undefined') window.normalizeEvent = normalizeEvent;
 const TEAM=[
   {name:'Cameron',role:'research',desc:'Watches X'},
   {name:'Dillon',role:'research',desc:'Reads news sites'},
+  {name:'Chase',role:'watch',desc:'Copies Congress buys (paper)'},
   {name:'Patrick',role:'predict',desc:'Predicts and votes'},
   {name:'Matthew',role:'predict',desc:'Predicts and votes'},
   {name:'Clayton',role:'predict',desc:'Market data, predicts and votes'},
@@ -532,10 +535,10 @@ function tower(name,type){
   e.append(roof,b,base);
   let h=0;for(const c of name)h=(h*31+c.charCodeAt(0))%997;
   e.style.height=role==='manager'?'100%':(62+h%22)+'%';
-  document.getElementById('g-'+role).appendChild(e);
+  document.getElementById('g-'+(role==='watch'?'research':role)).appendChild(e);
   t={name,role,e,b,st:base.querySelector('.stats'),wins:0,losses:0,pnl:0,reports:0,preds:0,picks:0,pickWins:0,pickLosses:0,skipped:0,lights:new Map()};
   towers.set(name.toLowerCase(),t);
-  if(role==='manager')b.addEventListener('click',ev=>{const id=ev.target.dataset&&ev.target.dataset.id;if(id)show(id)});
+  if(role==='manager'||role==='watch')b.addEventListener('click',ev=>{const id=ev.target.dataset&&ev.target.dataset.id;if(id)show(id)});
   base.addEventListener('click',()=>openLog(name,true));base.title=`Open ${name}'s log`;
   addTab(name,role);
   stats(t);return t;
@@ -546,7 +549,7 @@ function stats(t){
   if(t.role==='research'){add(`Reports ${t.reports}`)}
   else if(t.role==='predict'){add(`Calls ${t.preds}`);add(`Picked ${t.picks}`);const c=t.pickWins+t.pickLosses;add(`Picks right ${c?Math.round(t.pickWins/c*100)+'%':'–'}`,'pnl')}
   else{let open=0;for(const x of t.lights.values())if(x.status==='open')open++;
-    const c=t.wins+t.losses;add(`Win ${t.wins}`);add(`Loss ${t.losses}`);add(`Open ${open}`);add(`Rate ${c?Math.round(t.wins/c*100)+'%':'–'}`);add(`Skipped ${t.skipped}`);
+    const c=t.wins+t.losses;add(`Win ${t.wins}`);add(`Loss ${t.losses}`);add(`Open ${open}`);add(`Rate ${c?Math.round(t.wins/c*100)+'%':'–'}`);if(t.role==='manager')add(`Skipped ${t.skipped}`);
     add(`P&L ${money(t.pnl)}`,'pnl '+(t.pnl>0?'pos':t.pnl<0?'neg':''))}
 }
 function light(t,id,cls,title){
