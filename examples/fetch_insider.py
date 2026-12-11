@@ -154,13 +154,15 @@ def from_openinsider(syms, start):
                 return (out, got) if got else None
             html = raw.decode("utf-8", "replace")
             if not got and page == 1:
-                i = html.find("tinytable")
+                i = html.find("<table", html.find("tinytable", html.find("</style>")))
                 print(f"  debug: {len(html)} bytes, tinytable at {i}: {html[max(0, i - 200):i + 1500]!r}", flush=True)
-            tb = html.split('class="tinytable"', 1)
-            rows = re.findall(r"<tr[^>]*>(.*?)</tr>", tb[1].split("</table>", 1)[0], re.S) if len(tb) > 1 else []
+            mt = re.search(r"<table[^>]*tinytable[^>]*>(.*?)</table>", html, re.S | re.I)
+            rows = re.findall(r"<tr[^>]*>(.*?)</tr>", mt.group(1), re.S | re.I) if mt else []
             n = 0
+            if not got and page == 1:
+                print(f"  debug: {len(rows)} table rows; first: {rows[1][:600] if len(rows) > 1 else None!r}", flush=True)
             for tr in rows:
-                cells = [re.sub(r"<[^>]+>", "", c).strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)]
+                cells = [re.sub(r"<[^>]+>", "", c).replace("&nbsp;", " ").strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S | re.I)]
                 if len(cells) < 12:
                     continue
                 # X, Filing Date, Trade Date, Ticker, Insider Name, Title, Trade Type, Price, Qty, Owned, dOwn, Value
