@@ -1,0 +1,1188 @@
+{
+ "status": "pending_simulated",
+ "run_id": "EOG-2026-12-11-intraday-20261211T185232Z",
+ "case": {
+  "case_id": "EOG-2026-12-11-intraday",
+  "ticker": "EOG",
+  "source": "Alpaca market data (real, intraday)",
+  "as_of": "2026-12-10",
+  "horizon": "today's close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.02,
+  "prior_closes_usd": [
+   150.1,
+   147.99,
+   140.6
+  ],
+  "price_history_usd": [
+   106.29,
+   105.74,
+   108.03,
+   108.73,
+   108.69,
+   107.22,
+   106.01,
+   108.04,
+   106.09,
+   104.68,
+   102.72,
+   98.65,
+   101.55,
+   99.46,
+   98.88,
+   100.23,
+   100.82,
+   100.69,
+   100.32,
+   101.45,
+   102.42,
+   101.75,
+   103.98,
+   102.95,
+   101.71,
+   99.39,
+   102.31,
+   101.71,
+   102.2,
+   104.76,
+   107.26,
+   104.65,
+   103.05,
+   103.8,
+   105.74,
+   104.0,
+   106.04,
+   105.3,
+   106.26,
+   108.62,
+   109.63,
+   109.75,
+   106.05,
+   108.07,
+   112.25,
+   110.11,
+   111.28,
+   111.4,
+   110.29,
+   115.75,
+   115.28,
+   118.15,
+   117.18,
+   119.69,
+   121.16,
+   120.43,
+   119.64,
+   121.07,
+   119.88,
+   118.54,
+   121.43,
+   125.89,
+   125.26,
+   125.19,
+   128.19,
+   128.66,
+   128.88,
+   125.13,
+   129.68,
+   130.2,
+   130.73,
+   131.67,
+   132.86,
+   134.67,
+   135.85,
+   135.79,
+   136.7,
+   139.45,
+   140.15,
+   144.33,
+   146.33,
+   146.69,
+   141.38,
+   137.44,
+   139.58,
+   140.01,
+   141.19,
+   136.05,
+   133.72,
+   133.34,
+   133.97,
+   130.75,
+   129.56,
+   132.19,
+   126.65,
+   127.37,
+   130.54,
+   131.16,
+   131.98,
+   131.29,
+   131.34,
+   133.87,
+   137.16,
+   138.66,
+   137.06,
+   139.68,
+   138.9,
+   132.81,
+   129.03,
+   128.1,
+   131.39,
+   132.26,
+   133.03,
+   134.05,
+   138.27,
+   141.05,
+   142.29,
+   139.67,
+   138.04,
+   139.25,
+   134.24,
+   132.45,
+   132.71,
+   131.59,
+   134.71,
+   136.67,
+   139.5,
+   138.91,
+   135.86,
+   138.24,
+   135.38,
+   138.31,
+   134.6,
+   134.74,
+   129.68,
+   130.2,
+   131.41,
+   128.15,
+   130.99,
+   132.99,
+   132.61,
+   131.69,
+   130.72,
+   130.06,
+   127.89,
+   126.77,
+   129.0,
+   127.57,
+   132.65,
+   135.7,
+   131.67,
+   132.17,
+   137.65,
+   136.1,
+   135.5,
+   136.51,
+   138.96,
+   140.12,
+   142.5,
+   143.06,
+   144.52,
+   145.41,
+   139.38,
+   138.7,
+   144.98,
+   144.62,
+   147.66,
+   144.71,
+   142.63,
+   133.35,
+   135.25,
+   133.86,
+   141.26,
+   142.44,
+   142.16,
+   140.45,
+   141.66,
+   145.13,
+   147.73,
+   148.5,
+   151.2,
+   152.03,
+   149.22,
+   145.75,
+   143.86,
+   143.56,
+   142.36,
+   144.04,
+   147.31,
+   147.94,
+   144.96,
+   144.16,
+   144.43,
+   146.02,
+   146.42,
+   146.33,
+   147.57,
+   152.65,
+   143.93,
+   144.52,
+   143.26,
+   140.43,
+   138.63,
+   140.95,
+   141.91,
+   139.39,
+   139.69,
+   138.72,
+   136.87,
+   140.41,
+   140.46,
+   143.08,
+   143.33,
+   143.26,
+   147.52,
+   147.15,
+   149.48,
+   152.22,
+   153.14,
+   151.63,
+   158.06,
+   157.62,
+   157.91,
+   157.92,
+   157.97,
+   163.06,
+   163.69,
+   161.07,
+   160.95,
+   162.2,
+   165.59,
+   157.9,
+   155.13,
+   147.08,
+   144.94,
+   147.23,
+   148.44,
+   151.52,
+   153.75,
+   155.61,
+   158.28,
+   155.53,
+   154.84,
+   149.71,
+   149.54,
+   148.68,
+   145.31,
+   146.6,
+   148.32,
+   148.85,
+   151.5,
+   152.67,
+   153.42,
+   149.74,
+   149.91,
+   149.6,
+   149.69,
+   150.1,
+   147.99,
+   140.6
+  ],
+  "benchmark_history_usd": [
+   728.16,
+   721.09,
+   724.57,
+   724.61,
+   703.47,
+   709.83
+  ],
+  "research": [
+   {
+    "agent": "Cameron",
+    "ticker": "EOG",
+    "source": "X via Grok x_search",
+    "timestamp": "2026-12-11T18:52:32Z",
+    "finding": "Recent posts mention $EOG in lists of stocks with promotional claims of high returns or alerts, mostly spam-like with links; overall promotional tone with no substantive discussion.",
+    "uncertainty": "Very few posts, all from unverified promotional accounts with no engagement; no trusted sources or confirmation, possible spam or coordinated activity. (Source check: no fact is confirmed by a trusted outlet or official account.)",
+    "links": [
+     "https://x.com/bungkuslino/status/2131458492288659778",
+     "https://x.com/MadgePhilix6y2/status/2131458194174255336",
+     "https://x.com/bungkuslino/status/2131448581861376327"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "EOG",
+    "source": "X post by @bungkuslino (small or unverified account)",
+    "timestamp": "2026-12-11T18:37:59Z",
+    "finding": "Speculation: $EOG listed among stocks with potential 20-50% upside in daily alerts.",
+    "links": [
+     "https://x.com/bungkuslino/status/2131458492288659778"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "EOG",
+    "source": "X post by @MadgePhilix6y2 (small or unverified account)",
+    "timestamp": "2026-12-11T18:36:48Z",
+    "finding": "Speculation: $EOG is bullish with potential 5-day return of 62%-170%.",
+    "links": [
+     "https://x.com/MadgePhilix6y2/status/2131458194174255336"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "EOG",
+    "source": "X post by @bungkuslino (small or unverified account)",
+    "timestamp": "2026-12-11T17:58:36Z",
+    "finding": "Speculation: $EOG included in stocks on radar for daily picks with $COP $DVN.",
+    "links": [
+     "https://x.com/bungkuslino/status/2131448581861376327"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "EOG",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-11T14:32:29Z",
+    "finding": "Morgan Stanley Adjusts EOG Resources Price Target to $159 From $167. Morgan Stanley has revised its price target for EOG Resources, lowering it from $167 to $159.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/morgan-stanley-adjusts-eog-resources-price-target-to-159-from-167-ce7850d8d18df021"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "EOG",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-11T09:02:51Z",
+    "finding": "Europa Oil & Gas to Apply for Full-field Development of Cloughton Gas Field. Europa Oil & Gas has withdrawn its planning appeal for the Cloughton 2 appraisal well and is preparing a new application for the full-field development of the Cloughton gas field in the UK.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/europa-oil-gas-to-apply-for-full-field-development-of-cloughton-gas-field-in-uk-ce7850dbd189f420"
+    ]
+   }
+  ],
+  "intraday": {
+   "day": "2026-12-11",
+   "price_usd": 140.6,
+   "at": "2026-12-11T18:52:14.337856411Z",
+   "move_pct": -4.99,
+   "sigma": -3.55,
+   "trigger": {
+    "kinds": [
+     "stats"
+    ],
+    "score": 3.55,
+    "why": "moving -5.0% today, 3.5x its normal daily swing (1.4%)",
+    "headlines": []
+   }
+  }
+ },
+ "pub": {
+  "case_id": "EOG-2026-12-11-intraday",
+  "ticker": "EOG",
+  "source": "Alpaca market data (real, intraday)",
+  "as_of": "2026-12-10",
+  "horizon": "today's close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.02,
+  "prior_closes_usd": [
+   150.1,
+   147.99,
+   140.6
+  ],
+  "price_history_usd": [
+   106.29,
+   105.74,
+   108.03,
+   108.73,
+   108.69,
+   107.22,
+   106.01,
+   108.04,
+   106.09,
+   104.68,
+   102.72,
+   98.65,
+   101.55,
+   99.46,
+   98.88,
+   100.23,
+   100.82,
+   100.69,
+   100.32,
+   101.45,
+   102.42,
+   101.75,
+   103.98,
+   102.95,
+   101.71,
+   99.39,
+   102.31,
+   101.71,
+   102.2,
+   104.76,
+   107.26,
+   104.65,
+   103.05,
+   103.8,
+   105.74,
+   104.0,
+   106.04,
+   105.3,
+   106.26,
+   108.62,
+   109.63,
+   109.75,
+   106.05,
+   108.07,
+   112.25,
+   110.11,
+   111.28,
+   111.4,
+   110.29,
+   115.75,
+   115.28,
+   118.15,
+   117.18,
+   119.69,
+   121.16,
+   120.43,
+   119.64,
+   121.07,
+   119.88,
+   118.54,
+   121.43,
+   125.89,
+   125.26,
+   125.19,
+   128.19,
+   128.66,
+   128.88,
+   125.13,
+   129.68,
+   130.2,
+   130.73,
+   131.67,
+   132.86,
+   134.67,
+   135.85,
+   135.79,
+   136.7,
+   139.45,
+   140.15,
+   144.33,
+   146.33,
+   146.69,
+   141.38,
+   137.44,
+   139.58,
+   140.01,
+   141.19,
+   136.05,
+   133.72,
+   133.34,
+   133.97,
+   130.75,
+   129.56,
+   132.19,
+   126.65,
+   127.37,
+   130.54,
+   131.16,
+   131.98,
+   131.29,
+   131.34,
+   133.87,
+   137.16,
+   138.66,
+   137.06,
+   139.68,
+   138.9,
+   132.81,
+   129.03,
+   128.1,
+   131.39,
+   132.26,
+   133.03,
+   134.05,
+   138.27,
+   141.05,
+   142.29,
+   139.67,
+   138.04,
+   139.25,
+   134.24,
+   132.45,
+   132.71,
+   131.59,
+   134.71,
+   136.67,
+   139.5,
+   138.91,
+   135.86,
+   138.24,
+   135.38,
+   138.31,
+   134.6,
+   134.74,
+   129.68,
+   130.2,
+   131.41,
+   128.15,
+   130.99,
+   132.99,
+   132.61,
+   131.69,
+   130.72,
+   130.06,
+   127.89,
+   126.77,
+   129.0,
+   127.57,
+   132.65,
+   135.7,
+   131.67,
+   132.17,
+   137.65,
+   136.1,
+   135.5,
+   136.51,
+   138.96,
+   140.12,
+   142.5,
+   143.06,
+   144.52,
+   145.41,
+   139.38,
+   138.7,
+   144.98,
+   144.62,
+   147.66,
+   144.71,
+   142.63,
+   133.35,
+   135.25,
+   133.86,
+   141.26,
+   142.44,
+   142.16,
+   140.45,
+   141.66,
+   145.13,
+   147.73,
+   148.5,
+   151.2,
+   152.03,
+   149.22,
+   145.75,
+   143.86,
+   143.56,
+   142.36,
+   144.04,
+   147.31,
+   147.94,
+   144.96,
+   144.16,
+   144.43,
+   146.02,
+   146.42,
+   146.33,
+   147.57,
+   152.65,
+   143.93,
+   144.52,
+   143.26,
+   140.43,
+   138.63,
+   140.95,
+   141.91,
+   139.39,
+   139.69,
+   138.72,
+   136.87,
+   140.41,
+   140.46,
+   143.08,
+   143.33,
+   143.26,
+   147.52,
+   147.15,
+   149.48,
+   152.22,
+   153.14,
+   151.63,
+   158.06,
+   157.62,
+   157.91,
+   157.92,
+   157.97,
+   163.06,
+   163.69,
+   161.07,
+   160.95,
+   162.2,
+   165.59,
+   157.9,
+   155.13,
+   147.08,
+   144.94,
+   147.23,
+   148.44,
+   151.52,
+   153.75,
+   155.61,
+   158.28,
+   155.53,
+   154.84,
+   149.71,
+   149.54,
+   148.68,
+   145.31,
+   146.6,
+   148.32,
+   148.85,
+   151.5,
+   152.67,
+   153.42,
+   149.74,
+   149.91,
+   149.6,
+   149.69,
+   150.1,
+   147.99,
+   140.6
+  ],
+  "benchmark_history_usd": [
+   728.16,
+   721.09,
+   724.57,
+   724.61,
+   703.47,
+   709.83
+  ],
+  "research": [
+   {
+    "agent": "Cameron",
+    "ticker": "EOG",
+    "source": "X via Grok x_search",
+    "timestamp": "2026-12-11T18:52:32Z",
+    "finding": "Recent posts mention $EOG in lists of stocks with promotional claims of high returns or alerts, mostly spam-like with links; overall promotional tone with no substantive discussion.",
+    "uncertainty": "Very few posts, all from unverified promotional accounts with no engagement; no trusted sources or confirmation, possible spam or coordinated activity. (Source check: no fact is confirmed by a trusted outlet or official account.)",
+    "links": [
+     "https://x.com/bungkuslino/status/2131458492288659778",
+     "https://x.com/MadgePhilix6y2/status/2131458194174255336",
+     "https://x.com/bungkuslino/status/2131448581861376327"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "EOG",
+    "source": "X post by @bungkuslino (small or unverified account)",
+    "timestamp": "2026-12-11T18:37:59Z",
+    "finding": "Speculation: $EOG listed among stocks with potential 20-50% upside in daily alerts.",
+    "links": [
+     "https://x.com/bungkuslino/status/2131458492288659778"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "EOG",
+    "source": "X post by @MadgePhilix6y2 (small or unverified account)",
+    "timestamp": "2026-12-11T18:36:48Z",
+    "finding": "Speculation: $EOG is bullish with potential 5-day return of 62%-170%.",
+    "links": [
+     "https://x.com/MadgePhilix6y2/status/2131458194174255336"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "EOG",
+    "source": "X post by @bungkuslino (small or unverified account)",
+    "timestamp": "2026-12-11T17:58:36Z",
+    "finding": "Speculation: $EOG included in stocks on radar for daily picks with $COP $DVN.",
+    "links": [
+     "https://x.com/bungkuslino/status/2131448581861376327"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "EOG",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-11T14:32:29Z",
+    "finding": "Morgan Stanley Adjusts EOG Resources Price Target to $159 From $167. Morgan Stanley has revised its price target for EOG Resources, lowering it from $167 to $159.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/morgan-stanley-adjusts-eog-resources-price-target-to-159-from-167-ce7850d8d18df021"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "EOG",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-11T09:02:51Z",
+    "finding": "Europa Oil & Gas to Apply for Full-field Development of Cloughton Gas Field. Europa Oil & Gas has withdrawn its planning appeal for the Cloughton 2 appraisal well and is preparing a new application for the full-field development of the Cloughton gas field in the UK.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/europa-oil-gas-to-apply-for-full-field-development-of-cloughton-gas-field-in-uk-ce7850dbd189f420"
+    ]
+   }
+  ],
+  "intraday": {
+   "day": "2026-12-11",
+   "price_usd": 140.6,
+   "at": "2026-12-11T18:52:14.337856411Z",
+   "move_pct": -4.99,
+   "sigma": -3.55,
+   "trigger": {
+    "kinds": [
+     "stats"
+    ],
+    "score": 3.55,
+    "why": "moving -5.0% today, 3.5x its normal daily swing (1.4%)",
+    "headlines": []
+   }
+  }
+ },
+ "stats": {
+  "ticker": "EOG",
+  "horizon": "today's close",
+  "direction": "up",
+  "forecast_usd": 140.91,
+  "expected_return_pct": 0.22,
+  "probability": 0.49,
+  "expected_excess_return_pct": 0.2,
+  "supporting_evidence": [
+   "Long-run market drift adds +0.09%.",
+   "Yesterday's move adds +0.07%.",
+   "S&p 500 last 5 days adds +0.04%.",
+   "1-year average move adds +0.03%.",
+   "20-day trend line adds +0.01%.",
+   "Likely range for the next close: 50% $139.04 to $142.78, 80% $137.35 to $144.46.",
+   "Method tested on a later year it never saw (26139 stock-days): average miss 1.71% vs 1.71% for no change; its buy/sell calls were right 55% of the time.",
+   "Price -6.29% vs its 20-day average; -9.65% over 20 days, -6.21% over 5, +34.31% over a year."
+  ],
+  "contradicting_evidence": [
+   "5-day average move adds -0.02%.",
+   "S&p 500 yesterday adds -0.01%.",
+   "Daily volatility is 1.97%, so a one-day move of that size is ordinary noise."
+  ],
+  "assumptions": [
+   "Tomorrow's return comes from the same distribution as recent daily returns.",
+   "News and research are not used; only prices."
+  ],
+  "invalidation_conditions": [
+   "A close outside $137.35 to $144.46 (the 80% range) would show the volatility estimate is too low.",
+   "The trend line breaks: price closes back through its 20-day average."
+  ],
+  "action": "buy",
+  "summary": "EOG +0.22% expected (up, p=0.49), 50% range $139.04 to $142.78; vol 1.97%/day; buy (0.111 vols).",
+  "made_at": "2026-12-11T18:52:37Z"
+ },
+ "proposal": {
+  "symbol": "EOG",
+  "side": "BUY",
+  "qty": 0.7112,
+  "entry_usd": 140.6,
+  "horizon": "today's close",
+  "why": "research is neutral, so following Clayton's stats (up)",
+  "stop_loss_pct": 5.0
+ },
+ "arguments": {
+  "Patrick": {
+   "stance": "for",
+   "points": [
+    "Mean-reversion setup: EOG fell from $150.10 to $140.60 in two sessions (-6.3%) and sits 6.29% below its 20-day average. A short-term bounce after a sharp drop in a large-cap energy name is plausible, and the stock is still +34% over a year.",
+    "Clayton's model leans slightly up (+0.22% expected vs +0.02% for the S&P 500), with small positive contributions from drift, yesterday's move and the market trend. The edge is tiny, but the sign favors the trade.",
+    "The Morgan Stanley target cut ($167 to $159) still sits about 13% above the current price, so even a reduced target implies upside. The cut may already be priced into the two-day drop.",
+    "Risk is bounded: the -5% stop is about 2.5 daily vols away and unlikely to trigger intraday, the position is small (0.7112 shares, about $100), and the hold is one session."
+   ],
+   "risks": [
+    "Clayton's probability is 0.49, below a coin flip. Out of sample, the model's average miss (1.71%) equals a no-change forecast, so it has no demonstrated edge on size.",
+    "Downward momentum (-6.2% over 5 days, -9.65% over 20) and an analyst target cut could extend the selling, especially if oil prices are weak.",
+    "The X posts are spam-like promotional content and carry no information. Treat them as zero signal, or even a mild red flag.",
+    "Expected gain (+0.22%) is smaller than the daily noise (about 1.97%), so the outcome is close to random."
+   ],
+   "assumptions": [
+    "Entry is near $140.60 and the position is closed at today's close.",
+    "No major oil-price shock or EOG-specific news arrives intraday.",
+    "Clayton's stats reflect a roughly unbiased one-day distribution."
+   ],
+   "probability": 0.49,
+   "expected_return_pct": 0.2,
+   "confidence": 0.3,
+   "worth_voting": false,
+   "pass_reason": "Edge is negligible: p=0.49, the model's error matches a no-change forecast, and research is spam plus one target cut. Essentially a coin flip, with no informational basis to bet.",
+   "summary": "Best bull case: a mean-reversion bounce after a -6% two-day drop, with MS's $159 target still above price. But the stats give p=0.49 and +0.22%, and the research is noise. Near coin-flip; not worth a vote.",
+   "made_at": "2026-12-11T18:52:50Z"
+  },
+  "Matthew": {
+   "stance": "against",
+   "confidence": 0.8,
+   "worth_voting": true,
+   "pass_reason": "",
+   "points": [
+    "Cameron: Very few posts, all from unverified promotional accounts with no engagement; no trusted sources or confirmation, possible spam or coordinated activity. (Source check: no fact is confirmed by a trusted outlet or official account.)",
+    "Dillon: Headline only; Dillon has not checked it against other sources.",
+    "Dillon: Headline only; Dillon has not checked it against other sources."
+   ],
+   "risks": [
+    "Clayton's stats: EOG +0.22% expected (up, p=0.49), 50% range $139.04 to $142.78; vol 1.97%/day; buy (0.111 vols)."
+   ],
+   "assumptions": [
+    "Much of the good news is already expected by the market."
+   ],
+   "probability": 0.34,
+   "expected_return_pct": -0.96,
+   "summary": "Bear case against BUY EOG: 34% chance it profits, 3 point(s), 1 risk(s) admitted.",
+   "made_at": "2026-12-11T18:52:50Z"
+  }
+ },
+ "gate": {
+  "Patrick": {
+   "worth_voting": false,
+   "reason": "Pass (30% confident): Edge is negligible: p=0.49, the model's error matches a no-change forecast, and research is spam plus one target cut. Essentially a coin flip, with no informational basis to bet."
+  },
+  "Matthew": {
+   "worth_voting": true,
+   "reason": "Confident enough (80%)."
+  },
+  "Clayton": {
+   "worth_voting": true,
+   "reason": "Stats make a call: buy (up, p=49%)."
+  }
+ },
+ "votes": {
+  "Patrick": {
+   "vote": "no",
+   "reason": "The bull case is real but thin: a -6.3% two-day drop and MS's cut $159 target still above price make a bounce plausible. But Clayton gives p=0.49, below a coin flip, and +0.22% against ~1.97% daily vol. Out of sample the model's miss equals a no-change forecast. The research is spam plus a target cut. Matthew's 41% overstates the downside, but there is no demonstrated edge to bet on. I'm at 48%; skip."
+  },
+  "Matthew": {
+   "vote": "no",
+   "reason": "Both cases together give 44% odds the trade profits, below my 55% bar."
+  },
+  "Clayton": {
+   "vote": "yes",
+   "reason": "Stats call it: buy (up +0.22%, p=49%)."
+  }
+ },
+ "passed": false,
+ "risk_checks": [],
+ "trade": null,
+ "rules": {
+  "budget_usd": 200.0,
+  "max_position_usd": 100.0,
+  "max_trades_per_day": 5,
+  "min_price_usd": 1.0,
+  "stop_loss_pct": 5.0,
+  "min_yes_votes": 2,
+  "min_confident": 2,
+  "min_confidence": 0.5,
+  "fractional_buys": true
+ },
+ "debate": [
+  {
+   "turn": 1,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "rebuttal",
+   "reply": "That point carries less weight than it looks. Cameron: Very few posts, all from unverified promotional accounts with no engagement; no trusted sources or confirmation, possible spam or coordinated activity. (Source check: no fact is confirmed by  Until that is settled the trade is a coin flip at best; I'm at 38%.",
+   "answers_point": "Mean-reversion setup: EOG fell from $150.10 to $140.60 in two sessions (-6.3%) and sits 6.29% below its 20-day average. A short-term bounce after a sharp drop in a large-cap energy name is plausible, and the stock is still +34% over a year.",
+   "probability": 0.38,
+   "changed_mind": false,
+   "made_at": "2026-12-11T18:52:55Z"
+  },
+  {
+   "turn": 2,
+   "speaker": "Patrick",
+   "to": "Matthew",
+   "kind": "answer",
+   "reply": "Agreed, the X posts are spam and carry zero signal. I never counted them for the trade; I flagged them as noise myself. But that cuts both ways: zero information isn't negative information. Throwing out spam doesn't move the odds below Clayton's baseline. That leaves the stats (+0.22%, p=0.49) and a -6.3% two-day drop that sits 6.29% below the 20-day average. You say coin flip at best, and that's my number too. Your 38% needs a reason to sit below Clayton's 49%, and spam isn't one. Still, I'm not claiming an edge. p=0.49 with model error no better than a no-change forecast is a pass, not a conviction buy.",
+   "answers_point": "Matthew's claim that Cameron's spam-only X posts make the trade a coin flip at best (38%). Conceded: the posts are noise, but noise doesn't justify going below Clayton's 49%.",
+   "probability": 0.48,
+   "changed_mind": false,
+   "made_at": "2026-12-11T18:53:00Z"
+  },
+  {
+   "turn": 3,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "final word",
+   "reply": "Last word: Patrick's answer is fair, but this still matters more to me: \"Dillon: Headline only; Dillon has not checked it against other sources.\" I'm at 41%.",
+   "answers_point": "Matthew's claim that Cameron's spam-only X posts make the trade a coin flip at best (38%). Conceded: the posts are noise, but noise doesn't justify going below Clayton's 49%.",
+   "probability": 0.41,
+   "changed_mind": false,
+   "made_at": "2026-12-11T18:53:01Z"
+  }
+ ],
+ "chat": [
+  {
+   "seq": 1,
+   "agent": "Taylor",
+   "to": [
+    "Cameron",
+    "Dillon"
+   ],
+   "kind": "open",
+   "text": "New round on EOG (last close $140.6). Cameron and Dillon, what have you got?",
+   "at": "2026-12-11T18:52:32Z"
+  },
+  {
+   "seq": 2,
+   "agent": "Cameron",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From X via Grok x_search: Recent posts mention $EOG in lists of stocks with promotional claims of high returns or alerts, mostly spam-like with links; overall promotional tone with no substantive discussion. Uncertainty: Very few posts, all from unverified promotional accounts with no engagement; no trusted sources or confirmation, possible spam or coordinated activity. (Source check: no fact is confirmed by a trusted outlet or official account.)",
+   "at": "2026-12-11T18:52:32Z"
+  },
+  {
+   "seq": 3,
+   "agent": "Cameron",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From X post by @bungkuslino (small or unverified account): Speculation: $EOG listed among stocks with potential 20-50% upside in daily alerts.",
+   "at": "2026-12-11T18:52:33Z"
+  },
+  {
+   "seq": 4,
+   "agent": "Cameron",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From X post by @MadgePhilix6y2 (small or unverified account): Speculation: $EOG is bullish with potential 5-day return of 62%-170%.",
+   "at": "2026-12-11T18:52:34Z"
+  },
+  {
+   "seq": 5,
+   "agent": "Cameron",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From X post by @bungkuslino (small or unverified account): Speculation: $EOG included in stocks on radar for daily picks with $COP $DVN.",
+   "at": "2026-12-11T18:52:35Z"
+  },
+  {
+   "seq": 6,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Morgan Stanley Adjusts EOG Resources Price Target to $159 From $167. Morgan Stanley has revised its price target for EOG Resources, lowering it from $167 to $159. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-11T18:52:36Z"
+  },
+  {
+   "seq": 7,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Europa Oil & Gas to Apply for Full-field Development of Cloughton Gas Field. Europa Oil & Gas has withdrawn its planning appeal for the Cloughton 2 appraisal well and is preparing a new application for the full-field development of the Cloughton gas field in the UK. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-11T18:52:37Z"
+  },
+  {
+   "seq": 8,
+   "agent": "Clayton",
+   "to": [],
+   "kind": "stats",
+   "text": "My numbers: EOG up +0.2% to $140.91 (today's close), buy. EOG +0.22% expected (up, p=0.49), 50% range $139.04 to $142.78; vol 1.97%/day; buy (0.111 vols).",
+   "at": "2026-12-11T18:52:38Z"
+  },
+  {
+   "seq": 9,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "proposal",
+   "text": "I propose BUY 0.7112 EOG at about $140.6, stop -5%. Why: research is neutral, so following Clayton's stats (up). Patrick, make the case for it; Matthew, against it; Clayton, check the numbers.",
+   "at": "2026-12-11T18:52:39Z"
+  },
+  {
+   "seq": 10,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case for the trade: Best bull case: a mean-reversion bounce after a -6% two-day drop, with MS's $159 target still above price. But the stats give p=0.49 and +0.22%, and the research is noise. Near coin-flip; not worth a vote. Main point: Mean-reversion setup: EOG fell from $150.10 to $140.60 in two sessions (-6.3%) and sits 6.29% below its 20-day average. A short-term bounce after a sharp drop in a large-cap energy name is plausible, and the stock is still +34% over a year. I put the odds it makes money at 49%.",
+   "at": "2026-12-11T18:52:50Z"
+  },
+  {
+   "seq": 11,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case against the trade: Bear case against BUY EOG: 34% chance it profits, 3 point(s), 1 risk(s) admitted. Main point: Cameron: Very few posts, all from unverified promotional accounts with no engagement; no trusted sources or confirmation, possible spam or coordinated activity. (Source check: no fact is confirmed by a trusted outlet or official account.) I put the odds it makes money at 34%.",
+   "at": "2026-12-11T18:52:51Z"
+  },
+  {
+   "seq": 12,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "pass",
+   "text": "Worth a vote? No. Pass (30% confident): Edge is negligible: p=0.49, the model's error matches a no-change forecast, and research is spam plus one target cut. Essentially a coin flip, with no informational basis to bet.",
+   "at": "2026-12-11T18:52:52Z"
+  },
+  {
+   "seq": 13,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "gate",
+   "text": "Worth a vote? Yes. Confident enough (80%).",
+   "at": "2026-12-11T18:52:52Z"
+  },
+  {
+   "seq": 14,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "gate",
+   "text": "Worth a vote? Yes. Stats make a call: buy (up, p=49%).",
+   "at": "2026-12-11T18:52:53Z"
+  },
+  {
+   "seq": 15,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "Referee check: stats lean up, the trade's way (+0.22%, p=49%, a call). Patrick puts the trade's odds at 49%, Matthew at 34%; the numbers back Patrick's side.",
+   "at": "2026-12-11T18:52:54Z"
+  },
+  {
+   "seq": 16,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "That point carries less weight than it looks. Cameron: Very few posts, all from unverified promotional accounts with no engagement; no trusted sources or confirmation, possible spam or coordinated activity. (Source check: no fact is confirmed by Until that is settled the trade is a coin flip at best; I'm at 38%. (Now 38% the trade makes money.)",
+   "at": "2026-12-11T18:52:55Z"
+  },
+  {
+   "seq": 17,
+   "agent": "Patrick",
+   "to": [
+    "Matthew"
+   ],
+   "kind": "debate",
+   "text": "Agreed, the X posts are spam and carry zero signal. I never counted them for the trade; I flagged them as noise myself. But that cuts both ways: zero information isn't negative information. Throwing out spam doesn't move the odds below Clayton's baseline. That leaves the stats (+0.22%, p=0.49) and a -6.3% two-day drop that sits 6.29% below the 20-day average. You say coin flip at best, and that's my number too. Your 38% needs a reason to sit below Clayton's 49%, and spam isn't one. Still, I'm not claiming an edge. p=0.49 with model error no better than a no-change forecast is a pass, not a conviction buy. (Now 48% the trade makes money.)",
+   "at": "2026-12-11T18:53:00Z"
+  },
+  {
+   "seq": 18,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "Last word: Patrick's answer is fair, but this still matters more to me: \"Dillon: Headline only; Dillon has not checked it against other sources.\" I'm at 41%. (Now 41% the trade makes money.)",
+   "at": "2026-12-11T18:53:01Z"
+  },
+  {
+   "seq": 19,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "After the debate: stats lean up, the trade's way (+0.22%, p=49%, a call). Patrick puts the trade's odds at 48%, Matthew at 41%; the numbers back Patrick's side.",
+   "at": "2026-12-11T18:53:02Z"
+  },
+  {
+   "seq": 20,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "call",
+   "text": "Time to vote: yes to place it, no to skip it.",
+   "at": "2026-12-11T18:53:02Z"
+  },
+  {
+   "seq": 21,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. The bull case is real but thin: a -6.3% two-day drop and MS's cut $159 target still above price make a bounce plausible. But Clayton gives p=0.49, below a coin flip, and +0.22% against ~1.97% daily vol. Out of sample the model's miss equals a no-change forecast. The research is spam plus a target cut. Matthew's 41% overstates the downside, but there is no demonstrated edge to bet on. I'm at 48%; skip.",
+   "at": "2026-12-11T18:53:06Z"
+  },
+  {
+   "seq": 22,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. Both cases together give 44% odds the trade profits, below my 55% bar.",
+   "at": "2026-12-11T18:53:06Z"
+  },
+  {
+   "seq": 23,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote yes. Stats call it: buy (up +0.22%, p=49%).",
+   "at": "2026-12-11T18:53:07Z"
+  },
+  {
+   "seq": 24,
+   "agent": "Taylor",
+   "to": [],
+   "kind": "decision",
+   "text": "No trade: vote failed (Vote 1-2 Patrick no, Matthew no, Clayton yes).",
+   "at": "2026-12-11T18:53:08Z"
+  }
+ ],
+ "chat_title": "All-day watch: EOG",
+ "benchmark_close_usd": 709.825,
+ "intraday": {
+  "day": "2026-12-11",
+  "price_usd": 140.6,
+  "at": "2026-12-11T18:52:14.337856411Z",
+  "move_pct": -4.99,
+  "sigma": -3.55,
+  "trigger": {
+   "kinds": [
+    "stats"
+   ],
+   "score": 3.55,
+   "why": "moving -5.0% today, 3.5x its normal daily swing (1.4%)",
+   "headlines": []
+  }
+ },
+ "decided_at": "2026-12-11T18:53:08+00:00",
+ "modes": {
+  "Patrick": "claude",
+  "Cameron": "grok",
+  "Matthew": "mock"
+ },
+ "lessons_version": 2
+}
