@@ -1,0 +1,48 @@
+# Free: company insider buying study (Chase's "follow the money"). Downloads SEC Form 4 open-market purchases
+# (no key; falls back to openinsider.com if SEC refuses the runner), then tests buying after the filing on the
+# tuning years and the holdout vs SPY and random twins. Data + results on the insider-data branch. No orders, no AI.
+name: Insider study
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/insider-buying]
+    paths: [examples/fetch_insider.py, examples/insider_buying_study.py, .github/workflows/insider-study.yml]
+permissions:
+  contents: write   # only to save results on the insider-data branch
+concurrency:
+  group: insider-study
+  cancel-in-progress: false
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - name: Data (bars, earlier insider file)
+        run: |
+          mkdir -p runs
+          git fetch -q --depth 1 origin backtest-data && git show FETCH_HEAD:bars.json.gz > runs/bars.json.gz
+          if git fetch -q --depth 1 origin insider-data 2>/dev/null; then git show FETCH_HEAD:insider_buys.json.gz > runs/insider_buys.json.gz || true; fi
+      - name: Insider buys (free)
+        run: |
+          if [ ! -s runs/insider_buys.json.gz ]; then
+            python3 examples/fetch_insider.py --bars runs/bars.json.gz --start 2021q3 --out runs/insider_buys.json.gz
+          fi
+      - name: Study
+        run: |
+          python3 examples/insider_buying_study.py runs/bars.json.gz runs/insider_buys.json.gz runs/insider
+          cat runs/insider/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Save on insider-data
+        if: always()
+        run: |
+          mkdir /tmp/data
+          cp runs/insider_buys.json.gz /tmp/data/ 2>/dev/null || true
+          cp runs/insider/report.md runs/insider/results.json /tmp/data/ 2>/dev/null || true
+          [ -n "$(ls -A /tmp/data)" ] || exit 0
+          cd /tmp/data && git init -q -b insider-data && git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -qm "Insider study ($(date -u +%F))"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" insider-data
