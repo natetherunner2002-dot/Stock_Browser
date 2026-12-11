@@ -24,12 +24,13 @@ No orders are placed anywhere: the trades are simulated.
 import argparse
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from predictors.claude_provider import ClaudeError, ClaudeProvider, RoutedProvider, SpendCap, SpendCapError  # noqa: E402
 from predictors import lessons  # noqa: E402
+from predictors.paper_learning import ballot_guidance, broker_reviews  # noqa: E402
 from predictors.openai_provider import OpenAIError, OpenAIProvider  # noqa: E402
 from predictors.clayton_stats import forecast as clayton_forecast  # noqa: E402
 from predictors.council import BEAR, BULL, STATS, RiskRules, Taylor, council_agents, run_council_round, settle_council_round  # noqa: E402
@@ -237,6 +238,9 @@ def run_cases(args, state, cases, provider, emit, cameron_provider=None, log=pri
             use_openai = getattr(args, "matthew", "mock") == "openai"
             if use_openai:
                 bear.lessons = lessons.prompt_block(store, BEAR)
+            if getattr(args, "paper_learning", False):
+                for debater in (bull, bear):
+                    debater.paper_learning = ballot_guidance(state.ledger, debater.name)
             rec = run_council_round(case, provider, state.ledger, emit, taylor=taylor, defer_outcome=True,
                                     agents=(bull, bear, clayton), debate_turns=getattr(args, "debate_turns", 0),
                                     chat_title=(f"All-day watch: {case['ticker']}" if case.get("intraday") else
@@ -284,6 +288,7 @@ def main(argv=None, data=None, now=None):
     ap.add_argument("--debate-turns", type=int, default=3, choices=range(0, 4), metavar="0-3",
                     help="debate before the vote: Matthew rebuts, Patrick answers, Matthew's final word (0 = off)")
     ap.add_argument("--allow-spend", action="store_true")
+    ap.add_argument("--paper-learning", action="store_true", help="Enable exploratory paper ballots and broker reviews")
     ap.add_argument("--effort", default="high")
     ap.add_argument("--max-tokens", type=int, default=5000)
     ap.add_argument("--grok-per-stock", type=float, default=0.15, help="USD cap on Grok per stock")
@@ -335,6 +340,31 @@ def main(argv=None, data=None, now=None):
     except MarketDataError as e:
         print(f"Alpaca: {e}")
         return 1
+    if args.paper_learning and not args.on_demand_id and matthew and review_claude and args.cameron == "grok":
+        def post_trade_cameron(ticker, summary):
+            cap = cameron_x.SpendCap(run_limit=args.grok_per_stock, total_limit=args.grok_total,
+                                     reserve=min(0.08, args.grok_per_stock), log_path=str(state.grok_log))
+            source = cameron_x.get_x_provider("grok", allow_spend=args.allow_spend, cap=cap)
+            exit_time = summary.get("exit_at")
+            until = None
+            if exit_time:
+                day_after = datetime.fromisoformat(exit_time).astimezone(timezone.utc).date() + timedelta(days=1)
+                if day_after <= now.astimezone(timezone.utc).date():
+                    until = day_after.isoformat()
+            found = source.report(ticker, days=min(14, max(3, summary.get("hold_days", 1) + 2)),
+                                  until=until, post_trade=summary)
+            items = [{"claim": item["claim"][:350], "url": item["url"],
+                      "posted_at": item.get("posted_at"), "source_tier": item.get("source_tier"),
+                      "kind": kind}
+                     for kind in ("facts", "speculation") for item in found.get(kind, [])[:3]
+                     if item.get("url") and item.get("claim")]
+            return {"items": items, "uncertainty": found.get("uncertainty"), "cost_usd": found.get("cost_usd", 0)}
+
+        try:
+            broker_reviews(state, post_trade_cameron, RoutedProvider({BEAR: matthew}, default=review_provider),
+                           matthew, emit, print)
+        except (SpendCapError, ClaudeError, OpenAIError, cameron_x.SpendCapError, cameron_x.GrokError) as e:
+            print(f"Broker feedback deferred: {e}")
     # 1b. Learn from everything settled so far (free): update the lessons memory and show it on the towers.
     store, changes = lessons.update(state.root, today)
     for note in lessons.towers_notes(store, changes):
@@ -399,6 +429,17 @@ def main(argv=None, data=None, now=None):
     prev = json.loads(report_path.read_text()) if report_path.exists() else {}
     if prev and not summary["decided"]:
         summary["decided"] = prev.get("decided", [])
+    if args.paper_learning:
+        summary["paper_learning"] = {}
+        for name in (BULL, BEAR):
+            ballots = [r["votes"][name]["vote"] for r in summary["decided"] if name in r.get("votes", {})]
+            scores = [r["scores"][name]["vote_correct"] for r in settled
+                      if name in r.get("votes", {}) and name in r.get("scores", {})]
+            summary["paper_learning"][name] = {
+                "opportunities": sum(bool(r["proposal"]) for r in summary["decided"]),
+                "ballots": len(ballots), "backed": ballots.count("yes"),
+                "settled_ballots": len(scores), "correct": sum(scores),
+            }
     report_path.write_text(json.dumps(summary, indent=1))
     state.ledger.verify()
     print(f"\nSpend today: Cameron ${costs['Cameron']:.4f}, Patrick ${costs['Patrick']:.4f}. "

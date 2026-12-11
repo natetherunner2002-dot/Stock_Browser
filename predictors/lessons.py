@@ -102,11 +102,15 @@ def evidence(results):
         modes = learn.get("modes", {})
         for agent in ("Patrick", "Matthew"):
             s, rv = r.get("scores", {}).get(agent), r.get("reviews", {}).get(agent)
+            broker = r.get("post_trade_reviews", {}).get(agent)
+            if broker and broker["vote_correct"] is not None:
+                s, rv = {"vote_correct": broker["vote_correct"]}, broker["review"]
             if not s or not rv or modes.get(agent, "mock") == "mock":
                 continue
             if not s.get("vote_correct") and rv.get("category") in WRONG_CATEGORIES \
                     and rv.get("diagnosis_confidence", 1) >= 0.4:
-                ev.append((agent, f"review:{rv['category']}", day, run_id, rv.get("improvement_hypothesis", "")))
+                review_day = ((broker or {}).get("reviewed_on") or day)
+                ev.append((agent, f"review:{rv['category']}", review_day, run_id, rv.get("improvement_hypothesis", "")))
         cam = learn.get("cameron")
         if cam and modes.get("Cameron") not in (None, "mock", "off") and learn.get("proposal_from") == "research" \
                 and r.get("proposal") and r["outcome"].get("proposed_trade_pnl_usd", 0) < 0 and cam["items"] \

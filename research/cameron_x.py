@@ -316,7 +316,7 @@ class GrokXProvider:
         self.source_mode = source_mode
         self.lessons = ""  # lessons.prompt_block(store, "Cameron"): a few lines from past rounds, or ""
 
-    def request_body(self, ticker, days, until=None):
+    def request_body(self, ticker, days, until=None, *, post_trade=None):
         """until='YYYY-MM-DD' (a replay): only posts from before 00:00 UTC that day, so nothing from the
         decision session's close or later can reach Cameron. xAI's to_date is exclusive."""
         if until:
@@ -330,6 +330,11 @@ class GrokXProvider:
             window = {"from": (today - timedelta(days=days)).isoformat(), "to": (today + timedelta(days=1)).isoformat()}
             ask = (f"Search X for posts from {window['from']} to today about the stock ${ticker} "
                    f"(ticker {ticker}) and the company behind it. Report as instructed.")
+        if post_trade is not None:
+            ask += ("\nTaylor's confirmed paper execution summary: " + json.dumps(post_trade)
+                    + "\nFind dated, linked reports that may explain the move while Taylor held it. "
+                      "Separate corroborated events from speculation and consider the broader market. "
+                      "State when an explanation is uncertain or when sources disagree.")
         body = {
             "model": self.model,
             "instructions": SYSTEM + (f"\n\n{self.lessons}" if self.lessons else ""),
@@ -342,7 +347,7 @@ class GrokXProvider:
         }
         return body, window
 
-    def report(self, ticker, days=1, until=None):
+    def report(self, ticker, days=1, until=None, *, post_trade=None):
         ticker = clean_text(ticker, 12).upper()
         if not re.fullmatch(r"[A-Z][A-Z0-9.\-]{0,11}", ticker):
             raise ValueError(f"not a ticker: {ticker!r}")
@@ -351,7 +356,8 @@ class GrokXProvider:
         if not self.api_key:
             raise GrokError("XAI_API_KEY is not set")
         self.cap.check()
-        body, window = self.request_body(ticker, days, until)
+        body, window = (self.request_body(ticker, days, until) if post_trade is None else
+                        self.request_body(ticker, days, until, post_trade=post_trade))
         req = urllib.request.Request(XAI_URL, data=json.dumps(body).encode(), headers={
             "Content-Type": "application/json", "Authorization": "Bearer " + self.api_key})
         try:
