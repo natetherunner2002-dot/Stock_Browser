@@ -19,3 +19,6 @@
 {"at": "2026-12-10T13:59:27Z", "cost_usd": 0.008803, "agent": "Matthew", "task": "debate", "model": "gpt-5-mini"}
 {"at": "2026-12-10T13:59:47Z", "cost_usd": 0.009018, "agent": "Matthew", "task": "debate", "model": "gpt-5-mini"}
 {"at": "2026-12-10T14:00:07Z", "cost_usd": 0.009051, "agent": "Matthew", "task": "ballot", "model": "gpt-5-mini"}
+{"at": "2026-12-11T13:41:54Z", "cost_usd": 0.008467, "agent": "Matthew", "task": "review", "model": "gpt-5-mini"}
+{"at": "2026-12-11T13:42:18Z", "cost_usd": 0.008459, "agent": "Matthew", "task": "review", "model": "gpt-5-mini"}
+{"at": "2026-12-11T13:42:42Z", "cost_usd": 0.00846, "agent": "Matthew", "task": "review", "model": "gpt-5-mini"}
