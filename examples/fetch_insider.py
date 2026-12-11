@@ -166,7 +166,8 @@ def from_openinsider(syms, start):
                 if len(cells) < 13:
                     continue
                 # X, Filing Date, Trade Date, Ticker, Company, Insider Name, Title, Trade Type, Price, Qty, Owned, dOwn, Value
-                sym = cells[3].upper().replace(".", "-")
+                # the ticker link carries a chart tooltip with a nested <img ...>, so keep the text after the last ">"
+                sym = cells[3].split(">")[-1].strip().upper().replace(".", "-")
                 n += 1
                 if sym not in syms or not cells[7].startswith("P"):
                     continue
