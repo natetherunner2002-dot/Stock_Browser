@@ -264,6 +264,108 @@
    "scanned": 513,
    "headlines": 3,
    "big_news": []
+  },
+  {
+   "at": "2026-12-11T20:14:10+00:00",
+   "window": "late",
+   "triggers": [
+    {
+     "ticker": "GE",
+     "kinds": [
+      "news"
+     ],
+     "score": 4.28,
+     "why": "breaking news (dividend): GE Aerospace Board of Directors Declares Quarterly Dividend; stock +2.7%"
+    },
+    {
+     "ticker": "EOG",
+     "kinds": [
+      "stats"
+     ],
+     "score": 4.12,
+     "why": "moving -5.8% today, 4.1x its normal daily swing (1.4%)"
+    },
+    {
+     "ticker": "CVX",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.96,
+     "why": "moving -5.2% today, 4.0x its normal daily swing (1.3%)"
+    },
+    {
+     "ticker": "HBAN",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.85,
+     "why": "moving -5.9% today, 3.9x its normal daily swing (1.5%)"
+    },
+    {
+     "ticker": "CVS",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.84,
+     "why": "breaking news (guidance): CVS Health Provides Guidance on Year-End FSA and HSA Benefit Utilization; stock -1.7%"
+    },
+    {
+     "ticker": "OKE",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.79,
+     "why": "moving -5.3% today, 3.8x its normal daily swing (1.4%)"
+    },
+    {
+     "ticker": "AEE",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.75,
+     "why": "moving -3.2% today, 3.8x its normal daily swing (0.9%)"
+    },
+    {
+     "ticker": "CF",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.75,
+     "why": "moving -6.4% today, 3.8x its normal daily swing (1.7%)"
+    },
+    {
+     "ticker": "PFG",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.71,
+     "why": "moving -8.7% today, 3.7x its normal daily swing (2.4%)"
+    },
+    {
+     "ticker": "FERG",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.69,
+     "why": "breaking news (outlook, raises): Ferguson Raises Fiscal 2026 Outlook; stock +1.7%"
+    }
+   ],
+   "woken": [],
+   "spend_usd": 0.0,
+   "scanned": 513,
+   "headlines": 80,
+   "big_news": [
+    "CCI",
+    "CVS",
+    "FERG",
+    "GE",
+    "JPM",
+    "LII",
+    "LITE",
+    "MDLZ",
+    "PLTR",
+    "UBER"
+   ]
   }
  ],
  "woken": [
@@ -271,5 +373,5 @@
   "CVX",
   "EOG"
  ],
- "last_news_check": "2026-12-11T18:52:11+00:00"
+ "last_news_check": "2026-12-11T20:14:10+00:00"
 }
