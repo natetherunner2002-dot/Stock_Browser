@@ -384,3 +384,15 @@ class HoldingFilesTests(unittest.TestCase):
             (root / "paper" / "A-test.json").write_text("{}")
             self.assertEqual([h["run_id"] for h in load_holdings(root)], ["B-test"])
             self.assertFalse((root / "paper" / "holding" / "A-test.json").exists())
+
+
+class CoreOrderIdTests(unittest.TestCase):
+    def test_spy_core_buy_is_not_an_unknown_taylor_trade(self):
+        rec = approved_round()
+        api = Mock()
+        core = {"client_order_id": "taylor-core-202612101308-buy"}
+        api.request.side_effect = lambda path, *a, **k: [core] if path.startswith("/orders?status=all") or \
+            path.startswith("/orders?after") else ([{"symbol": "SPY"}] if path == "/positions" else [])
+        now = datetime.fromisoformat("2026-12-07T13:30:00-05:00")
+        with patch.dict("os.environ", {"TAYLOR_SPY_CORE": "true"}):
+            self.assertEqual(choose_records(api, [rec], now), [rec])
