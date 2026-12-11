@@ -1,0 +1,54 @@
+# Chase's daily paper watch: after each weekday's close, new "2+ members of Congress bought it" signals
+# (CapitolStockWatch open data) become paper picks held 21 sessions and scored against SPY. Paper only:
+# no orders, no AI calls, free. Picks and the scoreboard are kept on the chase-watch branch, and each new
+# pick, entry and result lights up Chase's tower on Agent Towers.
+name: Chase paper watch
+on:
+  schedule:
+    - cron: "20 22 * * 1-5"   # 5:20 PM ET in winter (6:20 PM in summer)
+  workflow_dispatch:
+    inputs:
+      code_ref:
+        description: "Branch with the code"
+        default: "claude/morning-pipeline"
+      send_to_towers:
+        type: boolean
+        default: true
+permissions:
+  contents: write   # only to save records on the chase-watch branch
+concurrency: chase-watch
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+      ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+      TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.code_ref || 'claude/morning-pipeline' }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - name: Records so far
+        run: |
+          mkdir -p runs/chase
+          if git fetch -q --depth 1 origin chase-watch 2>/dev/null; then git --work-tree=runs/chase checkout FETCH_HEAD -- . || true; fi
+      - name: Fresh bars (Alpaca, free)
+        run: python3 examples/fetch_bars.py --scan both --days 90 --out runs/bars.json.gz
+      - name: Chase
+        run: |
+          SEND=""
+          if [ "${{ inputs.send_to_towers || github.event_name == 'schedule' }}" = "true" ] && [ -n "$TOWERS_KEY" ]; then
+            export TOWERS_URL=https://agent-towers.onrender.com/events; SEND="--send"
+          fi
+          python3 examples/chase_watch.py runs/bars.json.gz --store runs/chase $SEND | tee runs/chase/last_run.log
+      - name: Save on chase-watch
+        if: always()
+        run: |
+          cd runs/chase && rm -rf .git && git init -q -b chase-watch && git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -qm "Chase watch ($(date -u +%F))" || exit 0
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" chase-watch
