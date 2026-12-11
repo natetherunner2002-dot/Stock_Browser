@@ -37,6 +37,26 @@ TOWERS_KEY=your-WRITE_KEY
 The framework plug-ins and Alpaca bridge use the same client, so they send to the server too.
 From anything else, POST JSON to `/events` with the header `Authorization: Bearer YOUR_WRITE_KEY`.
 
+## Ask an agent on the website
+
+Open **Ask an agent**, choose an agent, and send a message. Each agent has a separate
+conversation for the current page session. An uppercase ticker or a symbol prefixed with
+`$` narrows the activity report when that symbol appears in the agent's records.
+
+Activity reports work with the existing Towers history. For model-written replies, set
+these optional environment variables on the web service:
+
+- `TOWERS_CHAT_OPENAI_KEY` and `TOWERS_CHAT_OPENAI_MODEL` for OpenAI replies.
+  `TOWERS_CHAT_MATTHEW_MODEL` can override the model for Matthew.
+- `TOWERS_CHAT_ANTHROPIC_KEY` and `TOWERS_CHAT_PATRICK_MODEL` for Patrick's Claude replies.
+- `TOWERS_CHAT_KEY` for a separate chat passcode, or use the existing
+  `TOWERS_OPERATOR_KEY` as the passcode. The passcode needs at least 24 characters.
+
+Set the provider keys on Render, where the chat requests run.
+Model calls are limited to 20 per hour per server process and 500 output tokens per call.
+Chat uses recent agent records and the last few messages for context. It has no tools for
+placing orders, running the council, or updating lessons. It does not require Discord.
+
 ## Discord agent reports
 
 For one Discord app that reports in all six agent channels, set `DISCORD_REPORT_BOTS` to a JSON
