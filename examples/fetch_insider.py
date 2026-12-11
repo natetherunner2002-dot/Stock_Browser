@@ -153,6 +153,9 @@ def from_openinsider(syms, start):
                 print(f"openinsider {d:%Y-%m} failed ({raw})", flush=True)
                 return (out, got) if got else None
             html = raw.decode("utf-8", "replace")
+            if not got and page == 1:
+                i = html.find("tinytable")
+                print(f"  debug: {len(html)} bytes, tinytable at {i}: {html[max(0, i - 200):i + 1500]!r}", flush=True)
             tb = html.split('class="tinytable"', 1)
             rows = re.findall(r"<tr[^>]*>(.*?)</tr>", tb[1].split("</table>", 1)[0], re.S) if len(tb) > 1 else []
             n = 0
@@ -201,6 +204,8 @@ def main():
     if res is None:
         raise SystemExit("no insider data source reachable")
     buys, got = res
+    if not buys:
+        raise SystemExit(f"{src}: 0 purchase filings parsed; not saving")
     print(f"{src}: {len(buys)} purchase filings, periods {got[0]}..{got[-1]}")
     with gzip.open(a.out, "wt") as fh:
         json.dump({"source": src, "periods": got, "fetched": datetime.utcnow().isoformat(timespec="seconds"),

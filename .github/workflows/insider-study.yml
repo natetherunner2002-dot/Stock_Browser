@@ -27,6 +27,7 @@ jobs:
           mkdir -p runs
           git fetch -q --depth 1 origin backtest-data && git show FETCH_HEAD:bars.json.gz > runs/bars.json.gz
           if git fetch -q --depth 1 origin insider-data 2>/dev/null; then git show FETCH_HEAD:insider_buys.json.gz > runs/insider_buys.json.gz || true; fi
+          python3 -c "import gzip,json,sys; sys.exit(0 if json.load(gzip.open('runs/insider_buys.json.gz','rt'))['buys'] else 1)" 2>/dev/null || rm -f runs/insider_buys.json.gz
       - name: Insider buys (free)
         run: |
           if [ ! -s runs/insider_buys.json.gz ]; then
