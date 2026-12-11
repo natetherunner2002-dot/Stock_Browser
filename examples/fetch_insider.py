@@ -163,20 +163,22 @@ def from_openinsider(syms, start):
                 print(f"  debug: {len(rows)} table rows; first: {rows[1][:600] if len(rows) > 1 else None!r}", flush=True)
             for tr in rows:
                 cells = [re.sub(r"<[^>]+>", "", c).replace("&nbsp;", " ").strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S | re.I)]
-                if len(cells) < 12:
+                if len(cells) < 13:
                     continue
-                # X, Filing Date, Trade Date, Ticker, Insider Name, Title, Trade Type, Price, Qty, Owned, dOwn, Value
+                # X, Filing Date, Trade Date, Ticker, Company, Insider Name, Title, Trade Type, Price, Qty, Owned, dOwn, Value
                 sym = cells[3].upper().replace(".", "-")
                 n += 1
-                if sym not in syms or not cells[6].startswith("P"):
+                if sym not in syms or not cells[7].startswith("P"):
                     continue
-                title = cells[5]
+                title = cells[6]
+                ck = re.search(r'href="/insider/[^"]*/(\d+)"', tr)
                 rel = ",".join(k for k, pat in (("Director", r"\bDir\b"), ("TenPercentOwner", r"10%"),
                                                  ("Officer", r"CEO|CFO|COO|Pres|VP|Chief|GC|Officer|Treas|Sec\b|CAO|CTO")) if re.search(pat, title))
                 out.append({"sym": sym, "filed": cells[1][:10], "filed_time": cells[1][11:16], "traded": cells[2][:10],
-                            "who": cells[4], "owner_cik": cells[4], "rel": rel, "title": title, "shares": round(num(cells[8])),
-                            "value": round(num(cells[11])), "own_after": round(num(cells[9])), "acc": ""})
-            if n < 5000:
+                            "who": cells[5], "owner_cik": ck.group(1) if ck else cells[5], "rel": rel, "title": title,
+                            "shares": round(num(cells[9])), "value": round(num(cells[12])), "own_after": round(num(cells[10])),
+                            "acc": ""})
+            if len(rows) < 5000:
                 break
             page += 1
         got.append(f"{d:%Y-%m}")
