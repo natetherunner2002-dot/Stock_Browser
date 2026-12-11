@@ -60,7 +60,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.code_ref || (vars.TAYLOR_PAPER_VERIFIED == 'true' && 'e26bf6ab4d8c3997a5a44f5386e3b0a5b2b20df3') || 'claude/daily-premarket' }}
+          ref: ${{ inputs.code_ref || (vars.TAYLOR_PAPER_VERIFIED == 'true' && '290137109116b28e2b14c5865e89fa41b863adf9') || 'claude/daily-premarket' }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -114,7 +114,7 @@ jobs:
           [ "$SETTLE_ONLY" = "true" ] && extra+=(--settle-only)
           [ "$FORCE" = "true" ] && extra+=(--force)
           if [ "$MANAGED_SCHEDULE" = "true" ]; then
-            extra+=(--matthew openai)
+            extra+=(--matthew openai --paper-learning)
             if [ "$PAPER_SCHEDULE" != "true" ]; then extra+=(--settle-only); fi
           fi
           python3 examples/daily_round.py --state data/daily --scan both --top "$TOP" --cameron "$CAMERON" \
