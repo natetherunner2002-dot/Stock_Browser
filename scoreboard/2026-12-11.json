@@ -1,0 +1,70 @@
+{
+  "generated_at": "2026-12-11T04:03:11-05:00",
+  "baseline": "2026-12-09",
+  "baseline_equity": 99995.14,
+  "budget_usd": 1500.0,
+  "spy_feed": "sip",
+  "account_equity": 99942.18,
+  "days": [
+    {
+      "date": "2026-12-09",
+      "equity": 99995.14,
+      "book_pnl_usd": 0.0,
+      "book_pct": 0.0,
+      "spy_close": 724.75,
+      "spy_pct": 0.0,
+      "edge_pct": 0.0
+    },
+    {
+      "date": "2026-12-10",
+      "equity": 99952.31,
+      "book_pnl_usd": -42.83,
+      "book_pct": -2.855,
+      "spy_close": 703.5,
+      "spy_pct": -2.932,
+      "edge_pct": 0.077
+    }
+  ],
+  "positions": [
+    {
+      "symbol": "LH",
+      "qty": "0.1811",
+      "value": 68.274736,
+      "unrealized_pl": -0.658444,
+      "change_today_pct": -0.29
+    },
+    {
+      "symbol": "SPY",
+      "qty": "2.020517644",
+      "value": 1411.493216,
+      "unrealized_pl": -56.795152,
+      "change_today_pct": -0.7
+    }
+  ],
+  "fills_since_baseline": [
+    {
+      "symbol": "LH",
+      "side": "buy",
+      "qty": "0.1811",
+      "price": "380.636",
+      "at": "2026-12-10T14:55:31.788352Z",
+      "id": "taylor-ab6df68e6169819dfe10d79b-buy"
+    },
+    {
+      "symbol": "SPY",
+      "side": "sell",
+      "qty": "0.0853",
+      "price": "723.086",
+      "at": "2026-12-10T14:55:51.693012Z",
+      "id": "taylor-core-202612100955-sell"
+    },
+    {
+      "symbol": "SPY",
+      "side": "buy",
+      "qty": "0.042841438",
+      "price": "707.726",
+      "at": "2026-12-10T18:08:01.49858Z",
+      "id": "taylor-core-202612101308-buy"
+    }
+  ]
+}
