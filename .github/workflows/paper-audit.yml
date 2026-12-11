@@ -1,0 +1,23 @@
+name: Paper audit (read-only)
+# Read-only dump of Alpaca Paper orders, fills and positions, to check Taylor's records against the broker.
+on:
+  push:
+    branches: [claude/paper-audit]
+    paths: [audit/run.go]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Audit
+        env:
+          ALPACA_PAPER_KEY_ID: ${{ secrets.ALPACA_PAPER_KEY_ID || secrets.ALPACA_API_KEY_ID }}
+          ALPACA_PAPER_SECRET_KEY: ${{ secrets.ALPACA_PAPER_SECRET_KEY || secrets.ALPACA_API_SECRET_KEY }}
+        run: python -I audit/audit.py 2026-12-06T00:00:00Z
