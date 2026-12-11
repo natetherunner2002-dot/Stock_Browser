@@ -41,6 +41,8 @@ class Market:
     def __init__(self, bars: dict, earnings: dict | None = None):
         if BENCHMARK not in bars:
             raise ValueError("bars need SPY for the calendar and the benchmark")
+        from .bar_fixes import clean_bars
+        bars, self.fixes = clean_bars(bars)
         self.dates = [b[0] for b in bars[BENCHMARK]]
         self.ix = {d: i for i, d in enumerate(self.dates)}
         self.syms = sorted(s for s in bars if s != BENCHMARK)
