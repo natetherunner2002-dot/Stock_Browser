@@ -1,0 +1,1222 @@
+{
+ "status": "pending",
+ "run_id": "UBER-2026-12-10-20261211T124742Z",
+ "case": {
+  "case_id": "UBER-2026-12-10",
+  "ticker": "UBER",
+  "source": "Alpaca market data (real)",
+  "as_of": "2026-12-10",
+  "horizon": "next session close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.05,
+  "prior_closes_usd": [
+   62.37,
+   61.56,
+   60.54
+  ],
+  "price_history_usd": [
+   87.54,
+   86.64,
+   87.59,
+   90.67,
+   90.98,
+   91.31,
+   92.56,
+   89.06,
+   84.13,
+   85.47,
+   85.11,
+   81.84,
+   80.91,
+   79.11,
+   79.72,
+   79.3,
+   81.25,
+   80.96,
+   81.16,
+   81.23,
+   81.52,
+   82.14,
+   81.7,
+   82.84,
+   80.73,
+   85.53,
+   86.17,
+   87.58,
+   85.42,
+   84.66,
+   85.41,
+   84.64,
+   84.36,
+   84.9,
+   83.73,
+   84.22,
+   82.56,
+   82.31,
+   81.98,
+   81.22,
+   79.75,
+   81.72,
+   80.08,
+   80.86,
+   77.92,
+   73.88,
+   75.24,
+   74.78,
+   73.91,
+   73.5,
+   70.97,
+   71.18,
+   69.97,
+   70.55,
+   72.77,
+   72.92,
+   73.88,
+   70.74,
+   71.36,
+   72.82,
+   74.8,
+   75.36,
+   75.98,
+   76.39,
+   76.67,
+   75.42,
+   75.12,
+   73.83,
+   72.38,
+   74.97,
+   72.94,
+   73.34,
+   74.69,
+   77.81,
+   76.64,
+   75.36,
+   73.89,
+   75.16,
+   72.34,
+   73.08,
+   70.58,
+   69.19,
+   69.9,
+   71.93,
+   71.69,
+   71.83,
+   72.16,
+   71.73,
+   72.37,
+   71.81,
+   70.46,
+   72.33,
+   72.92,
+   77.28,
+   76.45,
+   77.13,
+   77.5,
+   77.25,
+   75.59,
+   74.72,
+   74.63,
+   76.28,
+   74.11,
+   74.49,
+   74.62,
+   75.16,
+   73.93,
+   72.97,
+   79.13,
+   76.73,
+   75.44,
+   76.15,
+   76.39,
+   74.72,
+   74.69,
+   75.1,
+   75.08,
+   74.11,
+   74.61,
+   73.61,
+   71.83,
+   70.12,
+   70.75,
+   70.89,
+   70.4,
+   73.81,
+   71.67,
+   71.7,
+   72.2,
+   70.72,
+   70.08,
+   70.38,
+   68.64,
+   69.53,
+   68.77,
+   72.86,
+   73.23,
+   70.93,
+   71.66,
+   71.45,
+   69.7,
+   73.86,
+   72.24,
+   76.03,
+   75.43,
+   72.12,
+   72.67,
+   74.45,
+   72.4,
+   74.3,
+   73.58,
+   74.33,
+   74.53,
+   74.27,
+   72.08,
+   72.68,
+   74.03,
+   72.47,
+   72.19,
+   71.58,
+   70.33,
+   68.94,
+   65.94,
+   68.14,
+   70.71,
+   71.22,
+   70.37,
+   70.38,
+   71.61,
+   72.0,
+   68.14,
+   70.47,
+   75.02,
+   78.0,
+   78.55,
+   75.36,
+   75.87,
+   75.91,
+   75.01,
+   74.66,
+   78.03,
+   78.57,
+   78.79,
+   79.31,
+   80.38,
+   78.45,
+   76.94,
+   78.81,
+   75.64,
+   75.23,
+   76.44,
+   75.95,
+   75.75,
+   73.12,
+   71.08,
+   72.57,
+   71.65,
+   72.64,
+   71.48,
+   71.01,
+   70.87,
+   70.5,
+   70.82,
+   69.89,
+   69.42,
+   69.16,
+   69.6,
+   68.19,
+   69.4,
+   68.52,
+   67.89,
+   68.1,
+   69.5,
+   69.09,
+   68.44,
+   70.25,
+   71.51,
+   71.5,
+   71.32,
+   69.31,
+   71.23,
+   70.34,
+   69.98,
+   68.91,
+   67.62,
+   69.05,
+   66.67,
+   66.14,
+   65.79,
+   65.28,
+   65.73,
+   65.23,
+   66.7,
+   66.61,
+   69.89,
+   68.8,
+   68.6,
+   71.17,
+   70.07,
+   70.69,
+   69.1,
+   69.67,
+   70.0,
+   68.82,
+   68.77,
+   65.61,
+   63.48,
+   64.07,
+   64.7,
+   66.35,
+   66.79,
+   65.83,
+   65.99,
+   66.15,
+   65.34,
+   64.57,
+   63.87,
+   62.37,
+   61.56,
+   60.54
+  ],
+  "benchmark_history_usd": [
+   739.03,
+   728.16,
+   721.09,
+   724.57,
+   724.61,
+   703.47
+  ],
+  "research": [
+   {
+    "agent": "Cameron",
+    "ticker": "UBER",
+    "source": "X via Grok x_search",
+    "timestamp": "2026-12-11T12:47:42Z",
+    "finding": "Posts focus on Wells Fargo downgrade of UBER and concerns over robotaxi competition affecting valuation, with some noting low multiples and growth.",
+    "uncertainty": "Very few relevant posts, all from unverified accounts with no official sources or confirmations; possible stale or incomplete data. (Source check: no fact is confirmed by a trusted outlet or official account.)",
+    "links": [
+     "https://x.com/johnnyjiayu/status/2130993025115443348",
+     "https://x.com/allday_stocks/status/2131344437854847357",
+     "https://x.com/biggiinvests/status/2130999187214876695",
+     "https://x.com/stocktradernet/status/2131355571131400506",
+     "https://x.com/Alexand92792198/status/2131056303866892484"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "UBER",
+    "source": "X post by @johnnyjiayu (small or unverified account)",
+    "timestamp": "2026-12-10T11:48:23Z",
+    "finding": "Speculation: $UBER caught in robotaxi fears, valuation de-rating, soft Q4 guide, buybacks on pause.",
+    "links": [
+     "https://x.com/johnnyjiayu/status/2130993025115443348"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "UBER",
+    "source": "X post by @allday_stocks (small or unverified account)",
+    "timestamp": "2026-12-11T11:04:47Z",
+    "finding": "Speculation: Wells Fargo downgrades UBER to Equal Weight from Overweight, PT $64 from $87 citing market share losses.",
+    "links": [
+     "https://x.com/allday_stocks/status/2131344437854847357"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "UBER",
+    "source": "X post by @biggiinvests (small or unverified account)",
+    "timestamp": "2026-12-10T12:12:52Z",
+    "finding": "Speculation: $UBER hit 52-week low at ~$61.6, fwd P/E 14.2x, FCF yield 8.3%, still compounding with +20% bookings.",
+    "links": [
+     "https://x.com/biggiinvests/status/2130999187214876695"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "UBER",
+    "source": "X post by @stocktradernet (small or unverified account)",
+    "timestamp": "2026-12-11T11:49:01Z",
+    "finding": "Speculation: Wells Fargo downgrades Uber Technologies to Equalweight from Overweight, PT $64 from $87.",
+    "links": [
+     "https://x.com/stocktradernet/status/2131355571131400506"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "UBER",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-11T11:33:06Z",
+    "finding": "Consumer Watchdog Sues Uber Over Driver Insurance Practices. A California consumer group has filed a federal lawsuit against Uber, alleging the company forces drivers to overpay for insurance through its own captive insurer.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://insurancenewsnet.com/oarticle/california-consumer-group-sues-uber-saying-it-forces-drivers-to-overpay-for-insurance"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "UBER",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-11T11:33:06Z",
+    "finding": "Wells Fargo Downgrades Uber Technologies to Equalweight. Wells Fargo has downgraded Uber Technologies, Inc. from Overweight to Equalweight, setting a price target of $64.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/wells-fargo-downgrades-uber-technologies-to-equalweight-from-overweight-price-target-is-64-ce7850d8de8af124"
+    ]
+   }
+  ]
+ },
+ "pub": {
+  "case_id": "UBER-2026-12-10",
+  "ticker": "UBER",
+  "source": "Alpaca market data (real)",
+  "as_of": "2026-12-10",
+  "horizon": "next session close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.05,
+  "prior_closes_usd": [
+   62.37,
+   61.56,
+   60.54
+  ],
+  "price_history_usd": [
+   87.54,
+   86.64,
+   87.59,
+   90.67,
+   90.98,
+   91.31,
+   92.56,
+   89.06,
+   84.13,
+   85.47,
+   85.11,
+   81.84,
+   80.91,
+   79.11,
+   79.72,
+   79.3,
+   81.25,
+   80.96,
+   81.16,
+   81.23,
+   81.52,
+   82.14,
+   81.7,
+   82.84,
+   80.73,
+   85.53,
+   86.17,
+   87.58,
+   85.42,
+   84.66,
+   85.41,
+   84.64,
+   84.36,
+   84.9,
+   83.73,
+   84.22,
+   82.56,
+   82.31,
+   81.98,
+   81.22,
+   79.75,
+   81.72,
+   80.08,
+   80.86,
+   77.92,
+   73.88,
+   75.24,
+   74.78,
+   73.91,
+   73.5,
+   70.97,
+   71.18,
+   69.97,
+   70.55,
+   72.77,
+   72.92,
+   73.88,
+   70.74,
+   71.36,
+   72.82,
+   74.8,
+   75.36,
+   75.98,
+   76.39,
+   76.67,
+   75.42,
+   75.12,
+   73.83,
+   72.38,
+   74.97,
+   72.94,
+   73.34,
+   74.69,
+   77.81,
+   76.64,
+   75.36,
+   73.89,
+   75.16,
+   72.34,
+   73.08,
+   70.58,
+   69.19,
+   69.9,
+   71.93,
+   71.69,
+   71.83,
+   72.16,
+   71.73,
+   72.37,
+   71.81,
+   70.46,
+   72.33,
+   72.92,
+   77.28,
+   76.45,
+   77.13,
+   77.5,
+   77.25,
+   75.59,
+   74.72,
+   74.63,
+   76.28,
+   74.11,
+   74.49,
+   74.62,
+   75.16,
+   73.93,
+   72.97,
+   79.13,
+   76.73,
+   75.44,
+   76.15,
+   76.39,
+   74.72,
+   74.69,
+   75.1,
+   75.08,
+   74.11,
+   74.61,
+   73.61,
+   71.83,
+   70.12,
+   70.75,
+   70.89,
+   70.4,
+   73.81,
+   71.67,
+   71.7,
+   72.2,
+   70.72,
+   70.08,
+   70.38,
+   68.64,
+   69.53,
+   68.77,
+   72.86,
+   73.23,
+   70.93,
+   71.66,
+   71.45,
+   69.7,
+   73.86,
+   72.24,
+   76.03,
+   75.43,
+   72.12,
+   72.67,
+   74.45,
+   72.4,
+   74.3,
+   73.58,
+   74.33,
+   74.53,
+   74.27,
+   72.08,
+   72.68,
+   74.03,
+   72.47,
+   72.19,
+   71.58,
+   70.33,
+   68.94,
+   65.94,
+   68.14,
+   70.71,
+   71.22,
+   70.37,
+   70.38,
+   71.61,
+   72.0,
+   68.14,
+   70.47,
+   75.02,
+   78.0,
+   78.55,
+   75.36,
+   75.87,
+   75.91,
+   75.01,
+   74.66,
+   78.03,
+   78.57,
+   78.79,
+   79.31,
+   80.38,
+   78.45,
+   76.94,
+   78.81,
+   75.64,
+   75.23,
+   76.44,
+   75.95,
+   75.75,
+   73.12,
+   71.08,
+   72.57,
+   71.65,
+   72.64,
+   71.48,
+   71.01,
+   70.87,
+   70.5,
+   70.82,
+   69.89,
+   69.42,
+   69.16,
+   69.6,
+   68.19,
+   69.4,
+   68.52,
+   67.89,
+   68.1,
+   69.5,
+   69.09,
+   68.44,
+   70.25,
+   71.51,
+   71.5,
+   71.32,
+   69.31,
+   71.23,
+   70.34,
+   69.98,
+   68.91,
+   67.62,
+   69.05,
+   66.67,
+   66.14,
+   65.79,
+   65.28,
+   65.73,
+   65.23,
+   66.7,
+   66.61,
+   69.89,
+   68.8,
+   68.6,
+   71.17,
+   70.07,
+   70.69,
+   69.1,
+   69.67,
+   70.0,
+   68.82,
+   68.77,
+   65.61,
+   63.48,
+   64.07,
+   64.7,
+   66.35,
+   66.79,
+   65.83,
+   65.99,
+   66.15,
+   65.34,
+   64.57,
+   63.87,
+   62.37,
+   61.56,
+   60.54
+  ],
+  "benchmark_history_usd": [
+   739.03,
+   728.16,
+   721.09,
+   724.57,
+   724.61,
+   703.47
+  ],
+  "research": [
+   {
+    "agent": "Cameron",
+    "ticker": "UBER",
+    "source": "X via Grok x_search",
+    "timestamp": "2026-12-11T12:47:42Z",
+    "finding": "Posts focus on Wells Fargo downgrade of UBER and concerns over robotaxi competition affecting valuation, with some noting low multiples and growth.",
+    "uncertainty": "Very few relevant posts, all from unverified accounts with no official sources or confirmations; possible stale or incomplete data. (Source check: no fact is confirmed by a trusted outlet or official account.)",
+    "links": [
+     "https://x.com/johnnyjiayu/status/2130993025115443348",
+     "https://x.com/allday_stocks/status/2131344437854847357",
+     "https://x.com/biggiinvests/status/2130999187214876695",
+     "https://x.com/stocktradernet/status/2131355571131400506",
+     "https://x.com/Alexand92792198/status/2131056303866892484"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "UBER",
+    "source": "X post by @johnnyjiayu (small or unverified account)",
+    "timestamp": "2026-12-10T11:48:23Z",
+    "finding": "Speculation: $UBER caught in robotaxi fears, valuation de-rating, soft Q4 guide, buybacks on pause.",
+    "links": [
+     "https://x.com/johnnyjiayu/status/2130993025115443348"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "UBER",
+    "source": "X post by @allday_stocks (small or unverified account)",
+    "timestamp": "2026-12-11T11:04:47Z",
+    "finding": "Speculation: Wells Fargo downgrades UBER to Equal Weight from Overweight, PT $64 from $87 citing market share losses.",
+    "links": [
+     "https://x.com/allday_stocks/status/2131344437854847357"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "UBER",
+    "source": "X post by @biggiinvests (small or unverified account)",
+    "timestamp": "2026-12-10T12:12:52Z",
+    "finding": "Speculation: $UBER hit 52-week low at ~$61.6, fwd P/E 14.2x, FCF yield 8.3%, still compounding with +20% bookings.",
+    "links": [
+     "https://x.com/biggiinvests/status/2130999187214876695"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "UBER",
+    "source": "X post by @stocktradernet (small or unverified account)",
+    "timestamp": "2026-12-11T11:49:01Z",
+    "finding": "Speculation: Wells Fargo downgrades Uber Technologies to Equalweight from Overweight, PT $64 from $87.",
+    "links": [
+     "https://x.com/stocktradernet/status/2131355571131400506"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "UBER",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-11T11:33:06Z",
+    "finding": "Consumer Watchdog Sues Uber Over Driver Insurance Practices. A California consumer group has filed a federal lawsuit against Uber, alleging the company forces drivers to overpay for insurance through its own captive insurer.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://insurancenewsnet.com/oarticle/california-consumer-group-sues-uber-saying-it-forces-drivers-to-overpay-for-insurance"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "UBER",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-11T11:33:06Z",
+    "finding": "Wells Fargo Downgrades Uber Technologies to Equalweight. Wells Fargo has downgraded Uber Technologies, Inc. from Overweight to Equalweight, setting a price target of $64.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/wells-fargo-downgrades-uber-technologies-to-equalweight-from-overweight-price-target-is-64-ce7850d8de8af124"
+    ]
+   }
+  ]
+ },
+ "stats": {
+  "ticker": "UBER",
+  "horizon": "next session close",
+  "direction": "up",
+  "forecast_usd": 60.68,
+  "expected_return_pct": 0.23,
+  "probability": 0.49,
+  "expected_excess_return_pct": 0.18,
+  "supporting_evidence": [
+   "S&p 500 last 5 days adds +0.09%.",
+   "Long-run market drift adds +0.08%.",
+   "20-day trend line adds +0.05%.",
+   "S&p 500 yesterday adds +0.03%.",
+   "Yesterday's move adds +0.02%.",
+   "20-day average move adds +0.01%.",
+   "60-day average move adds +0.01%.",
+   "Likely range for the next close: 50% $59.86 to $61.49, 80% $59.13 to $62.22."
+  ],
+  "contradicting_evidence": [
+   "1-year average move adds -0.03%.",
+   "5-day average move adds -0.03%.",
+   "Daily volatility is 1.99%, so a one-day move of that size is ordinary noise."
+  ],
+  "assumptions": [
+   "Tomorrow's return comes from the same distribution as recent daily returns.",
+   "News and research are not used; only prices."
+  ],
+  "invalidation_conditions": [
+   "A close outside $59.13 to $62.22 (the 80% range) would show the volatility estimate is too low.",
+   "The trend line breaks: price closes back through its 20-day average."
+  ],
+  "action": "buy",
+  "summary": "UBER +0.23% expected (up, p=0.49), 50% range $59.86 to $61.49; vol 1.99%/day; buy (0.113 vols).",
+  "made_at": "2026-12-11T12:47:58Z"
+ },
+ "proposal": {
+  "symbol": "UBER",
+  "side": "SELL",
+  "qty": 0,
+  "entry_usd": 60.54,
+  "horizon": "next session close",
+  "why": "research leans negative (-4 net signals)",
+  "stop_loss_pct": 5.0,
+  "hold_days": 1,
+  "size_usd": 50.0,
+  "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 50% on average)",
+  "approved_by": "starter"
+ },
+ "arguments": {
+  "Patrick": {
+   "stance": "for",
+   "points": [
+    "The Wells Fargo downgrade (Overweight to Equalweight, PT cut from $87 to $64) appears in a MarketScreener headline via Fiscal.Ai and matches several X posts. It is the most credible negative catalyst here. Analyst downgrades often bring a few days of further selling as funds rebalance.",
+    "Momentum is down: closes went 62.37, 61.56, 60.54, and X posts say UBER made a 52-week low. Shorting a stock making new lows after a downgrade follows the trend rather than fighting it.",
+    "A second headline adds pressure: a California consumer group filed a federal lawsuit over Uber's captive driver insurance. Combined with robotaxi competition fears and an unconfirmed report of a soft Q4 guide and paused buybacks, the news flow is one-sided.",
+    "The risk is small and defined: 8 shares (~$484 notional) with a 5% stop caps the loss near $24. The holding period is one session, and the stop sits outside Clayton's 80% range ($59.13 to $62.22), so normal noise should not trigger it."
+   ],
+   "risks": [
+    "The $64 price target is above the current ~$60.54. Wells Fargo is calling the stock fairly valued, not a sell, which limits the case for more downside.",
+    "The downgrade headline is timestamped pre-market on Dec 11. The selloff may already be fully priced in by the entry price, leaving only a buy-the-dip bounce.",
+    "Valuation support (fwd P/E ~14x, FCF yield ~8%, +20% bookings, per unverified X posts) could draw value buyers at a 52-week low.",
+    "Clayton's model leans slightly up (+0.23%, p=0.49) with ~2% daily volatility. Any edge is far smaller than the noise, and the backtest shows stats calls alone lose money."
+   ],
+   "assumptions": [
+    "The MarketScreener/Fiscal.Ai downgrade headline is accurate.",
+    "The entry at ~$60.54 has not already absorbed the full downgrade reaction.",
+    "Post-downgrade drift and fresh legal headlines keep modest pressure on the stock through the next close.",
+    "No offsetting positive company news appears during the holding session."
+   ],
+   "probability": 0.51,
+   "expected_return_pct": 0.15,
+   "confidence": 0.4,
+   "worth_voting": true,
+   "pass_reason": "",
+   "summary": "Weak but real short case: a confirmed Wells Fargo downgrade, a new lawsuit and a 52-week-low trend favor a small one-day short. But the $64 PT is above the price, a bounce risk exists, and the edge is roughly a coin flip.",
+   "made_at": "2026-12-11T12:48:16Z"
+  },
+  "Matthew": {
+   "stance": "against",
+   "confidence": 0.9,
+   "worth_voting": true,
+   "pass_reason": "",
+   "points": [
+    "Cameron: Very few relevant posts, all from unverified accounts with no official sources or confirmations; possible stale or incomplete data. (Source check: no fact is confirmed by a trusted outlet or official account.)",
+    "Dillon: Headline only; Dillon has not checked it against other sources.",
+    "Dillon: Headline only; Dillon has not checked it against other sources.",
+    "Clayton's stats: UBER +0.23% expected (up, p=0.49), 50% range $59.86 to $61.49; vol 1.99%/day; buy (0.113 vols)."
+   ],
+   "risks": [
+    "Cameron: Speculation: Wells Fargo downgrades UBER to Equal Weight from Overweight, PT $64 from $87 citing market share losses.",
+    "Cameron: Speculation: Wells Fargo downgrades Uber Technologies to Equalweight from Overweight, PT $64 from $87.",
+    "Dillon: Consumer Watchdog Sues Uber Over Driver Insurance Practices. A California consumer group has filed a federal lawsuit against Uber, alleging the company forces drivers to overpay for insurance through its own captive insurer.",
+    "Dillon: Wells Fargo Downgrades Uber Technologies to Equalweight. Wells Fargo has downgraded Uber Technologies, Inc. from Overweight to Equalweight, setting a price target of $64."
+   ],
+   "assumptions": [
+    "Much of the good news is already expected by the market."
+   ],
+   "probability": 0.49,
+   "expected_return_pct": -0.06,
+   "summary": "Bear case against SELL UBER: 49% chance it profits, 4 point(s), 4 risk(s) admitted.",
+   "made_at": "2026-12-11T12:48:17Z"
+  }
+ },
+ "gate": {
+  "Patrick": {
+   "worth_voting": false,
+   "reason": "Pass (40% confident): below the confidence bar"
+  },
+  "Matthew": {
+   "worth_voting": true,
+   "reason": "Confident enough (90%)."
+  },
+  "Clayton": {
+   "worth_voting": true,
+   "reason": "Stats make a call: buy (up, p=49%)."
+  }
+ },
+ "votes": {
+  "Patrick": {
+   "vote": "no",
+   "reason": "I argued the short, but honestly it's a coin flip. Two feeds carry the Wells Fargo downgrade, yet Dillon hasn't cross-checked his and the X posts are unverified. The $64 PT sits above $60.54, so 'fairly valued', not 'sell'. The move may already be priced in at a 52-week low. Clayton's model leans up (+0.23%). At ~50% the defined $24 risk limits loss but adds no edge. Skipping beats a no-edge trade toward $1M."
+  },
+  "Matthew": {
+   "vote": "no",
+   "reason": "Both cases together give 50% odds the trade profits, below my 55% bar."
+  },
+  "Clayton": {
+   "vote": "no",
+   "reason": "Stats point up (+0.23%), not down."
+  }
+ },
+ "passed": true,
+ "risk_checks": [
+  [
+   "at least 1 share fits the position limit",
+   false
+  ],
+  [
+   "position $0 <= $500 limit",
+   true
+  ],
+  [
+   "position $0 <= $1500 cash",
+   true
+  ],
+  [
+   "price $60.54 >= $1",
+   true
+  ],
+  [
+   "trades today 0 < 5",
+   true
+  ],
+  [
+   "starter $0 <= $50",
+   true
+  ]
+ ],
+ "trade": null,
+ "rules": {
+  "budget_usd": 1500.0,
+  "max_position_usd": 500.0,
+  "max_trades_per_day": 5,
+  "min_price_usd": 1.0,
+  "stop_loss_pct": 5.0,
+  "min_yes_votes": 2,
+  "min_confident": 2,
+  "min_confidence": 0.5,
+  "fractional_buys": true,
+  "risk_sizing": true,
+  "min_position_usd": 50.0,
+  "setup_rules": true,
+  "setup_stop_pct": 15.0,
+  "setup_limit_slack_pct": 3.0,
+  "setup_same_risk": true,
+  "starter_usd": 50.0,
+  "starter_min_odds": 0.45,
+  "max_starters_per_day": 2
+ },
+ "debate": [
+  {
+   "turn": 1,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "rebuttal",
+   "reply": "That point carries less weight than it looks. Cameron: Very few relevant posts, all from unverified accounts with no official sources or confirmations; possible stale or incomplete data. (Source check: no fact is confirmed by a trusted outlet or  Until that is settled the trade is a coin flip at best; I'm at 49%.",
+   "answers_point": "The Wells Fargo downgrade (Overweight to Equalweight, PT cut from $87 to $64) appears in a MarketScreener headline via Fiscal.Ai and matches several X posts. It is the most credible negative catalyst here. Analyst downgrades often bring a few days of further selling as funds rebalance.",
+   "probability": 0.49,
+   "changed_mind": false,
+   "made_at": "2026-12-11T12:48:29Z"
+  },
+  {
+   "turn": 2,
+   "speaker": "Patrick",
+   "to": "Matthew",
+   "kind": "answer",
+   "reply": "Partly fair. Cameron's X posts are unverified, and I won't lean on the robotaxi, soft-guide or buyback claims. But the downgrade doesn't rest on X alone. Dillon's Fiscal.Ai feed carries it as a separate headline: Equalweight, PT $64 from $87. That is two independent channels with matching details. I concede Dillon hasn't cross-checked it. I also concede the $64 PT sits above $60.54, which means 'fairly valued', not 'sell'. Clayton's model leans slightly up. So yes, this is a coin flip. The short's only real merit is a small, defined loss of about $24 at the stop. That limits the damage but doesn't create an edge. I already flagged it as not worth a vote, and I'm trimming to 50%.",
+   "answers_point": "Matthew's claim that no fact is confirmed: X posts are unverified, but the downgrade also appears independently in Dillon's Fiscal.Ai headline, though that remains unchecked.",
+   "probability": 0.5,
+   "changed_mind": true,
+   "made_at": "2026-12-11T12:48:39Z"
+  },
+  {
+   "turn": 3,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "final word",
+   "reply": "Last word: Patrick's answer is fair, but this still matters more to me: \"Dillon: Headline only; Dillon has not checked it against other sources.\" I'm at 49%.",
+   "answers_point": "Matthew's claim that no fact is confirmed: X posts are unverified, but the downgrade also appears independently in Dillon's Fiscal.Ai headline, though that remains unchecked.",
+   "probability": 0.49,
+   "changed_mind": false,
+   "made_at": "2026-12-11T12:48:41Z"
+  }
+ ],
+ "chat": [
+  {
+   "seq": 1,
+   "agent": "Taylor",
+   "to": [
+    "Cameron",
+    "Dillon"
+   ],
+   "kind": "open",
+   "text": "New round on UBER (last close $60.54). Our goal is $1,000,000, one sound trade at a time. Cameron and Dillon, what have you got?",
+   "at": "2026-12-11T12:47:42Z"
+  },
+  {
+   "seq": 2,
+   "agent": "Cameron",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From X via Grok x_search: Posts focus on Wells Fargo downgrade of UBER and concerns over robotaxi competition affecting valuation, with some noting low multiples and growth. Uncertainty: Very few relevant posts, all from unverified accounts with no official sources or confirmations; possible stale or incomplete data. (Source check: no fact is confirmed by a trusted outlet or official account.)",
+   "at": "2026-12-11T12:47:44Z"
+  },
+  {
+   "seq": 3,
+   "agent": "Cameron",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From X post by @johnnyjiayu (small or unverified account): Speculation: $UBER caught in robotaxi fears, valuation de-rating, soft Q4 guide, buybacks on pause.",
+   "at": "2026-12-11T12:47:46Z"
+  },
+  {
+   "seq": 4,
+   "agent": "Cameron",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From X post by @allday_stocks (small or unverified account): Speculation: Wells Fargo downgrades UBER to Equal Weight from Overweight, PT $64 from $87 citing market share losses.",
+   "at": "2026-12-11T12:47:48Z"
+  },
+  {
+   "seq": 5,
+   "agent": "Cameron",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From X post by @biggiinvests (small or unverified account): Speculation: $UBER hit 52-week low at ~$61.6, fwd P/E 14.2x, FCF yield 8.3%, still compounding with +20% bookings.",
+   "at": "2026-12-11T12:47:50Z"
+  },
+  {
+   "seq": 6,
+   "agent": "Cameron",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From X post by @stocktradernet (small or unverified account): Speculation: Wells Fargo downgrades Uber Technologies to Equalweight from Overweight, PT $64 from $87.",
+   "at": "2026-12-11T12:47:52Z"
+  },
+  {
+   "seq": 7,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Consumer Watchdog Sues Uber Over Driver Insurance Practices. A California consumer group has filed a federal lawsuit against Uber, alleging the company forces drivers to overpay for insurance through its own captive insurer. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-11T12:47:55Z"
+  },
+  {
+   "seq": 8,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Wells Fargo Downgrades Uber Technologies to Equalweight. Wells Fargo has downgraded Uber Technologies, Inc. from Overweight to Equalweight, setting a price target of $64. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-11T12:47:57Z"
+  },
+  {
+   "seq": 9,
+   "agent": "Clayton",
+   "to": [],
+   "kind": "stats",
+   "text": "My numbers: UBER up +0.2% to $60.68 (next session close), buy. UBER +0.23% expected (up, p=0.49), 50% range $59.86 to $61.49; vol 1.99%/day; buy (0.113 vols).",
+   "at": "2026-12-11T12:47:59Z"
+  },
+  {
+   "seq": 10,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "proposal",
+   "text": "I propose SELL 8 UBER at about $60.54, stop -5%. Why: research leans negative (-4 net signals). Patrick, make the case for it; Matthew, against it; Clayton, check the numbers.",
+   "at": "2026-12-11T12:48:01Z"
+  },
+  {
+   "seq": 11,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case for the trade: Weak but real short case: a confirmed Wells Fargo downgrade, a new lawsuit and a 52-week-low trend favor a small one-day short. But the $64 PT is above the price, a bounce risk exists, and the edge is roughly a coin flip. Main point: The Wells Fargo downgrade (Overweight to Equalweight, PT cut from $87 to $64) appears in a MarketScreener headline via Fiscal.Ai and matches several X posts. It is the most credible negative catalyst here. Analyst downgrades often bring a few days of further selling as funds rebalance. I put the odds it makes money at 51%.",
+   "at": "2026-12-11T12:48:18Z"
+  },
+  {
+   "seq": 12,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case against the trade: Bear case against SELL UBER: 49% chance it profits, 4 point(s), 4 risk(s) admitted. Main point: Cameron: Very few relevant posts, all from unverified accounts with no official sources or confirmations; possible stale or incomplete data. (Source check: no fact is confirmed by a trusted outlet or official account.) I put the odds it makes money at 49%.",
+   "at": "2026-12-11T12:48:19Z"
+  },
+  {
+   "seq": 13,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "pass",
+   "text": "Worth a vote? No. Pass (40% confident): below the confidence bar",
+   "at": "2026-12-11T12:48:21Z"
+  },
+  {
+   "seq": 14,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "gate",
+   "text": "Worth a vote? Yes. Confident enough (90%).",
+   "at": "2026-12-11T12:48:24Z"
+  },
+  {
+   "seq": 15,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "gate",
+   "text": "Worth a vote? Yes. Stats make a call: buy (up, p=49%).",
+   "at": "2026-12-11T12:48:26Z"
+  },
+  {
+   "seq": 16,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "Referee check: stats lean up, against the trade (+0.23%, p=49%, a call). Patrick puts the trade's odds at 51%, Matthew at 49%; the numbers back Matthew's side.",
+   "at": "2026-12-11T12:48:28Z"
+  },
+  {
+   "seq": 17,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "That point carries less weight than it looks. Cameron: Very few relevant posts, all from unverified accounts with no official sources or confirmations; possible stale or incomplete data. (Source check: no fact is confirmed by a trusted outlet or Until that is settled the trade is a coin flip at best; I'm at 49%. (Now 49% the trade makes money.)",
+   "at": "2026-12-11T12:48:30Z"
+  },
+  {
+   "seq": 18,
+   "agent": "Patrick",
+   "to": [
+    "Matthew"
+   ],
+   "kind": "debate",
+   "text": "Partly fair. Cameron's X posts are unverified, and I won't lean on the robotaxi, soft-guide or buyback claims. But the downgrade doesn't rest on X alone. Dillon's Fiscal.Ai feed carries it as a separate headline: Equalweight, PT $64 from $87. That is two independent channels with matching details. I concede Dillon hasn't cross-checked it. I also concede the $64 PT sits above $60.54, which means 'fairly valued', not 'sell'. Clayton's model leans slightly up. So yes, this is a coin flip. The short's only real merit is a small, defined loss of about $24 at the stop. That limits the damage but doesn't create an edge. I already flagged it as not worth a vote, and I'm trimming to 50%. (Now 50% the trade makes money; you changed my mind.)",
+   "at": "2026-12-11T12:48:40Z"
+  },
+  {
+   "seq": 19,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "Last word: Patrick's answer is fair, but this still matters more to me: \"Dillon: Headline only; Dillon has not checked it against other sources.\" I'm at 49%. (Now 49% the trade makes money.)",
+   "at": "2026-12-11T12:48:42Z"
+  },
+  {
+   "seq": 20,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "After the debate: stats lean up, against the trade (+0.23%, p=49%, a call). Patrick puts the trade's odds at 50%, Matthew at 49%; the numbers back Matthew's side.",
+   "at": "2026-12-11T12:48:44Z"
+  },
+  {
+   "seq": 21,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "call",
+   "text": "Time to vote: yes to place it, no to skip it.",
+   "at": "2026-12-11T12:48:45Z"
+  },
+  {
+   "seq": 22,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. I argued the short, but honestly it's a coin flip. Two feeds carry the Wells Fargo downgrade, yet Dillon hasn't cross-checked his and the X posts are unverified. The $64 PT sits above $60.54, so 'fairly valued', not 'sell'. The move may already be priced in at a 52-week low. Clayton's model leans up (+0.23%). At ~50% the defined $24 risk limits loss but adds no edge. Skipping beats a no-edge trade toward $1M.",
+   "at": "2026-12-11T12:48:50Z"
+  },
+  {
+   "seq": 23,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. Both cases together give 50% odds the trade profits, below my 55% bar.",
+   "at": "2026-12-11T12:48:52Z"
+  },
+  {
+   "seq": 24,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. Stats point up (+0.23%), not down.",
+   "at": "2026-12-11T12:48:54Z"
+  },
+  {
+   "seq": 25,
+   "agent": "Taylor",
+   "to": [],
+   "kind": "decision",
+   "text": "No trade: risk check failed: at least 1 share fits the position limit.",
+   "at": "2026-12-11T12:48:56Z"
+  }
+ ],
+ "chat_title": "Pre-market round: UBER",
+ "benchmark_close_usd": 703.47,
+ "decided_at": "2026-12-11T12:48:57+00:00",
+ "modes": {
+  "Patrick": "claude",
+  "Cameron": "grok",
+  "Matthew": "mock"
+ },
+ "lessons_version": 2
+}

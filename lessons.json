@@ -1,11 +1,11 @@
 {
  "lessons": {
   "Cameron:hype": {
-   "activated": null,
+   "activated": "2026-12-11",
    "agent": "Cameron",
-   "cases": 2,
+   "cases": 3,
    "created": "2026-12-10",
-   "days": 1,
+   "days": 2,
    "evidence": [
     {
      "day": "2026-12-09",
@@ -14,29 +14,33 @@
     {
      "day": "2026-12-09",
      "run_id": "VZ-2026-12-09-intraday-20261209T162009Z"
+    },
+    {
+     "day": "2026-12-10",
+     "run_id": "SYK-2026-12-10-intraday-20261210T144828Z"
     }
    ],
    "id": "Cameron:hype",
    "key": "hype",
-   "last_evidence": "2026-12-09",
+   "last_evidence": "2026-12-10",
    "retired": null,
-   "status": "candidate",
-   "text": "In 2 recent rounds where most of what you found was speculation or unvetted accounts, the side it pointed to lost. Say plainly when the conversation is mostly hype, and keep the finding neutral unless a trusted source confirms it.",
-   "times_activated": 0,
-   "weight": 1.903
+   "status": "active",
+   "text": "In 3 recent rounds where most of what you found was speculation or unvetted accounts, the side it pointed to lost. Say plainly when the conversation is mostly hype, and keep the finding neutral unless a trusted source confirms it.",
+   "times_activated": 1,
+   "weight": 2.763
   }
  },
  "record": {
   "Clayton": {
    "2026-W50": {
-    "n": 17,
+    "n": 20,
     "right": 7
    }
   },
   "Patrick": {
    "2026-W50": {
-    "n": 14,
-    "right": 6
+    "n": 17,
+    "right": 9
    }
   }
  },
@@ -53,12 +57,12 @@
    "changed": null,
    "history": [],
    "live_record": {
-    "calls": 11,
+    "calls": 12,
     "right": 2
    },
    "z_call": 0.1
   }
  },
- "updated": "2026-12-10",
- "version": 1
+ "updated": "2026-12-11",
+ "version": 2
 }

@@ -1,0 +1,176 @@
+{
+ "day": "2026-12-11",
+ "ran_at": "2026-12-11T12:42:13+00:00",
+ "settled": [],
+ "decided": [
+  {
+   "ticker": "GS",
+   "run_id": "GS-2026-12-10-20261211T124449Z",
+   "as_of": "2026-12-10",
+   "proposal": {
+    "symbol": "GS",
+    "side": "SELL",
+    "qty": 0,
+    "entry_usd": 790.59,
+    "horizon": "next session close",
+    "why": "research leans negative (-1 net signals)",
+    "stop_loss_pct": 5.0,
+    "hold_days": 1
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (20% confident): The negative signal comes from GS analyst notes on other companies, not GS news. The ETF item is minor and unconfirmed, stats lean up, and the order size is 0 shares. Nothing independent supports a short."
+    },
+    "Matthew": {
+     "worth_voting": true,
+     "reason": "Confident enough (70%)."
+    },
+    "Clayton": {
+     "worth_voting": true,
+     "reason": "Stats make a call: buy (up, p=51%)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "no",
+     "reason": "The short has no edge. The -1 signal comes from GS analyst notes on other companies (Vistra, SLB, Baker Hughes, Target), not GS news. The ETF liquidation is minor and unverified. Clayton leans up (+0.28%, p=0.51), and borrow costs push a one-day short below 50%. I put it at about 46%. The order is also 0 shares, so it has no exposure. Skip it and wait for a real signal."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "Both cases together give 38% odds the trade profits, below my 55% bar."
+    },
+    "Clayton": {
+     "vote": "no",
+     "reason": "Stats point up (+0.28%), not down."
+    }
+   },
+   "trade_open": false,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.28,
+    "probability": 0.51
+   }
+  },
+  {
+   "ticker": "ADP",
+   "run_id": "ADP-2026-12-10-20261211T124616Z",
+   "as_of": "2026-12-10",
+   "proposal": {
+    "symbol": "ADP",
+    "side": "SELL",
+    "qty": 1,
+    "entry_usd": 314.52,
+    "horizon": "next session close",
+    "why": "research leans negative (-1 net signals)",
+    "stop_loss_pct": 5.0,
+    "hold_days": 1
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (30% confident): Only unconfirmed, likely immaterial lawsuit headline supports the short; stats lean slightly up; no independent confirmed edge for a one-day trade."
+    },
+    "Matthew": {
+     "worth_voting": true,
+     "reason": "Confident enough (85%)."
+    },
+    "Clayton": {
+     "worth_voting": true,
+     "reason": "Stats make a call: buy (up, p=49%)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "no",
+     "reason": "Even the best case for the short is weak. It rests on one unverified law-firm class-action headline that is likely immaterial to a $120B+ company, plus a 1.7% drop. Clayton's stats lean slightly up (+0.20%, p=0.49 up), the benchmark drift is positive, and costs eat any tiny edge on a one-day hold with 1.58% daily volatility. I put the odds at 46%, below a coin flip, with negative expectancy. Skipping protects the 50-trade track record."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "Both cases together give 43% odds the trade profits, below my 55% bar."
+    },
+    "Clayton": {
+     "vote": "no",
+     "reason": "Stats point up (+0.20%), not down."
+    }
+   },
+   "trade_open": false,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.2,
+    "probability": 0.49
+   }
+  },
+  {
+   "ticker": "UBER",
+   "run_id": "UBER-2026-12-10-20261211T124742Z",
+   "as_of": "2026-12-10",
+   "proposal": {
+    "symbol": "UBER",
+    "side": "SELL",
+    "qty": 0,
+    "entry_usd": 60.54,
+    "horizon": "next session close",
+    "why": "research leans negative (-4 net signals)",
+    "stop_loss_pct": 5.0,
+    "hold_days": 1,
+    "size_usd": 50.0,
+    "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 50% on average)",
+    "approved_by": "starter"
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (40% confident): below the confidence bar"
+    },
+    "Matthew": {
+     "worth_voting": true,
+     "reason": "Confident enough (90%)."
+    },
+    "Clayton": {
+     "worth_voting": true,
+     "reason": "Stats make a call: buy (up, p=49%)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "no",
+     "reason": "I argued the short, but honestly it's a coin flip. Two feeds carry the Wells Fargo downgrade, yet Dillon hasn't cross-checked his and the X posts are unverified. The $64 PT sits above $60.54, so 'fairly valued', not 'sell'. The move may already be priced in at a 52-week low. Clayton's model leans up (+0.23%). At ~50% the defined $24 risk limits loss but adds no edge. Skipping beats a no-edge trade toward $1M."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "Both cases together give 50% odds the trade profits, below my 55% bar."
+    },
+    "Clayton": {
+     "vote": "no",
+     "reason": "Stats point up (+0.23%), not down."
+    }
+   },
+   "trade_open": false,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.23,
+    "probability": 0.49
+   }
+  }
+ ],
+ "lessons": {
+  "version": 2,
+  "active": {
+   "Cameron": [
+    "In 3 recent rounds where most of what you found was speculation or unvetted accounts, the side it pointed to lost. Say plainly when the conversation is mostly hype, and keep the finding neutral unless a trusted source confirms it."
+   ]
+  },
+  "clayton_z_call": 0.1,
+  "changes": [
+   "activated Cameron:hype: 3 cases on 2 days, weight 2.763 >= 2.0"
+  ]
+ },
+ "stopped": null,
+ "costs_usd": {
+  "Cameron": 0.2193,
+  "Patrick": 0.2597,
+  "Patrick_reviews_part": 0.0
+ },
+ "claude_total_spent_usd": 1.6786
+}
