@@ -125,6 +125,7 @@ class RiskRules:
     # Unfreezing the council (Nate, 2026-12-08; paper only). Each one can be turned off on its own.
     setup_rules: bool = True            # gap-and-go goes ahead on the tested rule; Patrick's yes alone passes a breakout
     setup_stop_pct: float = 15.0        # stop for the 10-day setup trades (a 5% stop sells volatile gappers on noise)
+    setup_limit_slack_pct: float = 3.0  # setup buys: limit 3% over the last close, so a gap-up open still fills
     setup_same_risk: bool = True        # shrink setup trades so a stop-out loses no more than a 5%-stop trade would
     starter_usd: float = 50.0           # near coin-flip vote that failed: a small starter instead of a skip (0 = off)
     starter_min_odds: float = 0.45      # Patrick's and Matthew's average odds the trade makes money, for a starter
@@ -202,6 +203,7 @@ class Taylor:
                     "horizon": case["horizon"], "why": why, "stop_loss_pct": self.rules.stop_loss_pct, "hold_days": 1}
         if setup:
             proposal.update(setup=setup["name"], hold_days=setup["hold_days"], stop_loss_pct=self.rules.setup_stop_pct,
+                            limit_slack_pct=self.rules.setup_limit_slack_pct,
                             horizon=f"up to {setup['hold_days']} sessions (the tested hold)")
             proposal = self.resize(proposal, self.rules.max_position_usd, "")
         return proposal

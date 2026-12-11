@@ -86,7 +86,12 @@ def plan(record):
     if trade["side"] != "BUY" or not re.fullmatch(r"[A-Z][A-Z.]{0,9}", symbol):
         raise PaperError("This pilot supports long equity buys only.")
     quantity = Decimal(str(trade["qty"]))
-    limit = Decimal(str(trade["entry_usd"])).quantize(Decimal("0.01"), rounding=ROUND_DOWN)
+    # Setup trades were tested entering at the next open, so their limit sits a little above the last close
+    # (limit_slack_pct, at most 5%); a limit at the close never fills when the stock gaps up again.
+    slack = Decimal(str(trade.get("limit_slack_pct", 0)))
+    if not 0 <= slack <= 5:
+        raise PaperError("The limit slack must be from 0% to 5%.")
+    limit = (Decimal(str(trade["entry_usd"])) * (1 + slack / 100)).quantize(Decimal("0.01"), rounding=ROUND_DOWN)
     # Hard ceiling set by the workflow (TAYLOR_MAX_POSITION_USD, default $100), never above the round's own rule.
     ceiling = Decimal(os.environ.get("TAYLOR_MAX_POSITION_USD", "").strip() or "100")
     cap = min(ceiling, Decimal(str(record["rules"]["max_position_usd"])))

@@ -393,6 +393,7 @@ class UnfreezeTests(unittest.TestCase):
         self.assertEqual(r["trade"]["side"], "BUY")
         self.assertEqual(r["trade"]["hold_days"], 10)
         self.assertEqual(r["trade"]["stop_loss_pct"], 15.0)
+        self.assertEqual(r["trade"]["limit_slack_pct"], 3.0)
         self.assertEqual(len(r["votes"]), 3)  # the vote still happens, for learning
         self.assertTrue(any(c.task == "ballot" for c in provider.calls))
         # Same risk as a full-size 5%-stop trade: $500 x 5% / 15% = $166.67 at most.
