@@ -138,6 +138,18 @@ Confirmed broker results go to Taylor's tower and to the settled outcome seen by
 
 ## Learning from mistakes (`predictors/lessons.py`, free)
 
+Enable the paper learning pilot with `examples/daily_round.py --paper-learning`. Both agents see
+their recent backing rate and aim for about half of opportunities while keeping independent
+probabilities. The confidence gate remains logged and ballots can be recorded on low-confidence
+proposals. Taylor's paper risk checks still apply. The report shows opportunities, yes ballots,
+and settled ballot accuracy separately.
+
+On a paid daily run with Cameron, Patrick, and Matthew enabled, a confirmed Alpaca Paper exit
+can trigger one post-trade review per invocation. Taylor passes broker fills and P&L to Cameron,
+whose linked observations are reviewed independently by both debaters. Evidence and reviews
+are saved individually so an interrupted review can resume. The ordinary simulated score stays
+separate. Broker reviews feed the existing repeated-evidence lesson builder.
+
 Every daily run rebuilds a shared, versioned lessons memory from all settled real rounds and the agents' own
 post-trade reviews (no model calls). It lives on the `daily-rounds` branch as `lessons.json`, with every change
 and the numbers behind it in `lessons_log.jsonl`.

@@ -176,7 +176,8 @@ def reconcile_held(api, record, now, cutoff, pause=time.sleep, *, market_open=Tr
         proceeds = sum(filled(o) * Decimal(o["filled_avg_price"]) for o in sells if filled(o))
         return {"status": "closed", "qty": str(bought), "entry_price": str(average),
                 "exit_price": str(proceeds / bought), "pnl_usd": float(proceeds - average * bought),
-                "hold_days": hold_days(record)}
+                "hold_days": hold_days(record),
+                "exit_at": max((o["filled_at"] for o in sells if filled(o) and o.get("filled_at")), default=None)}
     if not market_open:
         if exit_due:
             raise PaperError("The hold ended but shares are still open. Check Alpaca Paper.")
