@@ -1,0 +1,109 @@
+{
+ "day": "2026-12-11",
+ "runs": [
+  {
+   "at": "2026-12-11T16:09:26+00:00",
+   "window": "scan",
+   "triggers": [
+    {
+     "ticker": "LOW",
+     "kinds": [
+      "news"
+     ],
+     "score": 4.29,
+     "why": "breaking news (partnership): Lowe's Enters Partnership with Walmart for Appliance Sales; stock +2.1%"
+    },
+    {
+     "ticker": "CVX",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.96,
+     "why": "moving -5.2% today, 4.0x its normal daily swing (1.3%)"
+    },
+    {
+     "ticker": "ABT",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.85,
+     "why": "breaking news (dividend): Abbott Increases Quarterly Dividend for 55th Consecutive Year; stock +1.6%"
+    },
+    {
+     "ticker": "XOM",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.77,
+     "why": "moving -5.0% today, 3.8x its normal daily swing (1.3%)"
+    },
+    {
+     "ticker": "GOOG",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.69,
+     "why": "breaking news (resigns): Google Engineer Resigns Over AI Development Concerns; stock -2.0%"
+    },
+    {
+     "ticker": "EOG",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.58,
+     "why": "moving -5.0% today, 3.6x its normal daily swing (1.4%)"
+    },
+    {
+     "ticker": "LUV",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.42,
+     "why": "moving +8.7% today, 3.4x its normal daily swing (2.5%)"
+    },
+    {
+     "ticker": "APA",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.15,
+     "why": "moving -6.8% today, 3.1x its normal daily swing (2.2%)"
+    },
+    {
+     "ticker": "UAL",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.01,
+     "why": "moving +10.3% today, 3.0x its normal daily swing (3.4%)"
+    }
+   ],
+   "woken": [
+    {
+     "ticker": "LOW",
+     "kinds": [
+      "news"
+     ],
+     "cost_usd": 0.1129,
+     "run_id": "LOW-2026-12-11-intraday-20261211T160959Z",
+     "trade_open": false,
+     "stopped": null
+    }
+   ],
+   "spend_usd": 0.112944,
+   "scanned": 513,
+   "headlines": 29,
+   "big_news": [
+    "ABT",
+    "APO",
+    "GOOG",
+    "GWW",
+    "LOW"
+   ]
+  }
+ ],
+ "woken": [
+  "LOW"
+ ],
+ "last_news_check": "2026-12-11T16:09:26+00:00"
+}
