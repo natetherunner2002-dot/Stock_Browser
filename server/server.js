@@ -15,12 +15,18 @@ const discordBots = loadBots(process.env.DISCORD_REPORT_BOTS || JSON.stringify([
   publicKey: '8b6462698a51772f5c6ee1dbec7955c8b45a95a09e075062cc8e0bc47067d024',
 }]));
 const {operatorClient} = require('./operator');
+const {roles, validate, activity, modelFor, modelReply} = require('./agent-chat');
 
 const PORT = Number(process.env.PORT) || 8080;
 const WRITE_KEY = process.env.WRITE_KEY || '';
 const VIEW_KEY = process.env.VIEW_KEY || ''; // optional: if set, viewers need ?key=VIEW_KEY in the link
 const PAPER_VIEW_KEY = process.env.PAPER_VIEW_KEY || '';
 const OPERATOR_KEY = process.env.TOWERS_OPERATOR_KEY || '';
+const CHAT_KEY = process.env.TOWERS_CHAT_KEY || OPERATOR_KEY;
+const chatModels = new Map([...roles.keys()].map(name => [name, modelFor(name, process.env)]));
+const chatConfigured = CHAT_KEY.length >= 24 && ![WRITE_KEY, VIEW_KEY, PAPER_VIEW_KEY].includes(CHAT_KEY) &&
+  [...chatModels.values()].some(Boolean);
+const paidChats = [];
 const operator = OPERATOR_KEY.length >= 24 && ![WRITE_KEY, VIEW_KEY, PAPER_VIEW_KEY].includes(OPERATOR_KEY) &&
   process.env.TOWERS_GITHUB_TOKEN ? operatorClient(process.env.TOWERS_GITHUB_TOKEN) : null;
 const paperEnabled = PAPER_VIEW_KEY.length >= 24 && PAPER_VIEW_KEY !== VIEW_KEY && PAPER_VIEW_KEY !== WRITE_KEY;
@@ -35,7 +41,9 @@ if (WRITE_KEY.length < 16) {
 }
 
 const page = fs.readFileSync(path.join(__dirname, 'public', 'index.html'), 'utf8')
-  .replace('<!--LIVE-->', `<script>window.TOWERS_LIVE=true;window.TOWERS_PAPER=${paperEnabled};window.TOWERS_OPERATOR=${Boolean(operator)}</script>`);
+  .replace('<!--LIVE-->', `<script>window.TOWERS_LIVE=true;window.TOWERS_PAPER=${paperEnabled};window.TOWERS_OPERATOR=${Boolean(operator)};window.TOWERS_CHAT=${JSON.stringify({
+    agents: [...roles.keys()], models: chatConfigured ? [...chatModels].filter(([, config]) => config).map(([name]) => name) : [],
+  })}</script><script src="/agent-chat.js" defer></script>`);
 
 // Everything agents have posted, oldest first, so a viewer who joins late (or after a restart)
 // sees the towers and every agent's log.
@@ -96,6 +104,44 @@ const server = http.createServer(async (req, res) => {
   }
   const viewOk = !VIEW_KEY || safeEqual(url.searchParams.get('key') || '', VIEW_KEY);
 
+  if (req.method === 'POST' && url.pathname === '/agent-chat') {
+    if (!viewOk) return json(res, 403, {error: 'This link needs the dashboard viewing key.'});
+    if (!(req.headers['content-type'] || '').startsWith('application/json')) {
+      return json(res, 415, {error: 'Expected JSON'});
+    }
+    let chat;
+    try {
+      let body = '';
+      for await (const chunk of req) {
+        body += chunk;
+        if (body.length > 48000) return json(res, 413, {error: 'Chat request too large'});
+      }
+      chat = validate(JSON.parse(body));
+    } catch {
+      return json(res, 400, {error: 'Invalid chat request'});
+    }
+    if (!chat) return json(res, 400, {error: 'Choose an agent and enter a message of up to 600 characters.'});
+    const {agent, messages} = chat;
+    const {context, ticker} = activity(history, agent, messages);
+    const model = chatModels.get(agent);
+    if (chatConfigured && model && req.headers.authorization) {
+      if (!safeEqual(req.headers.authorization, 'Bearer ' + CHAT_KEY)) {
+        return json(res, 401, {error: 'Chat passcode was not accepted.'});
+      }
+      const now = Date.now();
+      while (paidChats.length && now - paidChats[0] >= 3600000) paidChats.shift();
+      if (paidChats.length >= 20) return json(res, 429, {error: 'AI chat reached its hourly limit. Clear the passcode to read activity reports.'});
+      paidChats.push(now);
+      try {
+        return json(res, 200, {reply: await modelReply(model, agent, messages, context), mode: model.vendor});
+      } catch {
+        return json(res, 502, {error: 'The AI could not answer. Retry or clear the passcode to read the activity report.'});
+      }
+    }
+    const heading = ticker ? `Recent ${ticker} activity` : 'Recent logged activity';
+    return json(res, 200, {reply: `${heading}\n${context}`, mode: 'Activity report'});
+  }
+
   if (req.method === 'GET' && url.pathname === '/health') return json(res, 200, { ok: true, viewers: viewers.size, agents: [...agentCounts.keys()].filter((k) => !k.startsWith('chat:')).length, events: history.length, history: store.describe() });
 
   if (url.pathname === '/operator' && ['GET', 'POST'].includes(req.method)) {
@@ -154,6 +200,11 @@ const server = http.createServer(async (req, res) => {
     } catch {
       return json(res, 400, {error: 'Invalid paper snapshot'});
     }
+  }
+
+  if (req.method === 'GET' && url.pathname === '/agent-chat.js') {
+    res.writeHead(200, {'Content-Type': 'text/javascript; charset=utf-8', 'X-Content-Type-Options': 'nosniff'});
+    return res.end(fs.readFileSync(path.join(__dirname, 'public', 'agent-chat.js')));
   }
 
   if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/chat')) {

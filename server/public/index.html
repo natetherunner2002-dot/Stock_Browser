@@ -161,6 +161,14 @@ input[type=file]{font-size:14px;color:var(--muted)}
 .room[aria-selected=true]{background:#24305e;border-color:var(--open)}
 .room .new{color:#071022;background:var(--pred);border-radius:99px;padding:0 6px;margin-left:6px;font-size:11px;font-weight:700}
 .chatmeta{color:var(--muted);font-size:13px;margin:0 0 6px}
+#ask-agent select,#ask-agent input{min-width:0;padding:8px;border:1px solid var(--line,#49566c);border-radius:7px;background:#172135;color:#eef3ff;font:inherit}
+#agent-thread{max-height:420px;overflow:auto;display:grid;gap:8px;margin:12px 0}
+.agent-message{max-width:min(92%,70ch);padding:9px 12px;border-radius:10px;background:#172135;overflow-wrap:anywhere}
+.agent-message.user{justify-self:end;background:#243957}
+.agent-message p{margin:4px 0 0;white-space:pre-wrap}
+.agent-message small{color:var(--muted)}
+#agent-compose{display:flex;gap:8px}
+#agent-compose input{flex:1}
 .chatlist{max-height:640px;overflow-y:auto;padding:4px 4px 4px 0;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
 .cmsg{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start}
 .cmsg .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:800 15px Archivo,sans-serif;color:#071022;background:var(--muted)}
@@ -193,7 +201,7 @@ input[type=file]{font-size:14px;color:var(--muted)}
   </div>
 </header>
 <nav class="band jump" aria-label="Dashboard sections">
-  <a href="#run-controls">Run</a><a href="#sky">Towers</a><a href="#chat">Group chat</a><a href="#trades">Trades</a><a href="#logs">Agent logs</a>
+  <a href="#run-controls">Run</a><a href="#sky">Towers</a><a href="#chat">Group chat</a><a href="#ask-agent" id="ask-agent-link" hidden>Ask an agent</a><a href="#trades">Trades</a><a href="#logs">Agent logs</a>
   <a href="#paper" id="paper-jump" hidden>Paper account</a>
 </nav>
 <section class="band run-panel" id="run-controls" aria-label="Run controls">
@@ -240,6 +248,28 @@ input[type=file]{font-size:14px;color:var(--muted)}
   <div class="ticker" id="ticker" aria-live="polite">Waiting for the next research run…</div>
 </div>
 
+<section class="band" id="ask-agent" hidden>
+  <div class="card">
+    <div class="chathead"><h2 style="margin:0">Ask an agent</h2>
+      <div class="controls">
+        <label for="agent-choice">Agent</label>
+        <select id="agent-choice"></select>
+        <button type="button" id="agent-new">New chat</button>
+      </div>
+    </div>
+    <p class="note" id="agent-chat-mode"></p>
+    <div id="agent-chat-access" hidden>
+      <label for="agent-chat-key">AI chat passcode</label>
+      <input id="agent-chat-key" type="password" autocomplete="off">
+    </div>
+    <div id="agent-thread" role="log" aria-live="polite"></div>
+    <form id="agent-compose">
+      <input id="agent-question" aria-label="Your message" required maxlength="600" placeholder="What have you been working on?">
+      <button type="submit" id="agent-send">Send</button>
+    </form>
+    <p class="note" id="agent-chat-status" role="status"></p>
+  </div>
+</section>
 <section class="band" id="chat">
   <div class="card">
     <div class="chathead"><h2 style="margin:0">Group chat</h2>

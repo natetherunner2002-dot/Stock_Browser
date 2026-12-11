@@ -16,11 +16,11 @@ function loadBots(raw) {
   }));
 }
 
-function report(history, agent, ticker, count) {
+function report(history, agent, ticker, count, timestamp = ts => `<t:${Math.floor(ts / 1000)}:R>`) {
   const rows = history.filter(e => e.agent === agent && (!ticker || e.symbol === ticker || e.symbols?.includes(ticker)))
     .sort((a, b) => b.ts - a.ts).slice(0, count);
   return rows.length ? rows.map(e => {
-    const time = Number.isFinite(e.ts) && Math.abs(e.ts) <= 8.64e15 ? `<t:${Math.floor(e.ts / 1000)}:R>` : '';
+    const time = Number.isFinite(e.ts) && Math.abs(e.ts) <= 8.64e15 ? timestamp(e.ts) : '';
     const trade = e.type === 'trade';
     const label = trade ? (e.id?.endsWith('-alpaca-paper') ? 'Alpaca Paper log' : 'Simulation/unverified broker activity')
       : e.kind === 'paper-dry-run' ? 'Dry run, no broker order' : e.kind || e.type;
