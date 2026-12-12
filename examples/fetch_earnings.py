@@ -5,11 +5,14 @@ surprise %. Only symbols in the bars file are kept. No key, no orders, no AI. Ru
 (the sandbox cannot reach api.nasdaq.com). It identifies itself honestly; if Nasdaq refuses that, the
 fetch stops and we do not work around it.
 
-    python3 examples/fetch_earnings.py --bars runs/bars.json.gz --start 2022-07-01 --out runs/earnings.json.gz
+    python3 examples/fetch_earnings.py --bars runs/bars.json.gz --start 2022-07-01 --end 2022-12-31 --out part1.json.gz
+    python3 examples/fetch_earnings.py --merge runs/earnings.json.gz part1.json.gz part2.json.gz ...
+Nasdaq answers slowly (~10 s a day), so the workflow fetches half-years in parallel jobs and merges them.
 """
 import argparse
 import gzip
 import json
+import sys
 import time
 import urllib.request
 from datetime import date, timedelta
@@ -50,7 +53,25 @@ def get(day, tries=4):
             time.sleep(3 * (k + 1))
 
 
+def merge(out, parts):
+    rows, fails, starts, ends = [], 0, [], []
+    for p in parts:
+        with gzip.open(p, "rt") as fh:
+            d = json.load(fh)
+        rows += d["rows"]
+        fails += d.get("failed_days", 0)
+        starts.append(d["start"])
+        ends.append(d["end"])
+    rows.sort(key=lambda r: (r["date"], r["sym"]))
+    print(f"merged {len(parts)} parts: {len(rows)} rows, {fails} failed days")
+    with gzip.open(out, "wt") as fh:
+        json.dump({"source": "api.nasdaq.com earnings calendar", "start": min(starts), "end": max(ends),
+                   "failed_days": fails, "rows": rows}, fh)
+
+
 def main():
+    if len(sys.argv) > 2 and sys.argv[1] == "--merge":
+        return merge(sys.argv[2], sys.argv[3:])
     ap = argparse.ArgumentParser()
     ap.add_argument("--bars", required=True)
     ap.add_argument("--start", default="2022-07-01")
@@ -67,7 +88,7 @@ def main():
             days += 1
             if js is None:
                 fails += 1
-                if fails >= 25 and not rows:
+                if fails >= 10 and not rows:
                     raise SystemExit("Nasdaq refuses this runner")
             else:
                 data = (js.get("data") or {})
@@ -82,9 +103,9 @@ def main():
                                  "eps": money(r.get("eps")), "forecast": money(r.get("epsForecast")),
                                  "surprise": num(r.get("surprise")), "n_est": num(r.get("noOfEsts")),
                                  "fq": r.get("fiscalQuarterEnding") or ""})
-            if days % 50 == 0:
+            if days % 20 == 0:
                 print(f"{d}: {days} days, {len(rows)} rows, {fails} failed", flush=True)
-            time.sleep(0.4)
+            time.sleep(0.2)
         d += timedelta(days=1)
     print(f"done: {days} days, {len(rows)} rows for {len({r['sym'] for r in rows})} stocks, {fails} failed days")
     with gzip.open(a.out, "wt") as fh:

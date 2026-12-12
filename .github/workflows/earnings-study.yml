@@ -13,25 +13,61 @@ concurrency:
   group: earnings-study
   cancel-in-progress: false
 jobs:
-  study:
+  fetch:
+    # Nasdaq answers ~10 s a day, so half-years are fetched in parallel (skipped when earnings-data already has the file)
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 90
+    strategy:
+      max-parallel: 5
+      fail-fast: false
+      matrix:
+        part: ["2022-07-01:2022-12-31", "2023-01-01:2023-06-30", "2023-07-01:2023-12-31", "2024-01-01:2024-06-30",
+               "2024-07-01:2024-12-31", "2025-01-01:2025-06-30", "2025-07-01:2025-12-31", "2026-01-01:2026-06-30",
+               "2026-07-01:2026-12-11"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch part (free)
+        run: |
+          mkdir -p runs part
+          git fetch -q --depth 1 origin backtest-data && git show FETCH_HEAD:bars.json.gz > runs/bars.json.gz
+          if git fetch -q --depth 1 origin earnings-data 2>/dev/null && git show FETCH_HEAD:earnings.json.gz > runs/have.json.gz 2>/dev/null \
+             && python3 -c "import gzip,json,sys; sys.exit(0 if len(json.load(gzip.open('runs/have.json.gz','rt'))['rows'])>1000 else 1)"; then
+            echo "earnings-data already has the file; nothing to fetch"; exit 0
+          fi
+          P="${{ matrix.part }}"
+          python3 examples/fetch_earnings.py --bars runs/bars.json.gz --start "${P%%:*}" --end "${P##*:}" --out "part/${P%%:*}.json.gz"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: earnings-${{ strategy.job-index }}
+          path: part/
+          if-no-files-found: ignore
+  study:
+    needs: fetch
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install numpy
-      - name: Data (bars, earlier earnings file)
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+          pattern: earnings-*
+          merge-multiple: true
+      - name: Data (bars, earnings)
         run: |
           mkdir -p runs
           git fetch -q --depth 1 origin backtest-data && git show FETCH_HEAD:bars.json.gz > runs/bars.json.gz
-          if git fetch -q --depth 1 origin earnings-data 2>/dev/null; then git show FETCH_HEAD:earnings.json.gz > runs/earnings.json.gz || true; fi
-          python3 -c "import gzip,json,sys; sys.exit(0 if len(json.load(gzip.open('runs/earnings.json.gz','rt'))['rows'])>1000 else 1)" 2>/dev/null || rm -f runs/earnings.json.gz
-      - name: Earnings history (free)
-        run: |
-          if [ ! -s runs/earnings.json.gz ]; then
-            python3 examples/fetch_earnings.py --bars runs/bars.json.gz --start 2022-07-01 --out runs/earnings.json.gz
+          if ls parts/*.json.gz >/dev/null 2>&1; then
+            python3 examples/fetch_earnings.py --merge runs/earnings.json.gz parts/*.json.gz
+          else
+            git fetch -q --depth 1 origin earnings-data && git show FETCH_HEAD:earnings.json.gz > runs/earnings.json.gz
           fi
       - name: Study
         run: |
