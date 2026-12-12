@@ -1,0 +1,49 @@
+# Free: post-earnings drift study. Downloads ~3.5 years of earnings dates + EPS surprise from Nasdaq's public
+# earnings calendar (no key, honest user agent), then tests buying big earnings winners on the tuning years and
+# the holdout vs SPY and random twins. Data + results on the earnings-data branch. No orders, no AI.
+name: Earnings drift study
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/earnings-drift]
+    paths: [examples/fetch_earnings.py, examples/earnings_drift_study.py, .github/workflows/earnings-study.yml]
+permissions:
+  contents: write   # only to save results on the earnings-data branch
+concurrency:
+  group: earnings-study
+  cancel-in-progress: false
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - name: Data (bars, earlier earnings file)
+        run: |
+          mkdir -p runs
+          git fetch -q --depth 1 origin backtest-data && git show FETCH_HEAD:bars.json.gz > runs/bars.json.gz
+          if git fetch -q --depth 1 origin earnings-data 2>/dev/null; then git show FETCH_HEAD:earnings.json.gz > runs/earnings.json.gz || true; fi
+          python3 -c "import gzip,json,sys; sys.exit(0 if len(json.load(gzip.open('runs/earnings.json.gz','rt'))['rows'])>1000 else 1)" 2>/dev/null || rm -f runs/earnings.json.gz
+      - name: Earnings history (free)
+        run: |
+          if [ ! -s runs/earnings.json.gz ]; then
+            python3 examples/fetch_earnings.py --bars runs/bars.json.gz --start 2022-07-01 --out runs/earnings.json.gz
+          fi
+      - name: Study
+        run: |
+          python3 examples/earnings_drift_study.py runs/bars.json.gz runs/earnings.json.gz runs/earnings
+          cat runs/earnings/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Save on earnings-data
+        if: always()
+        run: |
+          mkdir /tmp/data
+          cp runs/earnings.json.gz /tmp/data/ 2>/dev/null || true
+          cp runs/earnings/report.md runs/earnings/results.json /tmp/data/ 2>/dev/null || true
+          [ -n "$(ls -A /tmp/data)" ] || exit 0
+          cd /tmp/data && git init -q -b earnings-data && git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -qm "Earnings study ($(date -u +%F))"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" earnings-data
