@@ -431,6 +431,24 @@ def get_x_provider(name, **kwargs):
     raise ValueError(f"Unknown X provider {name!r}. Use mock or grok.")
 
 
+def item_uncertainty(item, kind):
+    """How sure one X post is, in a line, from what Cameron already knows about it (no model call).
+
+    kind is "Fact" or "Speculation". The tier comes from research/trusted_sources.py."""
+    tier = item.get("source_tier")
+    if item.get("unconfirmed") or tier == "unvetted":
+        why = "Single post from a small or unverified account; no trusted source confirms it, so treat it as hearsay."
+    elif tier == "established":
+        why = "Single post from a large verified account that is not on the trusted list; not confirmed elsewhere."
+    elif tier == "trusted":
+        why = "Posted by a trusted outlet or official account; one post, not cross-checked against a second source."
+    else:
+        why = "Single post; the account's reliability was not checked."
+    if kind == "Speculation":
+        why += " It is opinion or a guess, not a reported fact."
+    return why
+
+
 def to_event(report):
     """A towers 'research' event (blue window on Cameron's tower). links[] show as clickable sources in his log."""
     return {"type": "research", "agent": "Cameron", "id": f"Cameron-{report['ticker']}-{report['timestamp']}",

@@ -30,6 +30,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from predictors.claude_provider import ClaudeError, ClaudeProvider, RoutedProvider, SpendCap, SpendCapError  # noqa: E402
 from predictors import lessons  # noqa: E402
+from predictors import report_feedback  # noqa: E402
 from predictors.paper_learning import ballot_guidance, broker_reviews  # noqa: E402
 from predictors.openai_provider import OpenAIError, OpenAIProvider  # noqa: E402
 from predictors.clayton_stats import forecast as clayton_forecast  # noqa: E402
@@ -53,7 +54,8 @@ def cameron_research(report):
                     "unvetted": "small or unverified account"}.get(i.get("source_tier"))
             items.append({"agent": "Cameron", "ticker": report["ticker"],
                           "source": f"X post by @{i['author']}" + (f" ({tier})" if tier else ""),
-                          "timestamp": i["posted_at"], "finding": f"{label}: {i['claim']}"[:300], "links": [i["url"]]})
+                          "timestamp": i["posted_at"], "finding": f"{label}: {i['claim']}"[:300],
+                          "uncertainty": cameron_x.item_uncertainty(i, kind), "links": [i["url"]]})
     return items
 
 
@@ -209,6 +211,7 @@ def run_cases(args, state, cases, provider, emit, cameron_provider=None, log=pri
     and by the all-day watch (examples/intraday_watch.py). cost_check(case) may return a reason to stop
     before a case (the watch's daily cap)."""
     store = store or lessons.empty_store()
+    card, card_day = report_feedback.load(state.root), _ny_date(datetime.now(timezone.utc))
     z_call = store["settings"]["Clayton"]["z_call"]
     taylor = taylor or Taylor(rules=RiskRules.from_env())  # one Taylor for the day: the trade limit and cash carry across the picks
     rounds, costs, stopped = [], {"Cameron": 0.0}, None
@@ -234,10 +237,12 @@ def run_cases(args, state, cases, provider, emit, cameron_provider=None, log=pri
                 log(f"  Cameron skipped: {e}")
         try:
             bull, bear, clayton = council_agents(provider, lambda pub: clayton_forecast(pub, z_call=z_call))
-            bull.lessons = "\n\n".join(x for x in (lessons.prompt_block(store, BULL), lessons.backtest_block(BULL)) if x)
+            bull.lessons = report_feedback.join(lessons.prompt_block(store, BULL), lessons.backtest_block(BULL),
+                                                report_feedback.prompt_block(card, BULL, card_day))
             use_openai = getattr(args, "matthew", "mock") == "openai"
             if use_openai:
-                bear.lessons = lessons.prompt_block(store, BEAR)
+                bear.lessons = report_feedback.join(lessons.prompt_block(store, BEAR),
+                                                    report_feedback.prompt_block(card, BEAR, card_day))
             if getattr(args, "paper_learning", False):
                 for debater in (bull, bear):
                     debater.paper_learning = ballot_guidance(state.ledger, debater.name)
@@ -371,6 +376,11 @@ def main(argv=None, data=None, now=None):
         emit(note)
     if lessons.backtest_note():
         emit(lessons.backtest_note())
+    card = report_feedback.load(state.root)
+    for note in report_feedback.towers_notes(card, today):
+        emit(note)
+    if card and report_feedback.fresh(card, today):
+        summary["report_card"] = {a: c.get("grade") for a, c in card["agents"].items()}
     summary["lessons"] = lessons.summary(store, changes)
     for c in changes:
         print(f"Lessons v{store['version']}: {c['change']} {c['lesson']} ({c['why']})")
@@ -396,7 +406,8 @@ def main(argv=None, data=None, now=None):
                           "cap": cameron_x.SpendCap(run_limit=args.grok_per_stock, total_limit=args.grok_total,
                                                     reserve=min(0.08, args.grok_per_stock), log_path=str(state.grok_log))}
                 xp = cameron_x.get_x_provider(args.cameron, **kw)
-                xp.lessons = lessons.prompt_block(store, "Cameron")
+                xp.lessons = report_feedback.join(lessons.prompt_block(store, "Cameron"),
+                                                  report_feedback.prompt_block(card, "Cameron", today))
                 return xp.report(ticker, days=max(1, min(7, args.cameron_days)))
         try:
             rounds, costs, stopped = decide(args, state, data, provider, emit, cam, store=store)
