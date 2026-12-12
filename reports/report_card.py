@@ -1,4 +1,4 @@
-"""Weekly agent report card (rubric v1, see reports/RUBRIC.md).
+"""Weekly agent report card (rubric v2, see reports/RUBRIC.md).
 
 Reads the towers event history (history.json from the towers-history branch,
 or any list of tower events) and grades each agent with one common scale.
@@ -18,7 +18,7 @@ import re
 import sys
 from collections import defaultdict
 
-RUBRIC_VERSION = "v1"
+RUBRIC_VERSION = "v2"
 PRACTICE_TICKERS = {"ACME", "ELM", "ORIN", "THIN"}
 PREDICTORS = ["Patrick", "Matthew", "Clayton"]
 RESEARCHERS = ["Cameron", "Dillon"]
@@ -53,7 +53,20 @@ def score_gap(gap):  # hit rate when voting minus hit rate when passing: 0 -> 70
     return clamp(70 + 100 * gap)
 
 
-def score_miss_pct(pct):  # average miss as % of price: 0% -> 100, 1% -> 80, 2% -> 60
+def score_miss_ratio(ratio):  # v2: price miss / a no-change guess's miss: 1.0 (no better) -> 60, 0.9 -> 90, 1.1 -> 30
+    return clamp(60 + 300 * (1 - ratio))
+
+
+def actual_move(es):
+    """(last close, actual close) from Taylor's 'Results are in: X closed $A (+p% from $B)' chat, else None."""
+    for e in es:
+        m = re.search(r"closed \$(\d+(?:\.\d+)?) \([+-]?[\d.]+% from \$(\d+(?:\.\d+)?)\)", e.get("text") or "")
+        if e.get("kind") == "outcome" and m:
+            return float(m.group(2)), float(m.group(1))
+    return None
+
+
+def score_miss_pct(pct):  # v1 (kept for reference): average miss as % of price: 0% -> 100, 1% -> 80, 2% -> 60
     return clamp(100 - 20 * pct)
 
 
@@ -293,9 +306,12 @@ def grade_predictor(a, by_round, actual_dirs, costs):
             else:
                 outcome = 1.0 if review_right(rev["text"]) else 0.0
             briers.append((pred["confidence"] - outcome) ** 2)
-        mp = review_miss_pct(rev["text"], call_target(pred.get("call")) if pred else None)
-        if mp is not None:
-            misses.append(mp)
+        target = call_target(pred.get("call")) if pred else None
+        mp = review_miss_pct(rev["text"], target)
+        move = actual_move(es)
+        if mp is not None and move:
+            last, close = move
+            misses.append((abs(close - target), abs(close - last)))  # (forecast miss, no-change miss) in USD
     m, notes = {}, []
     if hits:
         rate = sum(hits) / len(hits)
@@ -306,9 +322,11 @@ def grade_predictor(a, by_round, actual_dirs, costs):
     if voted_hits and passed_hits:
         gap = sum(voted_hits) / len(voted_hits) - sum(passed_hits) / len(passed_hits)
         m["pass_discipline"] = {"value": f"{gap:+.0%} (voted {len(voted_hits)}, passed {len(passed_hits)})", "score": score_gap(gap)}
-    if misses:
-        avg = sum(misses) / len(misses)
-        m["magnitude"] = {"value": f"avg miss {avg:.2f}% of price", "score": score_miss_pct(avg)}
+    base_miss = sum(b for _, b in misses)
+    if misses and base_miss > 0:
+        ratio = sum(f for f, _ in misses) / base_miss
+        m["magnitude"] = {"value": f"price miss {ratio:.0%} of a no-change guess's ({len(misses)} rounds)",
+                          "score": score_miss_ratio(ratio)}
     spend = costs.get(a, 0.0)
     if calls:
         m["cost"] = {"value": f"${spend:.2f} total, ${spend / calls:.4f}/call", "score": score_cost(spend / calls)}
@@ -499,8 +517,8 @@ ADVICE = {
                    "the chance near the base rate{base} and move away from it only for specific, confirmed evidence.",
     "pass_discipline": "{value}: you weren't more right when you voted than when you passed. Save your votes for "
                        "cases that are clearer than usual; pass when the information is thin or unconfirmed.",
-    "magnitude": "{value}. Most single-day moves can't be seen in past prices: keep targets near no change unless "
-                 "there is a specific catalyst, and abstain rather than call a direction you can't support.",
+    "magnitude": "{value}. Your price targets should beat simply guessing no change; most single-day moves can't "
+                 "be seen in past prices, so move a target away from the last close only for a specific reason.",
     "cost": "{value}. Keep answers short and spend effort where the decision is close.",
     "lean_accuracy": "{value}. Keep the overall finding neutral unless a trusted source confirms a direction; "
                      "hype from small accounts has pointed the wrong way.",
