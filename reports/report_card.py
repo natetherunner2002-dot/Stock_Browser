@@ -236,7 +236,10 @@ def grade_set(ev, costs):
     for a in RESEARCHERS:
         res[a] = grade_researcher(a, ev, by_round, actual, costs)
     res[MANAGER] = grade_manager(ev, by_round, actual)
-    return {"rounds": len(by_round), "agents": res}
+    sides = [(proposed_side(es), actual.get(r)) for r, es in by_round.items()]
+    sides = [ok == side for side, ok in sides if side and ok]
+    base = {"profited": sum(sides), "proposed": len(sides)} if sides else None
+    return {"rounds": len(by_round), "agents": res, "base_rate": base}
 
 
 def finish(kind, metrics, sample, notes, force_incomplete=None):
@@ -486,6 +489,53 @@ def learning_section(lessons_path, start_ms, end_ms):
     return "\n".join(lines)
 
 
+# ------------------------------------------------------------------ feedback the agents read
+
+# How to improve each metric, phrased as honest habits, never as ways to game the number.
+ADVICE = {
+    "accuracy": "{value}: about a coin flip. Vote yes only when the evidence clearly points one way; when it "
+                "doesn't, say so and pass instead of guessing.",
+    "calibration": "{value}: your stated chances didn't match how often you were right. With no clear edge, keep "
+                   "the chance near the base rate{base} and move away from it only for specific, confirmed evidence.",
+    "pass_discipline": "{value}: you weren't more right when you voted than when you passed. Save your votes for "
+                       "cases that are clearer than usual; pass when the information is thin or unconfirmed.",
+    "magnitude": "{value}. Most single-day moves can't be seen in past prices: keep targets near no change unless "
+                 "there is a specific catalyst, and abstain rather than call a direction you can't support.",
+    "cost": "{value}. Keep answers short and spend effort where the decision is close.",
+    "lean_accuracy": "{value}. Keep the overall finding neutral unless a trusted source confirms a direction; "
+                     "hype from small accounts has pointed the wrong way.",
+    "sourcing": "{value}. Link a real source for every item.",
+    "uncertainty": "{value}. On every item, say how sure you are and why (who said it, whether anyone confirmed it).",
+    "coverage": "{value}. When you find nothing, say so plainly instead of staying silent.",
+    "win_rate": "{value}. Win rate needs more closed trades before it means much; stick to tested setups and the risk rules.",
+    "pnl": "{value}. Keep losers small with the stop and let tested setups run their tested holding period.",
+    "rules": "{value}. Every decision must stay inside the risk rules.",
+    "skip_quality": "{value}. Skip when the votes or the setup are weak; the skipped trades are tracked too.",
+}
+
+
+def feedback(rep, end, max_weak=2):
+    """{week_ending, rubric, agents: {name: {grade, score, weakest, advice}}} for predictors/report_feedback.py.
+
+    Weakest = the lowest-scoring metrics under 90 (at most max_weak). Built from the real-round grades only."""
+    real = rep["real"]
+    base = real.get("base_rate")
+    base_txt = (f" (Taylor's proposed trades profited {base['profited']} of {base['proposed']} times this week)"
+                if base else "")
+    agents = {}
+    for name, g in real["agents"].items():
+        if g.get("score") is None:
+            continue
+        ms = sorted(((k, v) for k, v in g["metrics"].items() if v.get("score") is not None and v["score"] < 90),
+                    key=lambda kv: kv[1]["score"])[:max_weak]
+        agents[name] = {
+            "grade": g["grade"], "score": g["score"],
+            "weakest": [{"metric": k, "value": v["value"], "score": round(v["score"], 1)} for k, v in ms],
+            "advice": [ADVICE[k].format(value=v["value"], base=base_txt) for k, v in ms if k in ADVICE],
+        }
+    return {"rubric": RUBRIC_VERSION, "week_ending": end.date().isoformat(), "agents": agents}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("history")
@@ -494,6 +544,7 @@ def main(argv=None):
     ap.add_argument("--costs", help="JSON {agent: usd spent in the window}")
     ap.add_argument("--placeholder", default="", help="comma list of agents still on placeholder logic (no letter)")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--feedback-out", help="write report_feedback.json (each agent's grade + how to improve) here")
     ap.add_argument("--lessons", help="daily-rounds lessons.json: adds a Learning section (trend, live lessons, changes)")
     a = ap.parse_args(argv)
     end = dt.datetime.fromisoformat(a.end.replace("Z", "+00:00")) if a.end else dt.datetime.now(dt.timezone.utc)
@@ -502,6 +553,9 @@ def main(argv=None):
     costs = load_costs(a.costs, start_ms, end_ms) if a.costs else {}
     placeholder = [x.strip() for x in a.placeholder.split(",") if x.strip()]
     rep = grade(load_events(a.history), start_ms, end_ms, costs, placeholder)
+    if a.feedback_out:
+        with open(a.feedback_out, "w") as f:
+            json.dump(feedback(rep, end), f, indent=1)
     if a.json:
         if a.lessons:
             rep["learning"] = learning_section(a.lessons, start_ms, end_ms)
