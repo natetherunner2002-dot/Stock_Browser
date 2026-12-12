@@ -59,3 +59,6 @@
 {"at": "2026-12-11T13:41:52Z", "cost_usd": 0.022312, "agent": "Patrick", "task": "review", "model": "claude-opus-5-5", "input_tokens": 2728, "output_tokens": 570}
 {"at": "2026-12-11T13:42:16Z", "cost_usd": 0.023032, "agent": "Patrick", "task": "review", "model": "claude-opus-5-5", "input_tokens": 2738, "output_tokens": 604}
 {"at": "2026-12-11T13:42:40Z", "cost_usd": 0.023544, "agent": "Patrick", "task": "review", "model": "claude-opus-5-5", "input_tokens": 2786, "output_tokens": 620}
+{"at": "2026-12-12T13:21:17Z", "cost_usd": 0.022288, "agent": "Patrick", "task": "review", "model": "claude-opus-5-5", "input_tokens": 2597, "output_tokens": 595}
+{"at": "2026-12-12T13:21:30Z", "cost_usd": 0.01994, "agent": "Patrick", "task": "review", "model": "claude-opus-5-5", "input_tokens": 2495, "output_tokens": 498}
+{"at": "2026-12-12T13:21:46Z", "cost_usd": 0.02662, "agent": "Patrick", "task": "review", "model": "claude-opus-5-5", "input_tokens": 2665, "output_tokens": 798}
