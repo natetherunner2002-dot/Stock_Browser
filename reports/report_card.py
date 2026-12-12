@@ -346,8 +346,13 @@ def grade_researcher(a, ev, by_round, actual, costs):
 
 
 def grade_manager(ev, by_round, actual):
-    closed = [e for e in ev if e.get("agent") == MANAGER and e.get("type") == "trade" and e.get("status") in ("win", "loss")]
-    opened = {e["id"]: e for e in ev if e.get("agent") == MANAGER and e.get("type") == "trade" and e.get("status") == "open"}
+    def backtest(e):  # rule replays posted for comparison, not Taylor's own decisions
+        return (e.get("id") or "").startswith("replay-") or (e.get("reason") or "").startswith("BACKTEST")
+    trades = [e for e in ev if e.get("agent") == MANAGER and e.get("type") == "trade"]
+    bt_ids = {e["id"] for e in trades if backtest(e)}
+    trades = [e for e in trades if e["id"] not in bt_ids]
+    closed = list({e["id"]: e for e in trades if e.get("status") in ("win", "loss")}.values())  # last close per trade
+    opened = {e["id"]: e for e in trades if e.get("status") == "open"}
     m, notes = {}, []
     if closed:
         wins = sum(1 for e in closed if e["status"] == "win")
@@ -359,6 +364,12 @@ def grade_manager(ev, by_round, actual):
             mm = re.search(r"closed \$(\d+(?:\.\d+)?) \(([+-]\d+(?:\.\d+)?)%\)", e.get("reason") or "")
             if mm:  # entry price = close / (1 + move)
                 notional += q * float(mm.group(1)) / (1 + float(mm.group(2)) / 100)
+                continue
+            for r_e in by_round.get(round_of(e), []):  # else: price from Taylor's proposal
+                pm = re.search(r"at (?:about )?\$(\d+(?:\.\d+)?)", r_e.get("text") or "")
+                if r_e.get("kind") == "proposal" and pm:
+                    notional += q * float(pm.group(1))
+                    break
         ret = pnl / notional if notional else 0.0
         m["pnl"] = {"value": f"${pnl:+.2f} on ${notional:.2f} put in ({ret:+.2%})", "score": score_return(ret)}
     decisions = [r for r, es in by_round.items() if any(e.get("agent") == MANAGER and (e.get("kind") in ("skip", "proposal") or e.get("type") == "trade") for e in es)]
