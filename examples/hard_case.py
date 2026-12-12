@@ -43,7 +43,8 @@ def cameron_research(report):
                     "unvetted": "small or unverified account"}.get(i.get("source_tier"))
             items.append({"agent": "Cameron", "ticker": report["ticker"],
                           "source": f"X post by @{i['author']}" + (f" ({tier})" if tier else ""),
-                          "timestamp": i["posted_at"], "finding": f"{label}: {i['claim']}"[:300], "links": [i["url"]]})
+                          "timestamp": i["posted_at"], "finding": f"{label}: {i['claim']}"[:300],
+                          "uncertainty": cameron_x.item_uncertainty(i, kind), "links": [i["url"]]})
     return items
 
 

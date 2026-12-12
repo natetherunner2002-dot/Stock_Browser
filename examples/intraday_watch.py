@@ -37,6 +37,7 @@ from predictors import intraday, lessons  # noqa: E402
 from predictors.claude_provider import ClaudeError, ClaudeProvider, RoutedProvider, SpendCap, SpendCapError  # noqa: E402
 from predictors.council import BULL, STATS, Taylor  # noqa: E402
 from predictors.dillon_news import reports_from_articles  # noqa: E402
+from predictors import report_feedback  # noqa: E402
 from predictors.market_data import (BENCHMARK, AlpacaData, MarketDataError, _ny_date, close_time_utc,  # noqa: E402
                                     tickers_arg, universe)
 from predictors.providers import get_provider  # noqa: E402
@@ -125,6 +126,7 @@ def wake(args, state, data, emit, now, picks, ctx, log=print):
     run, bars, snaps, trades, _ = ctx
     today = _ny_date(now)
     store = lessons.load(state.root)
+    card = report_feedback.load(state.root)
     spent_today, spent_month = intraday.costs_today(load_json(state.root / "costs.json", {}), today)
     budget = intraday.DayBudget(args.daily_cap, spent_today, args.month_cap, spent_month)
     paid_grok, paid_claude = args.cameron == "grok", args.patrick == "claude"
@@ -172,7 +174,8 @@ def wake(args, state, data, emit, now, picks, ctx, log=print):
                                                     reserve=min(0.08, grok_cap),
                                                     log_path=str(state.root / "intraday_grok_spend.jsonl"))}
                 xp = cameron_x.get_x_provider(args.cameron, **kw)
-                xp.lessons = lessons.prompt_block(store, "Cameron")
+                xp.lessons = report_feedback.join(lessons.prompt_block(store, "Cameron"),
+                                                  report_feedback.prompt_block(card, "Cameron", today))
                 return xp.report(ticker, days=1)
         try:
             rounds, costs, stopped = run_cases(args, state, [case], provider, emit, cam, log=log, store=store,
