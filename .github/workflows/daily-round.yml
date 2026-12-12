@@ -118,7 +118,7 @@ jobs:
             if [ "$PAPER_SCHEDULE" != "true" ]; then extra+=(--settle-only); fi
           fi
           python3 examples/daily_round.py --state data/daily --scan both --top "$TOP" --cameron "$CAMERON" \
-            --patrick "$PATRICK" --allow-spend --grok-per-stock "$GROK_PER_STOCK" "${extra[@]}" | tee runs-output.txt
+            --patrick "$PATRICK" --effort medium --allow-spend --grok-per-stock "$GROK_PER_STOCK" "${extra[@]}" | tee runs-output.txt
       - name: Save the records
         if: always()
         run: |
