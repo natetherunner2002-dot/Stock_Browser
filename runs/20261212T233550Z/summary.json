@@ -1,0 +1,28 @@
+{
+ "high": {
+  "rounds": 29,
+  "vote_right": 13,
+  "brier": 0.2621,
+  "yes_votes": 3,
+  "passes": 24,
+  "avg_probability": 0.492,
+  "cost_usd": 1.3466,
+  "cost_per_round": 0.0464
+ },
+ "medium": {
+  "rounds": 29,
+  "vote_right": 13,
+  "brier": 0.2592,
+  "yes_votes": 3,
+  "passes": 17,
+  "avg_probability": 0.493,
+  "cost_usd": 1.1761,
+  "cost_per_round": 0.0406
+ },
+ "agreement": {
+  "rounds": 29,
+  "same_vote": 27,
+  "same_pass": 22,
+  "avg_abs_probability_gap": 0.007
+ }
+}

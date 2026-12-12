@@ -1,0 +1,727 @@
+[
+ {
+  "run_id": "COIN-2026-12-04-20261205T202123Z",
+  "side": "BUY",
+  "profitable": true,
+  "arms": {
+   "high": {
+    "probability": 0.44,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "Best bull case is an oversold bounce after a 33% drop plus a Sell-to-Neutral upgrade. But the model leans down, the headlines are mostly negative, and the 'positive' research is weak. Honest odds are about 44%, so this is not a strong trade.",
+    "reason": "My own bull case put the odds at only 44%, with expected return about -0.4%, and I marked it not worth voting. Clayton's validated model leans down (-0.87%, 62% direction hit rate). The headlines are neutral to negative, and the tweet is anecdotal. Oversold mean reversion alone doesn't justify a buy"
+   },
+   "medium": {
+    "probability": 0.45,
+    "worth_voting": true,
+    "vote": "no",
+    "summary": "Best bull case is a mean-reversion bounce after a -15% two-day drop plus a Sell-to-Neutral upgrade. But the stats model, momentum and sector panic all point down; the edge is weak, below 50%.",
+    "reason": "Even my best bull case puts the win chance at 45% with negative expected return (-0.3%). Clayton's model points down (-0.87%, 62% directional accuracy over 39 days), and momentum, drift and regression are all negative. Sector-wide quantum panic may have follow-through. The upgrade only lifts the tar"
+   }
+  },
+  "costs": {
+   "high": 0.047,
+   "medium": 0.0359
+  }
+ },
+ {
+  "run_id": "MS-2026-12-04-20261205T202147Z",
+  "side": "SELL",
+  "profitable": true,
+  "arms": {
+   "medium": {
+    "probability": 0.5,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "The bull case is only weak momentum plus sector target cuts. There is no statistical edge, the research is misattributed and the size is 0, so this is a coin flip. Pass.",
+    "reason": "My own bull case was weak and I already passed on it. The quantity is 0 shares, so the trade has no economic effect. Clayton's walk-forward test shows no edge over the no-change baseline (1.82% vs 1.81% miss) and forecasts ~0%. Most of the research is MS acting as analyst on other banks, plus a tick"
+   },
+   "high": {
+    "probability": 0.47,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "The best bull case for shorting is weak momentum plus MS's own cautious bank-sector calls, but the stats show no edge and the research is mostly irrelevant or misattributed. Odds are near a coin flip. Pass.",
+    "reason": "Even the bull case is weak. Clayton's walk-forward test shows no edge over no-change (1.82% vs 1.81% miss) and he forecasts flat. Most of the research has MS acting as an analyst on other banks or is irrelevant. A -6.9% slide makes a bounce as likely as continuation, and borrow costs work against a "
+   }
+  },
+  "costs": {
+   "medium": 0.038,
+   "high": 0.0462
+  }
+ },
+ {
+  "run_id": "MSTR-2026-12-04-20261205T202138Z",
+  "side": "BUY",
+  "profitable": true,
+  "arms": {
+   "high": {
+    "probability": 0.45,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "Best bull case is an oversold bounce after a -50% month, but the model leans down (p=0.56) and the research is one unverified anecdote. Honest odds are about 45% with a slightly negative expected return; pass.",
+    "reason": "Even the best bull case, an oversold bounce after a -50% month, doesn't beat the evidence. Clayton's model leans down (p=0.56, -1.02% expected). Drift, momentum and regression signals are all negative. The only research is one unverified anecdote about product sales, which barely matters for a bitco"
+   },
+   "medium": {
+    "probability": 0.45,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "The best bull case is an oversold bounce after a 50% drop, but the model and momentum point down and the research is unreliable. Estimated 45% win chance, slightly negative expected return. Pass.",
+    "reason": "Even the best bull case is weak. The only bullish point is a possible oversold bounce after a 50% drop in 20 days. Clayton's model forecasts -1.02% (p=0.56) and beat the baseline in walk-forward testing; drift, momentum and regression signals are all negative. The single research item is an unlinked"
+   }
+  },
+  "costs": {
+   "high": 0.0395,
+   "medium": 0.0321
+  }
+ },
+ {
+  "run_id": "VLO-2026-12-04-20261207T125802Z",
+  "side": "BUY",
+  "profitable": false,
+  "arms": {
+   "medium": {
+    "probability": 0.52,
+    "worth_voting": true,
+    "vote": "no",
+    "summary": "Weak bull case: positive drift and strong momentum give a slight upward tilt (+0.26% model, p\u22480.50\u20130.55), with small size and a wide stop. The edge is marginal and the research is pure noise.",
+    "reason": "My own bull case was weak. The model gives p=0.50, and its out-of-sample miss (1.71%) is no better than assuming no change. The +0.26% expected move is about 0.1 daily vol, so costs and noise swamp it. The research is spam with no catalyst, and after +8% in 5 days mean reversion is plausible. The 55"
+   },
+   "high": {
+    "probability": 0.51,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "The bull case rests only on drift and momentum (+0.26% expected, 55% backtest hit rate). It is near a coin flip at 2.58% daily vol, with no credible research. Risk is small but the edge is too thin.",
+    "reason": "Even as the bull, I find the edge too thin. Clayton gives p=0.50 with a 0.10-vol signal, and +0.26% expected against 2.58% daily vol. The model's average miss (1.71%) is no better than assuming no change, and the research is only spam. After a +8.32% five-day run, mean reversion could easily erase t"
+   }
+  },
+  "costs": {
+   "medium": 0.0362,
+   "high": 0.0416
+  }
+ },
+ {
+  "run_id": "WSM-2026-12-04-20261207T125711Z",
+  "side": "BUY",
+  "profitable": false,
+  "arms": {
+   "high": {
+    "probability": 0.51,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "The bull case rests only on a weak stat lean (+0.33%, p=0.51) and a mild 3-day uptrend. Research is spam, and the out-of-sample edge is marginal. Risk is small, but the signal is near noise, so I recommend passing.",
+    "reason": "My own bull case was weak. p=0.51 with +0.33% expected is about 0.1 of the 3.18% daily volatility, which is noise. The model's average miss equals the no-change baseline. About half the edge is generic drift. The research is unverified promo spam. Costs over one session can erase a ~0.3% edge. The r"
+   },
+   "medium": {
+    "probability": 0.51,
+    "worth_voting": true,
+    "vote": "no",
+    "summary": "Weak but positive case: the model's mild uptrend and drift give +0.33% expected at p=0.51, with tiny size and capped risk. The edge is barely above a coin flip, and the social research is spam that adds nothing.",
+    "reason": "Honestly, my bull case is thin. p=0.51 with a 0.103-vol signal is a coin flip. The model's average miss equals the no-change baseline, and its 55% hit rate likely applies to stronger signals than this one. A +0.33% expectation against 3.18% daily volatility can be erased by spread and costs. Matthew"
+   }
+  },
+  "costs": {
+   "high": 0.0434,
+   "medium": 0.0419
+  }
+ },
+ {
+  "run_id": "WST-2026-12-04-20261207T125848Z",
+  "side": "BUY",
+  "profitable": true,
+  "arms": {
+   "medium": {
+    "probability": 0.5,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "The best bull case is mild mean reversion after a 6% dip plus a small model drift, with tiny, bounded risk. But p=0.49 and an edge within noise make this close to a coin flip. Not worth a vote.",
+    "reason": "Even my own bull case rated this not worth voting. Clayton gives p=0.49 up, and the expected +0.19% is about 0.1 daily vol, which is noise that costs could erase. Out-of-sample the model's 1.71% average miss ties the no-change baseline, so there is no proven edge. Mean reversion after the 6.6% dip i"
+   },
+   "high": {
+    "probability": 0.5,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "Weak bull case: the model's small +0.19% lean and recent stabilization after a pullback, with tiny defined risk. But p=0.49, the edge is about 0.1 vol, and research is noise. Near coin flip; I'd pass.",
+    "reason": "My own bull case is weak. Clayton's lean is +0.19%, only 0.102 vols, and the model's up-probability is 0.49, below a coin flip. The backtest miss (1.71%) is no better than a no-change guess, and one-day costs could erase the tiny expected gain. Research is spam or unconfirmed, with no catalyst. The "
+   }
+  },
+  "costs": {
+   "medium": 0.0361,
+   "high": 0.0437
+  }
+ },
+ {
+  "run_id": "CI-2026-12-07-20261208T125852Z",
+  "side": "SELL",
+  "profitable": true,
+  "arms": {
+   "high": {
+    "probability": 0.48,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "The bull case for shorting CI is thin: only 20-day downside momentum supports it. The model leans slightly up, the research is non-material or unverified, and the size is 0. Roughly a coin flip with slightly negative expectancy, so I pass.",
+    "reason": "Even arguing for it, I passed. The short rests on immaterial news: a routine EVP retirement and unverified bot/spam posts. Clayton's model leans slightly up (+0.21%, p=0.49) and the benchmark drift is positive, so a short has no edge. The size is 0 shares, so the trade is malformed and cannot make m"
+   },
+   "medium": {
+    "probability": 0.48,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "The best bull case is short-term downtrend continuation, but the evidence is weak, the model leans up (p_up 0.49, +0.21%), and the size is 0. Pass.",
+    "reason": "My own bull case was weak and I passed. Clayton's model leans up (+0.21%, p=0.49), so a short has slightly negative expected value before borrow and trading costs. The research is thin: the layoff chatter is unverified bot-like posts, and the EVP retirement is a routine, immaterial departure. The qu"
+   }
+  },
+  "costs": {
+   "high": 0.0402,
+   "medium": 0.0336
+  }
+ },
+ {
+  "run_id": "CMCSA-2026-12-08-intraday-20261208T151332Z",
+  "side": "BUY",
+  "profitable": true,
+  "arms": {
+   "medium": {
+    "probability": 0.5,
+    "worth_voting": true,
+    "vote": "no",
+    "summary": "Confirmed Wolfe upgrade, CFO wireless/cost-savings news and strong momentum support a small long, but the stats model abstains (p=0.47, +0.06%) and the move may be priced in. It is near a coin flip, with tightly bounded risk.",
+    "reason": "My own case put this at ~0.50 with +0.05% expected, which is a coin flip with no edge. Clayton abstains (p=0.47, 0.028 vols vs 0.1 needed). The stock is already up 10% in two days on the upgrade, so the news is likely priced in. The stop bounds the loss, but a bounded loss with no edge still drags o"
+   },
+   "high": {
+    "probability": 0.48,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "Real catalyst (Wolfe upgrade, wireless and cost-savings outlook) and strong momentum, but the news is largely priced in after a +10% run. The model abstains and the expected return is about +0.04%, so this is a near coin-flip with no edge.",
+    "reason": "The catalyst is real (Wolfe upgrade, CFO guiding to record wireless growth and cost savings), but it is public and already reflected in a +10% two-day move. Clayton abstains: p=0.47, +0.06% expected, 0.028 vols against the 0.1 needed. With 2.27% daily volatility on a same-day hold, this is a coin-fl"
+   }
+  },
+  "costs": {
+   "medium": 0.0427,
+   "high": 0.0487
+  }
+ },
+ {
+  "run_id": "JNJ-2026-12-07-20261208T125802Z",
+  "side": "BUY",
+  "profitable": true,
+  "arms": {
+   "high": {
+    "probability": 0.47,
+    "worth_voting": true,
+    "vote": "no",
+    "summary": "Weak bull case: dip-buying a defensive uptrend after a 2027 EPS guide miss, with long-term targets as support. But the model gives p=0.48 with no demonstrated skill, the news is net negative, and the entry may be stale. Near coin flip, small size.",
+    "reason": "My bull case was weak: p=0.47 and the model shows no skill (1.71% error equals the no-change baseline). The news is net negative, since the 2027 EPS guide missed and post-cut drift tends to continue. The entry may be stale after a ~2% pre-market drop, and the bullish long-term targets are partly unv"
+   },
+   "medium": {
+    "probability": 0.5,
+    "worth_voting": true,
+    "vote": "no",
+    "summary": "Weak bull case: a modest positive model drift plus a possible bounce after the guidance-miss dip, with an official long-term outlook supporting it. The edge is near coin-flip (p\u22480.48-0.5), but risk is tiny and well bounded.",
+    "reason": "My own bull case is weak. Clayton's directional probability is 0.48, below a coin flip. The +0.17% edge is tiny against 1.45% daily volatility, and the model's error matches a no-change forecast. The bounce thesis is speculative, and analyst cuts after a guidance miss could extend the drift lower. T"
+   }
+  },
+  "costs": {
+   "high": 0.0527,
+   "medium": 0.0433
+  }
+ },
+ {
+  "run_id": "MS-2026-12-07-20261208T125701Z",
+  "side": "BUY",
+  "profitable": true,
+  "arms": {
+   "medium": {
+    "probability": 0.5,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "The best bull case is a dip bounce plus a still-high $195 WF target, but the model's p is 0.49 and the research doesn't really bear on MS itself. Essentially a coin flip; not worth trading.",
+    "reason": "Even the bull case is a coin flip. Clayton's p is 0.49, below even, and +0.21% expected against 2.07% daily vol is noise. The backtest miss (1.71%) equals no-change. The positive research is mostly MS's own analyst output, not MS fundamentals. The WF target cut and the downtrend lean negative. Matth"
+   },
+   "high": {
+    "probability": 0.5,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "Best bull case: a mean-reversion bounce after a 4% slide plus slight model drift. But the edge is negligible and the research signal is mostly misattributed. Roughly a coin flip.",
+    "reason": "My own bull case came out at about a coin flip. The model gives p=0.49 with an edge of about 0.1 vol, and its average miss equals the no-change baseline. Most of the 'positive' research is MS's own analyst work on other stocks, not news on MS shares. The only MS-specific item, the Wells Fargo target"
+   }
+  },
+  "costs": {
+   "medium": 0.0445,
+   "high": 0.0521
+  }
+ },
+ {
+  "run_id": "T-2026-12-08-intraday-20261208T161721Z",
+  "side": "BUY",
+  "profitable": true,
+  "arms": {
+   "high": {
+    "probability": 0.49,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "The best bull case is a dip-buy after an EBITDA guidance raise the market sold on fiber ARPU worries. But the model gives p=0.48, the tone is negative and expected return is about 0.05%. It is close to a coin flip, so I pass.",
+    "reason": "My own bull case was weak and I already passed. Clayton gives p=0.48 and abstains because the signal is below its threshold. Expected return of about 0.05-0.17% roughly matches costs, so there is no real edge. The key facts (EBITDA raise, $45B in returns) come from unverified accounts or unchecked h"
+   },
+   "medium": {
+    "probability": 0.48,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "The bull case rests on a confirmed EBITDA guidance raise and a possible oversold bounce, but the stats show no edge (p=0.48) and the news reaction is negative. Weak case; pass.",
+    "reason": "Even as the bull, I find the case weak. Clayton's model gives p=0.48 and abstains (0.091 vols vs 0.1 needed), so there is no statistical edge. The EBITDA guidance raise is positive, but the market reacted negatively to fiber ARPU, and most supporting claims come from unverified accounts. Matthew's b"
+   }
+  },
+  "costs": {
+   "high": 0.0546,
+   "medium": 0.0444
+  }
+ },
+ {
+  "run_id": "CI-2026-12-08-20261209T124822Z",
+  "side": "BUY",
+  "profitable": true,
+  "arms": {
+   "medium": {
+    "probability": 0.5,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "Best bull case is a mean-reversion bounce after a -9% 20-day drop plus a small model up-lean, but p\u22480.49\u20130.5 and no-better-than-baseline accuracy make this a coin flip. Not worth a vote.",
+    "reason": "Even the bull case is weak. Clayton's p=0.49 is below a coin flip, and the +0.19% expected move is tiny against 1.67% daily vol. The backtest miss (1.71%) is no better than assuming no change, and research has no real catalyst. The mean-reversion bounce is speculative, and costs could eat the small "
+   },
+   "high": {
+    "probability": 0.5,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "The best bull case is a small mean-reversion bounce after a -9% month, with model drift slightly above benchmark and bounded risk. But the signal is essentially a coin flip and the research is empty, so this is not a strong trade.",
+    "reason": "My own bull case was weak. The +0.19% edge comes with p=0.49, which is a coin flip against 1.67% daily vol. Out of sample the model's 1.71% average miss equals the no-change baseline, and the research is empty: spam posts and one trivial, unverified headline. Risk is small, but a trade with no real "
+   }
+  },
+  "costs": {
+   "medium": 0.0352,
+   "high": 0.0349
+  }
+ },
+ {
+  "run_id": "CMG-2026-12-09-intraday-20261209T175453Z",
+  "side": "BUY",
+  "profitable": true,
+  "arms": {
+   "high": {
+    "probability": 0.48,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "The only bull case is momentum (+6% day, +12% over 20 days) plus a tiny model tilt up. But p=0.47, the model abstains, and the research is spam, so the edge is roughly zero after costs. I'd pass.",
+    "reason": "Even as the bull, I can't find a real edge here. Clayton's model abstains (0.025 vols vs the 0.1 needed) and gives p=0.47, below a coin flip. The +0.06% expected return is likely smaller than spread and slippage. The only research is unverified promoter posts, which contradict the price data. Moment"
+   },
+   "medium": {
+    "probability": 0.47,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "The best bull case is momentum plus a tiny positive model lean with capped risk, but p=0.47 and the model itself abstains. The edge is essentially zero after costs, so I recommend passing.",
+    "reason": "Even my own bull case recommended passing. Clayton's p=0.47 is below a coin flip, and the signal (0.025 vols) is far under the model's 0.1 abstain threshold. The +0.06% expected move is swamped by 2.54% daily vol and likely by costs. The backtest error matched the no-change baseline. Research is unv"
+   }
+  },
+  "costs": {
+   "high": 0.0426,
+   "medium": 0.0352
+  }
+ },
+ {
+  "run_id": "KO-2026-12-08-20261209T124656Z",
+  "side": "BUY",
+  "profitable": false,
+  "arms": {
+   "medium": {
+    "probability": 0.48,
+    "worth_voting": true,
+    "vote": "no",
+    "summary": "Weak bull case: small positive expected return (+0.12% vs +0.05% S&P) and steady momentum in a low-vol name, but up-probability is only 0.46 and the model shows no skill beyond a no-change guess. Near coin-flip, low-risk trade.",
+    "reason": "My own bull case is weak. Clayton gives only a 0.46 chance of an up close. The +0.12% expected edge is about a tenth of daily volatility and could vanish in spread and slippage. The model's error matches the no-change baseline (1.71% vs 1.71%), so it shows no real skill. The momentum and benign news"
+   },
+   "high": {
+    "probability": 0.5,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "The mild bull case is momentum, a positive drift forecast and a wide stop. But the +0.12% edge is noise-level, p is below 0.5 and the research is thin, so it's essentially a coin flip and not worth a vote.",
+    "reason": "My own bull case was weak and I flagged it as not worth voting. The edge is about 0.1 vols, and Clayton's p=0.46 is below 0.5. Out of sample the model's average miss (1.71%) only equals a no-change forecast. The research is unverified social posts and immaterial headlines, and costs could erase the "
+   }
+  },
+  "costs": {
+   "medium": 0.0402,
+   "high": 0.0471
+  }
+ },
+ {
+  "run_id": "PNW-2026-12-08-20261209T124524Z",
+  "side": "BUY",
+  "profitable": false,
+  "arms": {
+   "high": {
+    "probability": 0.53,
+    "worth_voting": true,
+    "vote": "no",
+    "summary": "Modest bull case: a credible KeyBanc upgrade to Overweight ($113 target) on a pulled-back, low-volatility utility, with a mildly positive model. The edge is thin and may already be priced in at the open. Small expected gain, low risk.",
+    "reason": "My bull case rests on the KeyBanc upgrade, but it came out before the open, so any reaction is likely already in the opening gap, not in the $101.47 entry. Clayton gives only a 0.46 chance of an up close and his model shows no tested edge over 'no change' (1.71% miss vs 1.71%). The headline isn't cr"
+   },
+   "medium": {
+    "probability": 0.51,
+    "worth_voting": true,
+    "vote": "yes",
+    "summary": "A likely real KeyBanc upgrade ($113 target) on a pulled-back utility gives a small bullish edge. The upside may already be priced in at the open, and the model's edge is negligible. This is close to a coin flip with a slight positive tilt.",
+    "reason": "Weak but positive case. The KeyBanc upgrade to Overweight with a $113 target comes from a Fiscal.Ai/MarketScreener headline, which is credible despite Cameron's noisy X data. Upgrades tend to bring a modest drift, and PNW is pulled back within a yearly uptrend. Both sides put the odds at 51\u201355% with"
+   }
+  },
+  "costs": {
+   "high": 0.0547,
+   "medium": 0.0509
+  }
+ },
+ {
+  "run_id": "T-2026-12-09-intraday-20261209T184752Z",
+  "side": "BUY",
+  "profitable": true,
+  "arms": {
+   "medium": {
+    "probability": 0.48,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "Best bull case is a mild mean-reversion bounce after a 4% 5-day dip with no bad news, but the model's p=0.48 and abstention mean there is no real edge. I'm passing.",
+    "reason": "My own bull case was weak and I passed on it. Clayton's model abstains (0.094 vols vs the 0.1 needed), gives p=0.48 (below a coin flip) and shows no skill vs no-change (1.71% vs 1.71%). The news is unverified headlines only, and one-day bid/ask costs likely eat the +0.17% expected gain. Matthew's ev"
+   },
+   "high": {
+    "probability": 0.49,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "Best bull case: a mild oversold bounce plus a +0.17% model drift. But the model itself abstains with p=0.48 and adds no accuracy over no-change. Roughly a coin flip with a tiny edge that costs may erase; pass.",
+    "reason": "My own bull case was weak. Clayton's model abstains (0.094 vs 0.1 vols), its p(up) is only 0.48, and its out-of-sample miss equals the no-change baseline (1.71% vs 1.71%). The +0.17% edge could be erased by costs on an intraday round trip. The research is neutral and unconfirmed. Matthew's -1.2% est"
+   }
+  },
+  "costs": {
+   "medium": 0.0383,
+   "high": 0.0461
+  }
+ },
+ {
+  "run_id": "VZ-2026-12-09-intraday-20261209T162009Z",
+  "side": "SELL",
+  "profitable": false,
+  "arms": {
+   "high": {
+    "probability": 0.48,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "Best short case is the BNP downgrade ($40 PT) plus SpaceX antitrust claims, but the -2% drop likely prices this in and stats lean up. Coin flip at best; pass.",
+    "reason": "Even my own bull case put the short at only 0.48 probability with a -0.1% expected return and judged it not worth voting. The BNP downgrade is probably already priced into today's -2% drop. Clayton's model leans slightly up (p=0.47) and abstains. Every headline is unverified, and VZ's low volatility"
+   },
+   "medium": {
+    "probability": 0.48,
+    "worth_voting": true,
+    "vote": "no",
+    "summary": "Bull case for the short is a fresh BNP downgrade ($40 target) plus the SpaceX antitrust overhang. But the -2% drop already happened, the stats lean slightly up and the edge is about a coin flip. The case is weak.",
+    "reason": "My own bull case was weak: p=0.48 with slightly negative expected return. The BNP downgrade is real news, but the -1.98% drop likely already priced it in. Clayton's model leans up (+0.15%, p=0.47) and abstained, so there is no statistical edge. The SpaceX and X items are unverified headlines. A one-"
+   }
+  },
+  "costs": {
+   "high": 0.0482,
+   "medium": 0.0455
+  }
+ },
+ {
+  "run_id": "BX-2026-12-10-intraday-20261210T162905Z",
+  "side": "BUY",
+  "profitable": false,
+  "arms": {
+   "medium": {
+    "probability": 0.49,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "The best bull case is an oversold bounce plus a slight model up-tilt, with tiny risk. But p=0.49 and the model abstains, so the edge is negligible. Pass.",
+    "reason": "My own bull case is weak. Clayton's model abstains (0.086 vols, below the 0.1 threshold), and its own probability is 0.49, so it is effectively a coin flip. The +0.21% expected gain is within the noise and could be eaten by costs. The research is unverified, and momentum is strongly negative (-8.6% "
+   },
+   "high": {
+    "probability": 0.49,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "The best bull case is a short-term oversold bounce plus mildly positive deal news, but the model abstains, p=0.49, and the edge is far inside daily noise. The risk is small, but there is no real edge; I'd pass.",
+    "reason": "My own bull case was weak and I flagged it as a pass. Clayton's model abstains (0.086 vols vs the 0.1 threshold), and p=0.49 makes this a coin flip. The +0.21% edge sits well inside 2.48% daily vol. Momentum is down (-23% over a year), and the news is unverified headlines. Risk is small, but small r"
+   }
+  },
+  "costs": {
+   "medium": 0.037,
+   "high": 0.042
+  }
+ },
+ {
+  "run_id": "ICE-2026-12-09-20261210T135826Z",
+  "side": "BUY",
+  "profitable": false,
+  "arms": {
+   "high": {
+    "probability": 0.54,
+    "worth_voting": true,
+    "vote": "yes",
+    "summary": "Volume-confirmed 52-week-high breakout in a low-vol exchange stock with multi-timeframe momentum; tested 10-day rule gives a modest edge. Catalysts are unverified and the stats model is neutral, so this is a small, mildly favorable bet.",
+    "reason": "Edge is modest, but the trade follows Taylor's tested 52-week-high breakout rule with volume confirmation in a liquid, low-vol stock. Matthew's -3.5% estimate overstates costs for ICE and judges a 10-session rule by Clayton's one-day forecast. At 1.56% daily vol the -15% stop is unlikely to be hit. "
+   },
+   "medium": {
+    "probability": 0.54,
+    "worth_voting": true,
+    "vote": "yes",
+    "summary": "ICE closed at a new 52-week high on 1.5x volume, in a steady uptrend, under a tested 10-day breakout rule. The edge is modest: the stats model is neutral and the catalysts are unverified. A small, sized position is a reasonable bet; about 54% chance to profit, roughly +0.8%.",
+    "reason": "Edge is modest but real. A 52-week-high close on 1.5x volume above the 50-day average is the tested breakout rule, using the same 10-session hold. Clayton is neutral (abstains, +0.09%), not bearish. Matthew's -3.5% expected return isn't supported: with 1.56% daily vol, a -15% stop is rarely hit, and"
+   }
+  },
+  "costs": {
+   "high": 0.0493,
+   "medium": 0.0502
+  }
+ },
+ {
+  "run_id": "LH-2026-12-09-20261210T135606Z",
+  "side": "BUY",
+  "profitable": false,
+  "arms": {
+   "medium": {
+    "probability": 0.55,
+    "worth_voting": true,
+    "vote": "yes",
+    "summary": "A volume-confirmed 52-week-high breakout in a strongly trending, low-volatility large cap, with possible analyst and news tailwinds. The edge is modest (about 55%, +0.7% over 10 sessions) and the catalysts are unverified, but the risk is small and well controlled.",
+    "reason": "Modest yes. The tested breakout rule (new 52-week high on 1.6x volume, above the 50-day, in a +49% trend) gives a small positive 10-session edge, about 55% and +0.7%. Matthew's -3.5% has no stated basis. It also sets Clayton's one-day +0.12% against a 10-day hold. A -15% stop on a 1.49%-vol stock is"
+   },
+   "high": {
+    "probability": 0.55,
+    "worth_voting": true,
+    "vote": "yes",
+    "summary": "LH: a volume-confirmed 52-week-high breakout in a strong uptrend, with a tiny position and a wide stop. The edge is modest (about 55%, about +0.8% over 10 days); the model abstains and catalysts are mostly unconfirmed. A small, reasonable buy.",
+    "reason": "Weak but positive case. Taylor's tested rule gives a 52-week-high close on 1.6x volume above the 50-day, in a +49% yearly trend. Matthew's -3.5% expected return overstates the stop risk, since -15% is about 10 daily vols away. The position is tiny (~$70), so the downside is bounded. Against it: Clay"
+   }
+  },
+  "costs": {
+   "medium": 0.048,
+   "high": 0.0487
+  }
+ },
+ {
+  "run_id": "PRU-2026-12-10-intraday-20261210T180053Z",
+  "side": "BUY",
+  "profitable": false,
+  "arms": {
+   "high": {
+    "probability": 0.5,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "The best bull case is a mean-reversion bounce after a ~5% drop, with small size and a tight stop. But the model shows no edge (p=0.50) and the cause of the drop is unknown, so it is roughly a coin flip.",
+    "reason": "Even the strongest bull case is a coin flip. Clayton's model has no measurable skill (1.71% average miss vs 1.71% for no change, p=0.50, signal 0.146 vols). The cause of PRU's ~5% drop is unconfirmed, so it could keep falling rather than bounce. The research is thin and spam-heavy, and costs could e"
+   },
+   "medium": {
+    "probability": 0.51,
+    "worth_voting": true,
+    "vote": "no",
+    "summary": "Weak bull case: a mean-reversion bounce after a 5% drop, with a slight model up-lean and a small stop-limited position. The edge is near coin-flip, the drop is unexplained and the research is unverified, so this is a low-conviction for.",
+    "reason": "My own bull case is weak. Clayton's model puts the probability at 0.50, and its average miss equals the no-change baseline (1.71% vs 1.71%), so the +0.25% lean is likely noise. Costs and a same-day hold could erase it. The cause of the 5% drop is unknown and the research is spam-heavy and unverified"
+   }
+  },
+  "costs": {
+   "high": 0.0433,
+   "medium": 0.0366
+  }
+ },
+ {
+  "run_id": "SNPS-2026-12-09-20261210T135359Z",
+  "side": "BUY",
+  "profitable": false,
+  "arms": {
+   "medium": {
+    "probability": 0.54,
+    "worth_voting": true,
+    "vote": "no",
+    "summary": "Modest bull case: a high-volume gap held on a probable beat-and-raise with a record backlog fits post-earnings drift. The catalyst is unconfirmed, the stats model is neutral, and the entry chases two up days. Slight edge only.",
+    "reason": "My own bull case was only a slight edge: p=0.54, +1.2% expected, confidence 0.45. The catalyst rests on unverified social posts that partly conflict (one says targets were only reiterated, which hints at a squeeze). Clayton is neutral and abstains (p=0.48). Entry at ~$457 chases a ~14% two-day run, "
+   },
+   "high": {
+    "probability": 0.54,
+    "worth_voting": true,
+    "vote": "yes",
+    "summary": "Weak-moderate bull case: a confirmed high-volume gap that held into the close suits post-earnings drift over 10 days with a wide stop. The catalyst is unverified, the move is extended and Clayton is neutral. Modest edge, ~54% odds.",
+    "reason": "Narrow yes. The verified price action fits the tested gap-and-go rule: a +9% close on 2.6x volume that held into the close. Post-earnings drift is well documented. Matthew's -5% expected return isn't supported by evidence, and he cites 0.3645 shares when the trade is 0.1093 (~$50). Clayton's neutral"
+   }
+  },
+  "costs": {
+   "medium": 0.0429,
+   "high": 0.0603
+  }
+ },
+ {
+  "run_id": "SYK-2026-12-10-intraday-20261210T144828Z",
+  "side": "BUY",
+  "profitable": false,
+  "arms": {
+   "high": {
+    "probability": 0.5,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "Mild bull case: a confirmed minor FDA clearance plus an oversold dip could give a small bounce, but the model abstains (p=0.48) and the other signals are unverified. Roughly a coin flip with about +0.1% expected.",
+    "reason": "My own bull case was weak. Clayton abstains: p=0.48, with +0.16% expected inside 2.16% daily volatility, and his model's average miss is no better than assuming no change. The only confirmed news is a minor 510(k) clearance, which is small against about $25B of revenue and likely priced in. The Cana"
+   },
+   "medium": {
+    "probability": 0.49,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "Best bull case: confirmed FDA IVL clearance plus a rebound from an oversold dip. But the model gives p=0.48 and abstains, so the expected return of about +0.1% is noise. Not worth a vote.",
+    "reason": "Even my best bull case is thin. Clayton's model gives p=0.48 for an up close and abstains (signal 0.073 vols, needs 0.1). The +0.16% expected return is noise next to 2.2% daily volatility. The FDA IVL clearance is incremental for a ~$25B company and likely priced in. Most of the supportive chatter c"
+   }
+  },
+  "costs": {
+   "high": 0.0486,
+   "medium": 0.0415
+  }
+ },
+ {
+  "run_id": "ADP-2026-12-10-20261211T124616Z",
+  "side": "SELL",
+  "profitable": true,
+  "arms": {
+   "medium": {
+    "probability": 0.47,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "Weak bull case for the short: lawsuit overhang and an extended trend. But the model leans slightly up and the lawsuit is likely immaterial and priced in. About a coin flip with slightly negative expectancy; pass.",
+    "reason": "Even as the bull for this short, my own case was weak: p=0.47, expected return about -0.1%, and I marked it not worth voting. Clayton's model leans slightly up (+0.20%, p=0.49). Market drift and momentum work against a short. The only sourced negative is a routine plaintiff-firm ERTC lawsuit, likely"
+   },
+   "high": {
+    "probability": 0.47,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "The bull case for shorting ADP is weak: momentum after a 1.7% drop plus a minor lawsuit headline, against a slight model up-lean and positive drift. Roughly a coin flip with slightly negative expectancy.",
+    "reason": "Even as the bull, I find the short case weak. The only real negative is a routine class-action release on ERTC claims, which is likely immaterial to a large-cap like ADP. The 'Citigroup upgrade' post probably refers to A\u00e9roports de Paris, and the social posts are unverified. Clayton's model leans sl"
+   }
+  },
+  "costs": {
+   "medium": 0.0409,
+   "high": 0.0458
+  }
+ },
+ {
+  "run_id": "CVX-2026-12-11-intraday-20261211T173928Z",
+  "side": "BUY",
+  "profitable": false,
+  "arms": {
+   "high": {
+    "probability": 0.5,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "A modest bounce case exists after a 5% oil-driven drop, with positive Lukoil-stake news and an MS target above price. But the stats give p=0.49 and research is unverified, so the edge is roughly zero.",
+    "reason": "My own bull case was weak and I marked it not worth voting. Clayton gives p=0.49 and its average miss equals the no-change baseline, so there is no real edge. The +0.1\u20130.2% expected return is likely eaten by costs on a same-day hold. The catalysts (Lukoil stake, Iran de-escalation) are unverified he"
+   },
+   "medium": {
+    "probability": 0.5,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "The bull case is a mean-reversion bounce after a 5% oil-driven drop, plus a positive Iraq asset deal. But the stats show no edge (p=0.49), so this is roughly a coin flip with small risk.",
+    "reason": "Even as the bull, I can't find an edge here. Clayton's model gives p=0.49, and its average miss equals the no-change baseline. The +0.2% expected gain is about a tenth of one day's volatility, so costs could erase it. The catalysts are unverified X posts and headlines. The oil-drop bounce is plausib"
+   }
+  },
+  "costs": {
+   "high": 0.042,
+   "medium": 0.0407
+  }
+ },
+ {
+  "run_id": "EOG-2026-12-11-intraday-20261211T185232Z",
+  "side": "BUY",
+  "profitable": false,
+  "arms": {
+   "medium": {
+    "probability": 0.5,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "The best bull case is an oversold bounce after a 6% two-day drop, plus a slight model lean up. But p=0.49, the edge is tiny and the research is noise or bearish. Coin flip; pass.",
+    "reason": "Even the best bull case is weak. Clayton's p=0.49 is below a coin flip, and the +0.22% edge is tiny against 1.97% daily vol. The model's average miss (1.71%) is no better than assuming no change. The research is promotional spam plus an unrelated headline, and the only real news, Morgan Stanley's ta"
+   },
+   "high": {
+    "probability": 0.49,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "The bull case rests on a mean-reversion bounce after a 6% two-day drop and a +0.22% model lean, but p=0.49 and no real catalyst make it essentially a coin flip. Weak case, low conviction.",
+    "reason": "My own bull case is weak. The model leans up only +0.22% with p=0.49, which is below a coin flip. The signal is 0.11 vols, deep inside the noise band, and out-of-sample it misses by as much as a no-change forecast (1.71% vs 1.71%). The research is spam or about the wrong company, and the only real n"
+   }
+  },
+  "costs": {
+   "medium": 0.0402,
+   "high": 0.0467
+  }
+ },
+ {
+  "run_id": "GS-2026-12-10-20261211T124449Z",
+  "side": "SELL",
+  "profitable": false,
+  "arms": {
+   "high": {
+    "probability": 0.47,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "Weak bull case for shorting GS: only yesterday's 3% drop and a minor ETF liquidation. Most research isn't about GS, and stats lean up (p=0.51). Short win odds are about 47%, and the size of 0 is malformed.",
+    "reason": "My own bull case for the short was weak: about 47% win odds, a negative expected value and low confidence. The 'negative' research is mostly Goldman analyst calls on other stocks, not GS news. Clayton's stats lean slightly up (p=0.51, +0.28%), and mean reversion after a 3% drop is as likely as conti"
+   },
+   "medium": {
+    "probability": 0.47,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "The best bull case for shorting GS is short-term momentum after a 3.2% drop. The evidence is thin, the model favors up (p=0.51), and the size is zero. Weak case; pass.",
+    "reason": "The bull case for shorting GS rests on one day of momentum after a 3.2% drop, plus an unverified and likely immaterial ETF-liquidation headline. Clayton's model leans up (+0.28%, p=0.51), so the short has slightly negative expected value. Most of the research covers GS calls on other stocks, so it i"
+   }
+  },
+  "costs": {
+   "high": 0.0466,
+   "medium": 0.0416
+  }
+ },
+ {
+  "run_id": "LOW-2026-12-11-intraday-20261211T160959Z",
+  "side": "BUY",
+  "profitable": false,
+  "arms": {
+   "medium": {
+    "probability": 0.47,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "The bull case rests on a small positive drift, an intact 20-day trend and a possible Walmart partnership. But the model abstains, p<0.5 and the news is unconfirmed, so this is basically a coin flip.",
+    "reason": "Even as the bull, I find the case too thin. Clayton's model abstains (0.036 vols vs the 0.1 threshold), and its up-close probability is only 0.46, below a coin flip. The expected +0.07% is tiny against 1.91% daily vol, and costs could erase it. The only catalyst, the Walmart headline, is unverified "
+   },
+   "high": {
+    "probability": 0.47,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "Best bull case: slight upward drift, mild 20-day momentum and a possible Walmart partnership catalyst, with small size and a -5% stop. But the edge is near zero and the news is unconfirmed, so I'd pass.",
+    "reason": "Even the bull case is weak. Clayton's model abstains (0.036 vols vs the 0.1 threshold) and gives p=0.46 for an up close, below a coin flip. The +0.07% expected edge is tiny next to 1.91% daily vol and may not cover costs. The only catalyst, the Walmart partnership headline, is unverified, and its li"
+   }
+  },
+  "costs": {
+   "medium": 0.0353,
+   "high": 0.0374
+  }
+ },
+ {
+  "run_id": "UBER-2026-12-10-20261211T124742Z",
+  "side": "SELL",
+  "profitable": false,
+  "arms": {
+   "high": {
+    "probability": 0.47,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "Best short case: a corroborated Wells Fargo downgrade, a new lawsuit and downward momentum. But the news is likely priced in, the model leans up (+0.23%), and size is 0. The edge is near zero; pass.",
+    "reason": "The order size is 0 shares, so the trade has no exposure as written. Clayton's model leans slightly up (+0.23%, p=0.49 up), so the short has a small negative expected value after costs. The Wells Fargo downgrade and the lawsuit are a day old and likely mostly priced in, and the $64 target sits above"
+   },
+   "medium": {
+    "probability": 0.47,
+    "worth_voting": false,
+    "vote": "no",
+    "summary": "The best bull case for the short rests on a semi-confirmed WFC downgrade, a lawsuit and downward momentum. But the stats model shows a coin flip leaning up, the news is likely priced in, and size is 0. Weak case; pass.",
+    "reason": "The short's edge is about zero. Clayton's model leans slightly up (+0.23%, p=0.49), so a short has slightly negative expected value. The Wells Fargo downgrade is the only semi-confirmed bearish catalyst, and the ~3% drop at 52-week lows has likely priced it in. The other bearish detail comes from un"
+   }
+  },
+  "costs": {
+   "high": 0.0526,
+   "medium": 0.0472
+  }
+ }
+]

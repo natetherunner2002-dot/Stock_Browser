@@ -1,0 +1,58 @@
+29 settled real rounds with a proposal; efforts ['high', 'medium']; cap $7.00
+COIN-2026-12-04-20261205T202123Z: profit | high p=0.44 vote=no pass=True $0.047 | medium p=0.45 vote=no pass=False $0.036
+MS-2026-12-04-20261205T202147Z: profit | medium p=0.50 vote=no pass=True $0.038 | high p=0.47 vote=no pass=True $0.046
+MSTR-2026-12-04-20261205T202138Z: profit | high p=0.45 vote=no pass=True $0.040 | medium p=0.45 vote=no pass=True $0.032
+VLO-2026-12-04-20261207T125802Z: loss | medium p=0.52 vote=no pass=False $0.036 | high p=0.51 vote=no pass=True $0.042
+WSM-2026-12-04-20261207T125711Z: loss | high p=0.51 vote=no pass=True $0.043 | medium p=0.51 vote=no pass=False $0.042
+WST-2026-12-04-20261207T125848Z: profit | medium p=0.50 vote=no pass=True $0.036 | high p=0.50 vote=no pass=True $0.044
+CI-2026-12-07-20261208T125852Z: profit | high p=0.48 vote=no pass=True $0.040 | medium p=0.48 vote=no pass=True $0.034
+CMCSA-2026-12-08-intraday-20261208T151332Z: profit | medium p=0.50 vote=no pass=False $0.043 | high p=0.48 vote=no pass=True $0.049
+JNJ-2026-12-07-20261208T125802Z: profit | high p=0.47 vote=no pass=False $0.053 | medium p=0.50 vote=no pass=False $0.043
+MS-2026-12-07-20261208T125701Z: profit | medium p=0.50 vote=no pass=True $0.044 | high p=0.50 vote=no pass=True $0.052
+T-2026-12-08-intraday-20261208T161721Z: profit | high p=0.49 vote=no pass=True $0.055 | medium p=0.48 vote=no pass=True $0.044
+CI-2026-12-08-20261209T124822Z: profit | medium p=0.50 vote=no pass=True $0.035 | high p=0.50 vote=no pass=True $0.035
+CMG-2026-12-09-intraday-20261209T175453Z: profit | high p=0.48 vote=no pass=True $0.043 | medium p=0.47 vote=no pass=True $0.035
+KO-2026-12-08-20261209T124656Z: loss | medium p=0.48 vote=no pass=False $0.040 | high p=0.50 vote=no pass=True $0.047
+PNW-2026-12-08-20261209T124524Z: loss | high p=0.53 vote=no pass=False $0.055 | medium p=0.51 vote=yes pass=False $0.051
+T-2026-12-09-intraday-20261209T184752Z: profit | medium p=0.48 vote=no pass=True $0.038 | high p=0.49 vote=no pass=True $0.046
+VZ-2026-12-09-intraday-20261209T162009Z: loss | high p=0.48 vote=no pass=True $0.048 | medium p=0.48 vote=no pass=False $0.045
+BX-2026-12-10-intraday-20261210T162905Z: loss | medium p=0.49 vote=no pass=True $0.037 | high p=0.49 vote=no pass=True $0.042
+ICE-2026-12-09-20261210T135826Z: loss | high p=0.54 vote=yes pass=False $0.049 | medium p=0.54 vote=yes pass=False $0.050
+LH-2026-12-09-20261210T135606Z: loss | medium p=0.55 vote=yes pass=False $0.048 | high p=0.55 vote=yes pass=False $0.049
+PRU-2026-12-10-intraday-20261210T180053Z: loss | high p=0.50 vote=no pass=True $0.043 | medium p=0.51 vote=no pass=False $0.037
+SNPS-2026-12-09-20261210T135359Z: loss | medium p=0.54 vote=no pass=False $0.043 | high p=0.54 vote=yes pass=False $0.060
+SYK-2026-12-10-intraday-20261210T144828Z: loss | high p=0.50 vote=no pass=True $0.049 | medium p=0.49 vote=no pass=True $0.042
+ADP-2026-12-10-20261211T124616Z: profit | medium p=0.47 vote=no pass=True $0.041 | high p=0.47 vote=no pass=True $0.046
+CVX-2026-12-11-intraday-20261211T173928Z: loss | high p=0.50 vote=no pass=True $0.042 | medium p=0.50 vote=no pass=True $0.041
+EOG-2026-12-11-intraday-20261211T185232Z: loss | medium p=0.50 vote=no pass=True $0.040 | high p=0.49 vote=no pass=True $0.047
+GS-2026-12-10-20261211T124449Z: loss | high p=0.47 vote=no pass=True $0.047 | medium p=0.47 vote=no pass=True $0.042
+LOW-2026-12-11-intraday-20261211T160959Z: loss | medium p=0.47 vote=no pass=True $0.035 | high p=0.47 vote=no pass=True $0.037
+UBER-2026-12-10-20261211T124742Z: loss | high p=0.47 vote=no pass=True $0.053 | medium p=0.47 vote=no pass=True $0.047
+{
+ "high": {
+  "rounds": 29,
+  "vote_right": 13,
+  "brier": 0.2621,
+  "yes_votes": 3,
+  "passes": 24,
+  "avg_probability": 0.492,
+  "cost_usd": 1.3466,
+  "cost_per_round": 0.0464
+ },
+ "medium": {
+  "rounds": 29,
+  "vote_right": 13,
+  "brier": 0.2592,
+  "yes_votes": 3,
+  "passes": 17,
+  "avg_probability": 0.493,
+  "cost_usd": 1.1761,
+  "cost_per_round": 0.0406
+ },
+ "agreement": {
+  "rounds": 29,
+  "same_vote": 27,
+  "same_pass": 22,
+  "avg_abs_probability_gap": 0.007
+ }
+}
