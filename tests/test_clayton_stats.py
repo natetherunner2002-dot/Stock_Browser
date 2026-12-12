@@ -80,6 +80,7 @@ class StatisticsTests(unittest.TestCase):
         p = cs.prediction_from(st, case_with(closes))
         self.assertEqual((p["direction"], p["action"]), ("up", "buy"))
         self.assertLess(p["probability"], 0.7)
+        self.assertEqual(p["forecast_usd"], round(closes[-1], 2))  # target stays at the last close; the lean drives the call
         validate(p, PREDICTION_SCHEMA)
 
     def test_ranges_hold_the_target(self):
