@@ -238,7 +238,10 @@ def prediction_from(stats, ctx):
 
     return {
         "ticker": ctx["ticker"], "horizon": ctx["horizon"], "direction": direction,
-        "forecast_usd": round(last * (1 + mu / 100), 2), "expected_return_pct": mu, "probability": p,
+        # Price target = the last close. On 4 years of closes (holdout 26k stock-days) no fitted target beat
+        # "no change" (1.709% vs 1.709% average miss), and the small up-drift tilt only adds error in down weeks.
+        # expected_return_pct still carries the model's lean, which drives the direction and the call.
+        "forecast_usd": round(last, 2), "expected_return_pct": mu, "probability": p,
         "expected_excess_return_pct": round(mu - bench, 2),
         "supporting_evidence": supporting[:8] or ["No signal stands out from the noise."],
         "contradicting_evidence": contradicting[:8],
@@ -248,7 +251,7 @@ def prediction_from(stats, ctx):
                                     "volatility estimate is too low.",
                                     "The trend line breaks: price closes back through its 20-day average."],
         "action": action,
-        "summary": (f"{ctx['ticker']} {_pct(mu)} expected ({direction}, p={p:.2f}), 50% range "
+        "summary": (f"{ctx['ticker']} leans {_pct(mu)} ({direction}, p={p:.2f}), target ${round(last, 2):g} (no change), 50% range "
                     f"{_usd(stats['range50_usd'])}; vol {vol:.2f}%/day; "
                     + (f"{action} ({abs(stats['z']):.3f} vols)." if action != "abstain"
                        else f"abstain ({abs(stats['z']):.3f} vols, needs {stats.get('z_call', Z_CALL):g})."))[:300],
