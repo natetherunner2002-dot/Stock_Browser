@@ -1,0 +1,58 @@
+name: Patrick effort A/B test
+# Replays past real rounds with Patrick at two effort levels (paid Claude, capped) and saves the results to
+# the effort-ab-results branch. Runs once on a push to claude/patrick-effort-ab, or by hand.
+on:
+  push:
+    branches: [claude/patrick-effort-ab]
+    paths: [".github/workflows/patrick-effort-ab.yml", "examples/effort_ab.py"]
+  workflow_dispatch:
+    inputs:
+      efforts:
+        default: "high,medium"
+      limit:
+        default: "7.00"
+      max_rounds:
+        default: "0"
+concurrency: patrick-effort-ab
+permissions:
+  contents: write
+jobs:
+  ab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install "anthropic>=2.17,<3" numpy
+      - name: Load the records (daily-rounds branch)
+        run: |
+          git fetch --depth 1 origin daily-rounds
+          git worktree add data/daily FETCH_HEAD
+      - name: A/B test
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          EFFORTS: ${{ inputs.efforts || 'high,medium' }}
+          LIMIT: ${{ inputs.limit || '7.00' }}
+          MAX_ROUNDS: ${{ inputs.max_rounds || '0' }}
+        run: |
+          mkdir -p ab-out
+          python3 examples/effort_ab.py --state data/daily --efforts "$EFFORTS" --limit "$LIMIT" \
+            --max-rounds "$MAX_ROUNDS" --allow-spend --out ab-out 2>&1 | tee ab-out/output.txt
+          test "${PIPESTATUS[0]}" = 0
+      - name: Save the results (effort-ab-results branch)
+        if: always()
+        run: |
+          mkdir -p ab-out
+          d="runs/$(date -u +%Y%m%dT%H%M%SZ)"
+          if git ls-remote --exit-code --heads origin effort-ab-results >/dev/null; then
+            git fetch --depth 1 origin effort-ab-results && git worktree add res FETCH_HEAD && git -C res checkout -B effort-ab-results
+          else
+            git worktree add --orphan -b effort-ab-results res
+          fi
+          mkdir -p "res/$d" && cp -r ab-out/. "res/$d/"
+          cd res && git add -A
+          git -c user.name="effort-ab bot" -c user.email="actions@users.noreply.github.com" commit -q -m "Patrick effort A/B $d"
+          git push origin effort-ab-results
