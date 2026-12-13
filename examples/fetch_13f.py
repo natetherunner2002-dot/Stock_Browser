@@ -9,6 +9,7 @@ with OpenFIGI (free, no key, slow). Output: runs/f13.json.gz {"funds": {...}, "f
 import argparse
 import gzip
 import json
+import os
 import re
 import sys
 import time
@@ -160,7 +161,15 @@ def main():
                 print(u, "FAILED", e)
         return
     filings = []
+    raw = a.out.replace(".json.gz", "_raw.json.gz")
+    reused = os.path.exists(raw)
+    if reused:
+        with gzip.open(raw, "rt") as fh:
+            filings = json.load(fh)["filings"]
+        print(f"reusing {len(filings)} downloaded filings", flush=True)
     for cik, (who, fund, style) in FUNDS.items():
+        if reused:
+            break
         try:
             fl = filings_of(cik, a.since)
         except Exception as e:  # noqa: BLE001
@@ -179,8 +188,13 @@ def main():
                 filings.append({"cik": cik, **f, "pos": pos})
                 n += 1
         print(f"{who}: {n} filings", flush=True)
-    cus = {c for f in filings for c in f["pos"]}
-    print(f"{len(filings)} filings, {len(cus)} CUSIPs; mapping to tickers", flush=True)
+    raw = a.out.replace(".json.gz", "_raw.json.gz")
+    with gzip.open(raw, "wt") as fh:  # saved before the slow mapping, so a timeout keeps the downloads
+        json.dump({"filings": filings}, fh)
+    # Only the stock pickers' CUSIPs are mapped (multi-strategy funds hold thousands of names and OpenFIGI
+    # allows 25 requests a minute without a key); multi-strategy rows outside that set are dropped.
+    cus = {c for f in filings if FUNDS[f["cik"]][2] == "picker" for c in f["pos"]}
+    print(f"{len(filings)} filings, {len(cus)} picker CUSIPs; mapping to tickers", flush=True)
     tick = figi(cus)
     print(f"mapped {len(tick)} CUSIPs", flush=True)
     meta = {"source": "SEC EDGAR 13F-HR (originals), CUSIP->ticker via OpenFIGI",

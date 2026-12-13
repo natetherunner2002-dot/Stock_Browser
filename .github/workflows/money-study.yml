@@ -28,7 +28,7 @@ jobs:
           mkdir -p runs /tmp/data
           git fetch -q --depth 1 origin backtest-data && git show FETCH_HEAD:bars.json.gz > runs/bars.json.gz
           if git fetch -q --depth 1 origin money-data 2>/dev/null; then
-            for f in f13.json.gz congress_history.json.gz; do git show FETCH_HEAD:$f > runs/$f 2>/dev/null || rm -f runs/$f; done
+            for f in f13.json.gz f13_raw.json.gz congress_history.json.gz; do git show FETCH_HEAD:$f > runs/$f 2>/dev/null || rm -f runs/$f; done
           fi
           ls -la runs
       - name: SEC probe
@@ -49,7 +49,7 @@ jobs:
       - name: Save on money-data
         if: always()
         run: |
-          cp runs/f13.json.gz runs/congress_history.json.gz /tmp/data/ 2>/dev/null || true
+          cp runs/f13.json.gz runs/f13_raw.json.gz runs/congress_history.json.gz /tmp/data/ 2>/dev/null || true
           mkdir -p /tmp/data/f13 && cp runs/f13/* /tmp/data/f13/ 2>/dev/null || true
           cd /tmp/data && git init -q -b money-data && git add -A
           git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -qm "Money study ($(date -u +%F))"

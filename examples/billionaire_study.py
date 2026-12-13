@@ -165,7 +165,7 @@ def main():
         ("2+ stock pickers bought the same quarter", dict(keep=lambda r: P(r) and r["n_funds"] >= 2)),
         ("stock pickers: top-10 holdings (clone)", dict(rows=tops, keep=P)),
         ("Buffett (Berkshire) buys", dict(keep=lambda r: r["cik"] == "0001067983")),
-        ("multi-strategy funds: new positions (control)", dict(keep=lambda r: r["style"] == "multi" and r["new"])),
+        ("multi-strategy funds: new positions, names pickers also held (control)", dict(keep=lambda r: r["style"] == "multi" and r["new"])),
         ("IMPOSSIBLE: conviction buys at the quarter end", dict(keep=conv, when="period")),
     ]
     holds = {"1 month": 21, "3 months": 63, "6 months": 126}
