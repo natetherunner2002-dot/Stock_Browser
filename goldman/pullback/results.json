@@ -1,0 +1,380 @@
+[
+ {
+  "strategy": "value",
+  "version": "no control (reference)",
+  "tuning": {
+   "final": 22408.55,
+   "spy": 17687.14,
+   "dd": 14.85,
+   "trades": 580,
+   "twins": 1.0,
+   "passed": false
+  },
+  "holdout": {
+   "final": 19535.55,
+   "spy": 16812.82,
+   "dd": 10.4,
+   "trades": 400,
+   "twins": 0.95,
+   "passed": false
+  },
+  "PASS": false
+ },
+ {
+  "strategy": "value",
+  "version": "stop 10%",
+  "tuning": {
+   "final": 18759.48,
+   "spy": 17687.14,
+   "dd": 14.13,
+   "trades": 580,
+   "twins": 0.95,
+   "passed": false
+  },
+  "holdout": {
+   "final": 19655.3,
+   "spy": 16812.82,
+   "dd": 9.7,
+   "trades": 400,
+   "twins": 1.0,
+   "passed": true
+  },
+  "PASS": false
+ },
+ {
+  "strategy": "value",
+  "version": "trailing 10%",
+  "tuning": {
+   "final": 18905.85,
+   "spy": 17687.14,
+   "dd": 11.31,
+   "trades": 580,
+   "twins": 0.95,
+   "passed": false
+  },
+  "holdout": {
+   "final": 19055.94,
+   "spy": 16812.82,
+   "dd": 10.74,
+   "trades": 400,
+   "twins": 0.95,
+   "passed": false
+  },
+  "PASS": false
+ },
+ {
+  "strategy": "value",
+  "version": "losing-streak brake",
+  "tuning": {
+   "final": 20218.33,
+   "spy": 17687.14,
+   "dd": 14.85,
+   "trades": 560,
+   "twins": 1.0,
+   "passed": false
+  },
+  "holdout": {
+   "final": 16835.87,
+   "spy": 16812.82,
+   "dd": 10.4,
+   "trades": 360,
+   "twins": 1.0,
+   "passed": false
+  },
+  "PASS": false
+ },
+ {
+  "strategy": "value",
+  "version": "drawdown brake 5%",
+  "tuning": {
+   "final": 19337.26,
+   "spy": 17687.14,
+   "dd": 14.88,
+   "trades": 540,
+   "twins": 1.0,
+   "passed": false
+  },
+  "holdout": {
+   "final": 16542.34,
+   "spy": 16812.82,
+   "dd": 10.34,
+   "trades": 340,
+   "twins": 0.65,
+   "passed": false
+  },
+  "PASS": false
+ },
+ {
+  "strategy": "value",
+  "version": "calm market",
+  "tuning": {
+   "final": 18583.75,
+   "spy": 17687.14,
+   "dd": 10.74,
+   "trades": 400,
+   "twins": 1.0,
+   "passed": false
+  },
+  "holdout": {
+   "final": 15887.73,
+   "spy": 16812.82,
+   "dd": 8.29,
+   "trades": 240,
+   "twins": 0.75,
+   "passed": false
+  },
+  "PASS": false
+ },
+ {
+  "strategy": "value",
+  "version": "SPY 50-day trend",
+  "tuning": {
+   "final": 21727.4,
+   "spy": 17687.14,
+   "dd": 13.18,
+   "trades": 460,
+   "twins": 1.0,
+   "passed": false
+  },
+  "holdout": {
+   "final": 13984.35,
+   "spy": 16812.82,
+   "dd": 12.29,
+   "trades": 300,
+   "twins": 0.7,
+   "passed": false
+  },
+  "PASS": false
+ },
+ {
+  "strategy": "value",
+  "version": "half size + SPY",
+  "tuning": {
+   "final": 19419.65,
+   "spy": 17687.14,
+   "dd": 11.54,
+   "trades": 580,
+   "twins": 1.0,
+   "passed": false
+  },
+  "holdout": {
+   "final": 16725.16,
+   "spy": 16812.82,
+   "dd": 7.79,
+   "trades": 400,
+   "twins": 0.95,
+   "passed": false
+  },
+  "PASS": false
+ },
+ {
+  "strategy": "value",
+  "version": "brake + half size",
+  "tuning": {
+   "final": 19009.79,
+   "spy": 17687.14,
+   "dd": 11.54,
+   "trades": 560,
+   "twins": 1.0,
+   "passed": false
+  },
+  "holdout": {
+   "final": 15579.1,
+   "spy": 16812.82,
+   "dd": 7.19,
+   "trades": 360,
+   "twins": 1.0,
+   "passed": false
+  },
+  "PASS": false
+ },
+ {
+  "strategy": "momentum",
+  "version": "no control (reference)",
+  "tuning": {
+   "final": 30442.02,
+   "spy": 17687.14,
+   "dd": 31.83,
+   "trades": 580,
+   "twins": 1.0,
+   "passed": false
+  },
+  "holdout": {
+   "final": 28701.85,
+   "spy": 16812.82,
+   "dd": 43.31,
+   "trades": 400,
+   "twins": 1.0,
+   "passed": false
+  },
+  "PASS": false
+ },
+ {
+  "strategy": "momentum",
+  "version": "stop 10%",
+  "tuning": {
+   "final": 17367.22,
+   "spy": 17687.14,
+   "dd": 22.62,
+   "trades": 580,
+   "twins": 0.95,
+   "passed": false
+  },
+  "holdout": {
+   "final": 20203.26,
+   "spy": 16812.82,
+   "dd": 32.2,
+   "trades": 400,
+   "twins": 1.0,
+   "passed": false
+  },
+  "PASS": false
+ },
+ {
+  "strategy": "momentum",
+  "version": "trailing 10%",
+  "tuning": {
+   "final": 17168.68,
+   "spy": 17687.14,
+   "dd": 23.34,
+   "trades": 580,
+   "twins": 0.9,
+   "passed": false
+  },
+  "holdout": {
+   "final": 17066.29,
+   "spy": 16812.82,
+   "dd": 37.52,
+   "trades": 400,
+   "twins": 0.75,
+   "passed": false
+  },
+  "PASS": false
+ },
+ {
+  "strategy": "momentum",
+  "version": "losing-streak brake",
+  "tuning": {
+   "final": 24100.58,
+   "spy": 17687.14,
+   "dd": 27.24,
+   "trades": 440,
+   "twins": 1.0,
+   "passed": false
+  },
+  "holdout": {
+   "final": 26306.19,
+   "spy": 16812.82,
+   "dd": 35.78,
+   "trades": 280,
+   "twins": 1.0,
+   "passed": false
+  },
+  "PASS": false
+ },
+ {
+  "strategy": "momentum",
+  "version": "drawdown brake 5%",
+  "tuning": {
+   "final": 31807.59,
+   "spy": 17687.14,
+   "dd": 27.24,
+   "trades": 400,
+   "twins": 1.0,
+   "passed": false
+  },
+  "holdout": {
+   "final": 27398.32,
+   "spy": 16812.82,
+   "dd": 25.92,
+   "trades": 260,
+   "twins": 1.0,
+   "passed": false
+  },
+  "PASS": false
+ },
+ {
+  "strategy": "momentum",
+  "version": "calm market",
+  "tuning": {
+   "final": 21260.74,
+   "spy": 17687.14,
+   "dd": 25.06,
+   "trades": 400,
+   "twins": 1.0,
+   "passed": false
+  },
+  "holdout": {
+   "final": 14529.57,
+   "spy": 16812.82,
+   "dd": 41.46,
+   "trades": 240,
+   "twins": 0.45,
+   "passed": false
+  },
+  "PASS": false
+ },
+ {
+  "strategy": "momentum",
+  "version": "SPY 50-day trend",
+  "tuning": {
+   "final": 25491.57,
+   "spy": 17687.14,
+   "dd": 27.24,
+   "trades": 460,
+   "twins": 1.0,
+   "passed": false
+  },
+  "holdout": {
+   "final": 16104.48,
+   "spy": 16812.82,
+   "dd": 39.87,
+   "trades": 300,
+   "twins": 1.0,
+   "passed": false
+  },
+  "PASS": false
+ },
+ {
+  "strategy": "momentum",
+  "version": "half size + SPY",
+  "tuning": {
+   "final": 22957.97,
+   "spy": 17687.14,
+   "dd": 20.5,
+   "trades": 580,
+   "twins": 1.0,
+   "passed": false
+  },
+  "holdout": {
+   "final": 20817.52,
+   "spy": 16812.82,
+   "dd": 26.77,
+   "trades": 400,
+   "twins": 1.0,
+   "passed": false
+  },
+  "PASS": false
+ },
+ {
+  "strategy": "momentum",
+  "version": "brake + half size",
+  "tuning": {
+   "final": 20337.04,
+   "spy": 17687.14,
+   "dd": 17.3,
+   "trades": 440,
+   "twins": 1.0,
+   "passed": false
+  },
+  "holdout": {
+   "final": 19273.55,
+   "spy": 16812.82,
+   "dd": 21.23,
+   "trades": 280,
+   "twins": 1.0,
+   "passed": false
+  },
+  "PASS": false
+ }
+]
