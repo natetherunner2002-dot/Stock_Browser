@@ -1,0 +1,25 @@
+{
+  "_note": "Chase's X watch list: at most 20 handles (xAI x_search allowed_x_handles limit), without @. Edit freely; a handle that doesn't exist just returns nothing. Trump posts mostly on Truth Social, so his X account is quiet; the White House and press accounts often repeat his market news.",
+  "accounts": [
+    {"handle": "realDonaldTrump", "who": "Donald Trump", "why": "President: tariffs, company call-outs"},
+    {"handle": "POTUS", "who": "President (official)", "why": "official policy announcements"},
+    {"handle": "WhiteHouse", "who": "The White House", "why": "repeats Truth Social posts, policy"},
+    {"handle": "PressSec", "who": "White House Press Secretary", "why": "policy and deals"},
+    {"handle": "JDVance", "who": "JD Vance", "why": "Vice President"},
+    {"handle": "elonmusk", "who": "Elon Musk", "why": "TSLA, AI, space, policy"},
+    {"handle": "SecScottBessent", "who": "Scott Bessent", "why": "Treasury Secretary: tariffs, rates, deals"},
+    {"handle": "howardlutnick", "who": "Howard Lutnick", "why": "Commerce Secretary: chips, tariffs"},
+    {"handle": "USTradeRep", "who": "US Trade Representative", "why": "trade deals and tariffs"},
+    {"handle": "USTreasury", "who": "US Treasury", "why": "official Treasury actions"},
+    {"handle": "federalreserve", "who": "Federal Reserve", "why": "rates"},
+    {"handle": "DavidSacks", "who": "David Sacks", "why": "White House AI and crypto czar"},
+    {"handle": "BillAckman", "who": "Bill Ackman", "why": "activist investor"},
+    {"handle": "CathieDWood", "who": "Cathie Wood", "why": "ARK Invest, growth stocks"},
+    {"handle": "chamath", "who": "Chamath Palihapitiya", "why": "investor, policy"},
+    {"handle": "saylor", "who": "Michael Saylor", "why": "MSTR, bitcoin"},
+    {"handle": "sama", "who": "Sam Altman", "why": "OpenAI: AI deals that move chip and cloud stocks"},
+    {"handle": "mcuban", "who": "Mark Cuban", "why": "investor"},
+    {"handle": "jimcramer", "who": "Jim Cramer", "why": "widely followed stock calls"},
+    {"handle": "SpeakerPelosi", "who": "Nancy Pelosi", "why": "Congress, ties to Chase's filings watch"}
+  ]
+}
