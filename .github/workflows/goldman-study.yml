@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [claude/goldman-strategies]
-    paths: [examples/fetch_goldman_data.py, examples/goldman_study.py, .github/workflows/goldman-study.yml]
+    paths: [examples/fetch_goldman_data.py, examples/goldman_study.py, examples/goldman_pullback.py, .github/workflows/goldman-study.yml]
 permissions:
   contents: write   # only to save results on the goldman-data branch
 concurrency:
@@ -41,11 +41,13 @@ jobs:
         run: |
           python3 examples/goldman_study.py runs/bars.json.gz runs/goldman_data.json.gz runs/f13.json.gz runs/goldman
           cat runs/goldman/report.md >> "$GITHUB_STEP_SUMMARY"
+          python3 examples/goldman_pullback.py runs/bars.json.gz runs/goldman_data.json.gz runs/goldman/pullback
+          cat runs/goldman/pullback/report.md >> "$GITHUB_STEP_SUMMARY"
       - name: Save on goldman-data
         if: always()
         run: |
           cp runs/goldman_data.json.gz /tmp/data/ 2>/dev/null || true
-          mkdir -p /tmp/data/goldman && cp runs/goldman/* /tmp/data/goldman/ 2>/dev/null || true
+          mkdir -p /tmp/data/goldman && cp -r runs/goldman/* /tmp/data/goldman/ 2>/dev/null || true
           cd /tmp/data && git init -q -b goldman-data && git add -A
           git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -qm "Goldman study ($(date -u +%F))"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" goldman-data
