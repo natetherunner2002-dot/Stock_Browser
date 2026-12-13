@@ -96,5 +96,34 @@ def playbook_note(label, playbook):
         bits.append(f"{setup} {s['avg_pct']:+.2f}%/trade ({s['excess_pct']:+.2f}% vs the average stock, "
                     f"{s['win_pct']:.0f}% wins, {s['n']} trades)")
     hist = ("; ".join(bits)) if bits else "too few past trades in this kind of market to say"
-    return (f"Market regime today: {DESCRIBE.get(label, label)}. In past markets like this, our setups did: {hist}. "
-            f"Favor what has made money in this regime and be much pickier with what has lost money in it.")
+    return (f"Market regime today: {DESCRIBE.get(label, label)}. In past markets like this (2016-2026), these setups did: "
+            f"{hist}. We trade gap_and_go and breakout; the others are for comparison. The history uses today's index "
+            f"members, which flatters buying, so 'vs the average stock' is the fairer number. Favor what has made money "
+            f"in this kind of market and be much pickier with what has lost money in it.")
+
+
+PLAYBOOK_FILE = __import__("os").path.join(__import__("os").path.dirname(__file__), "data", "regime_playbook.json")
+
+
+def load_playbook(path=PLAYBOOK_FILE):
+    import json
+    import os
+    if not os.path.exists(path):
+        return {}
+    with open(path) as f:
+        return json.load(f)
+
+
+def block_for_data(data, benchmark="SPY", playbook=None, log=print):
+    """Today's regime paragraph for the agents' prompts, from live SPY closes ('' if anything fails)."""
+    try:
+        closes = [c for _, c in (data.daily_closes([benchmark], days=260).get(benchmark) or [])]
+        if len(closes) < 201:
+            return "", None
+        lab, _, nums = today(closes)
+        note = playbook_note(lab, playbook if playbook is not None else load_playbook())
+        log(f"Market regime: {lab} {nums}")
+        return note, lab
+    except Exception as e:  # never stop a round for this note
+        log(f"Market regime skipped: {e}")
+        return "", None

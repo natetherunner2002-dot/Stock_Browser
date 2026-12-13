@@ -30,6 +30,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from predictors.claude_provider import ClaudeError, ClaudeProvider, RoutedProvider, SpendCap, SpendCapError  # noqa: E402
 from predictors import lessons  # noqa: E402
+from predictors import regimes  # noqa: E402
 from predictors import report_feedback  # noqa: E402
 from predictors.paper_learning import ballot_guidance, broker_reviews  # noqa: E402
 from predictors.openai_provider import OpenAIError, OpenAIProvider  # noqa: E402
@@ -201,12 +202,15 @@ def decide(args, state, data, provider, emit, cameron_provider=None, log=print, 
     cases = alpaca_cases(tickers, mode="live", data=data, news=True, scan=None if tickers else args.scan,
                          top=args.top, log=log, setups=True)
     spy = dict(data.daily_closes([BENCHMARK], days=3).get(BENCHMARK) or [])
+    regime_note, regime = regimes.block_for_data(data, BENCHMARK, log=log)
+    if regime_note:
+        emit({"type": "note", "agent": "Taylor", "kind": "regime", "text": regime_note[:1400]})
     return run_cases(args, state, cases, provider, emit, cameron_provider, log=log, store=store,
-                     benchmark=lambda case: spy.get(case["as_of"]))
+                     benchmark=lambda case: spy.get(case["as_of"]), regime_note=regime_note, regime=regime)
 
 
 def run_cases(args, state, cases, provider, emit, cameron_provider=None, log=print, store=None, taylor=None,
-              benchmark=lambda case: None, cost_check=None):
+              benchmark=lambda case: None, cost_check=None, regime_note="", regime=None):
     """Cameron's research, then a council round per case, each saved as pending. Used by the morning round
     and by the all-day watch (examples/intraday_watch.py). cost_check(case) may return a reason to stop
     before a case (the watch's daily cap)."""
@@ -237,11 +241,12 @@ def run_cases(args, state, cases, provider, emit, cameron_provider=None, log=pri
                 log(f"  Cameron skipped: {e}")
         try:
             bull, bear, clayton = council_agents(provider, lambda pub: clayton_forecast(pub, z_call=z_call))
-            bull.lessons = report_feedback.join(lessons.prompt_block(store, BULL), lessons.backtest_block(BULL),
+            bull.lessons = report_feedback.join(regime_note, lessons.prompt_block(store, BULL),
+                                                lessons.backtest_block(BULL),
                                                 report_feedback.prompt_block(card, BULL, card_day))
             use_openai = getattr(args, "matthew", "mock") == "openai"
             if use_openai:
-                bear.lessons = report_feedback.join(lessons.prompt_block(store, BEAR),
+                bear.lessons = report_feedback.join(regime_note, lessons.prompt_block(store, BEAR),
                                                     report_feedback.prompt_block(card, BEAR, card_day))
             if getattr(args, "paper_learning", False):
                 for debater in (bull, bear):
@@ -256,6 +261,8 @@ def run_cases(args, state, cases, provider, emit, cameron_provider=None, log=pri
             log(stopped)
             break
         rec["benchmark_close_usd"] = benchmark(case)
+        if regime:
+            rec["regime"] = regime  # so lessons and grades can be counted per kind of market
         if case.get("intraday"):
             rec["intraday"] = case["intraday"]
         rec["decided_at"] = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
