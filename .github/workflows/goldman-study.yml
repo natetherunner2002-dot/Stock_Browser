@@ -1,0 +1,51 @@
+# Free: Goldman Sachs-style strategies study (2026-12-13). Goldman's public funds (GVIP, GSLC) vs SPY,
+# a home-made Hedge Fund VIP basket from 13F, ActiveBeta factors, trend following. Results on goldman-data.
+# No orders, no AI calls. Alpaca keys are read-only market data.
+name: Goldman study
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/goldman-strategies]
+    paths: [examples/fetch_goldman_data.py, examples/goldman_study.py, .github/workflows/goldman-study.yml]
+permissions:
+  contents: write   # only to save results on the goldman-data branch
+concurrency:
+  group: goldman-study
+  cancel-in-progress: false
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - name: Data (bars, 13F, earlier fundamentals)
+        run: |
+          mkdir -p runs /tmp/data
+          git fetch -q --depth 1 origin backtest-data && git show FETCH_HEAD:bars.json.gz > runs/bars.json.gz
+          git fetch -q --depth 1 origin money-data && git show FETCH_HEAD:f13.json.gz > runs/f13.json.gz
+          if git fetch -q --depth 1 origin goldman-data 2>/dev/null; then
+            git show FETCH_HEAD:goldman_data.json.gz > runs/goldman_data.json.gz 2>/dev/null || rm -f runs/goldman_data.json.gz
+          fi
+          ls -la runs
+      - name: Goldman funds + SEC fundamentals (free)
+        env:
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+        run: |
+          [ -s runs/goldman_data.json.gz ] || python3 examples/fetch_goldman_data.py runs/bars.json.gz runs/goldman_data.json.gz 2>&1 | tee /tmp/data/fetch.log
+      - name: Study
+        run: |
+          python3 examples/goldman_study.py runs/bars.json.gz runs/goldman_data.json.gz runs/f13.json.gz runs/goldman
+          cat runs/goldman/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Save on goldman-data
+        if: always()
+        run: |
+          cp runs/goldman_data.json.gz /tmp/data/ 2>/dev/null || true
+          mkdir -p /tmp/data/goldman && cp runs/goldman/* /tmp/data/goldman/ 2>/dev/null || true
+          cd /tmp/data && git init -q -b goldman-data && git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -qm "Goldman study ($(date -u +%F))"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" goldman-data
