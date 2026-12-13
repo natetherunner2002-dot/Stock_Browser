@@ -1,0 +1,63 @@
+# Free (no model calls, no orders). Nate 2026-12-13: get the agents familiar with every kind of market and stop
+# limiting ourselves to one strategy. Downloads ~10 years of daily bars (Alpaca, read-only) so crashes (2018,
+# 2020) and the 2022 bear are covered, labels every day's market regime, scores each setup per regime, and
+# re-tests the frozen multi-strategy books on the years never used to pick them. Results: branch regime-data.
+name: Regime lab
+on:
+  workflow_dispatch:
+    inputs:
+      refetch:
+        type: boolean
+        default: false
+  push:
+    branches: [claude/regime-training]
+    paths: [predictors/regimes.py, predictors/signal_lab.py, examples/regime_study.py, examples/book_study.py,
+            research/book_candidates.json, .github/workflows/regime-lab.yml]
+permissions:
+  contents: write   # only to save bars and results on the regime-data branch
+concurrency:
+  group: regime-lab
+  cancel-in-progress: true
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+      ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - name: Saved 10-year bars, if any
+        if: ${{ !inputs.refetch }}
+        run: |
+          mkdir -p runs prev
+          if git fetch -q --depth 1 origin regime-data 2>/dev/null; then
+            git --work-tree=prev checkout FETCH_HEAD -- . 2>/dev/null || true
+            [ -s prev/bars_10y.json.gz ] && cp prev/bars_10y.json.gz runs/
+          fi
+          ls -la runs prev
+      - name: Download ~10 years of daily bars (Alpaca, free)
+        run: |
+          mkdir -p runs
+          [ -s runs/bars_10y.json.gz ] || python3 examples/fetch_bars.py --scan both --days 2750 --out runs/bars_10y.json.gz
+          python3 -c "import gzip,json; b=json.load(gzip.open('runs/bars_10y.json.gz'))['bars']; print(len(b), b['SPY'][0][0], b['SPY'][-1][0])"
+      - name: Regime study (10 years)
+        run: |
+          python3 -W ignore examples/regime_study.py runs/bars_10y.json.gz --out runs/regime_playbook.json --report runs/regime_report.md
+          cat runs/regime_report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Frozen books on old years (never used to pick them)
+        run: |
+          python3 -W ignore examples/book_study.py runs/bars_10y.json.gz --frozen research/book_candidates.json \
+            --before 2022-10-14 --out runs/book_old_years.json --report runs/book_old_years.md
+          cat runs/book_old_years.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Save on the regime-data branch
+        run: |
+          mkdir /tmp/out && cp runs/* /tmp/out/ && cd /tmp/out
+          git init -q -b regime-data && git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" \
+            commit -qm "Regime lab ($(date -u +%F), code ${GITHUB_SHA::7})"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" regime-data

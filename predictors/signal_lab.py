@@ -218,7 +218,7 @@ class Result:
 
 
 def simulate(mkt: Market, events, rules: Rules, start: int, end: int, capital=12000.0, name="signal",
-             trades_out=None):
+             trades_out=None, equity_out=None):
     """Day-by-day portfolio replay between day indexes start..end (inclusive). Events decided on day t enter
     at t+1's open, so an event on `end` is never traded and an event before `start - 1` is ignored."""
     slip = rules.slippage_bp / 1e4
@@ -317,6 +317,8 @@ def simulate(mkt: Market, events, rules: Rules, start: int, end: int, capital=12
         max_dd = max(max_dd, (peak - mtm) / peak * 100)
     if trades_out is not None:
         trades_out.extend(closed)
+    if equity_out is not None:
+        equity_out.extend(equity)
     spy = capital * mkt.spy_C[end] / (mkt.spy_O[start] * (1 + slip))
     spy_curve = mkt.spy_C[start:end + 1]
     spy_dd = float(np.max(1 - spy_curve / np.maximum.accumulate(spy_curve)) * 100)

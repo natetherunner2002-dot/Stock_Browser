@@ -10,7 +10,12 @@ TEAM_GOAL = (
     "The team's goal is to grow the trading account to $1,000,000; when it gets there, your assignment is done. "
     "Get there by being right more often than wrong over many trades, not by taking bigger risks: Taylor's fixed "
     "risk rules, the paper-only account and the bar for real money (beat the S&P 500 after costs over 50+ trades "
-    "with a drawdown under 10%) stay exactly as they are, and a reckless trade only pushes the goal further away."
+    "with a drawdown under 10%) stay exactly as they are, and a reckless trade only pushes the goal further away. "
+    # Nate, 2026-12-13: "let them know their job is to make money not lose it ... I want to start making money by January"
+    "Your job is to MAKE money, not lose it. Paper losses are allowed while we learn, but the team must be making "
+    "money by January 2027, so every call you make is scored on profit. Both kinds of mistake cost money: backing "
+    "a losing trade loses it, and blocking a winning trade gives up money we needed. Back trades whose odds and "
+    "past record in today's kind of market say they make money; block the ones that say they lose."
 )
 
 COMMON = (
