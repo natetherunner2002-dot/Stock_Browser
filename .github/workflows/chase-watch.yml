@@ -1,11 +1,17 @@
-# Chase's daily paper watch: after each weekday's close, new "2+ members of Congress bought it" signals
+# Chase's daily paper watch. Two halves, both paper only (no orders, nothing goes to Taylor):
+# 1) X watch, before the open and after the close: one capped Grok x_search call over ~20 notable accounts
+#    (Trump, Elon, cabinet, big investors; research/chase_x_accounts.json). Market-moving posts become notes on
+#    Chase's tower and are scored later against what the stocks did. About $0.10-0.30 a run; caps $0.40/run,
+#    $3/week. Repo variable CHASE_X=off pauses it.
+# 2) Congress filings, after the close: new "2+ members of Congress bought it" signals
 # (CapitolStockWatch open data) become paper picks held 21 sessions and scored against SPY. Paper only:
 # no orders, no AI calls, free. Picks and the scoreboard are kept on the chase-watch branch, and each new
 # pick, entry and result lights up Chase's tower on Agent Towers.
 name: Chase paper watch
 on:
   schedule:
-    - cron: "20 22 * * 1-5"   # 5:20 PM ET in winter (6:20 PM in summer)
+    - cron: "20 22 * * 1-5"   # 5:20 PM ET in winter (6:20 PM in summer): Congress + X + scoring
+    - cron: "15 12 * * 1-5"   # 7:15 AM ET in winter: X only (overnight posts)
   workflow_dispatch:
     inputs:
       code_ref:
@@ -14,6 +20,10 @@ on:
       send_to_towers:
         type: boolean
         default: true
+      x_only:
+        description: "Only the X watch (skip bars and Congress)"
+        type: boolean
+        default: false
 permissions:
   contents: write   # only to save records on the chase-watch branch
 concurrency: chase-watch
@@ -25,6 +35,8 @@ jobs:
       ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
       ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
       TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
+      XAI_API_KEY: ${{ secrets.XAI_API_KEY || secrets.GROK_API }}
+      X_ONLY: ${{ github.event.schedule == '15 12 * * 1-5' || inputs.x_only == true }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,14 +50,26 @@ jobs:
           mkdir -p runs/chase
           if git fetch -q --depth 1 origin chase-watch 2>/dev/null; then git --work-tree=runs/chase checkout FETCH_HEAD -- . || true; fi
       - name: Fresh bars (Alpaca, free)
+        if: env.X_ONLY != 'true'
         run: python3 examples/fetch_bars.py --scan both --days 90 --out runs/bars.json.gz
-      - name: Chase
+      - name: Chase (Congress)
+        if: env.X_ONLY != 'true'
         run: |
           SEND=""
           if [ "${{ inputs.send_to_towers || github.event_name == 'schedule' }}" = "true" ] && [ -n "$TOWERS_KEY" ]; then
             export TOWERS_URL=https://agent-towers.onrender.com/events; SEND="--send"
           fi
           python3 examples/chase_watch.py runs/bars.json.gz --store runs/chase $SEND | tee runs/chase/last_run.log
+      - name: Chase (X watch)
+        if: vars.CHASE_X != 'off'
+        run: |
+          SEND=""; BARS=""
+          if [ "${{ inputs.send_to_towers || github.event_name == 'schedule' }}" = "true" ] && [ -n "$TOWERS_KEY" ]; then
+            export TOWERS_URL=https://agent-towers.onrender.com/events; SEND="--send"
+          fi
+          [ -f runs/bars.json.gz ] && BARS="--bars runs/bars.json.gz"
+          GROK=""; [ -n "$XAI_API_KEY" ] && GROK="--grok --allow-spend"
+          python3 examples/chase_x_watch.py --store runs/chase $GROK $BARS $SEND | tee runs/chase/last_x_run.log
       - name: Save on chase-watch
         if: always()
         run: |
