@@ -1,0 +1,56 @@
+# Free: "follow the money" studies for Chase (2026-12-13). Congress buys on 4+ years of filings, and famous
+# investors' 13F filings (Buffett, Ackman, Druckenmiller...). Data + results on the money-data branch.
+# No orders, no AI calls.
+name: Money study
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/follow-the-money]
+    paths: [examples/fetch_13f.py, examples/fetch_congress_history.py, examples/congress_history_study.py,
+            examples/billionaire_study.py, .github/workflows/money-study.yml]
+permissions:
+  contents: write   # only to save results on the money-data branch
+concurrency:
+  group: money-study
+  cancel-in-progress: false
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - name: Data (bars, earlier files)
+        run: |
+          mkdir -p runs /tmp/data
+          git fetch -q --depth 1 origin backtest-data && git show FETCH_HEAD:bars.json.gz > runs/bars.json.gz
+          if git fetch -q --depth 1 origin money-data 2>/dev/null; then
+            for f in f13.json.gz congress_history.json.gz; do git show FETCH_HEAD:$f > runs/$f 2>/dev/null || rm -f runs/$f; done
+          fi
+          ls -la runs
+      - name: SEC probe
+        run: python3 examples/fetch_13f.py --out x --probe | tee /tmp/data/sec_probe.txt
+      - name: 13F holdings (free; slow)
+        continue-on-error: true
+        run: |
+          [ -s runs/f13.json.gz ] || python3 examples/fetch_13f.py --out runs/f13.json.gz --since 2020-06-01 2>&1 | tee /tmp/data/fetch_13f.log
+      - name: Congress history
+        run: |
+          [ -s runs/congress_history.json.gz ] || python3 examples/fetch_congress_history.py runs/congress_history.json.gz
+      - name: Billionaire study
+        continue-on-error: true
+        run: |
+          if [ -s runs/f13.json.gz ] && [ -f examples/billionaire_study.py ]; then
+            python3 examples/billionaire_study.py runs/bars.json.gz runs/f13.json.gz runs/f13 && cat runs/f13/report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Save on money-data
+        if: always()
+        run: |
+          cp runs/f13.json.gz runs/congress_history.json.gz /tmp/data/ 2>/dev/null || true
+          mkdir -p /tmp/data/f13 && cp runs/f13/* /tmp/data/f13/ 2>/dev/null || true
+          cd /tmp/data && git init -q -b money-data && git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -qm "Money study ($(date -u +%F))"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" money-data
