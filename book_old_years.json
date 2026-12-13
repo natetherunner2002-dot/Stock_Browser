@@ -1,0 +1,485 @@
+{
+ "window": "2017-01-18..2022-10-13",
+ "rows": [
+  {
+   "book": "breakout+momentum@regime",
+   "park": "cash",
+   "overlay": "vol15+brake",
+   "tuning": {
+    "final": 20008,
+    "spy": 17696,
+    "dd": 8.4,
+    "trades": 764,
+    "avg_pct": 2.31,
+    "excess_pct": 1.47,
+    "passed": true,
+    "why": []
+   },
+   "holdout": {
+    "final": 17863,
+    "spy": 16821,
+    "dd": 9.2,
+    "trades": 532,
+    "avg_pct": 1.75,
+    "excess_pct": 1.09,
+    "passed": true,
+    "why": []
+   },
+   "old_years": {
+    "final": 12796,
+    "spy": 21332,
+    "dd": 18.5,
+    "trades": 1629,
+    "avg_pct": 0.58,
+    "excess_pct": 0.04,
+    "passed": false,
+    "why": [
+     "did not beat SPY",
+     "drawdown 18.5%"
+    ],
+    "twin_beat_share": 0.0,
+    "twin_median": 14474.5
+   }
+  },
+  {
+   "book": "gap_go_trend+momentum@regime",
+   "park": "spy_trend",
+   "overlay": "vol15+brake",
+   "tuning": {
+    "final": 18753,
+    "spy": 17696,
+    "dd": 9.2,
+    "trades": 550,
+    "avg_pct": 3.71,
+    "excess_pct": 2.68,
+    "passed": true,
+    "why": []
+   },
+   "holdout": {
+    "final": 17303,
+    "spy": 16821,
+    "dd": 9.1,
+    "trades": 394,
+    "avg_pct": 1.72,
+    "excess_pct": 1.13,
+    "passed": true,
+    "why": []
+   },
+   "old_years": {
+    "final": 13364,
+    "spy": 21332,
+    "dd": 15.2,
+    "trades": 1006,
+    "avg_pct": 0.97,
+    "excess_pct": 0.38,
+    "passed": false,
+    "why": [
+     "did not beat SPY",
+     "drawdown 15.2%"
+    ],
+    "twin_beat_share": 0.0,
+    "twin_median": 16002.0
+   }
+  },
+  {
+   "book": "momentum+breakout",
+   "park": "cash",
+   "overlay": "vol15+brake",
+   "tuning": {
+    "final": 18344,
+    "spy": 17696,
+    "dd": 8.4,
+    "trades": 774,
+    "avg_pct": 2.26,
+    "excess_pct": 1.4,
+    "passed": true,
+    "why": []
+   },
+   "holdout": {
+    "final": 17863,
+    "spy": 16821,
+    "dd": 9.2,
+    "trades": 532,
+    "avg_pct": 1.75,
+    "excess_pct": 1.09,
+    "passed": true,
+    "why": []
+   },
+   "old_years": {
+    "final": 13323,
+    "spy": 21332,
+    "dd": 18.1,
+    "trades": 1709,
+    "avg_pct": 0.9,
+    "excess_pct": 0.21,
+    "passed": false,
+    "why": [
+     "did not beat SPY",
+     "drawdown 18.1%"
+    ],
+    "twin_beat_share": 0.1,
+    "twin_median": 16001.0
+   }
+  },
+  {
+   "book": "gap_go+breakout+momentum_hedged@regime",
+   "park": "spy_trend",
+   "overlay": "vol15+brake",
+   "tuning": {
+    "final": 18153,
+    "spy": 17696,
+    "dd": 8.4,
+    "trades": 1102,
+    "avg_pct": 1.84,
+    "excess_pct": 1.0,
+    "passed": true,
+    "why": []
+   },
+   "holdout": {
+    "final": 18143,
+    "spy": 16821,
+    "dd": 10.0,
+    "trades": 766,
+    "avg_pct": 1.58,
+    "excess_pct": 0.99,
+    "passed": true,
+    "why": []
+   },
+   "old_years": {
+    "final": 15424,
+    "spy": 21332,
+    "dd": 14.9,
+    "trades": 2280,
+    "avg_pct": 0.48,
+    "excess_pct": 0.01,
+    "passed": false,
+    "why": [
+     "did not beat SPY",
+     "drawdown 14.9%"
+    ],
+    "twin_beat_share": 0.5,
+    "twin_median": 15243.5
+   }
+  },
+  {
+   "book": "breakout+gap_go@regime+momentum@regime",
+   "park": "spy_trend",
+   "overlay": "vol15+brake",
+   "tuning": {
+    "final": 18086,
+    "spy": 17696,
+    "dd": 8.7,
+    "trades": 1077,
+    "avg_pct": 2.25,
+    "excess_pct": 1.43,
+    "passed": true,
+    "why": []
+   },
+   "holdout": {
+    "final": 18207,
+    "spy": 16821,
+    "dd": 8.5,
+    "trades": 752,
+    "avg_pct": 1.74,
+    "excess_pct": 1.12,
+    "passed": true,
+    "why": []
+   },
+   "old_years": {
+    "final": 15720,
+    "spy": 21332,
+    "dd": 12.1,
+    "trades": 2182,
+    "avg_pct": 0.62,
+    "excess_pct": 0.12,
+    "passed": false,
+    "why": [
+     "did not beat SPY",
+     "drawdown 12.1%"
+    ],
+    "twin_beat_share": 0.3,
+    "twin_median": 16070.0
+   }
+  },
+  {
+   "book": "gap_go+breakout+momentum@regime",
+   "park": "spy_trend",
+   "overlay": "vol15+brake",
+   "tuning": {
+    "final": 18076,
+    "spy": 17696,
+    "dd": 8.7,
+    "trades": 1092,
+    "avg_pct": 2.24,
+    "excess_pct": 1.41,
+    "passed": true,
+    "why": []
+   },
+   "holdout": {
+    "final": 18100,
+    "spy": 16821,
+    "dd": 8.5,
+    "trades": 766,
+    "avg_pct": 1.69,
+    "excess_pct": 1.1,
+    "passed": true,
+    "why": []
+   },
+   "old_years": {
+    "final": 15043,
+    "spy": 21332,
+    "dd": 13.3,
+    "trades": 2260,
+    "avg_pct": 0.55,
+    "excess_pct": 0.02,
+    "passed": false,
+    "why": [
+     "did not beat SPY",
+     "drawdown 13.3%"
+    ],
+    "twin_beat_share": 0.1,
+    "twin_median": 15906.5
+   }
+  },
+  {
+   "book": "breakout+momentum@regime+gap_go_hedged@regime",
+   "park": "spy_trend",
+   "overlay": "vol15+brake",
+   "tuning": {
+    "final": 17919,
+    "spy": 17696,
+    "dd": 8.7,
+    "trades": 1077,
+    "avg_pct": 2.01,
+    "excess_pct": 1.18,
+    "passed": true,
+    "why": []
+   },
+   "holdout": {
+    "final": 17913,
+    "spy": 16821,
+    "dd": 8.6,
+    "trades": 752,
+    "avg_pct": 1.6,
+    "excess_pct": 0.98,
+    "passed": true,
+    "why": []
+   },
+   "old_years": {
+    "final": 14796,
+    "spy": 21332,
+    "dd": 15.4,
+    "trades": 2182,
+    "avg_pct": 0.53,
+    "excess_pct": 0.04,
+    "passed": false,
+    "why": [
+     "did not beat SPY",
+     "drawdown 15.4%"
+    ],
+    "twin_beat_share": 0.2,
+    "twin_median": 15563.0
+   }
+  },
+  {
+   "book": "breakout+gap_go_hedged+momentum@regime",
+   "park": "spy_trend",
+   "overlay": "vol15+brake",
+   "tuning": {
+    "final": 17902,
+    "spy": 17696,
+    "dd": 8.7,
+    "trades": 1092,
+    "avg_pct": 1.98,
+    "excess_pct": 1.16,
+    "passed": true,
+    "why": []
+   },
+   "holdout": {
+    "final": 17784,
+    "spy": 16821,
+    "dd": 8.6,
+    "trades": 766,
+    "avg_pct": 1.56,
+    "excess_pct": 0.97,
+    "passed": true,
+    "why": []
+   },
+   "old_years": {
+    "final": 14063,
+    "spy": 21332,
+    "dd": 16.6,
+    "trades": 2260,
+    "avg_pct": 0.44,
+    "excess_pct": -0.08,
+    "passed": false,
+    "why": [
+     "did not beat SPY",
+     "drawdown 16.6%"
+    ],
+    "twin_beat_share": 0.1,
+    "twin_median": 14999.5
+   }
+  },
+  {
+   "book": "breakout_hedged+gap_go@regime+momentum@regime",
+   "park": "spy_trend",
+   "overlay": "vol15+brake",
+   "tuning": {
+    "final": 17805,
+    "spy": 17696,
+    "dd": 8.5,
+    "trades": 1124,
+    "avg_pct": 1.87,
+    "excess_pct": 1.06,
+    "passed": true,
+    "why": []
+   },
+   "holdout": {
+    "final": 17319,
+    "spy": 16821,
+    "dd": 9.3,
+    "trades": 762,
+    "avg_pct": 1.44,
+    "excess_pct": 0.76,
+    "passed": true,
+    "why": []
+   },
+   "old_years": {
+    "final": 13495,
+    "spy": 21332,
+    "dd": 13.6,
+    "trades": 2322,
+    "avg_pct": 0.38,
+    "excess_pct": -0.09,
+    "passed": false,
+    "why": [
+     "did not beat SPY",
+     "drawdown 13.6%"
+    ],
+    "twin_beat_share": 0.1,
+    "twin_median": 14601.0
+   }
+  },
+  {
+   "book": "gap_go@regime+breakout@regime+momentum_hedged@regime",
+   "park": "cash",
+   "overlay": "vol15+brake",
+   "tuning": {
+    "final": 17797,
+    "spy": 17696,
+    "dd": 8.8,
+    "trades": 915,
+    "avg_pct": 1.88,
+    "excess_pct": 1.01,
+    "passed": true,
+    "why": []
+   },
+   "holdout": {
+    "final": 17353,
+    "spy": 16821,
+    "dd": 9.9,
+    "trades": 659,
+    "avg_pct": 1.46,
+    "excess_pct": 0.8,
+    "passed": true,
+    "why": []
+   },
+   "old_years": {
+    "final": 12468,
+    "spy": 21332,
+    "dd": 15.8,
+    "trades": 1886,
+    "avg_pct": 0.54,
+    "excess_pct": 0.17,
+    "passed": false,
+    "why": [
+     "did not beat SPY",
+     "drawdown 15.8%"
+    ],
+    "twin_beat_share": 0.4,
+    "twin_median": 12513.0
+   }
+  },
+  {
+   "book": "gap_go_hedged+breakout_hedged+momentum@regime",
+   "park": "spy_trend",
+   "overlay": "vol15+brake",
+   "tuning": {
+    "final": 17741,
+    "spy": 17696,
+    "dd": 9.3,
+    "trades": 1139,
+    "avg_pct": 1.61,
+    "excess_pct": 0.81,
+    "passed": true,
+    "why": []
+   },
+   "holdout": {
+    "final": 17071,
+    "spy": 16821,
+    "dd": 9.4,
+    "trades": 776,
+    "avg_pct": 1.28,
+    "excess_pct": 0.62,
+    "passed": true,
+    "why": []
+   },
+   "old_years": {
+    "final": 12485,
+    "spy": 21332,
+    "dd": 18.5,
+    "trades": 2400,
+    "avg_pct": 0.22,
+    "excess_pct": -0.28,
+    "passed": false,
+    "why": [
+     "did not beat SPY",
+     "drawdown 18.5%"
+    ],
+    "twin_beat_share": 0.3,
+    "twin_median": 13353.0
+   }
+  },
+  {
+   "book": "breakout_hedged+momentum@regime+gap_go_hedged@regime",
+   "park": "spy_trend",
+   "overlay": "vol15+brake",
+   "tuning": {
+    "final": 17740,
+    "spy": 17696,
+    "dd": 9.3,
+    "trades": 1124,
+    "avg_pct": 1.63,
+    "excess_pct": 0.83,
+    "passed": true,
+    "why": []
+   },
+   "holdout": {
+    "final": 17195,
+    "spy": 16821,
+    "dd": 9.4,
+    "trades": 762,
+    "avg_pct": 1.31,
+    "excess_pct": 0.62,
+    "passed": true,
+    "why": []
+   },
+   "old_years": {
+    "final": 13901,
+    "spy": 21332,
+    "dd": 17.0,
+    "trades": 2322,
+    "avg_pct": 0.3,
+    "excess_pct": -0.17,
+    "passed": false,
+    "why": [
+     "did not beat SPY",
+     "drawdown 17.0%"
+    ],
+    "twin_beat_share": 0.7,
+    "twin_median": 13495.0
+   }
+  }
+ ]
+}
