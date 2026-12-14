@@ -60,7 +60,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.code_ref || (vars.TAYLOR_PAPER_VERIFIED == 'true' && '3453f0dfb63801118201c4f16f9107e4a82a00cb') || 'claude/daily-premarket' }}
+          ref: ${{ inputs.code_ref || (vars.TAYLOR_PAPER_VERIFIED == 'true' && 'a1806891f4781bf508ed3bdba2d57776629436ec') || 'claude/daily-premarket' }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -95,6 +95,7 @@ jobs:
           MATTHEW_OUTPUT_USD_PER_MILLION: '2.00'
           XAI_API_KEY: ${{ secrets.XAI_API_KEY || secrets.GROK_API }}
           TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
+          TEAM_MODE: ${{ vars.TEAM_MODE || 'on' }}
           TOP: ${{ inputs.top || '3' }}
           TICKERS: ${{ inputs.tickers || '' }}
           CAMERON: ${{ inputs.cameron || 'grok' }}
