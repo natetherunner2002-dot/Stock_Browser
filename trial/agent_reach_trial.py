@@ -34,13 +34,15 @@ def summarize(label, out):
            "status_posts": len(posts), "fresh_48h": len(fresh), "backend": out.get("backend") or (out.get("meta") or {}).get("backend"),
            "error": out.get("error") or out.get("raw"), "posts": posts}
     print(f"{label:28s} ok={row['ok']} items={row['items']} posts={row['status_posts']} fresh48h={row['fresh_48h']} {row['secs']}s err={str(row['error'])[:150] if row['error'] else ''}")
+    for it in items[:10]:
+        print("    ", str(it.get("url"))[:100], "|", str(it.get("published") or it.get("date") or "")[:25])
     return row
 
 rows = []
-for t in TICKERS:
-    rows.append(summarize(f"twitter search ${t}", run(["twitter", "search", f"${t} stock", "--limit", "10"])))
-    time.sleep(2)
-for a in HANDLES:
+for t in TICKERS[:3]:
+    rows.append(summarize(f"twitter public ${t}", run(["twitter", "search", f"${t}", "--limit", "10", "--backend", "public-web"])))
+    time.sleep(3)
+for a in HANDLES[4:7]:
     h = a["handle"]
     rows.append(summarize(f"web site:x.com/{h}", run(["web", "search", f"site:x.com/{h}", "--limit", "10"])))
     time.sleep(2)
