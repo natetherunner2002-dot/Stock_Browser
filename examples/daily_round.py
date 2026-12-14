@@ -32,6 +32,8 @@ from predictors.claude_provider import ClaudeError, ClaudeProvider, RoutedProvid
 from predictors import lessons  # noqa: E402
 from predictors import regimes  # noqa: E402
 from predictors import report_feedback  # noqa: E402
+from predictors import team  # noqa: E402
+from predictors.chat import GroupChat  # noqa: E402
 from predictors.paper_learning import ballot_guidance, broker_reviews  # noqa: E402
 from predictors.openai_provider import OpenAIError, OpenAIProvider  # noqa: E402
 from predictors.clayton_stats import forecast as clayton_forecast  # noqa: E402
@@ -199,12 +201,22 @@ def decide(args, state, data, provider, emit, cameron_provider=None, log=print, 
     threshold, and each round records which lessons version it ran with."""
     store = store or lessons.empty_store()
     tickers = tickers_arg(args.tickers)
+    use_board = team.enabled() and not tickers and getattr(args, "board_size", 0) > args.top
     cases = alpaca_cases(tickers, mode="live", data=data, news=True, scan=None if tickers else args.scan,
-                         top=args.top, log=log, setups=True)
+                         top=args.board_size if use_board else args.top, log=log, setups=True)
     spy = dict(data.daily_closes([BENCHMARK], days=3).get(BENCHMARK) or [])
     regime_note, regime = regimes.block_for_data(data, BENCHMARK, log=log)
     if regime_note:
         emit({"type": "note", "agent": "Taylor", "kind": "regime", "text": regime_note[:1400]})
+    if use_board:
+        # Taylor leads: free teammates triage the wider list, only setups and real news go to the paid council.
+        day = _ny_date(datetime.now(timezone.utc))
+        chat = GroupChat(f"board-{day}", None, emit, title=f"Team board {day}")
+        _, cases = team.morning_board(state.root, day, cases, args.top, emit, chat=chat,
+                                      explore_slots=getattr(args, "explore_slots", team.EXPLORE_SLOTS), log=log)
+        for c in cases:
+            if regime:
+                c["team"]["regime_line"] = f"Market regime today: {regime}."
     return run_cases(args, state, cases, provider, emit, cameron_provider, log=log, store=store,
                      benchmark=lambda case: spy.get(case["as_of"]), regime_note=regime_note, regime=regime)
 
@@ -219,6 +231,7 @@ def run_cases(args, state, cases, provider, emit, cameron_provider=None, log=pri
     z_call = store["settings"]["Clayton"]["z_call"]
     taylor = taylor or Taylor(rules=RiskRules.from_env())  # one Taylor for the day: the trade limit and cash carry across the picks
     rounds, costs, stopped = [], {"Cameron": 0.0}, None
+    use_team = team.enabled()
     for case in cases:
         if cost_check and (why := cost_check(case)):
             stopped = f"{case['ticker']}: not started, {why}"
@@ -230,7 +243,9 @@ def run_cases(args, state, cases, provider, emit, cameron_provider=None, log=pri
         log(f"{case['ticker']}: {when}, {sum(r['agent'] == 'Dillon' for r in case['research'])} Dillon headline(s)")
         if case.get("setup"):
             log(f"  Setup: {case['setup']['why']}")
-        if cameron_provider:
+        if cameron_provider and use_team and not team.cameron_needed(case):
+            log("  Cameron: not needed, Dillon has headlines on this one (researchers split the stocks)")
+        elif cameron_provider:
             try:
                 cam = cameron_provider(case["ticker"])
                 case["research"] = cameron_research(cam) + case["research"]
@@ -248,6 +263,10 @@ def run_cases(args, state, cases, provider, emit, cameron_provider=None, log=pri
             if use_openai:
                 bear.lessons = report_feedback.join(regime_note, lessons.prompt_block(store, BEAR),
                                                     report_feedback.prompt_block(card, BEAR, card_day))
+            if use_team:  # full context: role, exact output, recipients, why this stock, its history here
+                hist = team.stock_history(state.root, case["ticker"])
+                bull.lessons = report_feedback.join(team.team_brief(case, BULL, hist), bull.lessons)
+                bear.lessons = report_feedback.join(team.team_brief(case, BEAR, hist), bear.lessons)
             if getattr(args, "paper_learning", False):
                 for debater in (bull, bear):
                     debater.paper_learning = ballot_guidance(state.ledger, debater.name)
@@ -255,7 +274,8 @@ def run_cases(args, state, cases, provider, emit, cameron_provider=None, log=pri
                                     agents=(bull, bear, clayton), debate_turns=getattr(args, "debate_turns", 0),
                                     chat_title=(f"All-day watch: {case['ticker']}" if case.get("intraday") else
                                                 f"Pre-market round: {case['ticker']}"),
-                                    matthew_rebuttal=use_openai)
+                                    matthew_rebuttal=use_openai,
+                                    ask=(lambda pub, a, say: team.ask_teammates(pub, a, say)) if use_team else None)
         except (SpendCapError, ClaudeError, OpenAIError) as e:
             stopped = f"{case['ticker']}: stopped, {e}"
             log(stopped)
@@ -265,6 +285,14 @@ def run_cases(args, state, cases, provider, emit, cameron_provider=None, log=pri
             rec["regime"] = regime  # so lessons and grades can be counted per kind of market
         if case.get("intraday"):
             rec["intraday"] = case["intraday"]
+        if case.get("team"):
+            rec["team"] = {k: v for k, v in case["team"].items() if k != "findings"}
+        if use_team:
+            board = team.TeamBoard(state.root, _ny_date(datetime.now(timezone.utc)))
+            run = "watch" if case.get("intraday") else "morning"
+            tid = board.add("council", case["ticker"], run=run, lane=(case.get("team") or {}).get("lane", run))
+            board.complete(tid, "Council", {"run_id": rec["run_id"], "voted": bool(rec["votes"]),
+                                           "trade": bool(rec["trade"])})
         rec["decided_at"] = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
         rec["modes"] = lessons.modes_for(getattr(args, "patrick", "mock"), getattr(args, "cameron", "mock")
                                          if cameron_provider else "off", getattr(args, "matthew", "mock"))
@@ -291,7 +319,11 @@ def main(argv=None, data=None, now=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--state", default="data/daily", help="folder for pending/settled rounds, ledger and spend logs")
     ap.add_argument("--scan", choices=["nasdaq100", "sp500", "both"], default="both")
-    ap.add_argument("--top", type=int, default=3, help="stocks to run full rounds on (default 3)")
+    ap.add_argument("--top", type=int, default=3, help="most stocks to run full (paid) rounds on (default 3)")
+    ap.add_argument("--board-size", type=int, default=team.BOARD_SIZE,
+                    help="candidates the free teammates triage on the team board (TEAM_MODE=off: the old top-N scan)")
+    ap.add_argument("--explore-slots", type=int, default=team.EXPLORE_SLOTS,
+                    help="practice councils a day on stocks with no setup and no news")
     ap.add_argument("--tickers", help="comma list instead of a scan")
     ap.add_argument("--cameron", choices=["grok", "mock", "off"], default="mock")
     ap.add_argument("--cameron-days", type=int, default=1, help="days of X posts (1-7)")

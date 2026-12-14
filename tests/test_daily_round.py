@@ -138,6 +138,9 @@ class DailyRoundTest(unittest.TestCase):
             self.assertTrue(argue, out)
             self.assertTrue(any("LESSON-MARKER" in p for a, t, p in prompts if a == "Patrick" and t == "argue"))
             self.assertFalse(any("LESSON-MARKER" in p for a, t, p in prompts if a == "Matthew"))
+            for who in ("Patrick", "Matthew"):  # team brief: role, exact output, recipients, history
+                self.assertTrue(any("Team brief. You are " + who in p and "Who reads it:" in p
+                                    for a, t, p in prompts if a == who and t == "argue"))
             rec = json.loads(sorted(state.glob("pending/*.json"))[0].read_text())
             self.assertEqual(rec["lessons_version"], 1)
             self.assertIn("activated Patrick:review:already_priced_in", out)

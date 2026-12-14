@@ -538,11 +538,12 @@ def council_agents(provider, stats_forecast=None):
 
 def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=None, taylor=None,
                       stats_forecast=None, agents=None, defer_outcome=False, debate_turns=0, group_chat=True,
-                      chat_title=None, matthew_rebuttal=False):
+                      chat_title=None, matthew_rebuttal=False, ask=None):
     """One council round. debate_turns (0-3) adds a short debate between the gate and the vote. group_chat posts
     every step to the round's shared chat (free) and lets Patrick and Matthew read it before they debate and vote. matthew_rebuttal (Drew's OpenAI Matthew) has Matthew answer Patrick before the gate and uses that as his ballot; it is skipped when debate_turns > 0, since the debate already has him answer Patrick. A case without an 'outcome' needs defer_outcome=True: the round stops after the
     trade decision and returns a pending record (status 'pending'); settle_council_round finishes it once
-    the session has closed."""
+    the session has closed. ask(pub, arguments, say) lets Patrick and Matthew message a teammate directly
+    once their cases are locked (predictors/team.py); the answers land in the chat the ballots read."""
     from datetime import datetime, timezone
     if "outcome" not in case and not defer_outcome:
         raise ValueError("case needs an 'outcome' (kept hidden until the trade decision is recorded)")
@@ -608,6 +609,11 @@ def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=No
         a = arguments[agent.name]
         say(agent.name, f"My case {a['stance']} the trade: {a['summary']} Main point: {a['points'][0]} "
                         f"I put the odds it makes money at {a['probability']:.0%}.", to=[TAYLOR], kind="case")
+
+    if ask and chat:  # direct messages: each sends his key point to the teammate who can check it (free)
+        qa = ask(pub, arguments, say)
+        if qa:
+            ledger.append("team_qa", run_id, {"messages": qa}, agent=TAYLOR)
 
     rebuttal = None
     if matthew_rebuttal and not debate_turns:
