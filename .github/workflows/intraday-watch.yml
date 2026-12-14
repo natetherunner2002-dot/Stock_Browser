@@ -62,7 +62,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install the Anthropic SDK
-        run: pip install -q "anthropic>=2.17,<3"
+        run: pip install -q numpy "anthropic>=2.17,<3"
       - name: Tests (push test only; no paid calls)
         if: github.event_name == 'push'
         run: python3 -m unittest discover -s tests
