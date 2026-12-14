@@ -7,7 +7,7 @@
 #
 # Schedules only fire from main: copy this file alone onto main to turn it on (it runs the code from
 # code_ref until the branch is merged). Repo variable INTRADAY_WATCH=off pauses the schedule;
-# INTRADAY_DAILY_CAP changes the cap (default 1.50 USD a day).
+# INTRADAY_DAILY_CAP changes the cap (default 2.00 USD a day, raised 2026-12-14 so ~3 all-day rounds fit; ~$13/week total, under the $15 budget).
 # Pushing a change to intraday-test.env on the branch runs a free dry scan (no records saved).
 name: All-day market watch
 on:
@@ -33,7 +33,7 @@ on:
         default: claude
       daily_cap:
         description: "USD for every paid call today, the morning round included"
-        default: "1.50"
+        default: "2.00"
       dry_run:
         description: "Only list the triggers; wake nobody, save nothing"
         type: boolean
@@ -82,7 +82,7 @@ jobs:
           MODE: ${{ inputs.mode || 'auto' }}
           CAMERON: ${{ inputs.cameron || 'grok' }}
           PATRICK: ${{ inputs.patrick || 'claude' }}
-          DAILY_CAP: ${{ inputs.daily_cap || vars.INTRADAY_DAILY_CAP || '1.50' }}
+          DAILY_CAP: ${{ inputs.daily_cap || vars.INTRADAY_DAILY_CAP || '2.00' }}
           DRY_RUN: ${{ inputs.dry_run || false }}
           IGNORE_HOURS: ${{ inputs.ignore_hours || false }}
         run: |
