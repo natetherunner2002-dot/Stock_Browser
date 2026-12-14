@@ -128,8 +128,10 @@ class RiskRules:
     setup_limit_slack_pct: float = 3.0  # setup buys: limit 3% over the last close, so a gap-up open still fills
     setup_same_risk: bool = True        # shrink setup trades so a stop-out loses no more than a 5%-stop trade would
     starter_usd: float = 50.0           # near coin-flip vote that failed: a small starter instead of a skip (0 = off)
-    starter_min_odds: float = 0.45      # Patrick's and Matthew's average odds the trade makes money, for a starter
-    max_starters_per_day: int = 2
+    # Nate 2026-12-14 ("loosen the vote ... yes let's do it all"): more small paper trades so 50+ come sooner.
+    starter_min_odds: float = 0.40      # Patrick's and Matthew's average odds the trade makes money, for a starter
+    max_starters_per_day: int = 4
+    setup_starters: bool = True         # a breakout Patrick votes no on still gets a starter (setup with a record)
 
     @classmethod
     def from_env(cls):
@@ -146,6 +148,8 @@ class RiskRules:
         kw["risk_sizing"] = os.environ.get("TAYLOR_RISK_SIZING", "").strip().lower() in {"1", "true", "yes"}
         if os.environ.get("TAYLOR_SETUP_RULES", "").strip().lower() in {"0", "false", "no", "off"}:
             kw["setup_rules"] = False
+        if os.environ.get("TAYLOR_SETUP_STARTERS", "").strip().lower() in {"0", "false", "no", "off"}:
+            kw["setup_starters"] = False
         for field, env in (("starter_usd", "TAYLOR_STARTER_USD"), ("setup_stop_pct", "TAYLOR_SETUP_STOP_PCT")):
             raw = os.environ.get(env, "").strip()
             if raw:
@@ -233,9 +237,13 @@ class Taylor:
             out.update(size_usd=round(usd, 2), size_why=why)
         return out
 
-    def starter(self, proposal, odds):
-        """A small starter position for a near coin-flip that failed the vote, or None."""
+    def starter(self, proposal, odds, setup=None):
+        """A small starter position for a near coin-flip that failed the vote, or None. A tested setup (breakout)
+        whose vote failed gets one whatever the odds (rules.setup_starters)."""
         r = self.rules
+        if setup and r.setup_starters and r.starter_usd > 0 and self.starters_today < r.max_starters_per_day:
+            return self.resize(proposal, r.starter_usd, f"${r.starter_usd:g} starter: a {setup} setup with a tested "
+                                                        f"record; the vote failed, so a small position to learn from")
         if r.starter_usd <= 0 or self.starters_today >= r.max_starters_per_day or odds is None \
                 or odds < r.starter_min_odds:
             return None
@@ -681,9 +689,10 @@ def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=No
     elif setup == BREAKOUT and votes[BULL]["vote"] == "yes":
         approved_by = "patrick_breakout"
         tally_text += ". Breakout: Patrick's yes is enough"
-    elif (started := taylor.starter(proposal, odds)) is not None:
+    elif (started := taylor.starter(proposal, odds, setup)) is not None:
         approved_by, proposal = "starter", started
-        tally_text += f". Close to a coin flip ({odds:.0%}): {started['size_why'].split(':')[0]}"
+        tally_text += (f". {started['size_why'].split(':')[0]} (tested setup)" if setup else
+                       f". Close to a coin flip ({odds:.0%}): {started['size_why'].split(':')[0]}")
         ledger.append("sizing", run_id, {"qty": proposal["qty"], "why": proposal["size_why"]}, agent=TAYLOR)
     else:
         approved_by = None
