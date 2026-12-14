@@ -31,4 +31,4 @@ jobs:
           echo "===== TEAM_MODE=on ====="
           python3 examples/daily_round.py --state /tmp/on --scan both --top 3 --cameron mock --patrick mock --on-demand-id 1
           echo "===== board ====="
-          cat /tmp/on/board/*.json | python3 -c "import json,sys; b=json.load(sys.stdin); [print(t['id'], t['status'], t['owner'], t.get('lane',''), t.get('why','')[:90]) for t in b['tasks'] if t['kind']=='council']"
+          cat /tmp/on/board/????-??-??.json | python3 -c "import json,sys; b=json.load(sys.stdin); [print(t['id'], t['status'], t['owner'], t.get('lane',''), t.get('why','')[:90]) for t in b['tasks'] if t['kind']=='council']"
