@@ -279,6 +279,57 @@
    "headlines": 3,
    "big_news": [],
    "stopped": "daily cap"
+  },
+  {
+   "at": "2026-12-14T20:29:14+00:00",
+   "window": "late",
+   "triggers": [
+    {
+     "ticker": "BMY",
+     "kinds": [
+      "stats"
+     ],
+     "score": 4.23,
+     "why": "moving -8.7% today, 4.2x its normal daily swing (2.1%)"
+    },
+    {
+     "ticker": "PCG",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.58,
+     "why": "moving +5.8% today, 3.6x its normal daily swing (1.6%)"
+    },
+    {
+     "ticker": "AFL",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.33,
+     "why": "moving -4.0% today, 3.3x its normal daily swing (1.2%)"
+    },
+    {
+     "ticker": "SKYD",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.28,
+     "why": "moving +9.9% today, 3.3x its normal daily swing (3.0%)"
+    },
+    {
+     "ticker": "INCY",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.1,
+     "why": "moving +6.1% today, 3.1x its normal daily swing (2.0%)"
+    }
+   ],
+   "woken": [],
+   "spend_usd": 0.0,
+   "scanned": 513,
+   "headlines": 0,
+   "big_news": []
   }
  ],
  "woken": [
@@ -286,5 +337,5 @@
   "BMY",
   "NFLX"
  ],
- "last_news_check": "2026-12-14T20:10:33+00:00"
+ "last_news_check": "2026-12-14T20:29:14+00:00"
 }
