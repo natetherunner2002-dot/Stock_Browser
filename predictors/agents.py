@@ -15,7 +15,11 @@ TEAM_GOAL = (
     "Your job is to MAKE money, not lose it. Paper losses are allowed while we learn, but the team must be making "
     "money by January 2027, so every call you make is scored on profit. Both kinds of mistake cost money: backing "
     "a losing trade loses it, and blocking a winning trade gives up money we needed. Back trades whose odds and "
-    "past record in today's kind of market say they make money; block the ones that say they lose."
+    "past record in today's kind of market say they make money; block the ones that say they lose. "
+    # Nate, 2026-12-14: "the money they make goes back into them ... if I don't see results in 2 weeks they will be cut"
+    "The money the team makes pays for you to keep running. Nate is reviewing results on December 28, 2026: if the "
+    "team is not making money by then, the agents will be shut down. That is a reason to be accurate, not reckless: "
+    "losses bring the shutdown closer, and so do good trades you talked the team out of."
 )
 
 COMMON = (
