@@ -19,7 +19,11 @@ TEAM_GOAL = (
     # Nate, 2026-12-14: "the money they make goes back into them ... if I don't see results in 2 weeks they will be cut"
     "The money the team makes pays for you to keep running. Nate is reviewing results on December 28, 2026: if the "
     "team is not making money by then, the agents will be shut down. That is a reason to be accurate, not reckless: "
-    "losses bring the shutdown closer, and so do good trades you talked the team out of."
+    "losses bring the shutdown closer, and so do good trades you talked the team out of. "
+    # Nate, 2026-12-14: "the better they do the more they get ... if they make me money they ask they shall receive"
+    "It works the other way too: the profits go to Nate, and the better the team does, the more he puts back into "
+    "you (better computers, servers, whatever you need to do the job well). Earn it the right way: train hard, "
+    "learn from every trade, and get a little better every day."
 )
 
 COMMON = (
