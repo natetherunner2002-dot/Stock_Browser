@@ -1,0 +1,34 @@
+name: Team board dry run
+# Free check of the team board on real data: mock Cameron/Patrick/Matthew, a throwaway copy of the records,
+# nothing sent to Towers, nothing saved, no orders. Runs on push to claude/agent-team or by hand.
+on:
+  push:
+    branches: [claude/agent-team]
+    paths: [predictors/team.py, examples/daily_round.py, .github/workflows/team-board-dryrun.yml]
+  workflow_dispatch:
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy && python3 -m unittest discover -s tests
+      - name: Copy of the live records (read only)
+        run: |
+          git fetch -q --depth 1 origin daily-rounds
+          mkdir -p /tmp/rec && git --work-tree=/tmp/rec checkout origin/daily-rounds -- .
+          cp -r /tmp/rec /tmp/off && cp -r /tmp/rec /tmp/on
+      - name: Old way (TEAM_MODE=off) vs team board
+        env:
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+        run: |
+          echo "===== TEAM_MODE=off ====="
+          TEAM_MODE=off python3 examples/daily_round.py --state /tmp/off --scan both --top 3 --cameron mock --patrick mock --on-demand-id 1
+          echo "===== TEAM_MODE=on ====="
+          python3 examples/daily_round.py --state /tmp/on --scan both --top 3 --cameron mock --patrick mock --on-demand-id 1
+          echo "===== board ====="
+          cat /tmp/on/board/*.json | python3 -c "import json,sys; b=json.load(sys.stdin); [print(t['id'], t['status'], t['owner'], t.get('lane',''), t.get('why','')[:90]) for t in b['tasks'] if t['kind']=='council']"
