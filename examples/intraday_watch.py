@@ -37,6 +37,7 @@ from predictors import intraday, lessons  # noqa: E402
 from predictors.claude_provider import ClaudeError, ClaudeProvider, RoutedProvider, SpendCap, SpendCapError  # noqa: E402
 from predictors.council import BULL, STATS, Taylor  # noqa: E402
 from predictors.dillon_news import reports_from_articles  # noqa: E402
+from predictors import regimes  # noqa: E402
 from predictors import report_feedback  # noqa: E402
 from predictors.market_data import (BENCHMARK, AlpacaData, MarketDataError, _ny_date, close_time_utc,  # noqa: E402
                                     tickers_arg, universe)
@@ -178,8 +179,11 @@ def wake(args, state, data, emit, now, picks, ctx, log=print):
                                                   report_feedback.prompt_block(card, "Cameron", today))
                 return xp.report(ticker, days=1)
         try:
+            if not hasattr(args, "_regime"):
+                args._regime = regimes.block_for_data(data, "SPY", log=log)  # once per run, free
             rounds, costs, stopped = run_cases(args, state, [case], provider, emit, cam, log=log, store=store,
-                                               taylor=taylor, benchmark=lambda case: spy_price)
+                                               taylor=taylor, benchmark=lambda case: spy_price,
+                                               regime_note=args._regime[0], regime=args._regime[1])
         except (SpendCapError, ClaudeError, MarketDataError) as e:
             rounds, costs, stopped = [], {"Cameron": 0.0}, str(e)
         for rec in rounds:
