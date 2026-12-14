@@ -131,11 +131,100 @@
     "ADP",
     "COR"
    ]
+  },
+  {
+   "at": "2026-12-14T19:10:15+00:00",
+   "window": "scan",
+   "triggers": [
+    {
+     "ticker": "NFLX",
+     "kinds": [
+      "news"
+     ],
+     "score": 5.41,
+     "why": "breaking news (results): Netflix Announces Date for Fourth Quarter 2026 Financial Results; stock -4.4%"
+    },
+    {
+     "ticker": "BMY",
+     "kinds": [
+      "stats"
+     ],
+     "score": 4.55,
+     "why": "moving -9.4% today, 4.5x its normal daily swing (2.1%)"
+    },
+    {
+     "ticker": "DHI",
+     "kinds": [
+      "news"
+     ],
+     "score": 4.13,
+     "why": "breaking news (earnings): D.R. Horton, Inc. to Release 2027 First Quarter Earnings on January 19, 2027; stock -2.2%"
+    },
+    {
+     "ticker": "APO",
+     "kinds": [
+      "news"
+     ],
+     "score": 4.01,
+     "why": "breaking news (downgrades): TD Cowen Downgrades Apollo Global Management to Hold; stock -2.5%"
+    },
+    {
+     "ticker": "QCOM",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.72,
+     "why": "breaking news (ceo): Qualcomm CEO Cristiano Amon to Headline First CES Foundry Keynote; stock -3.1%"
+    },
+    {
+     "ticker": "SKYD",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.57,
+     "why": "moving +10.8% today, 3.6x its normal daily swing (3.0%)"
+    },
+    {
+     "ticker": "AFL",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.56,
+     "why": "moving -4.3% today, 3.6x its normal daily swing (1.2%)"
+    }
+   ],
+   "woken": [
+    {
+     "ticker": "NFLX",
+     "kinds": [
+      "news"
+     ],
+     "cost_usd": 0.112,
+     "run_id": "NFLX-2026-12-14-intraday-20261214T191045Z",
+     "trade_open": false,
+     "stopped": null
+    }
+   ],
+   "spend_usd": 0.112016,
+   "scanned": 512,
+   "headlines": 69,
+   "big_news": [
+    "APO",
+    "DHI",
+    "DPZ",
+    "LMT",
+    "MAR",
+    "NDSN",
+    "NFLX",
+    "QCOM",
+    "REGN"
+   ]
   }
  ],
  "woken": [
   "AFL",
-  "BMY"
+  "BMY",
+  "NFLX"
  ],
- "last_news_check": "2026-12-14T17:56:14+00:00"
+ "last_news_check": "2026-12-14T19:10:15+00:00"
 }
