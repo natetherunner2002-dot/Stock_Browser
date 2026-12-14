@@ -1,0 +1,83 @@
+{
+ "day": "2026-12-14",
+ "runs": [
+  {
+   "at": "2026-12-14T16:22:04+00:00",
+   "window": "scan",
+   "triggers": [
+    {
+     "ticker": "AFL",
+     "kinds": [
+      "stats"
+     ],
+     "score": 4.09,
+     "why": "moving -5.0% today, 4.1x its normal daily swing (1.2%)"
+    },
+    {
+     "ticker": "BMY",
+     "kinds": [
+      "stats"
+     ],
+     "score": 4.06,
+     "why": "moving -8.4% today, 4.1x its normal daily swing (2.1%)"
+    },
+    {
+     "ticker": "SKYD",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.68,
+     "why": "moving +11.1% today, 3.7x its normal daily swing (3.0%)"
+    },
+    {
+     "ticker": "COHR",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.51,
+     "why": "breaking news (to buy, upgrades): BofA Securities Upgrades Coherent to Buy; stock +3.9%"
+    },
+    {
+     "ticker": "INCY",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.33,
+     "why": "moving +6.5% today, 3.3x its normal daily swing (2.0%)"
+    },
+    {
+     "ticker": "CMG",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.31,
+     "why": "moving -7.4% today, 3.3x its normal daily swing (2.2%)"
+    }
+   ],
+   "woken": [
+    {
+     "ticker": "AFL",
+     "kinds": [
+      "stats"
+     ],
+     "cost_usd": 0.1677,
+     "run_id": "AFL-2026-12-14-intraday-20261214T162245Z",
+     "trade_open": false,
+     "stopped": null
+    }
+   ],
+   "spend_usd": 0.16766,
+   "scanned": 512,
+   "headlines": 21,
+   "big_news": [
+    "COHR",
+    "MA",
+    "TRV"
+   ]
+  }
+ ],
+ "woken": [
+  "AFL"
+ ],
+ "last_news_check": "2026-12-14T16:22:04+00:00"
+}
