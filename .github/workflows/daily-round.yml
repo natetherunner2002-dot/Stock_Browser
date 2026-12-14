@@ -60,7 +60,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.code_ref || (vars.TAYLOR_PAPER_VERIFIED == 'true' && '4315846a24b5785278f0a72a8a45fd4afd92e8ac') || 'claude/daily-premarket' }}
+          ref: ${{ inputs.code_ref || (vars.TAYLOR_PAPER_VERIFIED == 'true' && '502c3c6c03450e508c2901c9e433a0889d684447') || 'claude/daily-premarket' }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

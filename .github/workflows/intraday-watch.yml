@@ -18,7 +18,7 @@ on:
     inputs:
       code_ref:
         description: "Branch with the agents' code"
-        default: "4315846a24b5785278f0a72a8a45fd4afd92e8ac"
+        default: "502c3c6c03450e508c2901c9e433a0889d684447"
       mode:
         type: choice
         options: [auto, scan, settle]
@@ -57,7 +57,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.code_ref || (github.event_name == 'push' && github.sha) || '4315846a24b5785278f0a72a8a45fd4afd92e8ac' }}
+          ref: ${{ inputs.code_ref || (github.event_name == 'push' && github.sha) || '502c3c6c03450e508c2901c9e433a0889d684447' }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
