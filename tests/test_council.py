@@ -415,6 +415,14 @@ class UnfreezeTests(unittest.TestCase):
         r, *_ = run(setup_case("breakout"), p, stats_says("down"), self.taylor(starter_usd=0))
         self.assertIsNone(r["trade"])
 
+    def test_breakout_without_patrick_gets_a_setup_starter(self):
+        # Nate 2026-12-14: loosen the vote; a tested setup whose vote failed still trades small, to learn from.
+        p = MockProvider({**odds(0.3, 0.3), **ballots("no", "yes")})
+        r, *_ = run(setup_case("breakout"), p, stats_says("down"), self.taylor())
+        self.assertEqual(r["trade"]["approved_by"], "starter")
+        self.assertLessEqual(r["trade"]["qty"] * r["trade"]["entry_usd"], 50)
+        self.assertTrue(all(ok for _, ok in r["risk_checks"]))
+
     def test_coin_flip_gets_a_50_dollar_starter(self):
         p = MockProvider({**odds(0.5, 0.45, worth=False), **ballots("yes", "no")})
         r, ledger, events, _ = run(case(), p, stats_says("down"), self.taylor())
@@ -425,7 +433,7 @@ class UnfreezeTests(unittest.TestCase):
         self.assertTrue(ledger.records("gate_override"))
 
     def test_no_starter_when_the_odds_are_poor(self):
-        p = MockProvider({**odds(0.45, 0.3), **ballots("yes", "no")})
+        p = MockProvider({**odds(0.4, 0.3), **ballots("yes", "no")})
         r, *_ = run(case(), p, stats_says("down"), self.taylor())
         self.assertIsNone(r["trade"])
 
