@@ -112,6 +112,19 @@ class TriageTest(unittest.TestCase):
             if t["kind"] == "triage":
                 self.assertEqual(t["result"]["file"], f"2026-12-15-morning-{t['owner']}.json")
 
+    def test_scorecard_compares_council_picks_with_skipped(self):
+        for c in self.cases:
+            c["as_of"] = "2026-12-14"
+        self.run_board(top=3)
+
+        class Data:
+            def sessions_after(self, symbols, after_day, now=None):
+                return {s: [("2026-12-15", 100.0, 102.0 if s in ("GAP", "BRK", "NEWS") else 99.0)] for s in symbols}
+        cards = team.score_boards(self.tmp.name, Data(), "2026-12-16", log=lambda m: None)
+        self.assertEqual(cards[0]["chosen_avg_pct"], 2.0)
+        self.assertEqual(cards[0]["skipped_avg_pct"], -1.0)
+        self.assertEqual(team.score_boards(self.tmp.name, Data(), "2026-12-16", log=lambda m: None), [])
+
     def test_routine_headline_is_not_news(self):
         f = team._dillon_check(case("X", headline="Analyst maintains Buy, raises price target"))
         self.assertFalse(f["news"])
