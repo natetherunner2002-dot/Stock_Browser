@@ -27,7 +27,7 @@
    "status": "active",
    "text": "In 3 recent rounds where most of what you found was speculation or unvetted accounts, the side it pointed to lost. Say plainly when the conversation is mostly hype, and keep the finding neutral unless a trusted source confirms it.",
    "times_activated": 1,
-   "weight": 2.63
+   "weight": 2.382
   }
  },
  "record": {
@@ -69,6 +69,6 @@
    "z_call": 0.1
   }
  },
- "updated": "2026-12-12",
+ "updated": "2026-12-14",
  "version": 2
 }
