@@ -27,6 +27,7 @@ plain Python on GitHub Actions, so this applies the ideas, not the CLI feature:
 TEAM_MODE=off (env) turns all of it off and the rounds run exactly as before.
 """
 import fcntl
+import hashlib
 import json
 import os
 import re
@@ -62,7 +63,7 @@ class TeamBoard:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.day, self.emit, self.chat = day, emit, chat
         # The lock lives outside the records folder so it is never committed with them.
-        self._lockfile = Path(tempfile.gettempdir()) / f"team-board-{abs(hash(str(self.path.resolve())))}.lock"
+        self._lockfile = Path(tempfile.gettempdir()) / f"team-board-{hashlib.sha1(str(self.path.resolve()).encode()).hexdigest()[:12]}.lock"
 
     @contextmanager
     def _locked(self):
