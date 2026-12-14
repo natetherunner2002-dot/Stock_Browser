@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-11T18:32:55-05:00",
+  "generated_at": "2026-12-14T16:35:01-05:00",
   "baseline": "2026-12-09",
   "baseline_equity": 99995.14,
   "budget_usd": 1500.0,
   "spy_feed": "sip",
-  "account_equity": 99955.91,
+  "account_equity": 99944.38,
   "today_priced_at": "close",
   "days": [
     {
@@ -29,26 +29,35 @@
       "date": "2026-12-11",
       "equity": 99955.91,
       "book_pnl_usd": -39.23,
-      "book_pct": -2.616,
+      "book_pct": -2.615,
       "spy_close": 705.29,
       "spy_pct": -2.685,
-      "edge_pct": 0.069
+      "edge_pct": 0.07
+    },
+    {
+      "date": "2026-12-14",
+      "equity": 99939.55,
+      "book_pnl_usd": -55.59,
+      "book_pct": -3.706,
+      "spy_close": 697.43,
+      "spy_pct": -3.77,
+      "edge_pct": 0.064
     }
   ],
   "positions": [
     {
       "symbol": "LH",
       "qty": "0.1811",
-      "value": 68.444934,
-      "unrealized_pl": -0.488246,
-      "change_today_pct": -0.04
+      "value": 67.970452,
+      "unrealized_pl": -0.962728,
+      "change_today_pct": -0.69
     },
     {
       "symbol": "SPY",
       "qty": "2.020517644",
-      "value": 1425.050889,
-      "unrealized_pl": -43.237479,
-      "change_today_pct": 0.25
+      "value": 1413.998658,
+      "unrealized_pl": -54.28971,
+      "change_today_pct": -0.78
     }
   ],
   "fills_since_baseline": [

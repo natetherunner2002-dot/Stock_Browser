@@ -1,0 +1,89 @@
+{
+  "generated_at": "2026-12-14T16:35:01-05:00",
+  "baseline": "2026-12-09",
+  "baseline_equity": 99995.14,
+  "budget_usd": 1500.0,
+  "spy_feed": "sip",
+  "account_equity": 99944.38,
+  "today_priced_at": "close",
+  "days": [
+    {
+      "date": "2026-12-09",
+      "equity": 99995.14,
+      "book_pnl_usd": 0.0,
+      "book_pct": 0.0,
+      "spy_close": 724.75,
+      "spy_pct": 0.0,
+      "edge_pct": 0.0
+    },
+    {
+      "date": "2026-12-10",
+      "equity": 99952.31,
+      "book_pnl_usd": -42.83,
+      "book_pct": -2.855,
+      "spy_close": 703.5,
+      "spy_pct": -2.932,
+      "edge_pct": 0.077
+    },
+    {
+      "date": "2026-12-11",
+      "equity": 99955.91,
+      "book_pnl_usd": -39.23,
+      "book_pct": -2.615,
+      "spy_close": 705.29,
+      "spy_pct": -2.685,
+      "edge_pct": 0.07
+    },
+    {
+      "date": "2026-12-14",
+      "equity": 99939.55,
+      "book_pnl_usd": -55.59,
+      "book_pct": -3.706,
+      "spy_close": 697.43,
+      "spy_pct": -3.77,
+      "edge_pct": 0.064
+    }
+  ],
+  "positions": [
+    {
+      "symbol": "LH",
+      "qty": "0.1811",
+      "value": 67.970452,
+      "unrealized_pl": -0.962728,
+      "change_today_pct": -0.69
+    },
+    {
+      "symbol": "SPY",
+      "qty": "2.020517644",
+      "value": 1413.998658,
+      "unrealized_pl": -54.28971,
+      "change_today_pct": -0.78
+    }
+  ],
+  "fills_since_baseline": [
+    {
+      "symbol": "LH",
+      "side": "buy",
+      "qty": "0.1811",
+      "price": "380.636",
+      "at": "2026-12-10T14:55:31.788352Z",
+      "id": "taylor-ab6df68e6169819dfe10d79b-buy"
+    },
+    {
+      "symbol": "SPY",
+      "side": "sell",
+      "qty": "0.0853",
+      "price": "723.086",
+      "at": "2026-12-10T14:55:51.693012Z",
+      "id": "taylor-core-202612100955-sell"
+    },
+    {
+      "symbol": "SPY",
+      "side": "buy",
+      "qty": "0.042841438",
+      "price": "707.726",
+      "at": "2026-12-10T18:08:01.49858Z",
+      "id": "taylor-core-202612101308-buy"
+    }
+  ]
+}
