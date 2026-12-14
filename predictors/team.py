@@ -9,7 +9,8 @@ plain Python on GitHub Actions, so this applies the ideas, not the CLI feature:
 2. Shared task list. board/<YYYY-MM-DD>.json in the records folder. Tasks are pending, claimed or done; a
    council task is blocked until its triage task is done. Claims take a file lock, so the 7:07 AM round
    and the all-day watch can share one board without both working the same stock. Every claim and
-   finding is posted to the "Team board" chat room on Towers.
+   finding is posted to the "Team board" chat room on Towers. (The all-day watch's own check that a
+   stock had no round yet today still applies; its councils are added to the same board.)
 3. Free teammates first, in parallel. Dillon (news), Clayton (numbers) and the setup checker each claim
    triage tasks from the board at the same time. The quality gate (the board's version of a
    TaskCompleted hook) unblocks a paid council only for a tested setup (gap-and-go, breakout) or real
@@ -29,6 +30,7 @@ import fcntl
 import json
 import os
 import re
+import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from pathlib import Path
@@ -59,7 +61,8 @@ class TeamBoard:
         self.path = Path(root) / "board" / f"{day}.json"
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.day, self.emit, self.chat = day, emit, chat
-        self._lockfile = self.path.with_suffix(".lock")
+        # The lock lives outside the records folder so it is never committed with them.
+        self._lockfile = Path(tempfile.gettempdir()) / f"team-board-{abs(hash(str(self.path.resolve())))}.lock"
 
     @contextmanager
     def _locked(self):
