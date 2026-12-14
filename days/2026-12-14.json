@@ -1,8 +1,158 @@
 {
  "day": "2026-12-14",
- "ran_at": "2026-12-14T13:56:52+00:00",
+ "ran_at": "2026-12-14T14:01:14+00:00",
  "settled": [],
- "decided": [],
+ "decided": [
+  {
+   "ticker": "LYV",
+   "run_id": "LYV-2026-12-11-20261214T140345Z",
+   "as_of": "2026-12-11",
+   "proposal": {
+    "symbol": "LYV",
+    "side": "BUY",
+    "qty": 0.8507,
+    "entry_usd": 195.9,
+    "horizon": "up to 10 sessions (the tested hold)",
+    "why": "breakout: closed at a new 52-week high (above $193.55) on 1.6x normal volume, above its 50-day average (tested rule: hold 10 sessions)",
+    "stop_loss_pct": 15.0,
+    "hold_days": 10,
+    "setup": "breakout",
+    "limit_slack_pct": 3.0
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (40% confident): below the confidence bar"
+    },
+    "Matthew": {
+     "worth_voting": true,
+     "reason": "Confident enough (60%)."
+    },
+    "Clayton": {
+     "worth_voting": false,
+     "reason": "Sitting out: LYV leans +0.07% (up, p=0.46), target $195.9 (no change), 50% range $193.96 to $198.13; vol 1.58%/day; abstain (0.046 vols, needs 0.1)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "no",
+     "reason": "The breakout is real: a new 52-week high at $195.90 on 1.6x volume, above the 50-day average. But after the debate I'm at 48%, below a coin flip. No catalyst, and the research is unverified X posts. Clayton's model abstains (p=0.46). Price is extended +5.7% over the 20-day average, so a retest near $193.5 is likely. Last week only 11 of 32 trades paid. I passed on worth-voting at 40% confidence, and the rule's backtested edge is modest at best. Being right more often means skipping sub-50% setups, so I vote no despite arguing for it."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "Both cases together give 41% odds the trade profits, below my 55% bar."
+    },
+    "Clayton": {
+     "vote": "no",
+     "reason": "Stats lean up (+0.07%) but too weakly to make a call."
+    }
+   },
+   "trade_open": false,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.07,
+    "probability": 0.46
+   }
+  },
+  {
+   "ticker": "JNJ",
+   "run_id": "JNJ-2026-12-11-20261214T140521Z",
+   "as_of": "2026-12-11",
+   "proposal": {
+    "symbol": "JNJ",
+    "side": "SELL",
+    "qty": 1,
+    "entry_usd": 258.51,
+    "horizon": "next session close",
+    "why": "research leans negative (-5 net signals)",
+    "stop_loss_pct": 5.0,
+    "hold_days": 1
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (45% confident): below the confidence bar"
+    },
+    "Matthew": {
+     "worth_voting": true,
+     "reason": "Confident enough (90%)."
+    },
+    "Clayton": {
+     "worth_voting": true,
+     "reason": "Stats make a call: buy (up, p=48%)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "no",
+     "reason": "I argued for the trade and still think the milvexian miss is real: the Fiscal.Ai headline matches the X posts and the premarket drop. But the case is weak. If we fill near the $255 open, the gap is already priced. Clayton's stats lean slightly up (p=0.48, target $258.51 = no change). JNJ is a defensive name with several positive readouts that could offset the miss. My odds are 45%, below the bar. Skip it; a coin-flip short doesn't move us toward the goal."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "Both cases together give 38% odds the trade profits, below my 55% bar."
+    },
+    "Clayton": {
+     "vote": "no",
+     "reason": "Stats point up (+0.17%), not down."
+    }
+   },
+   "trade_open": false,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.17,
+    "probability": 0.48
+   }
+  },
+  {
+   "ticker": "ABBV",
+   "run_id": "ABBV-2026-12-11-20261214T140708Z",
+   "as_of": "2026-12-11",
+   "proposal": {
+    "symbol": "ABBV",
+    "side": "BUY",
+    "qty": 1.72,
+    "entry_usd": 290.69,
+    "horizon": "next session close",
+    "why": "research is neutral, so following Clayton's stats (up)",
+    "stop_loss_pct": 5.0,
+    "hold_days": 1
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (35% confident): Only a coin-flip stats signal (p=0.47, no-change target) supports the trade. The positive news is unverified and likely priced in, and the backtest shows stats-only calls lose after costs."
+    },
+    "Matthew": {
+     "worth_voting": true,
+     "reason": "Confident enough (75%)."
+    },
+    "Clayton": {
+     "worth_voting": true,
+     "reason": "Stats make a call: buy (up, p=47%)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "no",
+     "reason": "Even as the bull, I can't back this. The only support is Clayton's stats: p=0.47 with a no-change target, and an out-of-sample miss equal to a no-change guess. Stats-only calls backtest at -0.15% per trade after costs. The EPCORE and BofA headlines are unverified and likely priced in. I put the odds at 45%, below a coin flip once costs are counted. Matthew's 29% overstates the downside, but the conclusion is the same: there is no edge. Skipping protects the 50-trade record."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "Both cases together give 37% odds the trade profits, below my 55% bar."
+    },
+    "Clayton": {
+     "vote": "yes",
+     "reason": "Stats call it: buy (up +0.15%, p=47%)."
+    }
+   },
+   "trade_open": false,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.15,
+    "probability": 0.47
+   }
+  }
+ ],
  "report_card": {
   "Patrick": "D",
   "Matthew": "I",
@@ -21,32 +171,11 @@
   "clayton_z_call": 0.1,
   "changes": []
  },
- "stopped": "LYV: stopped, OpenAI generation failed (HTTP 404).",
+ "stopped": null,
  "costs_usd": {
-  "Cameron": 0.0877,
-  "Patrick": 0.0249,
+  "Cameron": 0.2614,
+  "Patrick": 0.2616,
   "Patrick_reviews_part": 0.0
  },
- "claude_total_spent_usd": 1.8413,
- "matthew_openai": {
-  "completed_calls": 0,
-  "reserved_usd": 0.008557,
-  "total_reserved_usd": 0.216818
- },
- "paper_learning": {
-  "Patrick": {
-   "opportunities": 0,
-   "ballots": 0,
-   "backed": 0,
-   "settled_ballots": 0,
-   "correct": 0
-  },
-  "Matthew": {
-   "opportunities": 0,
-   "ballots": 0,
-   "backed": 0,
-   "settled_ballots": 0,
-   "correct": 0
-  }
- }
+ "claude_total_spent_usd": 2.1029
 }

@@ -1,0 +1,1304 @@
+{
+ "status": "pending",
+ "run_id": "JNJ-2026-12-11-20261214T140521Z",
+ "case": {
+  "case_id": "JNJ-2026-12-11",
+  "ticker": "JNJ",
+  "source": "Alpaca market data (real)",
+  "as_of": "2026-12-11",
+  "horizon": "next session close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.05,
+  "prior_closes_usd": [
+   266.77,
+   257.26,
+   258.51
+  ],
+  "price_history_usd": [
+   201.18,
+   201.15,
+   201.08,
+   198.28,
+   197.76,
+   197.43,
+   195.8,
+   202.26,
+   205.59,
+   207.22,
+   209.81,
+   204.92,
+   206.11,
+   203.99,
+   202.17,
+   203.04,
+   201.55,
+   203.53,
+   203.25,
+   203.21,
+   202.66,
+   202.67,
+   203.02,
+   200.05,
+   200.54,
+   203.2,
+   201.51,
+   200.21,
+   205.42,
+   209.32,
+   214.1,
+   215.06,
+   214.19,
+   213.65,
+   213.46,
+   214.06,
+   215.6,
+   216.85,
+   219.78,
+   223.05,
+   222.52,
+   222.64,
+   226.04,
+   228.28,
+   229.59,
+   232.89,
+   235.03,
+   233.75,
+   233.44,
+   235.83,
+   239.46,
+   238.34,
+   238.36,
+   239.88,
+   241.75,
+   237.41,
+   240.73,
+   242.49,
+   241.4,
+   239.66,
+   244.6,
+   244.62,
+   242.9,
+   241.46,
+   235.9,
+   236.75,
+   238.74,
+   239.92,
+   239.25,
+   238.3,
+   237.83,
+   239.46,
+   234.44,
+   233.56,
+   233.95,
+   231.78,
+   231.76,
+   231.59,
+   236.2,
+   235.62,
+   236.67,
+   238.73,
+   240.53,
+   240.3,
+   239.26,
+   237.09,
+   234.74,
+   237.58,
+   237.55,
+   234.74,
+   234.23,
+   236.32,
+   234.92,
+   230.91,
+   230.49,
+   227.1,
+   222.62,
+   222.57,
+   227.05,
+   223.94,
+   221.79,
+   224.22,
+   223.79,
+   226.37,
+   223.65,
+   220.66,
+   222.07,
+   221.0,
+   219.01,
+   217.84,
+   217.97,
+   220.86,
+   226.88,
+   227.22,
+   223.23,
+   225.38,
+   226.57,
+   225.71,
+   228.2,
+   230.74,
+   228.04,
+   229.0,
+   228.53,
+   223.01,
+   221.3,
+   220.72,
+   221.41,
+   226.02,
+   230.42,
+   229.86,
+   234.67,
+   236.17,
+   235.96,
+   238.47,
+   233.46,
+   232.93,
+   231.62,
+   226.1,
+   229.06,
+   236.84,
+   238.63,
+   242.37,
+   251.86,
+   255.88,
+   251.47,
+   251.53,
+   260.45,
+   256.73,
+   264.53,
+   260.67,
+   256.5,
+   254.4,
+   255.32,
+   251.27,
+   244.55,
+   247.09,
+   250.52,
+   246.4,
+   248.19,
+   253.17,
+   256.83,
+   260.82,
+   263.28,
+   264.05,
+   263.05,
+   253.33,
+   253.94,
+   251.91,
+   252.43,
+   255.06,
+   254.69,
+   256.7,
+   259.06,
+   257.19,
+   258.2,
+   259.53,
+   257.75,
+   259.85,
+   268.3,
+   270.71,
+   264.95,
+   267.62,
+   270.34,
+   271.87,
+   268.77,
+   264.44,
+   266.69,
+   264.47,
+   269.95,
+   274.05,
+   277.07,
+   273.87,
+   267.83,
+   265.8,
+   265.04,
+   264.37,
+   265.08,
+   265.8,
+   265.97,
+   268.91,
+   268.59,
+   268.21,
+   267.97,
+   267.86,
+   269.45,
+   269.85,
+   270.68,
+   266.22,
+   263.71,
+   257.42,
+   254.75,
+   251.53,
+   253.54,
+   257.21,
+   255.21,
+   260.2,
+   262.79,
+   247.34,
+   252.66,
+   252.05,
+   254.27,
+   252.74,
+   258.13,
+   256.35,
+   266.39,
+   262.53,
+   265.02,
+   267.4,
+   269.94,
+   273.79,
+   271.89,
+   269.23,
+   264.84,
+   274.97,
+   271.1,
+   274.96,
+   280.72,
+   279.38,
+   278.94,
+   282.15,
+   284.55,
+   281.22,
+   277.33,
+   271.36,
+   265.9,
+   269.49,
+   268.83,
+   276.52,
+   273.97,
+   275.62,
+   270.91,
+   266.06,
+   267.58,
+   264.33,
+   268.36,
+   267.88,
+   267.66,
+   266.77,
+   257.26,
+   258.51
+  ],
+  "benchmark_history_usd": [
+   728.16,
+   721.09,
+   724.57,
+   724.61,
+   703.47,
+   705.35
+  ],
+  "research": [
+   {
+    "agent": "Cameron",
+    "ticker": "JNJ",
+    "source": "X via Grok x_search",
+    "timestamp": "2026-12-14T14:05:21Z",
+    "finding": "Posts focus on JNJ down ~1.3% premarket tied to partner BMY's Phase 3 milvexian stroke trial miss; some mention dividend history and technical levels.",
+    "uncertainty": "Very few posts overall (mostly premarket movers from trader accounts); trial details from one user citing BMS news and one citing CNBC; no confirmation from JNJ official account; small sample may miss broader context. (Source check: 2 claimed fact(s) came from small or unverified accounts and were moved to speculation; no fact is confirmed by a trusted outlet or official account.)",
+    "links": [
+     "https://x.com/rodalmighty/status/2132474865986965786",
+     "https://x.com/CTKCapitalIntel/status/2132462258143776941",
+     "https://x.com/RealOptionsPlug/status/2132475152336069055",
+     "https://x.com/masked_investor/status/2132282674718867647",
+     "https://x.com/Lucky_m_X/status/2132116629970448868"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "JNJ",
+    "source": "X post by @rodalmighty (small or unverified account)",
+    "timestamp": "2026-12-14T13:56:42Z",
+    "finding": "Unconfirmed claim (small or unverified account): BMS and JNJ said Phase 3 LIBREXIA Stroke trial of milvexian missed primary endpoint of reducing recurrent stroke; numerical reduction but not statistical superiority vs placebo; no rise in major bleeding; AF trial topline due Q1 2027.",
+    "uncertainty": "Single post from a small or unverified account; no trusted source confirms it, so treat it as hearsay. It is opinion or a guess, not a reported fact.",
+    "links": [
+     "https://x.com/rodalmighty/status/2132474865986965786"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "JNJ",
+    "source": "X post by @CTKCapitalIntel (small or unverified account)",
+    "timestamp": "2026-12-14T13:06:36Z",
+    "finding": "Unconfirmed claim (small or unverified account): JNJ and BMY say milvexian missed main goal of preventing repeat strokes in late-stage trial per CNBC; JNJ at $255 premarket down 1.4%.",
+    "uncertainty": "Single post from a small or unverified account; no trusted source confirms it, so treat it as hearsay. It is opinion or a guess, not a reported fact.",
+    "links": [
+     "https://x.com/CTKCapitalIntel/status/2132462258143776941"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "JNJ",
+    "source": "X post by @RealOptionsPlug (small or unverified account)",
+    "timestamp": "2026-12-14T13:57:50Z",
+    "finding": "Speculation: $JNJ breaking marked support area and trendline this morning; may sweep low of $252.75-250.25.",
+    "uncertainty": "Single post from a small or unverified account; no trusted source confirms it, so treat it as hearsay. It is opinion or a guess, not a reported fact.",
+    "links": [
+     "https://x.com/RealOptionsPlug/status/2132475152336069055"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "JNJ",
+    "source": "X post by @masked_investor (small or unverified account)",
+    "timestamp": "2026-12-14T01:13:00Z",
+    "finding": "Speculation: JNJ guided 2027 earnings to $10.90-$11.10 per share, below Street $11.55 expectation.",
+    "uncertainty": "Single post from a small or unverified account; no trusted source confirms it, so treat it as hearsay. It is opinion or a guess, not a reported fact.",
+    "links": [
+     "https://x.com/masked_investor/status/2132282674718867647"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "JNJ",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-14T13:01:36Z",
+    "finding": "Johnson & Johnson and Bristol Myers Squibb Report Phase 3 Failure for Milvexian. Johnson & Johnson and Bristol Myers Squibb announced that a Phase 3 study of the experimental anticoagulant milvexian failed to meet its primary endpoint in secondary stroke prevention.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/bristol-myers-j-j-anticoagulant-fails-in-secondary-stroke-study-ce7850ded889f22d"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "JNJ",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-14T02:01:31Z",
+    "finding": "Johnson & Johnson Announces New Findings for IMAAVY in Warm Autoimmune Hemolytic Anemia. Johnson & Johnson reported new findings from the Phase 2/3 ENERGY study of IMAAVY, showing sustained improvements in hemoglobin and fatigue scores in patients with warm autoimmune hemolytic anemia.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.prnewswire.com/news-releases/johnson--johnson-announces-imaavy-nipocalimab-aahu-achieved-and-maintained-hemoglobin-improvements-with-a-60-steroid-reduction-through-nearly-one-year-in-warm-autoimmune-hemolytic-anemia-302964928.html"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "JNJ",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-14T02:01:31Z",
+    "finding": "Johnson & Johnson Announces Phase 2 Results for Bleximenib in Relapsed or Refractory AML. Johnson & Johnson reported positive interim results from the Phase 2 cAMeLot-1 study of bleximenib, an investigational oral menin inhibitor for patients with relapsed or refractory acute myeloid leukemia.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.prnewswire.com/news-releases/johnson--johnson-reports-strong-remission-rates-in-relapsed-or-refractory-acute-myeloid-leukemia-with-bleximenib-an-investigational-menin-inhibitor-302966165.html"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "JNJ",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-13T02:01:45Z",
+    "finding": "Johnson & Johnson Announces Long-Term Results from Phase 3 PERSEUS Study. Johnson & Johnson reported long-term results from the Phase 3 PERSEUS study, demonstrating the efficacy of a DARZALEX FASPRO-based regimen in transplant-eligible patients with newly diagnosed multiple myeloma.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.prnewswire.com/news-releases/johnson--johnson-reports-deep-durable-responses-with-darzalex-faspro-daratumumab-and-hyaluronidase-fihj-based-quadruplet-regimen-in-newly-diagnosed-multiple-myeloma-after-nearly-seven-years-of-follow-up-302966041.html"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "JNJ",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-13T02:01:45Z",
+    "finding": "Johnson & Johnson Announces Positive Phase 3 Results for Multiple Myeloma Combination Therapy. Johnson & Johnson reported significant improvements in progression-free and overall survival in the Phase 3 MonumenTAL-6 study evaluating talquetamab in combination with teclistamab or pomalidomide for relapsed or refractory multiple myeloma.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.globenewswire.com/news-release/2026/12/12/3420299/0/en/johnson-johnson-reports-unprecedented-89-progression-free-survival-and-91-overall-survival-benefit-at-one-year-with-talvey-talquetamab-plus-teclistamab-versus-standard-of-care.html"
+    ]
+   }
+  ]
+ },
+ "pub": {
+  "case_id": "JNJ-2026-12-11",
+  "ticker": "JNJ",
+  "source": "Alpaca market data (real)",
+  "as_of": "2026-12-11",
+  "horizon": "next session close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.05,
+  "prior_closes_usd": [
+   266.77,
+   257.26,
+   258.51
+  ],
+  "price_history_usd": [
+   201.18,
+   201.15,
+   201.08,
+   198.28,
+   197.76,
+   197.43,
+   195.8,
+   202.26,
+   205.59,
+   207.22,
+   209.81,
+   204.92,
+   206.11,
+   203.99,
+   202.17,
+   203.04,
+   201.55,
+   203.53,
+   203.25,
+   203.21,
+   202.66,
+   202.67,
+   203.02,
+   200.05,
+   200.54,
+   203.2,
+   201.51,
+   200.21,
+   205.42,
+   209.32,
+   214.1,
+   215.06,
+   214.19,
+   213.65,
+   213.46,
+   214.06,
+   215.6,
+   216.85,
+   219.78,
+   223.05,
+   222.52,
+   222.64,
+   226.04,
+   228.28,
+   229.59,
+   232.89,
+   235.03,
+   233.75,
+   233.44,
+   235.83,
+   239.46,
+   238.34,
+   238.36,
+   239.88,
+   241.75,
+   237.41,
+   240.73,
+   242.49,
+   241.4,
+   239.66,
+   244.6,
+   244.62,
+   242.9,
+   241.46,
+   235.9,
+   236.75,
+   238.74,
+   239.92,
+   239.25,
+   238.3,
+   237.83,
+   239.46,
+   234.44,
+   233.56,
+   233.95,
+   231.78,
+   231.76,
+   231.59,
+   236.2,
+   235.62,
+   236.67,
+   238.73,
+   240.53,
+   240.3,
+   239.26,
+   237.09,
+   234.74,
+   237.58,
+   237.55,
+   234.74,
+   234.23,
+   236.32,
+   234.92,
+   230.91,
+   230.49,
+   227.1,
+   222.62,
+   222.57,
+   227.05,
+   223.94,
+   221.79,
+   224.22,
+   223.79,
+   226.37,
+   223.65,
+   220.66,
+   222.07,
+   221.0,
+   219.01,
+   217.84,
+   217.97,
+   220.86,
+   226.88,
+   227.22,
+   223.23,
+   225.38,
+   226.57,
+   225.71,
+   228.2,
+   230.74,
+   228.04,
+   229.0,
+   228.53,
+   223.01,
+   221.3,
+   220.72,
+   221.41,
+   226.02,
+   230.42,
+   229.86,
+   234.67,
+   236.17,
+   235.96,
+   238.47,
+   233.46,
+   232.93,
+   231.62,
+   226.1,
+   229.06,
+   236.84,
+   238.63,
+   242.37,
+   251.86,
+   255.88,
+   251.47,
+   251.53,
+   260.45,
+   256.73,
+   264.53,
+   260.67,
+   256.5,
+   254.4,
+   255.32,
+   251.27,
+   244.55,
+   247.09,
+   250.52,
+   246.4,
+   248.19,
+   253.17,
+   256.83,
+   260.82,
+   263.28,
+   264.05,
+   263.05,
+   253.33,
+   253.94,
+   251.91,
+   252.43,
+   255.06,
+   254.69,
+   256.7,
+   259.06,
+   257.19,
+   258.2,
+   259.53,
+   257.75,
+   259.85,
+   268.3,
+   270.71,
+   264.95,
+   267.62,
+   270.34,
+   271.87,
+   268.77,
+   264.44,
+   266.69,
+   264.47,
+   269.95,
+   274.05,
+   277.07,
+   273.87,
+   267.83,
+   265.8,
+   265.04,
+   264.37,
+   265.08,
+   265.8,
+   265.97,
+   268.91,
+   268.59,
+   268.21,
+   267.97,
+   267.86,
+   269.45,
+   269.85,
+   270.68,
+   266.22,
+   263.71,
+   257.42,
+   254.75,
+   251.53,
+   253.54,
+   257.21,
+   255.21,
+   260.2,
+   262.79,
+   247.34,
+   252.66,
+   252.05,
+   254.27,
+   252.74,
+   258.13,
+   256.35,
+   266.39,
+   262.53,
+   265.02,
+   267.4,
+   269.94,
+   273.79,
+   271.89,
+   269.23,
+   264.84,
+   274.97,
+   271.1,
+   274.96,
+   280.72,
+   279.38,
+   278.94,
+   282.15,
+   284.55,
+   281.22,
+   277.33,
+   271.36,
+   265.9,
+   269.49,
+   268.83,
+   276.52,
+   273.97,
+   275.62,
+   270.91,
+   266.06,
+   267.58,
+   264.33,
+   268.36,
+   267.88,
+   267.66,
+   266.77,
+   257.26,
+   258.51
+  ],
+  "benchmark_history_usd": [
+   728.16,
+   721.09,
+   724.57,
+   724.61,
+   703.47,
+   705.35
+  ],
+  "research": [
+   {
+    "agent": "Cameron",
+    "ticker": "JNJ",
+    "source": "X via Grok x_search",
+    "timestamp": "2026-12-14T14:05:21Z",
+    "finding": "Posts focus on JNJ down ~1.3% premarket tied to partner BMY's Phase 3 milvexian stroke trial miss; some mention dividend history and technical levels.",
+    "uncertainty": "Very few posts overall (mostly premarket movers from trader accounts); trial details from one user citing BMS news and one citing CNBC; no confirmation from JNJ official account; small sample may miss broader context. (Source check: 2 claimed fact(s) came from small or unverified accounts and were moved to speculation; no fact is confirmed by a trusted outlet or official account.)",
+    "links": [
+     "https://x.com/rodalmighty/status/2132474865986965786",
+     "https://x.com/CTKCapitalIntel/status/2132462258143776941",
+     "https://x.com/RealOptionsPlug/status/2132475152336069055",
+     "https://x.com/masked_investor/status/2132282674718867647",
+     "https://x.com/Lucky_m_X/status/2132116629970448868"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "JNJ",
+    "source": "X post by @rodalmighty (small or unverified account)",
+    "timestamp": "2026-12-14T13:56:42Z",
+    "finding": "Unconfirmed claim (small or unverified account): BMS and JNJ said Phase 3 LIBREXIA Stroke trial of milvexian missed primary endpoint of reducing recurrent stroke; numerical reduction but not statistical superiority vs placebo; no rise in major bleeding; AF trial topline due Q1 2027.",
+    "uncertainty": "Single post from a small or unverified account; no trusted source confirms it, so treat it as hearsay. It is opinion or a guess, not a reported fact.",
+    "links": [
+     "https://x.com/rodalmighty/status/2132474865986965786"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "JNJ",
+    "source": "X post by @CTKCapitalIntel (small or unverified account)",
+    "timestamp": "2026-12-14T13:06:36Z",
+    "finding": "Unconfirmed claim (small or unverified account): JNJ and BMY say milvexian missed main goal of preventing repeat strokes in late-stage trial per CNBC; JNJ at $255 premarket down 1.4%.",
+    "uncertainty": "Single post from a small or unverified account; no trusted source confirms it, so treat it as hearsay. It is opinion or a guess, not a reported fact.",
+    "links": [
+     "https://x.com/CTKCapitalIntel/status/2132462258143776941"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "JNJ",
+    "source": "X post by @RealOptionsPlug (small or unverified account)",
+    "timestamp": "2026-12-14T13:57:50Z",
+    "finding": "Speculation: $JNJ breaking marked support area and trendline this morning; may sweep low of $252.75-250.25.",
+    "uncertainty": "Single post from a small or unverified account; no trusted source confirms it, so treat it as hearsay. It is opinion or a guess, not a reported fact.",
+    "links": [
+     "https://x.com/RealOptionsPlug/status/2132475152336069055"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "JNJ",
+    "source": "X post by @masked_investor (small or unverified account)",
+    "timestamp": "2026-12-14T01:13:00Z",
+    "finding": "Speculation: JNJ guided 2027 earnings to $10.90-$11.10 per share, below Street $11.55 expectation.",
+    "uncertainty": "Single post from a small or unverified account; no trusted source confirms it, so treat it as hearsay. It is opinion or a guess, not a reported fact.",
+    "links": [
+     "https://x.com/masked_investor/status/2132282674718867647"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "JNJ",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-14T13:01:36Z",
+    "finding": "Johnson & Johnson and Bristol Myers Squibb Report Phase 3 Failure for Milvexian. Johnson & Johnson and Bristol Myers Squibb announced that a Phase 3 study of the experimental anticoagulant milvexian failed to meet its primary endpoint in secondary stroke prevention.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/bristol-myers-j-j-anticoagulant-fails-in-secondary-stroke-study-ce7850ded889f22d"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "JNJ",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-14T02:01:31Z",
+    "finding": "Johnson & Johnson Announces New Findings for IMAAVY in Warm Autoimmune Hemolytic Anemia. Johnson & Johnson reported new findings from the Phase 2/3 ENERGY study of IMAAVY, showing sustained improvements in hemoglobin and fatigue scores in patients with warm autoimmune hemolytic anemia.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.prnewswire.com/news-releases/johnson--johnson-announces-imaavy-nipocalimab-aahu-achieved-and-maintained-hemoglobin-improvements-with-a-60-steroid-reduction-through-nearly-one-year-in-warm-autoimmune-hemolytic-anemia-302964928.html"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "JNJ",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-14T02:01:31Z",
+    "finding": "Johnson & Johnson Announces Phase 2 Results for Bleximenib in Relapsed or Refractory AML. Johnson & Johnson reported positive interim results from the Phase 2 cAMeLot-1 study of bleximenib, an investigational oral menin inhibitor for patients with relapsed or refractory acute myeloid leukemia.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.prnewswire.com/news-releases/johnson--johnson-reports-strong-remission-rates-in-relapsed-or-refractory-acute-myeloid-leukemia-with-bleximenib-an-investigational-menin-inhibitor-302966165.html"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "JNJ",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-13T02:01:45Z",
+    "finding": "Johnson & Johnson Announces Long-Term Results from Phase 3 PERSEUS Study. Johnson & Johnson reported long-term results from the Phase 3 PERSEUS study, demonstrating the efficacy of a DARZALEX FASPRO-based regimen in transplant-eligible patients with newly diagnosed multiple myeloma.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.prnewswire.com/news-releases/johnson--johnson-reports-deep-durable-responses-with-darzalex-faspro-daratumumab-and-hyaluronidase-fihj-based-quadruplet-regimen-in-newly-diagnosed-multiple-myeloma-after-nearly-seven-years-of-follow-up-302966041.html"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "JNJ",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-13T02:01:45Z",
+    "finding": "Johnson & Johnson Announces Positive Phase 3 Results for Multiple Myeloma Combination Therapy. Johnson & Johnson reported significant improvements in progression-free and overall survival in the Phase 3 MonumenTAL-6 study evaluating talquetamab in combination with teclistamab or pomalidomide for relapsed or refractory multiple myeloma.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.globenewswire.com/news-release/2026/12/12/3420299/0/en/johnson-johnson-reports-unprecedented-89-progression-free-survival-and-91-overall-survival-benefit-at-one-year-with-talvey-talquetamab-plus-teclistamab-versus-standard-of-care.html"
+    ]
+   }
+  ]
+ },
+ "stats": {
+  "ticker": "JNJ",
+  "horizon": "next session close",
+  "direction": "up",
+  "forecast_usd": 258.51,
+  "expected_return_pct": 0.17,
+  "probability": 0.48,
+  "expected_excess_return_pct": 0.12,
+  "supporting_evidence": [
+   "Long-run market drift adds +0.08%.",
+   "S&p 500 last 5 days adds +0.06%.",
+   "20-day trend line adds +0.03%.",
+   "1-year average move adds +0.02%.",
+   "Likely range for the next close: 50% $256.33 to $261.55, 80% $253.98 to $263.9.",
+   "Method tested on a later year it never saw (26139 stock-days): average miss 1.71% vs 1.71% for no change; its buy/sell calls were right 55% of the time.",
+   "Price -4.26% vs its 20-day average; -8.38% over 20 days, -3.67% over 5, +24.75% over a year."
+  ],
+  "contradicting_evidence": [
+   "5-day average move adds -0.01%.",
+   "Yesterday's move adds -0.01%.",
+   "Daily volatility is 1.50%, so a one-day move of that size is ordinary noise."
+  ],
+  "assumptions": [
+   "Tomorrow's return comes from the same distribution as recent daily returns.",
+   "News and research are not used; only prices."
+  ],
+  "invalidation_conditions": [
+   "A close outside $253.98 to $263.9 (the 80% range) would show the volatility estimate is too low.",
+   "The trend line breaks: price closes back through its 20-day average."
+  ],
+  "action": "buy",
+  "summary": "JNJ leans +0.17% (up, p=0.48), target $258.51 (no change), 50% range $256.33 to $261.55; vol 1.50%/day; buy (0.112 vols).",
+  "made_at": "2026-12-14T14:05:45Z"
+ },
+ "proposal": {
+  "symbol": "JNJ",
+  "side": "SELL",
+  "qty": 1,
+  "entry_usd": 258.51,
+  "horizon": "next session close",
+  "why": "research leans negative (-5 net signals)",
+  "stop_loss_pct": 5.0,
+  "hold_days": 1
+ },
+ "arguments": {
+  "Patrick": {
+   "stance": "for",
+   "points": [
+    "Confirmed catalyst: Fiscal.Ai/MarketScreener reports that JNJ and BMY said the Phase 3 milvexian secondary stroke trial missed its primary endpoint. Several X posts match this, and one cites a $255 premarket price (-1.4%).",
+    "If the short fills near $258.51, the prior close, the premarket gap to about $255 already sits in the trade's favor, roughly +1.3%.",
+    "Failed pipeline drugs often see continued selling as analysts cut peak-sales models. Milvexian was seen as a large anticoagulant franchise, and the AF trial (Q1 2027) now carries more doubt.",
+    "Momentum is negative: -8.4% over 20 days, -3.7% over 5, and the price is 4.3% below its 20-day average. An unconfirmed post says 2027 guidance came in below the Street, which would add further pressure."
+   ],
+   "risks": [
+    "If the fill happens at the open (~$255) rather than $258.51, the gap is already priced and the edge mostly disappears.",
+    "JNJ is a diversified, defensive mega-cap. Milvexian is partnered and a small share of revenue, and dip-buying is common after a -8% month.",
+    "Several positive readouts (Talvey/Tecvayli MonumenTAL-6, bleximenib, IMAAVY, PERSEUS) could offset the bad news.",
+    "Clayton's model leans slightly up (p=0.48), and the base rate this week was weak (11 of 32 trades profited). A one-day hold is close to a coin flip."
+   ],
+   "assumptions": [
+    "The milvexian failure headline is accurate. It comes from a reputable news aggregator, not only X posts.",
+    "The entry fill is near the quoted $258.51 or captures part of the gap.",
+    "The 2027 guidance-miss claim is unverified and gets little weight."
+   ],
+   "probability": 0.48,
+   "expected_return_pct": 0.1,
+   "confidence": 0.45,
+   "worth_voting": true,
+   "pass_reason": "",
+   "summary": "A confirmed Phase 3 milvexian failure plus negative momentum supports a short JNJ. But the gap may already be priced, JNJ is defensive with strong offsetting pipeline news, and stats lean up. Modest edge at best, near a coin flip.",
+   "made_at": "2026-12-14T14:06:05Z"
+  },
+  "Matthew": {
+   "stance": "against",
+   "confidence": 0.9,
+   "worth_voting": true,
+   "pass_reason": "",
+   "points": [
+    "Cameron: Very few posts overall (mostly premarket movers from trader accounts); trial details from one user citing BMS news and one citing CNBC; no confirmation from JNJ official account; small sample may miss broader context. (Source check: 2 claimed fact(s) came from small or unverified accounts and were moved to speculation; no fact is confirmed by a trusted outlet or official account.)",
+    "Cameron: Single post from a small or unverified account; no trusted source confirms it, so treat it as hearsay. It is opinion or a guess, not a reported fact.",
+    "Cameron: Single post from a small or unverified account; no trusted source confirms it, so treat it as hearsay. It is opinion or a guess, not a reported fact.",
+    "Cameron: Single post from a small or unverified account; no trusted source confirms it, so treat it as hearsay. It is opinion or a guess, not a reported fact.",
+    "Cameron: Single post from a small or unverified account; no trusted source confirms it, so treat it as hearsay. It is opinion or a guess, not a reported fact.",
+    "Dillon: Headline only; Dillon has not checked it against other sources."
+   ],
+   "risks": [
+    "Cameron: Posts focus on JNJ down ~1.3% premarket tied to partner BMY's Phase 3 milvexian stroke trial miss; some mention dividend history and technical levels.",
+    "Cameron: Unconfirmed claim (small or unverified account): BMS and JNJ said Phase 3 LIBREXIA Stroke trial of milvexian missed primary endpoint of reducing recurrent stroke; numerical reduction but not statistical superiority vs placebo; no rise in major bleeding; AF trial topline due Q1 2027.",
+    "Cameron: Unconfirmed claim (small or unverified account): JNJ and BMY say milvexian missed main goal of preventing repeat strokes in late-stage trial per CNBC; JNJ at $255 premarket down 1.4%.",
+    "Dillon: Johnson & Johnson Announces Phase 2 Results for Bleximenib in Relapsed or Refractory AML. Johnson & Johnson reported positive interim results from the Phase 2 cAMeLot-1 study of bleximenib, an investigational oral menin inhibitor for patients with relapsed or refractory acute myeloid leukemia."
+   ],
+   "assumptions": [
+    "Much of the good news is already expected by the market."
+   ],
+   "probability": 0.18,
+   "expected_return_pct": -1.92,
+   "summary": "Bear case against SELL JNJ: 18% chance it profits, 11 point(s), 4 risk(s) admitted.",
+   "made_at": "2026-12-14T14:06:07Z"
+  }
+ },
+ "gate": {
+  "Patrick": {
+   "worth_voting": false,
+   "reason": "Pass (45% confident): below the confidence bar"
+  },
+  "Matthew": {
+   "worth_voting": true,
+   "reason": "Confident enough (90%)."
+  },
+  "Clayton": {
+   "worth_voting": true,
+   "reason": "Stats make a call: buy (up, p=48%)."
+  }
+ },
+ "votes": {
+  "Patrick": {
+   "vote": "no",
+   "reason": "I argued for the trade and still think the milvexian miss is real: the Fiscal.Ai headline matches the X posts and the premarket drop. But the case is weak. If we fill near the $255 open, the gap is already priced. Clayton's stats lean slightly up (p=0.48, target $258.51 = no change). JNJ is a defensive name with several positive readouts that could offset the miss. My odds are 45%, below the bar. Skip it; a coin-flip short doesn't move us toward the goal."
+  },
+  "Matthew": {
+   "vote": "no",
+   "reason": "Both cases together give 38% odds the trade profits, below my 55% bar."
+  },
+  "Clayton": {
+   "vote": "no",
+   "reason": "Stats point up (+0.17%), not down."
+  }
+ },
+ "passed": false,
+ "risk_checks": [],
+ "trade": null,
+ "rules": {
+  "budget_usd": 1500.0,
+  "max_position_usd": 500.0,
+  "max_trades_per_day": 5,
+  "min_price_usd": 1.0,
+  "stop_loss_pct": 5.0,
+  "min_yes_votes": 2,
+  "min_confident": 2,
+  "min_confidence": 0.5,
+  "fractional_buys": true,
+  "risk_sizing": true,
+  "min_position_usd": 50.0,
+  "setup_rules": true,
+  "setup_stop_pct": 15.0,
+  "setup_limit_slack_pct": 3.0,
+  "setup_same_risk": true,
+  "starter_usd": 50.0,
+  "starter_min_odds": 0.45,
+  "max_starters_per_day": 2
+ },
+ "debate": [
+  {
+   "turn": 1,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "rebuttal",
+   "reply": "That point carries less weight than it looks. Cameron: Very few posts overall (mostly premarket movers from trader accounts); trial details from one user citing BMS news and one citing CNBC; no confirmation from JNJ official account; small sample Until that is settled the trade is a coin flip at best; I'm at 26%.",
+   "answers_point": "Confirmed catalyst: Fiscal.Ai/MarketScreener reports that JNJ and BMY said the Phase 3 milvexian secondary stroke trial missed its primary endpoint. Several X posts match this, and one cites a $255 premarket price (-1.4%).",
+   "probability": 0.26,
+   "changed_mind": false,
+   "made_at": "2026-12-14T14:06:19Z"
+  },
+  {
+   "turn": 2,
+   "speaker": "Patrick",
+   "to": "Matthew",
+   "kind": "answer",
+   "reply": "Matthew, I concede the X posts are thin and that no official JNJ post appears in our data. But the milvexian miss doesn't rest only on X. Dillon's Fiscal.Ai headline is a separate news source, and it matches two independent posts plus the ~-1.4% premarket move. Dillon hasn't cross-checked it, so it's well supported, not proven. Your 26% also conflicts with your own 'coin flip at best'. The real weakness is something else: if we fill at the ~$255 open, the gap is already priced. Clayton's target of $258.51 with a slight upward lean leaves no statistical edge. I stand by my earlier vote to pass: below 50%, low confidence.",
+   "answers_point": "Matthew's claim that the catalyst rests on few, unverified X posts with no official confirmation.",
+   "probability": 0.45,
+   "changed_mind": false,
+   "made_at": "2026-12-14T14:06:30Z"
+  },
+  {
+   "turn": 3,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "final word",
+   "reply": "Last word: Patrick's answer is fair, but this still matters more to me: \"Cameron: Single post from a small or unverified account; no trusted source confirms it, so treat it as hearsay. It is opinion or a guess, not a reported fact.\" I'm at 31%.",
+   "answers_point": "Matthew's claim that the catalyst rests on few, unverified X posts with no official confirmation.",
+   "probability": 0.31,
+   "changed_mind": false,
+   "made_at": "2026-12-14T14:06:32Z"
+  }
+ ],
+ "chat": [
+  {
+   "seq": 1,
+   "agent": "Taylor",
+   "to": [
+    "Cameron",
+    "Dillon"
+   ],
+   "kind": "open",
+   "text": "New round on JNJ (last close $258.51). Our goal is $1,000,000, one sound trade at a time. Cameron and Dillon, what have you got?",
+   "at": "2026-12-14T14:05:21Z"
+  },
+  {
+   "seq": 2,
+   "agent": "Cameron",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From X via Grok x_search: Posts focus on JNJ down ~1.3% premarket tied to partner BMY's Phase 3 milvexian stroke trial miss; some mention dividend history and technical levels. Uncertainty: Very few posts overall (mostly premarket movers from trader accounts); trial details from one user citing BMS news and one citing CNBC; no confirmation from JNJ official account; small sample may miss broader context. (Source check: 2 claimed fact(s) came from small or unverified accounts and were moved to speculation; no fact is confirmed by a trusted outlet or official account.)",
+   "at": "2026-12-14T14:05:23Z"
+  },
+  {
+   "seq": 3,
+   "agent": "Cameron",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From X post by @rodalmighty (small or unverified account): Unconfirmed claim (small or unverified account): BMS and JNJ said Phase 3 LIBREXIA Stroke trial of milvexian missed primary endpoint of reducing recurrent stroke; numerical reduction but not statistical superiority vs placebo; no rise in major bleeding; AF trial topline due Q1 2027. Uncertainty: Single post from a small or unverified account; no trusted source confirms it, so treat it as hearsay. It is opinion or a guess, not a reported fact.",
+   "at": "2026-12-14T14:05:26Z"
+  },
+  {
+   "seq": 4,
+   "agent": "Cameron",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From X post by @CTKCapitalIntel (small or unverified account): Unconfirmed claim (small or unverified account): JNJ and BMY say milvexian missed main goal of preventing repeat strokes in late-stage trial per CNBC; JNJ at $255 premarket down 1.4%. Uncertainty: Single post from a small or unverified account; no trusted source confirms it, so treat it as hearsay. It is opinion or a guess, not a reported fact.",
+   "at": "2026-12-14T14:05:28Z"
+  },
+  {
+   "seq": 5,
+   "agent": "Cameron",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From X post by @RealOptionsPlug (small or unverified account): Speculation: $JNJ breaking marked support area and trendline this morning; may sweep low of $252.75-250.25. Uncertainty: Single post from a small or unverified account; no trusted source confirms it, so treat it as hearsay. It is opinion or a guess, not a reported fact.",
+   "at": "2026-12-14T14:05:30Z"
+  },
+  {
+   "seq": 6,
+   "agent": "Cameron",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From X post by @masked_investor (small or unverified account): Speculation: JNJ guided 2027 earnings to $10.90-$11.10 per share, below Street $11.55 expectation. Uncertainty: Single post from a small or unverified account; no trusted source confirms it, so treat it as hearsay. It is opinion or a guess, not a reported fact.",
+   "at": "2026-12-14T14:05:33Z"
+  },
+  {
+   "seq": 7,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Johnson & Johnson and Bristol Myers Squibb Report Phase 3 Failure for Milvexian. Johnson & Johnson and Bristol Myers Squibb announced that a Phase 3 study of the experimental anticoagulant milvexian failed to meet its primary endpoint in secondary stroke prevention. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-14T14:05:35Z"
+  },
+  {
+   "seq": 8,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Johnson & Johnson Announces New Findings for IMAAVY in Warm Autoimmune Hemolytic Anemia. Johnson & Johnson reported new findings from the Phase 2/3 ENERGY study of IMAAVY, showing sustained improvements in hemoglobin and fatigue scores in patients with warm autoimmune hemolytic anemia. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-14T14:05:37Z"
+  },
+  {
+   "seq": 9,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Johnson & Johnson Announces Phase 2 Results for Bleximenib in Relapsed or Refractory AML. Johnson & Johnson reported positive interim results from the Phase 2 cAMeLot-1 study of bleximenib, an investigational oral menin inhibitor for patients with relapsed or refractory acute myeloid leukemia. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-14T14:05:40Z"
+  },
+  {
+   "seq": 10,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Johnson & Johnson Announces Long-Term Results from Phase 3 PERSEUS Study. Johnson & Johnson reported long-term results from the Phase 3 PERSEUS study, demonstrating the efficacy of a DARZALEX FASPRO-based regimen in transplant-eligible patients with newly diagnosed multiple myeloma. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-14T14:05:42Z"
+  },
+  {
+   "seq": 11,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Johnson & Johnson Announces Positive Phase 3 Results for Multiple Myeloma Combination Therapy. Johnson & Johnson reported significant improvements in progression-free and overall survival in the Phase 3 MonumenTAL-6 study evaluating talquetamab in combination with teclistamab or pomalidomide for relapsed or refractory multiple myeloma. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-14T14:05:44Z"
+  },
+  {
+   "seq": 12,
+   "agent": "Clayton",
+   "to": [],
+   "kind": "stats",
+   "text": "My numbers: JNJ up +0.2% to $258.51 (next session close), buy. JNJ leans +0.17% (up, p=0.48), target $258.51 (no change), 50% range $256.33 to $261.55; vol 1.50%/day; buy (0.112 vols).",
+   "at": "2026-12-14T14:05:47Z"
+  },
+  {
+   "seq": 13,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "proposal",
+   "text": "I propose SELL 1 JNJ at about $258.51, stop -5%. Why: research leans negative (-5 net signals). Patrick, make the case for it; Matthew, against it; Clayton, check the numbers.",
+   "at": "2026-12-14T14:05:49Z"
+  },
+  {
+   "seq": 14,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case for the trade: A confirmed Phase 3 milvexian failure plus negative momentum supports a short JNJ. But the gap may already be priced, JNJ is defensive with strong offsetting pipeline news, and stats lean up. Modest edge at best, near a coin flip. Main point: Confirmed catalyst: Fiscal.Ai/MarketScreener reports that JNJ and BMY said the Phase 3 milvexian secondary stroke trial missed its primary endpoint. Several X posts match this, and one cites a $255 premarket price (-1.4%). I put the odds it makes money at 48%.",
+   "at": "2026-12-14T14:06:08Z"
+  },
+  {
+   "seq": 15,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case against the trade: Bear case against SELL JNJ: 18% chance it profits, 11 point(s), 4 risk(s) admitted. Main point: Cameron: Very few posts overall (mostly premarket movers from trader accounts); trial details from one user citing BMS news and one citing CNBC; no confirmation from JNJ official account; small sample may miss broader context. (Source check: 2 claimed fact(s) came from small or unverified accounts and were moved to speculation; no fact is confirmed by a trusted outlet or official account.) I put the odds it makes money at 18%.",
+   "at": "2026-12-14T14:06:09Z"
+  },
+  {
+   "seq": 16,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "pass",
+   "text": "Worth a vote? No. Pass (45% confident): below the confidence bar",
+   "at": "2026-12-14T14:06:11Z"
+  },
+  {
+   "seq": 17,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "gate",
+   "text": "Worth a vote? Yes. Confident enough (90%).",
+   "at": "2026-12-14T14:06:13Z"
+  },
+  {
+   "seq": 18,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "gate",
+   "text": "Worth a vote? Yes. Stats make a call: buy (up, p=48%).",
+   "at": "2026-12-14T14:06:16Z"
+  },
+  {
+   "seq": 19,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "Referee check: stats lean up, against the trade (+0.17%, p=48%, a call). Patrick puts the trade's odds at 48%, Matthew at 18%; the numbers back Matthew's side.",
+   "at": "2026-12-14T14:06:18Z"
+  },
+  {
+   "seq": 20,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "That point carries less weight than it looks. Cameron: Very few posts overall (mostly premarket movers from trader accounts); trial details from one user citing BMS news and one citing CNBC; no confirmation from JNJ official account; small sample Until that is settled the trade is a coin flip at best; I'm at 26%. (Now 26% the trade makes money.)",
+   "at": "2026-12-14T14:06:20Z"
+  },
+  {
+   "seq": 21,
+   "agent": "Patrick",
+   "to": [
+    "Matthew"
+   ],
+   "kind": "debate",
+   "text": "Matthew, I concede the X posts are thin and that no official JNJ post appears in our data. But the milvexian miss doesn't rest only on X. Dillon's Fiscal.Ai headline is a separate news source, and it matches two independent posts plus the ~-1.4% premarket move. Dillon hasn't cross-checked it, so it's well supported, not proven. Your 26% also conflicts with your own 'coin flip at best'. The real weakness is something else: if we fill at the ~$255 open, the gap is already priced. Clayton's target of $258.51 with a slight upward lean leaves no statistical edge. I stand by my earlier vote to pass: below 50%, low confidence. (Now 45% the trade makes money.)",
+   "at": "2026-12-14T14:06:31Z"
+  },
+  {
+   "seq": 22,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "Last word: Patrick's answer is fair, but this still matters more to me: \"Cameron: Single post from a small or unverified account; no trusted source confirms it, so treat it as hearsay. It is opinion or a guess, not a reported fact.\" I'm at 31%. (Now 31% the trade makes money.)",
+   "at": "2026-12-14T14:06:34Z"
+  },
+  {
+   "seq": 23,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "After the debate: stats lean up, against the trade (+0.17%, p=48%, a call). Patrick puts the trade's odds at 45%, Matthew at 31%; the numbers back Matthew's side.",
+   "at": "2026-12-14T14:06:36Z"
+  },
+  {
+   "seq": 24,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "call",
+   "text": "Time to vote: yes to place it, no to skip it.",
+   "at": "2026-12-14T14:06:37Z"
+  },
+  {
+   "seq": 25,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. I argued for the trade and still think the milvexian miss is real: the Fiscal.Ai headline matches the X posts and the premarket drop. But the case is weak. If we fill near the $255 open, the gap is already priced. Clayton's stats lean slightly up (p=0.48, target $258.51 = no change). JNJ is a defensive name with several positive readouts that could offset the miss. My odds are 45%, below the bar. Skip it; a coin-flip short doesn't move us toward the goal.",
+   "at": "2026-12-14T14:06:43Z"
+  },
+  {
+   "seq": 26,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. Both cases together give 38% odds the trade profits, below my 55% bar.",
+   "at": "2026-12-14T14:06:45Z"
+  },
+  {
+   "seq": 27,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. Stats point up (+0.17%), not down.",
+   "at": "2026-12-14T14:06:48Z"
+  },
+  {
+   "seq": 28,
+   "agent": "Taylor",
+   "to": [],
+   "kind": "decision",
+   "text": "No trade: vote failed (Vote 0-3 Patrick no, Matthew no, Clayton no).",
+   "at": "2026-12-14T14:06:50Z"
+  }
+ ],
+ "chat_title": "Pre-market round: JNJ",
+ "benchmark_close_usd": 705.35,
+ "decided_at": "2026-12-14T14:06:51+00:00",
+ "modes": {
+  "Patrick": "claude",
+  "Cameron": "grok",
+  "Matthew": "mock"
+ },
+ "lessons_version": 2
+}

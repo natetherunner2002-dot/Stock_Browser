@@ -1,0 +1,1227 @@
+{
+ "status": "pending",
+ "run_id": "ABBV-2026-12-11-20261214T140708Z",
+ "case": {
+  "case_id": "ABBV-2026-12-11",
+  "ticker": "ABBV",
+  "source": "Alpaca market data (real)",
+  "as_of": "2026-12-11",
+  "horizon": "next session close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.05,
+  "prior_closes_usd": [
+   291.5,
+   292.98,
+   290.69
+  ],
+  "price_history_usd": [
+   218.5,
+   217.9,
+   223.65,
+   222.03,
+   219.47,
+   216.58,
+   216.43,
+   218.64,
+   217.37,
+   216.83,
+   220.81,
+   217.1,
+   217.76,
+   216.49,
+   220.31,
+   221.27,
+   222.09,
+   223.41,
+   223.33,
+   224.16,
+   223.02,
+   221.84,
+   222.64,
+   213.8,
+   217.41,
+   226.65,
+   217.64,
+   213.61,
+   213.67,
+   214.29,
+   215.42,
+   210.3,
+   209.79,
+   209.41,
+   211.54,
+   213.37,
+   214.57,
+   215.97,
+   219.14,
+   214.05,
+   215.79,
+   218.26,
+   220.84,
+   220.93,
+   212.41,
+   214.26,
+   218.64,
+   218.45,
+   217.73,
+   216.16,
+   222.59,
+   226.55,
+   227.88,
+   223.75,
+   219.58,
+   220.03,
+   224.57,
+   223.65,
+   222.21,
+   219.84,
+   227.29,
+   229.23,
+   228.83,
+   231.18,
+   227.38,
+   225.18,
+   222.61,
+   222.05,
+   222.86,
+   220.56,
+   214.94,
+   216.81,
+   215.18,
+   203.96,
+   201.87,
+   200.66,
+   200.6,
+   200.83,
+   202.78,
+   206.6,
+   205.01,
+   208.68,
+   212.84,
+   210.3,
+   204.36,
+   202.25,
+   201.99,
+   207.09,
+   207.9,
+   203.53,
+   202.08,
+   205.76,
+   205.67,
+   206.16,
+   205.62,
+   201.0,
+   202.4,
+   197.84,
+   198.33,
+   196.1,
+   194.78,
+   194.94,
+   201.61,
+   208.61,
+   203.95,
+   205.49,
+   203.44,
+   202.33,
+   199.99,
+   198.72,
+   200.15,
+   205.15,
+   205.77,
+   208.04,
+   207.72,
+   206.71,
+   211.08,
+   209.54,
+   211.76,
+   212.92,
+   210.3,
+   212.58,
+   215.77,
+   214.9,
+   210.16,
+   212.62,
+   214.29,
+   221.93,
+   224.11,
+   220.08,
+   222.42,
+   221.96,
+   221.64,
+   224.68,
+   218.59,
+   219.61,
+   218.33,
+   213.66,
+   227.0,
+   231.8,
+   231.84,
+   240.09,
+   248.49,
+   250.8,
+   248.15,
+   247.78,
+   257.71,
+   251.43,
+   251.26,
+   249.36,
+   246.52,
+   244.71,
+   244.76,
+   241.63,
+   242.74,
+   252.83,
+   252.97,
+   251.93,
+   254.58,
+   251.78,
+   255.36,
+   257.68,
+   255.27,
+   261.55,
+   262.01,
+   255.92,
+   249.35,
+   243.59,
+   242.21,
+   244.7,
+   242.35,
+   244.46,
+   246.38,
+   248.46,
+   247.22,
+   249.22,
+   247.82,
+   248.86,
+   257.33,
+   264.48,
+   260.3,
+   263.37,
+   263.0,
+   264.11,
+   261.29,
+   256.56,
+   254.0,
+   254.93,
+   258.43,
+   260.08,
+   258.6,
+   254.78,
+   247.31,
+   249.38,
+   253.47,
+   255.57,
+   260.14,
+   261.39,
+   260.95,
+   262.46,
+   262.24,
+   262.92,
+   263.67,
+   263.59,
+   263.51,
+   262.67,
+   264.67,
+   261.61,
+   260.24,
+   258.34,
+   261.31,
+   264.13,
+   265.15,
+   269.75,
+   270.79,
+   274.71,
+   279.32,
+   272.57,
+   281.82,
+   283.34,
+   285.46,
+   282.64,
+   288.97,
+   284.66,
+   284.92,
+   285.73,
+   286.82,
+   286.39,
+   286.26,
+   290.75,
+   294.81,
+   288.82,
+   285.89,
+   294.9,
+   287.96,
+   291.53,
+   293.31,
+   293.87,
+   294.87,
+   294.49,
+   295.0,
+   294.55,
+   292.74,
+   286.01,
+   283.57,
+   286.42,
+   288.33,
+   300.34,
+   294.49,
+   291.79,
+   290.92,
+   284.76,
+   286.3,
+   285.62,
+   289.35,
+   289.54,
+   290.8,
+   291.5,
+   292.98,
+   290.69
+  ],
+  "benchmark_history_usd": [
+   728.16,
+   721.09,
+   724.57,
+   724.61,
+   703.47,
+   705.35
+  ],
+  "research": [
+   {
+    "agent": "Cameron",
+    "ticker": "ABBV",
+    "source": "X via Grok x_search",
+    "timestamp": "2026-12-14T14:07:08Z",
+    "finding": "Conversation focuses on AbbVie's positive Phase 3 RINVOQ results in hidradenitis suppurativa; scattered spam and acquisition rumors.",
+    "uncertainty": "Only ~10 posts total; no direct company account posts; most from low-follower or unverified accounts; possible stale or unconfirmed trial details. (Source check: 1 claimed fact(s) came from small or unverified accounts and were moved to speculation; no fact is confirmed by a trusted outlet or official account.)",
+    "links": [
+     "https://x.com/doepke_michel/status/2132474364016603224",
+     "https://x.com/Rakeshre4/status/2132473803473359210",
+     "https://x.com/OzmosiHealth/status/2132476545658937819"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "ABBV",
+    "source": "X post by @doepke_michel (small or unverified account)",
+    "timestamp": "2026-12-14T13:54:42Z",
+    "finding": "Unconfirmed claim (small or unverified account): AbbVie's Upadacitinib (RINVOQ) succeeds at Week 16 in Phase 3 study of moderate to severe hidradenitis suppurativa, meeting primary endpoint.",
+    "uncertainty": "Single post from a small or unverified account; no trusted source confirms it, so treat it as hearsay. It is opinion or a guess, not a reported fact.",
+    "links": [
+     "https://x.com/doepke_michel/status/2132474364016603224"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "ABBV",
+    "source": "X post by @Rakeshre4 (small or unverified account)",
+    "timestamp": "2026-12-14T13:52:28Z",
+    "finding": "Speculation: $ABBV set to acquire $VKTX next for obesity.",
+    "uncertainty": "Single post from a small or unverified account; no trusted source confirms it, so treat it as hearsay. It is opinion or a guess, not a reported fact.",
+    "links": [
+     "https://x.com/Rakeshre4/status/2132473803473359210"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "ABBV",
+    "source": "X post by @OzmosiHealth (small or unverified account)",
+    "timestamp": "2026-12-14T14:03:22Z",
+    "finding": "Speculation: $ABBV down 0.75% today after RINVOQ HS data.",
+    "uncertainty": "Single post from a small or unverified account; no trusted source confirms it, so treat it as hearsay. It is opinion or a guess, not a reported fact.",
+    "links": [
+     "https://x.com/OzmosiHealth/status/2132476545658937819"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "ABBV",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-14T11:32:07Z",
+    "finding": "AbbVie and Genmab's Phase 3 Lymphoma Trial of Epcoritamab-Lenalidomide Combo Meets Primary Endpoint. AbbVie and Genmab announced that their Phase 3 EPCORE DLBCL-4 trial successfully met its primary endpoint in patients with relapsed or refractory diffuse large B-cell lymphoma.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/abbvie-genmab-s-phase-3-lymphoma-trial-of-epcoritamab-lenalidomide-combo-meets-primary-endpoint-ce7850d9d08cf323"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "ABBV",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-14T11:32:07Z",
+    "finding": "AbbVie Completes $100 Million License Deal Payment to Nxera Pharma. AbbVie has concluded a global license agreement with Nxera Pharma regarding an EP4 agonist program, resulting in a $100 million payment to Nxera.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/abbvie-completes-100-million-license-deal-payment-to-nxera-pharma-ce7850d9d089fe27"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "ABBV",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-14T11:32:07Z",
+    "finding": "BofA Adjusts Price Target on AbbVie to $328 From $319. Bank of America has updated its price target for AbbVie, increasing it from $319 to $328 while maintaining a Buy rating.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/bofa-adjusts-price-target-on-abbvie-to-328-from-319-keeps-buy-rating-ce7850d9d08eff26"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "ABBV",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-13T14:01:40Z",
+    "finding": "AbbVie and IGI Report Clinical Data for ISB 2001 in Multiple Myeloma. AbbVie and partner Ichnos Glenmark Innovation (IGI) shared clinical data for their investigational trispecific antibody, ISB 2001, in patients with relapsed/refractory multiple myeloma.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://pr.timesofsandiego.com/article/Ichnos-Glenmark-Innovation-IGI-Announces-Updated-Clinical-Data-of-ISB-2001-ABBV-2001-Trispecific-T-Cell-Engager-in-Heavily-Pretreated-Patients-with-RelapsedRefractory-Multiple-Myeloma-at-the-68th-ASH-Annual-Meeting/6b1e191abf22ba4892414340"
+    ]
+   }
+  ]
+ },
+ "pub": {
+  "case_id": "ABBV-2026-12-11",
+  "ticker": "ABBV",
+  "source": "Alpaca market data (real)",
+  "as_of": "2026-12-11",
+  "horizon": "next session close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.05,
+  "prior_closes_usd": [
+   291.5,
+   292.98,
+   290.69
+  ],
+  "price_history_usd": [
+   218.5,
+   217.9,
+   223.65,
+   222.03,
+   219.47,
+   216.58,
+   216.43,
+   218.64,
+   217.37,
+   216.83,
+   220.81,
+   217.1,
+   217.76,
+   216.49,
+   220.31,
+   221.27,
+   222.09,
+   223.41,
+   223.33,
+   224.16,
+   223.02,
+   221.84,
+   222.64,
+   213.8,
+   217.41,
+   226.65,
+   217.64,
+   213.61,
+   213.67,
+   214.29,
+   215.42,
+   210.3,
+   209.79,
+   209.41,
+   211.54,
+   213.37,
+   214.57,
+   215.97,
+   219.14,
+   214.05,
+   215.79,
+   218.26,
+   220.84,
+   220.93,
+   212.41,
+   214.26,
+   218.64,
+   218.45,
+   217.73,
+   216.16,
+   222.59,
+   226.55,
+   227.88,
+   223.75,
+   219.58,
+   220.03,
+   224.57,
+   223.65,
+   222.21,
+   219.84,
+   227.29,
+   229.23,
+   228.83,
+   231.18,
+   227.38,
+   225.18,
+   222.61,
+   222.05,
+   222.86,
+   220.56,
+   214.94,
+   216.81,
+   215.18,
+   203.96,
+   201.87,
+   200.66,
+   200.6,
+   200.83,
+   202.78,
+   206.6,
+   205.01,
+   208.68,
+   212.84,
+   210.3,
+   204.36,
+   202.25,
+   201.99,
+   207.09,
+   207.9,
+   203.53,
+   202.08,
+   205.76,
+   205.67,
+   206.16,
+   205.62,
+   201.0,
+   202.4,
+   197.84,
+   198.33,
+   196.1,
+   194.78,
+   194.94,
+   201.61,
+   208.61,
+   203.95,
+   205.49,
+   203.44,
+   202.33,
+   199.99,
+   198.72,
+   200.15,
+   205.15,
+   205.77,
+   208.04,
+   207.72,
+   206.71,
+   211.08,
+   209.54,
+   211.76,
+   212.92,
+   210.3,
+   212.58,
+   215.77,
+   214.9,
+   210.16,
+   212.62,
+   214.29,
+   221.93,
+   224.11,
+   220.08,
+   222.42,
+   221.96,
+   221.64,
+   224.68,
+   218.59,
+   219.61,
+   218.33,
+   213.66,
+   227.0,
+   231.8,
+   231.84,
+   240.09,
+   248.49,
+   250.8,
+   248.15,
+   247.78,
+   257.71,
+   251.43,
+   251.26,
+   249.36,
+   246.52,
+   244.71,
+   244.76,
+   241.63,
+   242.74,
+   252.83,
+   252.97,
+   251.93,
+   254.58,
+   251.78,
+   255.36,
+   257.68,
+   255.27,
+   261.55,
+   262.01,
+   255.92,
+   249.35,
+   243.59,
+   242.21,
+   244.7,
+   242.35,
+   244.46,
+   246.38,
+   248.46,
+   247.22,
+   249.22,
+   247.82,
+   248.86,
+   257.33,
+   264.48,
+   260.3,
+   263.37,
+   263.0,
+   264.11,
+   261.29,
+   256.56,
+   254.0,
+   254.93,
+   258.43,
+   260.08,
+   258.6,
+   254.78,
+   247.31,
+   249.38,
+   253.47,
+   255.57,
+   260.14,
+   261.39,
+   260.95,
+   262.46,
+   262.24,
+   262.92,
+   263.67,
+   263.59,
+   263.51,
+   262.67,
+   264.67,
+   261.61,
+   260.24,
+   258.34,
+   261.31,
+   264.13,
+   265.15,
+   269.75,
+   270.79,
+   274.71,
+   279.32,
+   272.57,
+   281.82,
+   283.34,
+   285.46,
+   282.64,
+   288.97,
+   284.66,
+   284.92,
+   285.73,
+   286.82,
+   286.39,
+   286.26,
+   290.75,
+   294.81,
+   288.82,
+   285.89,
+   294.9,
+   287.96,
+   291.53,
+   293.31,
+   293.87,
+   294.87,
+   294.49,
+   295.0,
+   294.55,
+   292.74,
+   286.01,
+   283.57,
+   286.42,
+   288.33,
+   300.34,
+   294.49,
+   291.79,
+   290.92,
+   284.76,
+   286.3,
+   285.62,
+   289.35,
+   289.54,
+   290.8,
+   291.5,
+   292.98,
+   290.69
+  ],
+  "benchmark_history_usd": [
+   728.16,
+   721.09,
+   724.57,
+   724.61,
+   703.47,
+   705.35
+  ],
+  "research": [
+   {
+    "agent": "Cameron",
+    "ticker": "ABBV",
+    "source": "X via Grok x_search",
+    "timestamp": "2026-12-14T14:07:08Z",
+    "finding": "Conversation focuses on AbbVie's positive Phase 3 RINVOQ results in hidradenitis suppurativa; scattered spam and acquisition rumors.",
+    "uncertainty": "Only ~10 posts total; no direct company account posts; most from low-follower or unverified accounts; possible stale or unconfirmed trial details. (Source check: 1 claimed fact(s) came from small or unverified accounts and were moved to speculation; no fact is confirmed by a trusted outlet or official account.)",
+    "links": [
+     "https://x.com/doepke_michel/status/2132474364016603224",
+     "https://x.com/Rakeshre4/status/2132473803473359210",
+     "https://x.com/OzmosiHealth/status/2132476545658937819"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "ABBV",
+    "source": "X post by @doepke_michel (small or unverified account)",
+    "timestamp": "2026-12-14T13:54:42Z",
+    "finding": "Unconfirmed claim (small or unverified account): AbbVie's Upadacitinib (RINVOQ) succeeds at Week 16 in Phase 3 study of moderate to severe hidradenitis suppurativa, meeting primary endpoint.",
+    "uncertainty": "Single post from a small or unverified account; no trusted source confirms it, so treat it as hearsay. It is opinion or a guess, not a reported fact.",
+    "links": [
+     "https://x.com/doepke_michel/status/2132474364016603224"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "ABBV",
+    "source": "X post by @Rakeshre4 (small or unverified account)",
+    "timestamp": "2026-12-14T13:52:28Z",
+    "finding": "Speculation: $ABBV set to acquire $VKTX next for obesity.",
+    "uncertainty": "Single post from a small or unverified account; no trusted source confirms it, so treat it as hearsay. It is opinion or a guess, not a reported fact.",
+    "links": [
+     "https://x.com/Rakeshre4/status/2132473803473359210"
+    ]
+   },
+   {
+    "agent": "Cameron",
+    "ticker": "ABBV",
+    "source": "X post by @OzmosiHealth (small or unverified account)",
+    "timestamp": "2026-12-14T14:03:22Z",
+    "finding": "Speculation: $ABBV down 0.75% today after RINVOQ HS data.",
+    "uncertainty": "Single post from a small or unverified account; no trusted source confirms it, so treat it as hearsay. It is opinion or a guess, not a reported fact.",
+    "links": [
+     "https://x.com/OzmosiHealth/status/2132476545658937819"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "ABBV",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-14T11:32:07Z",
+    "finding": "AbbVie and Genmab's Phase 3 Lymphoma Trial of Epcoritamab-Lenalidomide Combo Meets Primary Endpoint. AbbVie and Genmab announced that their Phase 3 EPCORE DLBCL-4 trial successfully met its primary endpoint in patients with relapsed or refractory diffuse large B-cell lymphoma.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/abbvie-genmab-s-phase-3-lymphoma-trial-of-epcoritamab-lenalidomide-combo-meets-primary-endpoint-ce7850d9d08cf323"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "ABBV",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-14T11:32:07Z",
+    "finding": "AbbVie Completes $100 Million License Deal Payment to Nxera Pharma. AbbVie has concluded a global license agreement with Nxera Pharma regarding an EP4 agonist program, resulting in a $100 million payment to Nxera.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/abbvie-completes-100-million-license-deal-payment-to-nxera-pharma-ce7850d9d089fe27"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "ABBV",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-14T11:32:07Z",
+    "finding": "BofA Adjusts Price Target on AbbVie to $328 From $319. Bank of America has updated its price target for AbbVie, increasing it from $319 to $328 while maintaining a Buy rating.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/bofa-adjusts-price-target-on-abbvie-to-328-from-319-keeps-buy-rating-ce7850d9d08eff26"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "ABBV",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-13T14:01:40Z",
+    "finding": "AbbVie and IGI Report Clinical Data for ISB 2001 in Multiple Myeloma. AbbVie and partner Ichnos Glenmark Innovation (IGI) shared clinical data for their investigational trispecific antibody, ISB 2001, in patients with relapsed/refractory multiple myeloma.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://pr.timesofsandiego.com/article/Ichnos-Glenmark-Innovation-IGI-Announces-Updated-Clinical-Data-of-ISB-2001-ABBV-2001-Trispecific-T-Cell-Engager-in-Heavily-Pretreated-Patients-with-RelapsedRefractory-Multiple-Myeloma-at-the-68th-ASH-Annual-Meeting/6b1e191abf22ba4892414340"
+    ]
+   }
+  ]
+ },
+ "stats": {
+  "ticker": "ABBV",
+  "horizon": "next session close",
+  "direction": "up",
+  "forecast_usd": 290.69,
+  "expected_return_pct": 0.15,
+  "probability": 0.47,
+  "expected_excess_return_pct": 0.1,
+  "supporting_evidence": [
+   "Long-run market drift adds +0.06%.",
+   "S&p 500 last 5 days adds +0.06%.",
+   "1-year average move adds +0.03%.",
+   "Yesterday's move adds +0.01%.",
+   "Likely range for the next close: 50% $288.3 to $293.97, 80% $285.74 to $296.53.",
+   "Method tested on a later year it never saw (26139 stock-days): average miss 1.71% vs 1.71% for no change; its buy/sell calls were right 55% of the time.",
+   "Price +0.14% vs its 20-day average; -1.29% over 20 days, +0.46% over 5, +34.06% over a year."
+  ],
+  "contradicting_evidence": [
+   "Daily volatility is 1.45%, so a one-day move of that size is ordinary noise."
+  ],
+  "assumptions": [
+   "Tomorrow's return comes from the same distribution as recent daily returns.",
+   "News and research are not used; only prices."
+  ],
+  "invalidation_conditions": [
+   "A close outside $285.74 to $296.53 (the 80% range) would show the volatility estimate is too low.",
+   "The trend line breaks: price closes back through its 20-day average."
+  ],
+  "action": "buy",
+  "summary": "ABBV leans +0.15% (up, p=0.47), target $290.69 (no change), 50% range $288.3 to $293.97; vol 1.45%/day; buy (0.106 vols).",
+  "made_at": "2026-12-14T14:07:27Z"
+ },
+ "proposal": {
+  "symbol": "ABBV",
+  "side": "BUY",
+  "qty": 1.72,
+  "entry_usd": 290.69,
+  "horizon": "next session close",
+  "why": "research is neutral, so following Clayton's stats (up)",
+  "stop_loss_pct": 5.0,
+  "hold_days": 1
+ },
+ "arguments": {
+  "Patrick": {
+   "stance": "for",
+   "points": [
+    "The Phase 3 EPCORE DLBCL-4 trial meeting its primary endpoint and BofA raising its target to $328 (Buy) are headline-level positives from a mainstream outlet, but they are unverified and likely already priced by the open.",
+    "Clayton's forecast is barely positive: +0.15% expected, p=0.47, target equal to the current price. The out-of-sample error matches a no-change guess, so there is no real edge.",
+    "ABBV sits near its 20-day average with modest daily volatility (~1.45%), so a -5% stop is unlikely to trigger in one session. Downside is bounded, but so is upside."
+   ],
+   "risks": [
+    "The backtest of stats-only calls averaged -0.15% per trade after costs with a 47% win rate.",
+    "One unverified post says ABBV fell 0.75% after the RINVOQ HS data, which suggests the good news may be sold rather than bought.",
+    "The acquisition rumor (VKTX) is unconfirmed. A real large deal could pressure the acquirer's stock.",
+    "The base rate for Taylor's trades this week was 11 of 32 profitable."
+   ],
+   "assumptions": [
+    "The Fiscal.Ai/MarketScreener headlines are accurate but already reflected in the price.",
+    "There is no material scheduled catalyst before the next close.",
+    "Costs of roughly 0.05-0.1% erode the tiny expected edge."
+   ],
+   "probability": 0.45,
+   "expected_return_pct": -0.05,
+   "confidence": 0.35,
+   "worth_voting": false,
+   "pass_reason": "Only a coin-flip stats signal (p=0.47, no-change target) supports the trade. The positive news is unverified and likely priced in, and the backtest shows stats-only calls lose after costs.",
+   "summary": "The bull case is weak. The trial and BofA headlines are mildly positive but likely priced in, and the stats edge is nil (p=0.47, flat target). Expect roughly a coin flip minus costs.",
+   "made_at": "2026-12-14T14:07:41Z"
+  },
+  "Matthew": {
+   "stance": "against",
+   "confidence": 0.75,
+   "worth_voting": true,
+   "pass_reason": "",
+   "points": [
+    "Cameron: Only ~10 posts total; no direct company account posts; most from low-follower or unverified accounts; possible stale or unconfirmed trial details. (Source check: 1 claimed fact(s) came from small or unverified accounts and were moved to speculation; no fact is confirmed by a trusted outlet or official account.)",
+    "Cameron: Single post from a small or unverified account; no trusted source confirms it, so treat it as hearsay. It is opinion or a guess, not a reported fact.",
+    "Cameron: Single post from a small or unverified account; no trusted source confirms it, so treat it as hearsay. It is opinion or a guess, not a reported fact.",
+    "Cameron: Single post from a small or unverified account; no trusted source confirms it, so treat it as hearsay. It is opinion or a guess, not a reported fact.",
+    "Dillon: Headline only; Dillon has not checked it against other sources.",
+    "Dillon: Headline only; Dillon has not checked it against other sources."
+   ],
+   "risks": [
+    "Dillon: AbbVie Completes $100 Million License Deal Payment to Nxera Pharma. AbbVie has concluded a global license agreement with Nxera Pharma regarding an EP4 agonist program, resulting in a $100 million payment to Nxera.",
+    "Clayton's stats: ABBV leans +0.15% (up, p=0.47), target $290.69 (no change), 50% range $288.3 to $293.97; vol 1.45%/day; buy (0.106 vols)."
+   ],
+   "assumptions": [
+    "Much of the good news is already expected by the market."
+   ],
+   "probability": 0.15,
+   "expected_return_pct": -2.1,
+   "summary": "Bear case against BUY ABBV: 15% chance it profits, 9 point(s), 2 risk(s) admitted.",
+   "made_at": "2026-12-14T14:07:42Z"
+  }
+ },
+ "gate": {
+  "Patrick": {
+   "worth_voting": false,
+   "reason": "Pass (35% confident): Only a coin-flip stats signal (p=0.47, no-change target) supports the trade. The positive news is unverified and likely priced in, and the backtest shows stats-only calls lose after costs."
+  },
+  "Matthew": {
+   "worth_voting": true,
+   "reason": "Confident enough (75%)."
+  },
+  "Clayton": {
+   "worth_voting": true,
+   "reason": "Stats make a call: buy (up, p=47%)."
+  }
+ },
+ "votes": {
+  "Patrick": {
+   "vote": "no",
+   "reason": "Even as the bull, I can't back this. The only support is Clayton's stats: p=0.47 with a no-change target, and an out-of-sample miss equal to a no-change guess. Stats-only calls backtest at -0.15% per trade after costs. The EPCORE and BofA headlines are unverified and likely priced in. I put the odds at 45%, below a coin flip once costs are counted. Matthew's 29% overstates the downside, but the conclusion is the same: there is no edge. Skipping protects the 50-trade record."
+  },
+  "Matthew": {
+   "vote": "no",
+   "reason": "Both cases together give 37% odds the trade profits, below my 55% bar."
+  },
+  "Clayton": {
+   "vote": "yes",
+   "reason": "Stats call it: buy (up +0.15%, p=47%)."
+  }
+ },
+ "passed": false,
+ "risk_checks": [],
+ "trade": null,
+ "rules": {
+  "budget_usd": 1500.0,
+  "max_position_usd": 500.0,
+  "max_trades_per_day": 5,
+  "min_price_usd": 1.0,
+  "stop_loss_pct": 5.0,
+  "min_yes_votes": 2,
+  "min_confident": 2,
+  "min_confidence": 0.5,
+  "fractional_buys": true,
+  "risk_sizing": true,
+  "min_position_usd": 50.0,
+  "setup_rules": true,
+  "setup_stop_pct": 15.0,
+  "setup_limit_slack_pct": 3.0,
+  "setup_same_risk": true,
+  "starter_usd": 50.0,
+  "starter_min_odds": 0.45,
+  "max_starters_per_day": 2
+ },
+ "debate": [
+  {
+   "turn": 1,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "rebuttal",
+   "reply": "That point carries less weight than it looks. Cameron: Only ~10 posts total; no direct company account posts; most from low-follower or unverified accounts; possible stale or unconfirmed trial details. (Source check: 1 claimed fact(s) came from s Until that is settled the trade is a coin flip at best; I'm at 23%.",
+   "answers_point": "The Phase 3 EPCORE DLBCL-4 trial meeting its primary endpoint and BofA raising its target to $328 (Buy) are headline-level positives from a mainstream outlet, but they are unverified and likely already priced by the open.",
+   "probability": 0.23,
+   "changed_mind": false,
+   "made_at": "2026-12-14T14:07:54Z"
+  },
+  {
+   "turn": 2,
+   "speaker": "Patrick",
+   "to": "Matthew",
+   "kind": "answer",
+   "reply": "Matthew, you're right that Cameron's X posts are thin: about 10 posts, small accounts, no official confirmation. I give them no weight either way, and that cuts against the bearish 'down 0.75%' post too. My bull points rest on Dillon's Fiscal.Ai headlines (the EPCORE DLBCL-4 primary endpoint and the BofA target raised to $328), not on X chatter. Those headlines are unverified but come from a mainstream feed. Still, your conclusion is close to mine: a coin flip at best. Clayton's stats show p=0.47 with a no-change target, and stats-only calls backtest at -0.15% after costs. That supports roughly 45%, not 15-23%. I hold 45% and still say pass, not buy.",
+   "answers_point": "Matthew's claim that Cameron's thin, unverified X sourcing undercuts the case. It does, but my points rest on Dillon's Fiscal.Ai headlines and Clayton's stats, which put the odds near a coin flip (about 45%), not 23%.",
+   "probability": 0.45,
+   "changed_mind": false,
+   "made_at": "2026-12-14T14:08:03Z"
+  },
+  {
+   "turn": 3,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "final word",
+   "reply": "Last word: Patrick's answer is fair, but this still matters more to me: \"Cameron: Single post from a small or unverified account; no trusted source confirms it, so treat it as hearsay. It is opinion or a guess, not a reported fact.\" I'm at 29%.",
+   "answers_point": "Matthew's claim that Cameron's thin, unverified X sourcing undercuts the case. It does, but my points rest on Dillon's Fiscal.Ai headlines and Clayton's stats, which put the odds near a coin flip (about 45%), not 23%.",
+   "probability": 0.29,
+   "changed_mind": false,
+   "made_at": "2026-12-14T14:08:05Z"
+  }
+ ],
+ "chat": [
+  {
+   "seq": 1,
+   "agent": "Taylor",
+   "to": [
+    "Cameron",
+    "Dillon"
+   ],
+   "kind": "open",
+   "text": "New round on ABBV (last close $290.69). Our goal is $1,000,000, one sound trade at a time. Cameron and Dillon, what have you got?",
+   "at": "2026-12-14T14:07:08Z"
+  },
+  {
+   "seq": 2,
+   "agent": "Cameron",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From X via Grok x_search: Conversation focuses on AbbVie's positive Phase 3 RINVOQ results in hidradenitis suppurativa; scattered spam and acquisition rumors. Uncertainty: Only ~10 posts total; no direct company account posts; most from low-follower or unverified accounts; possible stale or unconfirmed trial details. (Source check: 1 claimed fact(s) came from small or unverified accounts and were moved to speculation; no fact is confirmed by a trusted outlet or official account.)",
+   "at": "2026-12-14T14:07:10Z"
+  },
+  {
+   "seq": 3,
+   "agent": "Cameron",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From X post by @doepke_michel (small or unverified account): Unconfirmed claim (small or unverified account): AbbVie's Upadacitinib (RINVOQ) succeeds at Week 16 in Phase 3 study of moderate to severe hidradenitis suppurativa, meeting primary endpoint. Uncertainty: Single post from a small or unverified account; no trusted source confirms it, so treat it as hearsay. It is opinion or a guess, not a reported fact.",
+   "at": "2026-12-14T14:07:12Z"
+  },
+  {
+   "seq": 4,
+   "agent": "Cameron",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From X post by @Rakeshre4 (small or unverified account): Speculation: $ABBV set to acquire $VKTX next for obesity. Uncertainty: Single post from a small or unverified account; no trusted source confirms it, so treat it as hearsay. It is opinion or a guess, not a reported fact.",
+   "at": "2026-12-14T14:07:14Z"
+  },
+  {
+   "seq": 5,
+   "agent": "Cameron",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From X post by @OzmosiHealth (small or unverified account): Speculation: $ABBV down 0.75% today after RINVOQ HS data. Uncertainty: Single post from a small or unverified account; no trusted source confirms it, so treat it as hearsay. It is opinion or a guess, not a reported fact.",
+   "at": "2026-12-14T14:07:17Z"
+  },
+  {
+   "seq": 6,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: AbbVie and Genmab's Phase 3 Lymphoma Trial of Epcoritamab-Lenalidomide Combo Meets Primary Endpoint. AbbVie and Genmab announced that their Phase 3 EPCORE DLBCL-4 trial successfully met its primary endpoint in patients with relapsed or refractory diffuse large B-cell lymphoma. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-14T14:07:19Z"
+  },
+  {
+   "seq": 7,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: AbbVie Completes $100 Million License Deal Payment to Nxera Pharma. AbbVie has concluded a global license agreement with Nxera Pharma regarding an EP4 agonist program, resulting in a $100 million payment to Nxera. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-14T14:07:21Z"
+  },
+  {
+   "seq": 8,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: BofA Adjusts Price Target on AbbVie to $328 From $319. Bank of America has updated its price target for AbbVie, increasing it from $319 to $328 while maintaining a Buy rating. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-14T14:07:24Z"
+  },
+  {
+   "seq": 9,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: AbbVie and IGI Report Clinical Data for ISB 2001 in Multiple Myeloma. AbbVie and partner Ichnos Glenmark Innovation (IGI) shared clinical data for their investigational trispecific antibody, ISB 2001, in patients with relapsed/refractory multiple myeloma. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-14T14:07:26Z"
+  },
+  {
+   "seq": 10,
+   "agent": "Clayton",
+   "to": [],
+   "kind": "stats",
+   "text": "My numbers: ABBV up +0.1% to $290.69 (next session close), buy. ABBV leans +0.15% (up, p=0.47), target $290.69 (no change), 50% range $288.3 to $293.97; vol 1.45%/day; buy (0.106 vols).",
+   "at": "2026-12-14T14:07:28Z"
+  },
+  {
+   "seq": 11,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "proposal",
+   "text": "I propose BUY 1.72 ABBV at about $290.69, stop -5%. Why: research is neutral, so following Clayton's stats (up). Patrick, make the case for it; Matthew, against it; Clayton, check the numbers.",
+   "at": "2026-12-14T14:07:30Z"
+  },
+  {
+   "seq": 12,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case for the trade: The bull case is weak. The trial and BofA headlines are mildly positive but likely priced in, and the stats edge is nil (p=0.47, flat target). Expect roughly a coin flip minus costs. Main point: The Phase 3 EPCORE DLBCL-4 trial meeting its primary endpoint and BofA raising its target to $328 (Buy) are headline-level positives from a mainstream outlet, but they are unverified and likely already priced by the open. I put the odds it makes money at 45%.",
+   "at": "2026-12-14T14:07:43Z"
+  },
+  {
+   "seq": 13,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case against the trade: Bear case against BUY ABBV: 15% chance it profits, 9 point(s), 2 risk(s) admitted. Main point: Cameron: Only ~10 posts total; no direct company account posts; most from low-follower or unverified accounts; possible stale or unconfirmed trial details. (Source check: 1 claimed fact(s) came from small or unverified accounts and were moved to speculation; no fact is confirmed by a trusted outlet or official account.) I put the odds it makes money at 15%.",
+   "at": "2026-12-14T14:07:44Z"
+  },
+  {
+   "seq": 14,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "pass",
+   "text": "Worth a vote? No. Pass (35% confident): Only a coin-flip stats signal (p=0.47, no-change target) supports the trade. The positive news is unverified and likely priced in, and the backtest shows stats-only calls lose after costs.",
+   "at": "2026-12-14T14:07:47Z"
+  },
+  {
+   "seq": 15,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "gate",
+   "text": "Worth a vote? Yes. Confident enough (75%).",
+   "at": "2026-12-14T14:07:49Z"
+  },
+  {
+   "seq": 16,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "gate",
+   "text": "Worth a vote? Yes. Stats make a call: buy (up, p=47%).",
+   "at": "2026-12-14T14:07:51Z"
+  },
+  {
+   "seq": 17,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "Referee check: stats lean up, the trade's way (+0.15%, p=47%, a call). Patrick puts the trade's odds at 45%, Matthew at 15%; the numbers back Patrick's side.",
+   "at": "2026-12-14T14:07:53Z"
+  },
+  {
+   "seq": 18,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "That point carries less weight than it looks. Cameron: Only ~10 posts total; no direct company account posts; most from low-follower or unverified accounts; possible stale or unconfirmed trial details. (Source check: 1 claimed fact(s) came from s Until that is settled the trade is a coin flip at best; I'm at 23%. (Now 23% the trade makes money.)",
+   "at": "2026-12-14T14:07:56Z"
+  },
+  {
+   "seq": 19,
+   "agent": "Patrick",
+   "to": [
+    "Matthew"
+   ],
+   "kind": "debate",
+   "text": "Matthew, you're right that Cameron's X posts are thin: about 10 posts, small accounts, no official confirmation. I give them no weight either way, and that cuts against the bearish 'down 0.75%' post too. My bull points rest on Dillon's Fiscal.Ai headlines (the EPCORE DLBCL-4 primary endpoint and the BofA target raised to $328), not on X chatter. Those headlines are unverified but come from a mainstream feed. Still, your conclusion is close to mine: a coin flip at best. Clayton's stats show p=0.47 with a no-change target, and stats-only calls backtest at -0.15% after costs. That supports roughly 45%, not 15-23%. I hold 45% and still say pass, not buy. (Now 45% the trade makes money.)",
+   "at": "2026-12-14T14:08:04Z"
+  },
+  {
+   "seq": 20,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "Last word: Patrick's answer is fair, but this still matters more to me: \"Cameron: Single post from a small or unverified account; no trusted source confirms it, so treat it as hearsay. It is opinion or a guess, not a reported fact.\" I'm at 29%. (Now 29% the trade makes money.)",
+   "at": "2026-12-14T14:08:06Z"
+  },
+  {
+   "seq": 21,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "After the debate: stats lean up, the trade's way (+0.15%, p=47%, a call). Patrick puts the trade's odds at 45%, Matthew at 29%; the numbers back Patrick's side.",
+   "at": "2026-12-14T14:08:08Z"
+  },
+  {
+   "seq": 22,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "call",
+   "text": "Time to vote: yes to place it, no to skip it.",
+   "at": "2026-12-14T14:08:09Z"
+  },
+  {
+   "seq": 23,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. Even as the bull, I can't back this. The only support is Clayton's stats: p=0.47 with a no-change target, and an out-of-sample miss equal to a no-change guess. Stats-only calls backtest at -0.15% per trade after costs. The EPCORE and BofA headlines are unverified and likely priced in. I put the odds at 45%, below a coin flip once costs are counted. Matthew's 29% overstates the downside, but the conclusion is the same: there is no edge. Skipping protects the 50-trade record.",
+   "at": "2026-12-14T14:08:15Z"
+  },
+  {
+   "seq": 24,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. Both cases together give 37% odds the trade profits, below my 55% bar.",
+   "at": "2026-12-14T14:08:18Z"
+  },
+  {
+   "seq": 25,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote yes. Stats call it: buy (up +0.15%, p=47%).",
+   "at": "2026-12-14T14:08:20Z"
+  },
+  {
+   "seq": 26,
+   "agent": "Taylor",
+   "to": [],
+   "kind": "decision",
+   "text": "No trade: vote failed (Vote 1-2 Patrick no, Matthew no, Clayton yes).",
+   "at": "2026-12-14T14:08:22Z"
+  }
+ ],
+ "chat_title": "Pre-market round: ABBV",
+ "benchmark_close_usd": 705.35,
+ "decided_at": "2026-12-14T14:08:24+00:00",
+ "modes": {
+  "Patrick": "claude",
+  "Cameron": "grok",
+  "Matthew": "mock"
+ },
+ "lessons_version": 2
+}
