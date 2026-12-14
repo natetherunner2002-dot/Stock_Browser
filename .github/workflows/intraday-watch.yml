@@ -2,11 +2,12 @@
 # for unusual moves (Clayton's numbers) and breaking single-stock news (Dillon's Alpaca/Benzinga feed);
 # only then do the paid agents run (Cameron on Grok, Patrick on Claude, debate, vote, Taylor's rules),
 # inside a hard daily cap that counts the 7:07 AM round too. The 6:15 PM run scores the day's rounds.
-# All-day trades stay simulated: Taylor's Alpaca Paper pilot skips them (status pending_simulated).
+# Nate 2026-12-14 ("I need them making trades whenever the market is open"): approved all-day trades go to
+# Taylor's Alpaca Paper pilot (--paper-eligible; its own risk gates still apply). Paper only.
 #
 # Schedules only fire from main: copy this file alone onto main to turn it on (it runs the code from
 # code_ref until the branch is merged). Repo variable INTRADAY_WATCH=off pauses the schedule;
-# INTRADAY_DAILY_CAP changes the cap (default 1.50 USD a day).
+# INTRADAY_DAILY_CAP changes the cap (default 2.00 USD a day, raised 2026-12-14 so ~3 all-day rounds fit; ~$13/week total, under the $15 budget).
 # Pushing a change to intraday-test.env on the branch runs a free dry scan (no records saved).
 name: All-day market watch
 on:
@@ -17,7 +18,7 @@ on:
     inputs:
       code_ref:
         description: "Branch with the agents' code"
-        default: "claude/agent-debate"
+        default: "8753a61c2ae7f3a29764c6f720ad98d07a59b280"
       mode:
         type: choice
         options: [auto, scan, settle]
@@ -32,7 +33,7 @@ on:
         default: claude
       daily_cap:
         description: "USD for every paid call today, the morning round included"
-        default: "1.50"
+        default: "2.00"
       dry_run:
         description: "Only list the triggers; wake nobody, save nothing"
         type: boolean
@@ -56,12 +57,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.code_ref || (github.event_name == 'push' && github.sha) || 'claude/agent-debate' }}
+          ref: ${{ inputs.code_ref || (github.event_name == 'push' && github.sha) || '8753a61c2ae7f3a29764c6f720ad98d07a59b280' }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Install the Anthropic SDK
-        run: pip install -q "anthropic>=2.17,<3"
+        run: pip install -q numpy "anthropic>=2.17,<3"
       - name: Tests (push test only; no paid calls)
         if: github.event_name == 'push'
         run: python3 -m unittest discover -s tests
@@ -81,7 +82,7 @@ jobs:
           MODE: ${{ inputs.mode || 'auto' }}
           CAMERON: ${{ inputs.cameron || 'grok' }}
           PATRICK: ${{ inputs.patrick || 'claude' }}
-          DAILY_CAP: ${{ inputs.daily_cap || vars.INTRADAY_DAILY_CAP || '1.50' }}
+          DAILY_CAP: ${{ inputs.daily_cap || vars.INTRADAY_DAILY_CAP || '2.00' }}
           DRY_RUN: ${{ inputs.dry_run || false }}
           IGNORE_HOURS: ${{ inputs.ignore_hours || false }}
         run: |
@@ -96,7 +97,7 @@ jobs:
           [ -n "${NEWS_MINUTES:-}" ] && extra+=(--news-minutes "$NEWS_MINUTES")
           if [ -n "$TOWERS_KEY" ] && [ "$DRY_RUN" != "true" ]; then export TOWERS_URL=https://agent-towers.onrender.com/events; fi
           python3 examples/intraday_watch.py --state data/daily --mode "$MODE" --cameron "$CAMERON" \
-            --patrick "$PATRICK" --allow-spend --daily-cap "$DAILY_CAP" "${extra[@]}" | tee watch-output.txt
+            --patrick "$PATRICK" --allow-spend --daily-cap "$DAILY_CAP" --effort medium --paper-eligible "${extra[@]}" | tee watch-output.txt
       - name: Save the records
         if: always() && github.event_name != 'push' && inputs.dry_run != true
         run: |
