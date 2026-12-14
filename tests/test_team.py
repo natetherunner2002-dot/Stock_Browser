@@ -104,6 +104,14 @@ class TriageTest(unittest.TestCase):
         _, chosen = self.run_board(top=3)
         self.assertEqual([c["ticker"] for c in chosen], ["GAP", "BRK", "NEWS"])
 
+    def test_each_teammate_writes_only_its_own_file(self):
+        board, _ = self.run_board(top=3)
+        files = sorted(p.name for p in Path(self.tmp.name, "board").glob("2026-12-15-morning-*.json"))
+        self.assertEqual(files, [f"2026-12-15-morning-{w}.json" for w in sorted(team.TRIAGERS)])
+        for t in board.tasks():
+            if t["kind"] == "triage":
+                self.assertEqual(t["result"]["file"], f"2026-12-15-morning-{t['owner']}.json")
+
     def test_routine_headline_is_not_news(self):
         f = team._dillon_check(case("X", headline="Analyst maintains Buy, raises price target"))
         self.assertFalse(f["news"])
@@ -123,6 +131,22 @@ class TeamworkTest(unittest.TestCase):
         self.assertEqual([(q["from"], q["to"]) for q in qa], [("Matthew", "Dillon"), ("Patrick", "Clayton")])
         self.assertIn("Tested breakout", qa[1]["answer"])
         self.assertEqual([p[2] for p in posts], ["ask", "answer", "ask", "answer"])
+
+    def test_brief_states_output_recipients_context_and_history(self):
+        import json
+        with tempfile.TemporaryDirectory() as root:
+            Path(root, "settled", "2026-12-10").mkdir(parents=True)
+            Path(root, "settled", "2026-12-10", "r.json").write_text(json.dumps(
+                {"case": {"ticker": "BRK", "as_of": "2026-12-09"}, "votes": {"Patrick": {"vote": "yes"}},
+                 "trade": {"id": "x"}, "outcome": {"return_pct": 1.2, "trade_return_pct": 1.2}}))
+            hist = team.stock_history(root, "BRK")
+        c = case("BRK", setup="breakout")
+        c["team"] = {"lane": "breakout", "why": "new high", "findings": {"Clayton": {"text": "up 3% in 5 days"}}}
+        brief = team.team_brief(c, "Matthew", hist)
+        for must in ("Your output:", "AGAINST", "Who reads it:", "Patrick", "breakout", "up 3% in 5 days",
+                     "2026-12-09: Patrick yes; traded; stock +1.20%"):
+            self.assertIn(must, brief)
+        self.assertIn("none, first time", team.team_brief(case("NEW"), "Patrick", []))
 
     def test_team_mode_off_switch(self):
         with patch.dict(os.environ, {"TEAM_MODE": "off"}):

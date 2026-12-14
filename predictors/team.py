@@ -175,16 +175,21 @@ def triage(board, cases, run="morning", log=print):
     findings = {t: {} for t in by_ticker}
 
     def worker(who):
+        # Each teammate writes its findings only to its own file (board/<day>-<run>-<agent>.json); the shared
+        # task list only gets the claim, a done mark and a one-line summary.
+        own = board.path.with_name(f"{board.day}-{run}-{who}.json")
+        mine = json.loads(own.read_text()) if own.exists() else {}
         while (task := board.claim(who, kind="triage", checker=who, run=run)) is not None:
             out = CHECKS[who](by_ticker[task["ticker"]])
-            findings[task["ticker"]][who] = out
-            board.complete(task["id"], who, out)
+            findings[task["ticker"]][who] = mine[task["ticker"]] = out
+            own.write_text(json.dumps(mine, indent=1))
+            board.complete(task["id"], who, {"file": own.name, "summary": out["text"][:160]})
+        for t, out in mine.items():  # a re-run of the same day reuses what this teammate already found
+            if t in findings:
+                findings[t].setdefault(who, out)
 
     with ThreadPoolExecutor(max_workers=len(TRIAGERS)) as pool:
         list(pool.map(worker, TRIAGERS))
-    for t in board.tasks():  # a re-run of the same day reuses what the teammates already found
-        if t["kind"] == "triage" and t.get("run") == run and t["status"] == "done" and t["ticker"] in findings:
-            findings[t["ticker"]].setdefault(t["checker"], t["result"])
     return findings
 
 
@@ -246,6 +251,61 @@ def morning_board(root, day, cases, top, emit, chat=None, explore_slots=EXPLORE_
         chat.post(LEAD, msg, to=["Patrick", "Matthew", "Cameron"], kind="board")
     emit({"type": "note", "agent": LEAD, "kind": "board", "text": msg[:1400]})
     return board, chosen
+
+
+# ---------------------------------------------------------------- role briefs: output, recipients, context
+
+ROLES = {
+    "Patrick": ("the bull (Claude)", "your case FOR Taylor's trade (stance, points, risks, odds it makes money, "
+                "confidence, worth_voting), then debate replies and a yes/no ballot",
+                "Taylor (lead) and Matthew read your case; your main point goes to Clayton or Dillon to check; "
+                "your ballot counts with Matthew's and Clayton's"),
+    "Matthew": ("the bear (Drew's agent)", "your case AGAINST Taylor's trade (stance, points, risks, odds it makes "
+                "money, confidence, worth_voting), then debate replies and a yes/no ballot",
+                "Taylor (lead) and Patrick read your case; your main worry goes to Dillon or Clayton to check; "
+                "your ballot counts with Patrick's and Clayton's"),
+}
+
+
+def stock_history(root, ticker, limit=3):
+    """This stock's last few council rounds from the records: what the team decided and how it turned out."""
+    rows = []
+    for f in list(Path(root).glob("settled/*/*.json")) + list(Path(root).glob("pending/*.json")):
+        try:
+            rec = json.loads(f.read_text())
+        except (OSError, ValueError):
+            continue
+        case = rec.get("case") or {}
+        if case.get("ticker") != ticker:
+            continue
+        votes = rec.get("votes") or {}
+        out = rec.get("outcome") or {}
+        tally = ", ".join(f"{n} {v.get('vote')}" for n, v in votes.items()) or "no vote"
+        result = (f"stock {out['return_pct']:+.2f}% next session" if isinstance(out.get("return_pct"), (int, float))
+                  else "not settled yet")
+        if isinstance(out.get("trade_return_pct"), (int, float)):
+            result += f", the proposed trade {out['trade_return_pct']:+.2f}%"
+        rows.append((case.get("as_of", ""), f"{case.get('as_of', '?')}: {tally}; "
+                     f"{'traded' if rec.get('trade') else 'no trade'}; {result}"))
+    return [r for _, r in sorted(rows, reverse=True)[:limit]]
+
+
+def team_brief(case, name, history=None):
+    """The block added to a paid agent's prompt: who it is on the team, what it must hand in, who reads it,
+    why this stock reached the council, and the team's history on it."""
+    role, output, readers = ROLES[name]
+    t = case.get("team") or {}
+    lines = [f"Team brief. You are {name}, {role}, on Taylor's team (Cameron and Dillon research, Clayton runs "
+             f"the numbers, Patrick argues for, Matthew against, Taylor leads and applies the risk rules).",
+             f"Your output: {output}.", f"Who reads it: {readers}."]
+    if t.get("lane"):
+        lines.append(f"Why this stock reached the council today: {t['lane']} ({t.get('why', '')[:200]}).")
+    for who, f in (t.get("findings") or {}).items():
+        lines.append(f"{who} found: {f.get('text', '')[:200]}")
+    if t.get("regime_line"):
+        lines.append(t["regime_line"])
+    lines.append("This stock's recent council history: " + ("; ".join(history) if history else "none, first time."))
+    return "\n".join(lines)
 
 
 # ---------------------------------------------------------------- researchers split the work

@@ -231,6 +231,7 @@ def run_cases(args, state, cases, provider, emit, cameron_provider=None, log=pri
     z_call = store["settings"]["Clayton"]["z_call"]
     taylor = taylor or Taylor(rules=RiskRules.from_env())  # one Taylor for the day: the trade limit and cash carry across the picks
     rounds, costs, stopped = [], {"Cameron": 0.0}, None
+    use_team = team.enabled()
     for case in cases:
         if cost_check and (why := cost_check(case)):
             stopped = f"{case['ticker']}: not started, {why}"
@@ -242,7 +243,6 @@ def run_cases(args, state, cases, provider, emit, cameron_provider=None, log=pri
         log(f"{case['ticker']}: {when}, {sum(r['agent'] == 'Dillon' for r in case['research'])} Dillon headline(s)")
         if case.get("setup"):
             log(f"  Setup: {case['setup']['why']}")
-        use_team = team.enabled()
         if cameron_provider and use_team and not team.cameron_needed(case):
             log("  Cameron: not needed, Dillon has headlines on this one (researchers split the stocks)")
         elif cameron_provider:
@@ -263,6 +263,10 @@ def run_cases(args, state, cases, provider, emit, cameron_provider=None, log=pri
             if use_openai:
                 bear.lessons = report_feedback.join(regime_note, lessons.prompt_block(store, BEAR),
                                                     report_feedback.prompt_block(card, BEAR, card_day))
+            if use_team:  # full context: role, exact output, recipients, why this stock, its history here
+                hist = team.stock_history(state.root, case["ticker"])
+                bull.lessons = report_feedback.join(team.team_brief(case, BULL, hist), bull.lessons)
+                bear.lessons = report_feedback.join(team.team_brief(case, BEAR, hist), bear.lessons)
             if getattr(args, "paper_learning", False):
                 for debater in (bull, bear):
                     debater.paper_learning = ballot_guidance(state.ledger, debater.name)
