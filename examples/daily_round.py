@@ -409,6 +409,11 @@ def main(argv=None, data=None, now=None):
                            matthew, emit, print)
         except (SpendCapError, ClaudeError, OpenAIError, cameron_x.SpendCapError, cameron_x.GrokError) as e:
             print(f"Broker feedback deferred: {e}")
+    if team.enabled():
+        try:
+            team.score_boards(state.root, data, today, emit)
+        except (MarketDataError, OSError, ValueError, KeyError) as e:
+            print(f"Board scorecard skipped: {e}")
     # 1b. Learn from everything settled so far (free): update the lessons memory and show it on the towers.
     store, changes = lessons.update(state.root, today)
     for note in lessons.towers_notes(store, changes):

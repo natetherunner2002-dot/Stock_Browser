@@ -235,6 +235,9 @@ def morning_board(root, day, cases, top, emit, chat=None, explore_slots=EXPLORE_
         chat.post(LEAD, f"Team board for {day}: {len(cases)} candidates from the free scan. Dillon, Clayton and "
                         f"the setup checker, claim them; I'll send only tested setups and real news to the paid "
                         f"council (plus {explore_slots} practice round).", to=list(TRIAGERS), kind="board")
+    if cases:
+        with board._locked() as b:
+            b["as_of"] = cases[0]["as_of"]  # the decision close; the board's stocks trade the session after it
     findings = triage(board, cases, log=log)
     for c in cases:
         f = findings[c["ticker"]]
@@ -306,6 +309,44 @@ def team_brief(case, name, history=None):
         lines.append(t["regime_line"])
     lines.append("This stock's recent council history: " + ("; ".join(history) if history else "none, first time."))
     return "\n".join(lines)
+
+
+# ---------------------------------------------------------------- did the board beat the old way?
+
+def score_boards(root, data, today, emit=lambda event: None, log=print):
+    """Free scorecard for each finished board: the next session (open to close) of the stocks the gate sent to
+    the council vs the ones it triaged and skipped. Written into the board file once; the Dec 28 review reads it
+    to see whether the gate picks better stocks than the old top-3 scan would have."""
+    done = []
+    for f in sorted(Path(root, "board").glob("????-??-??.json")):
+        day = f.stem
+        if day >= today:
+            continue
+        b = json.loads(f.read_text())
+        if b.get("scorecard") or not b.get("as_of"):
+            continue
+        chosen = sorted({t["ticker"] for t in b["tasks"] if t["kind"] == "council" and t.get("run") == "morning"})
+        skipped = sorted({t["ticker"] for t in b["tasks"] if t["kind"] == "triage" and t.get("run") == "morning"}
+                         - set(chosen))
+        if not chosen and not skipped:
+            continue
+        sess = data.sessions_after(chosen + skipped, b["as_of"])
+        ret = {t: round((bars[0][2] / bars[0][1] - 1) * 100, 2) for t, bars in sess.items() if bars and bars[0][1] > 0}
+        if not ret:
+            continue  # the session has not closed yet
+        avg = lambda ts: round(sum(ret[t] for t in ts if t in ret) / max(1, sum(t in ret for t in ts)), 2)  # noqa: E731
+        card = {"session": min(bars[0][0] for bars in sess.values() if bars), "chosen_avg_pct": avg(chosen),
+                "skipped_avg_pct": avg(skipped), "chosen": {t: ret.get(t) for t in chosen},
+                "skipped": {t: ret.get(t) for t in skipped}}
+        board = TeamBoard(root, day)
+        with board._locked() as bb:
+            bb["scorecard"] = card
+        text = (f"Board scorecard {day}: stocks sent to the council {card['chosen_avg_pct']:+.2f}% open to close, "
+                f"stocks triaged and skipped {card['skipped_avg_pct']:+.2f}%.")
+        log(text)
+        emit({"type": "note", "agent": LEAD, "kind": "board", "text": text})
+        done.append(card)
+    return done
 
 
 # ---------------------------------------------------------------- researchers split the work
