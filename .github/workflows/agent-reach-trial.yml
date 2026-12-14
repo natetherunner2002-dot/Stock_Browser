@@ -1,0 +1,28 @@
+# Free one-off trial of Agent Reach's no-login X search on a GitHub runner. No secrets, no paid calls.
+name: agent-reach-trial
+on:
+  push:
+    branches: [claude/agent-reach-trial]
+permissions:
+  contents: read
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Install Agent Reach (GitHub release, not PyPI)
+        run: |
+          uv tool install https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip
+          agent-reach version
+          agent-reach channels | head -c 3000; echo
+          agent-reach doctor | head -c 3000; echo
+      - name: Try X with no login
+        run: python3 trial/agent_reach_trial.py trial/accounts.json
+      - name: Try the logged-in route without a login (expect a login error)
+        run: agent-reach twitter search "NVDA" --limit 3 --backend opencli | head -c 1500 || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trial-out
+          path: trial_out.json
