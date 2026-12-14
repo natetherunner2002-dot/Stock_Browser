@@ -219,6 +219,66 @@
     "QCOM",
     "REGN"
    ]
+  },
+  {
+   "at": "2026-12-14T20:10:33+00:00",
+   "window": "scan",
+   "triggers": [
+    {
+     "ticker": "BMY",
+     "kinds": [
+      "stats"
+     ],
+     "score": 4.57,
+     "why": "moving -9.4% today, 4.6x its normal daily swing (2.1%)"
+    },
+    {
+     "ticker": "PCG",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.92,
+     "why": "moving +6.4% today, 3.9x its normal daily swing (1.6%)"
+    },
+    {
+     "ticker": "EIX",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.35,
+     "why": "moving +4.5% today, 3.4x its normal daily swing (1.4%)"
+    },
+    {
+     "ticker": "SKYD",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.35,
+     "why": "moving +10.1% today, 3.4x its normal daily swing (3.0%)"
+    },
+    {
+     "ticker": "INCY",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.32,
+     "why": "moving +6.5% today, 3.3x its normal daily swing (2.0%)"
+    },
+    {
+     "ticker": "AFL",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.24,
+     "why": "moving -3.9% today, 3.2x its normal daily swing (1.2%)"
+    }
+   ],
+   "woken": [],
+   "spend_usd": 0.0,
+   "scanned": 513,
+   "headlines": 3,
+   "big_news": [],
+   "stopped": "daily cap"
   }
  ],
  "woken": [
@@ -226,5 +286,5 @@
   "BMY",
   "NFLX"
  ],
- "last_news_check": "2026-12-14T19:10:15+00:00"
+ "last_news_check": "2026-12-14T20:10:33+00:00"
 }
