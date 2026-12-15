@@ -26,7 +26,12 @@ jobs:
       - name: Seed cookies, then search
         run: |
           "$(uv tool dir)/agent-reach/bin/python" -I trial/seed_x_cookies.py
+          PY="$(uv tool dir)/agent-reach/bin/python"
+          agent-reach browser status | head -c 1500; echo
+          $PY -I trial/diag.py
           agent-reach twitter search 'NVDA' --limit 5 | head -c 4000; echo
+          $PY -I trial/diag.py
+          cat ~/.agent-reach/state.json 2>/dev/null | head -c 1500; echo
           agent-reach twitter tweets elonmusk --limit 3 | head -c 3000; echo
           agent-reach doctor | head -c 2500; echo
           tail -40 ~/.agent-reach/browser/watcher.log 2>/dev/null || true
