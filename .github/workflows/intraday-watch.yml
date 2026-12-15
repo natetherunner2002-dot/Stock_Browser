@@ -88,6 +88,12 @@ jobs:
           X_SOURCE: ${{ vars.X_SOURCE || 'auto' }}
           TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
           TEAM_MODE: ${{ vars.TEAM_MODE || 'on' }}
+          # Same account size as the morning round and the paper pilot (without these, the all-day Taylor used the
+          # small default budget and ran out of cash after a few trades: ATO starter sized $0.02 on 2026-12-15).
+          TAYLOR_BUDGET_USD: ${{ vars.TAYLOR_BUDGET_USD || '1500' }}
+          TAYLOR_MAX_POSITION_USD: ${{ vars.TAYLOR_MAX_POSITION_USD || '500' }}
+          TAYLOR_MIN_POSITION_USD: ${{ vars.TAYLOR_MIN_POSITION_USD || '50' }}
+          TAYLOR_RISK_SIZING: ${{ vars.TAYLOR_RISK_SIZING || 'true' }}
           EVENT: ${{ github.event_name }}
           MODE: ${{ inputs.mode || 'auto' }}
           CAMERON: ${{ inputs.cameron || 'grok' }}
