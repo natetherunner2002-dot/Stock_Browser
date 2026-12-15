@@ -1,4 +1,4 @@
-# Free one-off trial of Agent Reach's no-login X search on a GitHub runner. No secrets, no paid calls.
+# Free trial: Agent Reach's logged-in X route on a GitHub runner (headless browser + cookies). No paid calls.
 name: agent-reach-trial
 on:
   push:
@@ -9,20 +9,24 @@ jobs:
   trial:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      X_AUTH_TOKEN: ${{ secrets.X_AUTH_TOKEN || 'dummy0000000000000000000000000000000000' }}
+      X_CT0: ${{ secrets.X_CT0 || 'dummy0000000000000000000000000000000000' }}
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
-      - name: Install Agent Reach (GitHub release, not PyPI)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Agent Reach + its X channel
         run: |
           uv tool install https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip
-          agent-reach version
-          agent-reach channels | head -c 3000; echo
-          agent-reach doctor | head -c 3000; echo
-      - name: Try X with no login
-        run: python3 trial/agent_reach_trial.py trial/accounts.json
-      - name: Try the logged-in route without a login (expect a login error)
-        run: agent-reach twitter search "NVDA" --limit 3 --backend opencli | head -c 1500 || true
-      - uses: actions/upload-artifact@v4
-        with:
-          name: trial-out
-          path: trial_out.json
+          which google-chrome chromium || true
+          agent-reach add twitter | head -c 4000; echo
+      - name: Seed cookies, then search
+        run: |
+          python3 trial/seed_x_cookies.py
+          agent-reach twitter search 'NVDA' --limit 5 | head -c 4000; echo
+          agent-reach twitter tweets elonmusk --limit 3 | head -c 3000; echo
+          agent-reach doctor | head -c 2500; echo
+          tail -40 ~/.agent-reach/browser/watcher.log 2>/dev/null || true
