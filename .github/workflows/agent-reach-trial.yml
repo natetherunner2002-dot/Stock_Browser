@@ -1,4 +1,4 @@
-# Free trial: Agent Reach's logged-in X route on a GitHub runner (headless browser + cookies). No paid calls.
+# Free trial of Cameron's Agent Reach path on a runner. Paid Grok calls are off (allow_spend=False).
 name: agent-reach-trial
 on:
   push:
@@ -12,26 +12,20 @@ jobs:
     env:
       X_AUTH_TOKEN: ${{ secrets.X_AUTH_TOKEN || 'dummy0000000000000000000000000000000000' }}
       X_CT0: ${{ secrets.X_CT0 || 'dummy0000000000000000000000000000000000' }}
+      HAS_REAL: ${{ secrets.X_AUTH_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
-      - uses: actions/setup-node@v4
         with:
-          node-version: "22"
-      - name: Install Agent Reach + its X channel
+          ref: claude/x-agent-reach
+      - uses: actions/checkout@v4
+        with:
+          path: trialbits
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Agent Reach setup
+        run: bash examples/x_reach_setup.sh
+      - name: Cameron via Agent Reach
         run: |
-          uv tool install https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip
-          which google-chrome chromium || true
-          agent-reach add twitter | head -c 4000; echo
-      - name: Seed cookies, then search
-        run: |
-          "$(uv tool dir)/agent-reach/bin/python" -I trial/seed_x_cookies.py
-          PY="$(uv tool dir)/agent-reach/bin/python"
-          agent-reach browser status | head -c 1500; echo
-          $PY -I trial/diag.py
-          agent-reach twitter search 'NVDA' --limit 5 | head -c 4000; echo
-          $PY -I trial/diag.py
-          cat ~/.agent-reach/state.json 2>/dev/null | head -c 1500; echo
-          agent-reach twitter tweets elonmusk --limit 3 | head -c 3000; echo
-          agent-reach doctor | head -c 2500; echo
-          tail -40 ~/.agent-reach/browser/watcher.log 2>/dev/null || true
+          echo "real secret present: $HAS_REAL"
+          python3 trialbits/trial/cameron_try.py NVDA TSLA RBRK
