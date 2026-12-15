@@ -163,14 +163,16 @@ input[type=file]{font-size:14px;color:var(--muted)}
 .room[aria-selected=true]{background:#24305e;border-color:var(--open)}
 .room .new{color:#071022;background:var(--pred);border-radius:99px;padding:0 6px;margin-left:6px;font-size:11px;font-weight:700}
 .chatmeta{color:var(--muted);font-size:13px;margin:0 0 6px}
-#ask-agent select,#ask-agent input{min-width:0;padding:8px;border:1px solid var(--line,#49566c);border-radius:7px;background:#172135;color:#eef3ff;font:inherit}
-#agent-thread{max-height:420px;overflow:auto;display:grid;gap:8px;margin:12px 0}
+#ask-agent select,#ask-agent input,#group-taylor input{min-width:0;padding:8px;border:1px solid var(--line,#49566c);border-radius:7px;background:#172135;color:#eef3ff;font:inherit}
+#agent-thread,#taylor-thread{max-height:420px;overflow:auto;display:grid;gap:8px;margin:12px 0}
 .agent-message{max-width:min(92%,70ch);padding:9px 12px;border-radius:10px;background:#172135;overflow-wrap:anywhere}
 .agent-message.user{justify-self:end;background:#243957}
 .agent-message p{margin:4px 0 0;white-space:pre-wrap}
 .agent-message small{color:var(--muted)}
-#agent-compose{display:flex;gap:8px}
-#agent-compose input{flex:1}
+#agent-compose,#taylor-compose{display:flex;gap:8px}
+#agent-compose input,#taylor-compose input{flex:1}
+#group-taylor{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+#group-taylor h3{margin:0}
 .chatlist{max-height:640px;overflow-y:auto;padding:4px 4px 4px 0;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
 .cmsg{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start}
 .cmsg .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:800 15px Archivo,sans-serif;color:#071022;background:var(--muted)}
@@ -282,6 +284,24 @@ input[type=file]{font-size:14px;color:var(--muted)}
     <p class="chatmeta" id="chatmeta"></p>
     <div class="chatlist" id="chatlist" role="log" aria-live="polite"></div>
     <p class="empty" id="chatempty">No group chat yet. The next round (the pre-market round or the all-day watch) opens one.</p>
+    <section id="group-taylor" aria-labelledby="group-taylor-title" hidden>
+      <div class="chathead">
+        <h3 id="group-taylor-title">Message Taylor</h3>
+        <button type="button" id="taylor-new">New chat</button>
+      </div>
+      <p class="note">Only Taylor replies. This conversation is separate from the team log.</p>
+      <p class="note" id="taylor-chat-mode"></p>
+      <div id="taylor-chat-access" hidden>
+        <label for="taylor-chat-key">AI chat passcode</label>
+        <input id="taylor-chat-key" type="password" autocomplete="off">
+      </div>
+      <div id="taylor-thread" role="log" aria-label="Conversation with Taylor" aria-live="polite"></div>
+      <form id="taylor-compose">
+        <input id="taylor-question" aria-label="Message to Taylor" required maxlength="600" placeholder="What happened in this round?">
+        <button type="submit" id="taylor-send">Send</button>
+      </form>
+      <p class="note" id="taylor-chat-status" role="status"></p>
+    </section>
   </div>
 </section>
 
@@ -806,6 +826,12 @@ function renderChat(){
     roomsEl.append(b);
   }
   const r=rooms.get(activeRoom);if(r)r.unread=0;
+  const group=document.getElementById('chat');
+  const room=(liveStream && r?.id)||'';
+  if(group.dataset.room!==room){
+    group.dataset.room=room;
+    group.dispatchEvent(new Event('roomchange'));
+  }
   document.getElementById('chatempty').hidden=!!r;
   chatEl.innerHTML='';
   const meta=document.getElementById('chatmeta');

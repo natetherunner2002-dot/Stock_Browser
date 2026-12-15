@@ -84,4 +84,16 @@ test('the website chat requires a view key when configured and rejects an invali
   const response = await (await post(chat, question)).json();
   assert.equal(response.mode, 'Activity report');
   assert.match(response.reply, /Reviewed paper exit/);
+  const group = await fetch(base + '/chat?key=' + env.VIEW_KEY);
+  assert.match(await group.text(), /<form id="taylor-compose">/);
+  for (const [room, text] of [['acme-round', 'ACME vote is in'], ['other-round', 'Unrelated debate']]) {
+    const posted = await post('/events', {agent: 'Matthew', type: 'chat', room, text}, env.WRITE_KEY);
+    assert.equal(posted.status, 200);
+  }
+  const groupQuestion = {...question, room: 'acme-round'};
+  assert.equal((await post(chat, {...groupQuestion, agent: 'Matthew'})).status, 400);
+  const groupResponse = await (await post(chat, groupQuestion)).json();
+  assert.equal(groupResponse.mode, 'Activity report');
+  assert.match(groupResponse.reply, /Matthew: ACME vote is in/);
+  assert.doesNotMatch(groupResponse.reply, /Unrelated debate|Reviewed paper exit/);
 });
