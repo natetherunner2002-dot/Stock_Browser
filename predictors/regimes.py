@@ -127,3 +127,15 @@ def block_for_data(data, benchmark="SPY", playbook=None, log=print):
     except Exception as e:  # never stop a round for this note
         log(f"Market regime skipped: {e}")
         return "", None
+
+
+# Setups that lost to the average stock in BOTH halves of 2016-2026 (2016-06..2021-06 and 2021-07..2026-12) in these
+# regimes (examples/regime_study.py, checked 2026-12-15): Taylor drops the setup's special treatment there (the
+# tested-rule entry and the setup starter); the idea can still pass a normal vote.
+#   gap_and_go: crash -23.1% / -2.6% vs avg stock, high_vol_chop -0.9% / -1.3%
+#   breakout:   crash -2.2% / -2.6%, bear -0.8% / -0.2%
+SETUP_SKIP = {"gap_and_go": {"crash", "high_vol_chop"}, "breakout": {"crash", "bear"}}
+
+
+def setup_allowed(setup_name, label):
+    return label not in SETUP_SKIP.get(setup_name, set())

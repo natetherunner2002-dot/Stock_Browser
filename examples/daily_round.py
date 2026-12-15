@@ -241,6 +241,10 @@ def run_cases(args, state, cases, provider, emit, cameron_provider=None, log=pri
                 if case.get("intraday") else
                 f"decide before the open, last close {case['as_of']} ${case['prior_closes_usd'][-1]:g}")
         log(f"{case['ticker']}: {when}, {sum(r['agent'] == 'Dillon' for r in case['research'])} Dillon headline(s)")
+        if case.get("setup") and regime and not regimes.setup_allowed(case["setup"]["name"], regime):
+            log(f"  Setup {case['setup']['name']} not used: it has lost money in {regime} markets (normal vote only)")
+            case["setup_skipped"] = {"name": case["setup"]["name"], "regime": regime}
+            case["setup"] = None
         if case.get("setup"):
             log(f"  Setup: {case['setup']['why']}")
         if cameron_provider and use_team and not team.cameron_needed(case):
