@@ -1,0 +1,1258 @@
+{
+ "status": "pending",
+ "run_id": "RJF-2026-12-15-intraday-20261215T151837Z",
+ "case": {
+  "case_id": "RJF-2026-12-15-intraday",
+  "ticker": "RJF",
+  "source": "Alpaca market data (real, intraday)",
+  "as_of": "2026-12-14",
+  "horizon": "today's close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.02,
+  "prior_closes_usd": [
+   151.95,
+   150.63,
+   148.36
+  ],
+  "price_history_usd": [
+   156.65,
+   160.39,
+   160.82,
+   161.86,
+   162.62,
+   164.52,
+   161.6,
+   161.57,
+   160.59,
+   159.73,
+   158.79,
+   157.99,
+   160.8,
+   163.63,
+   163.52,
+   163.57,
+   163.07,
+   161.75,
+   160.32,
+   158.32,
+   161.84,
+   165.42,
+   167.01,
+   163.42,
+   166.55,
+   166.0,
+   169.06,
+   165.48,
+   170.43,
+   169.6,
+   169.98,
+   166.01,
+   168.21,
+   169.71,
+   167.25,
+   167.95,
+   167.39,
+   166.5,
+   165.79,
+   164.01,
+   165.56,
+   164.44,
+   168.13,
+   165.66,
+   170.4,
+   171.92,
+   156.85,
+   156.92,
+   155.76,
+   156.91,
+   156.36,
+   159.38,
+   156.37,
+   156.57,
+   151.48,
+   153.79,
+   156.71,
+   158.01,
+   151.42,
+   152.78,
+   152.21,
+   154.43,
+   154.58,
+   150.44,
+   149.34,
+   147.05,
+   146.69,
+   143.07,
+   144.47,
+   142.22,
+   142.97,
+   140.87,
+   141.44,
+   142.18,
+   143.91,
+   143.87,
+   144.22,
+   142.71,
+   139.84,
+   139.5,
+   143.22,
+   142.44,
+   141.17,
+   140.65,
+   141.36,
+   146.82,
+   147.14,
+   145.14,
+   149.41,
+   152.16,
+   154.74,
+   149.81,
+   150.62,
+   151.2,
+   153.46,
+   153.43,
+   152.46,
+   152.35,
+   153.22,
+   154.72,
+   154.58,
+   157.27,
+   155.1,
+   155.76,
+   157.81,
+   158.33,
+   152.48,
+   153.24,
+   150.01,
+   152.42,
+   152.95,
+   154.48,
+   153.08,
+   153.44,
+   150.07,
+   151.06,
+   149.37,
+   150.39,
+   151.14,
+   144.34,
+   141.06,
+   142.39,
+   144.87,
+   145.74,
+   145.57,
+   149.55,
+   150.37,
+   149.16,
+   150.27,
+   149.54,
+   149.34,
+   153.12,
+   153.59,
+   157.22,
+   157.68,
+   154.79,
+   155.57,
+   156.4,
+   153.66,
+   149.57,
+   148.95,
+   148.06,
+   150.95,
+   157.61,
+   162.04,
+   166.02,
+   167.13,
+   164.67,
+   168.11,
+   167.49,
+   166.4,
+   166.85,
+   169.79,
+   169.13,
+   167.84,
+   167.69,
+   167.42,
+   167.75,
+   165.59,
+   168.8,
+   173.12,
+   176.55,
+   173.62,
+   174.49,
+   175.41,
+   177.17,
+   178.01,
+   179.98,
+   178.76,
+   175.95,
+   178.49,
+   179.26,
+   180.53,
+   180.36,
+   180.18,
+   178.92,
+   178.7,
+   177.36,
+   171.71,
+   174.62,
+   176.1,
+   174.25,
+   175.99,
+   175.53,
+   178.83,
+   177.61,
+   172.86,
+   175.34,
+   180.02,
+   177.65,
+   175.97,
+   174.58,
+   172.98,
+   172.82,
+   170.21,
+   168.15,
+   164.19,
+   163.17,
+   164.0,
+   164.62,
+   159.0,
+   157.68,
+   158.05,
+   159.3,
+   160.66,
+   159.26,
+   157.5,
+   159.66,
+   158.16,
+   160.73,
+   159.44,
+   157.34,
+   158.44,
+   158.4,
+   158.7,
+   156.84,
+   157.01,
+   157.46,
+   156.75,
+   153.43,
+   155.27,
+   155.75,
+   159.13,
+   157.72,
+   158.04,
+   158.1,
+   157.38,
+   161.26,
+   157.15,
+   162.23,
+   161.65,
+   168.67,
+   164.92,
+   162.91,
+   167.76,
+   168.12,
+   167.22,
+   167.28,
+   168.59,
+   166.9,
+   163.93,
+   162.31,
+   158.91,
+   155.83,
+   159.84,
+   160.65,
+   162.89,
+   165.21,
+   163.43,
+   162.89,
+   161.15,
+   162.07,
+   161.66,
+   159.52,
+   159.97,
+   158.56,
+   153.97,
+   151.95,
+   150.63,
+   148.36
+  ],
+  "benchmark_history_usd": [
+   724.57,
+   724.61,
+   703.47,
+   705.35,
+   697.4,
+   695.49
+  ],
+  "research": [
+   {
+    "agent": "Dillon",
+    "ticker": "RJF",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-15T14:33:19Z",
+    "finding": "Raymond James Initiates Coverage on HCI Group. Raymond James has initiated coverage on HCI Group, Inc. with an Outperform rating and a $210 price target.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/raymond-james-initiates-hci-at-outperform-with-210-price-target-ce7850ded081f42d"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "RJF",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-15T14:33:19Z",
+    "finding": "Raymond James Adjusts Price Target on Humana. Raymond James has raised its price target on Humana Inc. to $550 from $520 while maintaining a Strong Buy rating.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/raymond-james-adjusts-price-target-on-humana-to-550-from-520-maintains-strong-buy-rating-ce7850ded081f321"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "RJF",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-15T14:33:19Z",
+    "finding": "Raymond James Downgrades Four Corners Property Trust. Raymond James has downgraded Four Corners Property Trust from Outperform to Market Perform.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/raymond-james-downgrades-four-corners-property-trust-to-market-perform-from-outperform-ce7850ded08aff20"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "RJF",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-15T12:32:21Z",
+    "finding": "Raymond James Wealth Management Expands Strategic Partnership with LTM. Raymond James Wealth Management Limited has extended its strategic partnership with LTM to accelerate its technology transformation and AI adoption.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.varindia.com/news/ltm-to-accelerate-technology-transformation-for-raymond-james"
+    ]
+   }
+  ],
+  "intraday": {
+   "day": "2026-12-15",
+   "price_usd": 148.36,
+   "at": "2026-12-15T15:17:04.557547401Z",
+   "move_pct": -1.51,
+   "sigma": -1.12,
+   "trigger": {
+    "kinds": [
+     "news"
+    ],
+    "score": 4.12,
+    "why": "breaking news (downgrades): Raymond James Downgrades Four Corners Property Trust; stock -1.5%",
+    "headlines": [
+     {
+      "headline": "Raymond James Downgrades Four Corners Property Trust",
+      "url": "https://www.marketscreener.com/news/raymond-james-downgrades-four-corners-property-trust-to-market-perform-from-outperform-ce7850ded08aff20",
+      "created_at": "2026-12-15T14:33:19Z",
+      "words": [
+       "downgrades"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "pub": {
+  "case_id": "RJF-2026-12-15-intraday",
+  "ticker": "RJF",
+  "source": "Alpaca market data (real, intraday)",
+  "as_of": "2026-12-14",
+  "horizon": "today's close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.02,
+  "prior_closes_usd": [
+   151.95,
+   150.63,
+   148.36
+  ],
+  "price_history_usd": [
+   156.65,
+   160.39,
+   160.82,
+   161.86,
+   162.62,
+   164.52,
+   161.6,
+   161.57,
+   160.59,
+   159.73,
+   158.79,
+   157.99,
+   160.8,
+   163.63,
+   163.52,
+   163.57,
+   163.07,
+   161.75,
+   160.32,
+   158.32,
+   161.84,
+   165.42,
+   167.01,
+   163.42,
+   166.55,
+   166.0,
+   169.06,
+   165.48,
+   170.43,
+   169.6,
+   169.98,
+   166.01,
+   168.21,
+   169.71,
+   167.25,
+   167.95,
+   167.39,
+   166.5,
+   165.79,
+   164.01,
+   165.56,
+   164.44,
+   168.13,
+   165.66,
+   170.4,
+   171.92,
+   156.85,
+   156.92,
+   155.76,
+   156.91,
+   156.36,
+   159.38,
+   156.37,
+   156.57,
+   151.48,
+   153.79,
+   156.71,
+   158.01,
+   151.42,
+   152.78,
+   152.21,
+   154.43,
+   154.58,
+   150.44,
+   149.34,
+   147.05,
+   146.69,
+   143.07,
+   144.47,
+   142.22,
+   142.97,
+   140.87,
+   141.44,
+   142.18,
+   143.91,
+   143.87,
+   144.22,
+   142.71,
+   139.84,
+   139.5,
+   143.22,
+   142.44,
+   141.17,
+   140.65,
+   141.36,
+   146.82,
+   147.14,
+   145.14,
+   149.41,
+   152.16,
+   154.74,
+   149.81,
+   150.62,
+   151.2,
+   153.46,
+   153.43,
+   152.46,
+   152.35,
+   153.22,
+   154.72,
+   154.58,
+   157.27,
+   155.1,
+   155.76,
+   157.81,
+   158.33,
+   152.48,
+   153.24,
+   150.01,
+   152.42,
+   152.95,
+   154.48,
+   153.08,
+   153.44,
+   150.07,
+   151.06,
+   149.37,
+   150.39,
+   151.14,
+   144.34,
+   141.06,
+   142.39,
+   144.87,
+   145.74,
+   145.57,
+   149.55,
+   150.37,
+   149.16,
+   150.27,
+   149.54,
+   149.34,
+   153.12,
+   153.59,
+   157.22,
+   157.68,
+   154.79,
+   155.57,
+   156.4,
+   153.66,
+   149.57,
+   148.95,
+   148.06,
+   150.95,
+   157.61,
+   162.04,
+   166.02,
+   167.13,
+   164.67,
+   168.11,
+   167.49,
+   166.4,
+   166.85,
+   169.79,
+   169.13,
+   167.84,
+   167.69,
+   167.42,
+   167.75,
+   165.59,
+   168.8,
+   173.12,
+   176.55,
+   173.62,
+   174.49,
+   175.41,
+   177.17,
+   178.01,
+   179.98,
+   178.76,
+   175.95,
+   178.49,
+   179.26,
+   180.53,
+   180.36,
+   180.18,
+   178.92,
+   178.7,
+   177.36,
+   171.71,
+   174.62,
+   176.1,
+   174.25,
+   175.99,
+   175.53,
+   178.83,
+   177.61,
+   172.86,
+   175.34,
+   180.02,
+   177.65,
+   175.97,
+   174.58,
+   172.98,
+   172.82,
+   170.21,
+   168.15,
+   164.19,
+   163.17,
+   164.0,
+   164.62,
+   159.0,
+   157.68,
+   158.05,
+   159.3,
+   160.66,
+   159.26,
+   157.5,
+   159.66,
+   158.16,
+   160.73,
+   159.44,
+   157.34,
+   158.44,
+   158.4,
+   158.7,
+   156.84,
+   157.01,
+   157.46,
+   156.75,
+   153.43,
+   155.27,
+   155.75,
+   159.13,
+   157.72,
+   158.04,
+   158.1,
+   157.38,
+   161.26,
+   157.15,
+   162.23,
+   161.65,
+   168.67,
+   164.92,
+   162.91,
+   167.76,
+   168.12,
+   167.22,
+   167.28,
+   168.59,
+   166.9,
+   163.93,
+   162.31,
+   158.91,
+   155.83,
+   159.84,
+   160.65,
+   162.89,
+   165.21,
+   163.43,
+   162.89,
+   161.15,
+   162.07,
+   161.66,
+   159.52,
+   159.97,
+   158.56,
+   153.97,
+   151.95,
+   150.63,
+   148.36
+  ],
+  "benchmark_history_usd": [
+   724.57,
+   724.61,
+   703.47,
+   705.35,
+   697.4,
+   695.49
+  ],
+  "research": [
+   {
+    "agent": "Dillon",
+    "ticker": "RJF",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-15T14:33:19Z",
+    "finding": "Raymond James Initiates Coverage on HCI Group. Raymond James has initiated coverage on HCI Group, Inc. with an Outperform rating and a $210 price target.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/raymond-james-initiates-hci-at-outperform-with-210-price-target-ce7850ded081f42d"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "RJF",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-15T14:33:19Z",
+    "finding": "Raymond James Adjusts Price Target on Humana. Raymond James has raised its price target on Humana Inc. to $550 from $520 while maintaining a Strong Buy rating.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/raymond-james-adjusts-price-target-on-humana-to-550-from-520-maintains-strong-buy-rating-ce7850ded081f321"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "RJF",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-15T14:33:19Z",
+    "finding": "Raymond James Downgrades Four Corners Property Trust. Raymond James has downgraded Four Corners Property Trust from Outperform to Market Perform.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/raymond-james-downgrades-four-corners-property-trust-to-market-perform-from-outperform-ce7850ded08aff20"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "RJF",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-15T12:32:21Z",
+    "finding": "Raymond James Wealth Management Expands Strategic Partnership with LTM. Raymond James Wealth Management Limited has extended its strategic partnership with LTM to accelerate its technology transformation and AI adoption.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.varindia.com/news/ltm-to-accelerate-technology-transformation-for-raymond-james"
+    ]
+   }
+  ],
+  "intraday": {
+   "day": "2026-12-15",
+   "price_usd": 148.36,
+   "at": "2026-12-15T15:17:04.557547401Z",
+   "move_pct": -1.51,
+   "sigma": -1.12,
+   "trigger": {
+    "kinds": [
+     "news"
+    ],
+    "score": 4.12,
+    "why": "breaking news (downgrades): Raymond James Downgrades Four Corners Property Trust; stock -1.5%",
+    "headlines": [
+     {
+      "headline": "Raymond James Downgrades Four Corners Property Trust",
+      "url": "https://www.marketscreener.com/news/raymond-james-downgrades-four-corners-property-trust-to-market-perform-from-outperform-ce7850ded08aff20",
+      "created_at": "2026-12-15T14:33:19Z",
+      "words": [
+       "downgrades"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "stats": {
+  "ticker": "RJF",
+  "horizon": "today's close",
+  "direction": "up",
+  "forecast_usd": 148.36,
+  "expected_return_pct": 0.17,
+  "probability": 0.48,
+  "expected_excess_return_pct": 0.15,
+  "supporting_evidence": [
+   "Long-run market drift adds +0.07%.",
+   "S&p 500 last 5 days adds +0.07%.",
+   "20-day trend line adds +0.03%.",
+   "Yesterday's move adds +0.02%.",
+   "Likely range for the next close: 50% $147.05 to $150.17, 80% $145.64 to $151.57.",
+   "Method tested on a later year it never saw (26139 stock-days): average miss 1.71% vs 1.71% for no change; its buy/sell calls were right 55% of the time.",
+   "Price -6.80% vs its 20-day average; -11.11% over 20 days, -7.26% over 5, -7.12% over a year."
+  ],
+  "contradicting_evidence": [
+   "5-day average move adds -0.03%.",
+   "1-year average move adds -0.01%.",
+   "Daily volatility is 1.56%, so a one-day move of that size is ordinary noise."
+  ],
+  "assumptions": [
+   "Tomorrow's return comes from the same distribution as recent daily returns.",
+   "News and research are not used; only prices."
+  ],
+  "invalidation_conditions": [
+   "A close outside $145.64 to $151.57 (the 80% range) would show the volatility estimate is too low.",
+   "The trend line breaks: price closes back through its 20-day average."
+  ],
+  "action": "buy",
+  "summary": "RJF leans +0.17% (up, p=0.48), target $148.36 (no change), 50% range $147.05 to $150.17; vol 1.56%/day; buy (0.108 vols).",
+  "made_at": "2026-12-15T15:18:40Z"
+ },
+ "proposal": {
+  "symbol": "RJF",
+  "side": "BUY",
+  "qty": 0.337,
+  "entry_usd": 148.36,
+  "horizon": "today's close",
+  "why": "research leans positive (+2 net signals)",
+  "stop_loss_pct": 5.0,
+  "hold_days": 1,
+  "size_usd": 50.0,
+  "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 41% on average)",
+  "approved_by": "starter"
+ },
+ "arguments": {
+  "Patrick": {
+   "stance": "for",
+   "points": [
+    "RJF is down 11.1% over 20 days and 7.3% over 5, sitting 6.8% below its 20-day average. That makes this a dip/mean-reversion setup, which historically earned +0.41% vs the average stock in bear markets (57% wins, 6,408 trades).",
+    "Clayton's model leans slightly up (+0.17%), helped by market drift and the 20-day trend, and the stock's vol is modest at 1.56%/day.",
+    "The research is benign, not negative: routine analyst calls by RJF and a tech partnership extension. No company-specific bad news explains the drop, so it may reflect sector beta that can bounce."
+   ],
+   "risks": [
+    "The '+2 net signals' are Raymond James' research calls on other companies (HCI, Humana, FCPT). They say nothing about RJF's own fundamentals, so there is no real catalyst.",
+    "This is a bear market and RJF is in a downtrend. Brokers are high-beta to markets, and the stock could keep falling intraday.",
+    "Clayton's p=0.48 is below a coin flip, and the backtest shows stats-only calls lost money (-0.15% per trade, 47% wins).",
+    "The setup is a dip, not the gap_and_go or breakout setups we trade. Same-day holding leaves little room for an edge after costs."
+   ],
+   "assumptions": [
+    "The price is near $148.36 at entry and the stop is a realistic -5%.",
+    "No unreported RJF-specific negative news is driving the 20-day decline."
+   ],
+   "probability": 0.42,
+   "expected_return_pct": -0.05,
+   "confidence": 0.3,
+   "worth_voting": false,
+   "pass_reason": "Research is about RJF's analyst calls on other firms, not RJF itself; the only edge is a sub-50% stats lean that has lost money in backtests. Too thin to vote.",
+   "summary": "Best bull case is a bear-market dip bounce after an 11% slide, but the 'positive research' is irrelevant to RJF and the stats lean is p=0.48. Odds sit near base rate; pass.",
+   "made_at": "2026-12-15T15:18:52Z"
+  },
+  "Matthew": {
+   "stance": "against",
+   "confidence": 0.65,
+   "worth_voting": true,
+   "pass_reason": "",
+   "points": [
+    "Dillon: Headline only; Dillon has not checked it against other sources.",
+    "Dillon: Headline only; Dillon has not checked it against other sources.",
+    "Dillon: Headline only; Dillon has not checked it against other sources.",
+    "Dillon: Headline only; Dillon has not checked it against other sources.",
+    "Dillon: Raymond James Downgrades Four Corners Property Trust. Raymond James has downgraded Four Corners Property Trust from Outperform to Market Perform."
+   ],
+   "risks": [
+    "Dillon: Raymond James Adjusts Price Target on Humana. Raymond James has raised its price target on Humana Inc. to $550 from $520 while maintaining a Strong Buy rating.",
+    "Dillon: Raymond James Wealth Management Expands Strategic Partnership with LTM. Raymond James Wealth Management Limited has extended its strategic partnership with LTM to accelerate its technology transformation and AI adoption.",
+    "Clayton's stats: RJF leans +0.17% (up, p=0.48), target $148.36 (no change), 50% range $147.05 to $150.17; vol 1.56%/day; buy (0.108 vols)."
+   ],
+   "assumptions": [
+    "Much of the good news is already expected by the market."
+   ],
+   "probability": 0.4,
+   "expected_return_pct": -0.6,
+   "summary": "Bear case against BUY RJF: 40% chance it profits, 5 point(s), 3 risk(s) admitted.",
+   "made_at": "2026-12-15T15:18:52Z"
+  }
+ },
+ "gate": {
+  "Patrick": {
+   "worth_voting": false,
+   "reason": "Pass (30% confident): Research is about RJF's analyst calls on other firms, not RJF itself; the only edge is a sub-50% stats lean that has lost money in backtests. Too thin to vote."
+  },
+  "Matthew": {
+   "worth_voting": true,
+   "reason": "Confident enough (65%)."
+  },
+  "Clayton": {
+   "worth_voting": true,
+   "reason": "Stats make a call: buy (up, p=48%)."
+  }
+ },
+ "votes": {
+  "Patrick": {
+   "vote": "no",
+   "reason": "I argued the bull side, but my honest odds are 42%. Taylor's '+2 net signals' are Raymond James' calls on HCI, Humana and FCPT, which say nothing about RJF's own fundamentals. That leaves a dip bounce after an 11% slide with a small historical edge, and Clayton's p=0.48 lean, which lost money in backtests. There is no RJF catalyst, it's a bear market with a high-beta broker in a downtrend, and expected return is about zero after costs. Skip it."
+  },
+  "Matthew": {
+   "vote": "no",
+   "reason": "Both cases together give 42% odds the trade profits, below my 55% bar."
+  },
+  "Clayton": {
+   "vote": "yes",
+   "reason": "Stats call it: buy (up +0.17%, p=48%)."
+  }
+ },
+ "passed": true,
+ "risk_checks": [
+  [
+   "size fits the position limit",
+   true
+  ],
+  [
+   "position $50 <= $100 limit",
+   true
+  ],
+  [
+   "position $50 <= $50.0176 cash",
+   true
+  ],
+  [
+   "price $148.36 >= $1",
+   true
+  ],
+  [
+   "trades today 3 < 5",
+   true
+  ],
+  [
+   "starter $50 <= $50",
+   true
+  ]
+ ],
+ "trade": {
+  "id": "RJF-2026-12-15-intraday-20261215T151837Z-trade",
+  "agent": "Taylor",
+  "symbol": "RJF",
+  "side": "BUY",
+  "qty": 0.337,
+  "entry_usd": 148.36,
+  "horizon": "today's close",
+  "why": "research leans positive (+2 net signals)",
+  "stop_loss_pct": 5.0,
+  "hold_days": 1,
+  "size_usd": 50.0,
+  "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 41% on average)",
+  "approved_by": "starter",
+  "mode": "simulated paper",
+  "votes": {
+   "Patrick": {
+    "vote": "no",
+    "reason": "I argued the bull side, but my honest odds are 42%. Taylor's '+2 net signals' are Raymond James' calls on HCI, Humana and FCPT, which say nothing about RJF's own fundamentals. That leaves a dip bounce after an 11% slide with a small historical edge, and Clayton's p=0.48 lean, which lost money in backtests. There is no RJF catalyst, it's a bear market with a high-beta broker in a downtrend, and expected return is about zero after costs. Skip it."
+   },
+   "Matthew": {
+    "vote": "no",
+    "reason": "Both cases together give 42% odds the trade profits, below my 55% bar."
+   },
+   "Clayton": {
+    "vote": "yes",
+    "reason": "Stats call it: buy (up +0.17%, p=48%)."
+   }
+  }
+ },
+ "rules": {
+  "budget_usd": 200.0,
+  "max_position_usd": 100.0,
+  "max_trades_per_day": 5,
+  "min_price_usd": 1.0,
+  "stop_loss_pct": 5.0,
+  "min_yes_votes": 2,
+  "min_confident": 2,
+  "min_confidence": 0.5,
+  "fractional_buys": true,
+  "risk_sizing": false,
+  "min_position_usd": 50.0,
+  "setup_rules": true,
+  "setup_stop_pct": 15.0,
+  "setup_limit_slack_pct": 3.0,
+  "setup_same_risk": true,
+  "starter_usd": 50.0,
+  "starter_min_odds": 0.4,
+  "max_starters_per_day": 4,
+  "setup_starters": true
+ },
+ "debate": [
+  {
+   "turn": 1,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "rebuttal",
+   "reply": "That point carries less weight than it looks. Dillon: Headline only; Dillon has not checked it against other sources. Until that is settled the trade is a coin flip at best; I'm at 41%.",
+   "answers_point": "RJF is down 11.1% over 20 days and 7.3% over 5, sitting 6.8% below its 20-day average. That makes this a dip/mean-reversion setup, which historically earned +0.41% vs the average stock in bear markets (57% wins, 6,408 trades).",
+   "probability": 0.41,
+   "changed_mind": false,
+   "made_at": "2026-12-15T15:18:57Z"
+  },
+  {
+   "turn": 2,
+   "speaker": "Patrick",
+   "to": "Matthew",
+   "kind": "answer",
+   "reply": "Matthew, the 'headline only' caveat is fair but cuts against Taylor's stated reason more than my bull point. Those headlines are Raymond James' calls on HCI, Humana and FCPT. Verified or not, they say nothing about RJF, so I already gave the '+2 net signals' zero weight. My bull case rests on Clayton's confirmed numbers: -11.1% over 20 days, -6.8% below the 20-day average, a dip setup that historically beat the average stock in bear markets. I concede that edge is small and the stats lean is p=0.48, so this is close to a coin flip, which is why I said pass. We agree on the conclusion: a thin trade with no RJF catalyst. I hold at 42%.",
+   "answers_point": "Matthew's 'headline only, unverified' objection: true, but those headlines are irrelevant to RJF anyway; my case rests on Clayton's verified dip numbers, which remain thin.",
+   "probability": 0.42,
+   "changed_mind": false,
+   "made_at": "2026-12-15T15:19:04Z"
+  },
+  {
+   "turn": 3,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "final word",
+   "reply": "Last word: Patrick's answer is fair, but this still matters more to me: \"Dillon: Headline only; Dillon has not checked it against other sources.\" I'm at 41%.",
+   "answers_point": "Matthew's 'headline only, unverified' objection: true, but those headlines are irrelevant to RJF anyway; my case rests on Clayton's verified dip numbers, which remain thin.",
+   "probability": 0.41,
+   "changed_mind": false,
+   "made_at": "2026-12-15T15:19:04Z"
+  }
+ ],
+ "chat": [
+  {
+   "seq": 1,
+   "agent": "Taylor",
+   "to": [
+    "Dillon"
+   ],
+   "kind": "open",
+   "text": "New round on RJF (last close $148.36). Our goal is $1,000,000, one sound trade at a time. Dillon, what have you got?",
+   "at": "2026-12-15T15:18:37Z"
+  },
+  {
+   "seq": 2,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Raymond James Initiates Coverage on HCI Group. Raymond James has initiated coverage on HCI Group, Inc. with an Outperform rating and a $210 price target. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-15T15:18:38Z"
+  },
+  {
+   "seq": 3,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Raymond James Adjusts Price Target on Humana. Raymond James has raised its price target on Humana Inc. to $550 from $520 while maintaining a Strong Buy rating. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-15T15:18:39Z"
+  },
+  {
+   "seq": 4,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Raymond James Downgrades Four Corners Property Trust. Raymond James has downgraded Four Corners Property Trust from Outperform to Market Perform. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-15T15:18:39Z"
+  },
+  {
+   "seq": 5,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Raymond James Wealth Management Expands Strategic Partnership with LTM. Raymond James Wealth Management Limited has extended its strategic partnership with LTM to accelerate its technology transformation and AI adoption. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-15T15:18:40Z"
+  },
+  {
+   "seq": 6,
+   "agent": "Clayton",
+   "to": [],
+   "kind": "stats",
+   "text": "My numbers: RJF up +0.2% to $148.36 (today's close), buy. RJF leans +0.17% (up, p=0.48), target $148.36 (no change), 50% range $147.05 to $150.17; vol 1.56%/day; buy (0.108 vols).",
+   "at": "2026-12-15T15:18:41Z"
+  },
+  {
+   "seq": 7,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "proposal",
+   "text": "I propose BUY 0.674 RJF at about $148.36, stop -5%. Why: research leans positive (+2 net signals). Patrick, make the case for it; Matthew, against it; Clayton, check the numbers.",
+   "at": "2026-12-15T15:18:42Z"
+  },
+  {
+   "seq": 8,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case for the trade: Best bull case is a bear-market dip bounce after an 11% slide, but the 'positive research' is irrelevant to RJF and the stats lean is p=0.48. Odds sit near base rate; pass. Main point: RJF is down 11.1% over 20 days and 7.3% over 5, sitting 6.8% below its 20-day average. That makes this a dip/mean-reversion setup, which historically earned +0.41% vs the average stock in bear markets (57% wins, 6,408 trades). I put the odds it makes money at 42%.",
+   "at": "2026-12-15T15:18:52Z"
+  },
+  {
+   "seq": 9,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case against the trade: Bear case against BUY RJF: 40% chance it profits, 5 point(s), 3 risk(s) admitted. Main point: Dillon: Headline only; Dillon has not checked it against other sources. I put the odds it makes money at 40%.",
+   "at": "2026-12-15T15:18:53Z"
+  },
+  {
+   "seq": 10,
+   "agent": "Matthew",
+   "to": [
+    "Clayton"
+   ],
+   "kind": "ask",
+   "text": "Clayton, can you check this? My main worry: Dillon: Raymond James Adjusts Price Target on Humana. Raymond James has raised its price target on Humana Inc. to $550 from $520 while maintaining a Strong Buy rating.",
+   "at": "2026-12-15T15:18:53Z"
+  },
+  {
+   "seq": 11,
+   "agent": "Clayton",
+   "to": [
+    "Matthew"
+   ],
+   "kind": "answer",
+   "text": "$148.36: -7.3% over 5 days, -11.1% over 20, -6.8% vs its 20-day average, moves about 1.3% a day.",
+   "at": "2026-12-15T15:18:53Z"
+  },
+  {
+   "seq": 12,
+   "agent": "Patrick",
+   "to": [
+    "Clayton"
+   ],
+   "kind": "ask",
+   "text": "Clayton, can you check this? My main point: RJF is down 11.1% over 20 days and 7.3% over 5, sitting 6.8% below its 20-day average. That makes this a dip/mean-reversion setup, which historically earned +0.41% vs the average stock in bear markets (57% wins, 6,408 trades).",
+   "at": "2026-12-15T15:18:54Z"
+  },
+  {
+   "seq": 13,
+   "agent": "Clayton",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "answer",
+   "text": "$148.36: -7.3% over 5 days, -11.1% over 20, -6.8% vs its 20-day average, moves about 1.3% a day.",
+   "at": "2026-12-15T15:18:54Z"
+  },
+  {
+   "seq": 14,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "pass",
+   "text": "Worth a vote? No. Pass (30% confident): Research is about RJF's analyst calls on other firms, not RJF itself; the only edge is a sub-50% stats lean that has lost money in backtests. Too thin to vote.",
+   "at": "2026-12-15T15:18:55Z"
+  },
+  {
+   "seq": 15,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "gate",
+   "text": "Worth a vote? Yes. Confident enough (65%).",
+   "at": "2026-12-15T15:18:56Z"
+  },
+  {
+   "seq": 16,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "gate",
+   "text": "Worth a vote? Yes. Stats make a call: buy (up, p=48%).",
+   "at": "2026-12-15T15:18:56Z"
+  },
+  {
+   "seq": 17,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "Referee check: stats lean up, the trade's way (+0.17%, p=48%, a call). Patrick puts the trade's odds at 42%, Matthew at 40%; the numbers back Patrick's side.",
+   "at": "2026-12-15T15:18:57Z"
+  },
+  {
+   "seq": 18,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "That point carries less weight than it looks. Dillon: Headline only; Dillon has not checked it against other sources. Until that is settled the trade is a coin flip at best; I'm at 41%. (Now 41% the trade makes money.)",
+   "at": "2026-12-15T15:18:58Z"
+  },
+  {
+   "seq": 19,
+   "agent": "Patrick",
+   "to": [
+    "Matthew"
+   ],
+   "kind": "debate",
+   "text": "Matthew, the 'headline only' caveat is fair but cuts against Taylor's stated reason more than my bull point. Those headlines are Raymond James' calls on HCI, Humana and FCPT. Verified or not, they say nothing about RJF, so I already gave the '+2 net signals' zero weight. My bull case rests on Clayton's confirmed numbers: -11.1% over 20 days, -6.8% below the 20-day average, a dip setup that historically beat the average stock in bear markets. I concede that edge is small and the stats lean is p=0.48, so this is close to a coin flip, which is why I said pass. We agree on the conclusion: a thin trade with no RJF catalyst. I hold at 42%. (Now 42% the trade makes money.)",
+   "at": "2026-12-15T15:19:04Z"
+  },
+  {
+   "seq": 20,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "Last word: Patrick's answer is fair, but this still matters more to me: \"Dillon: Headline only; Dillon has not checked it against other sources.\" I'm at 41%. (Now 41% the trade makes money.)",
+   "at": "2026-12-15T15:19:05Z"
+  },
+  {
+   "seq": 21,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "After the debate: stats lean up, the trade's way (+0.17%, p=48%, a call). Patrick puts the trade's odds at 42%, Matthew at 41%; the numbers back Patrick's side.",
+   "at": "2026-12-15T15:19:05Z"
+  },
+  {
+   "seq": 22,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "call",
+   "text": "Time to vote: yes to place it, no to skip it.",
+   "at": "2026-12-15T15:19:06Z"
+  },
+  {
+   "seq": 23,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. I argued the bull side, but my honest odds are 42%. Taylor's '+2 net signals' are Raymond James' calls on HCI, Humana and FCPT, which say nothing about RJF's own fundamentals. That leaves a dip bounce after an 11% slide with a small historical edge, and Clayton's p=0.48 lean, which lost money in backtests. There is no RJF catalyst, it's a bear market with a high-beta broker in a downtrend, and expected return is about zero after costs. Skip it.",
+   "at": "2026-12-15T15:19:09Z"
+  },
+  {
+   "seq": 24,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. Both cases together give 42% odds the trade profits, below my 55% bar.",
+   "at": "2026-12-15T15:19:10Z"
+  },
+  {
+   "seq": 25,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote yes. Stats call it: buy (up +0.17%, p=48%).",
+   "at": "2026-12-15T15:19:10Z"
+  },
+  {
+   "seq": 26,
+   "agent": "Taylor",
+   "to": [],
+   "kind": "decision",
+   "text": "Vote 1-2 Patrick no, Matthew no, Clayton yes. Close to a coin flip (41%): $50 starter. Risk checks passed, placing BUY 0.337 RJF (simulated paper).",
+   "at": "2026-12-15T15:19:11Z"
+  }
+ ],
+ "chat_title": "All-day watch: RJF",
+ "benchmark_close_usd": 695.49,
+ "regime": "bear",
+ "intraday": {
+  "day": "2026-12-15",
+  "price_usd": 148.36,
+  "at": "2026-12-15T15:17:04.557547401Z",
+  "move_pct": -1.51,
+  "sigma": -1.12,
+  "trigger": {
+   "kinds": [
+    "news"
+   ],
+   "score": 4.12,
+   "why": "breaking news (downgrades): Raymond James Downgrades Four Corners Property Trust; stock -1.5%",
+   "headlines": [
+    {
+     "headline": "Raymond James Downgrades Four Corners Property Trust",
+     "url": "https://www.marketscreener.com/news/raymond-james-downgrades-four-corners-property-trust-to-market-perform-from-outperform-ce7850ded08aff20",
+     "created_at": "2026-12-15T14:33:19Z",
+     "words": [
+      "downgrades"
+     ]
+    }
+   ]
+  }
+ },
+ "decided_at": "2026-12-15T15:19:12+00:00",
+ "modes": {
+  "Patrick": "claude",
+  "Cameron": "grok",
+  "Matthew": "mock"
+ },
+ "lessons_version": 2
+}

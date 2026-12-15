@@ -756,6 +756,25 @@
     "voted": true,
     "trade": true
    }
+  },
+  {
+   "id": "council-RJF-40",
+   "kind": "council",
+   "ticker": "RJF",
+   "priority": 0,
+   "run": "watch",
+   "status": "done",
+   "owner": "Council",
+   "blocked_by": [],
+   "created_at": "2026-12-15T15:19:12Z",
+   "notes": [],
+   "lane": "watch",
+   "done_at": "2026-12-15T15:19:12Z",
+   "result": {
+    "run_id": "RJF-2026-12-15-intraday-20261215T151837Z",
+    "voted": true,
+    "trade": true
+   }
   }
  ],
  "as_of": "2026-12-14"

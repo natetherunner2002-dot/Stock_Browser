@@ -1,0 +1,117 @@
+{
+ "day": "2026-12-15",
+ "runs": [
+  {
+   "at": "2026-12-15T15:18:21+00:00",
+   "window": "scan",
+   "triggers": [
+    {
+     "ticker": "RJF",
+     "kinds": [
+      "news"
+     ],
+     "score": 4.12,
+     "why": "breaking news (downgrades): Raymond James Downgrades Four Corners Property Trust; stock -1.5%"
+    },
+    {
+     "ticker": "TYL",
+     "kinds": [
+      "news"
+     ],
+     "score": 4.1,
+     "why": "breaking news (contract): State of Nebraska Renews Contract for Tyler Technologies' Digital Government and Payments Solutions; stock -1.6%"
+    },
+    {
+     "ticker": "KHC",
+     "kinds": [
+      "news"
+     ],
+     "score": 4.01,
+     "why": "breaking news (ceo): Kraft Heinz Appoints CEO Steve Cahillane as Chair of the Board; stock -2.0%"
+    },
+    {
+     "ticker": "DE",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.82,
+     "why": "breaking news (dividend): Decisive Dividend Corporation Announces January 2027 Dividend and DRIP Share Authorization; stock -2.0%"
+    },
+    {
+     "ticker": "TSCO",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.75,
+     "why": "breaking news (buyback): Tesco PLC announces share buyback transaction; stock -1.9%"
+    },
+    {
+     "ticker": "PDD",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.5,
+     "why": "breaking news (to buy, upgrades): Arete Upgrades PDD Holdings to Buy; stock +1.8%"
+    },
+    {
+     "ticker": "PFE",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.31,
+     "why": "moving -4.3% today, 3.3x its normal daily swing (1.3%)"
+    }
+   ],
+   "woken": [
+    {
+     "ticker": "RJF",
+     "kinds": [
+      "news"
+     ],
+     "cost_usd": 0.0784,
+     "run_id": "RJF-2026-12-15-intraday-20261215T151837Z",
+     "trade_open": true,
+     "stopped": null
+    }
+   ],
+   "spend_usd": 0.07842,
+   "scanned": 513,
+   "headlines": 115,
+   "big_news": [
+    "APO",
+    "CAH",
+    "COR",
+    "CRWD",
+    "CVX",
+    "DE",
+    "DHI",
+    "EQT",
+    "GOOG",
+    "HUM",
+    "INVH",
+    "KHC",
+    "LDOS",
+    "MCK",
+    "MCO",
+    "NUE",
+    "PDD",
+    "PEP",
+    "PLTR",
+    "PNR",
+    "PPL",
+    "RJF",
+    "SWK",
+    "TSCO",
+    "TYL",
+    "VYLR",
+    "XEL",
+    "XOM",
+    "ZBH"
+   ]
+  }
+ ],
+ "woken": [
+  "RJF"
+ ],
+ "last_news_check": "2026-12-15T15:18:21+00:00"
+}
