@@ -162,11 +162,62 @@
     "GOOG",
     "LLY"
    ]
+  },
+  {
+   "at": "2026-12-15T17:18:09+00:00",
+   "window": "scan",
+   "triggers": [
+    {
+     "ticker": "ATO",
+     "kinds": [
+      "news"
+     ],
+     "score": 4.48,
+     "why": "breaking news (contract): Atos Renews Managed Services Contract with BlueCrest; stock -1.5%"
+    },
+    {
+     "ticker": "ACN",
+     "kinds": [
+      "news"
+     ],
+     "score": 4.06,
+     "why": "breaking news (acquires): Accenture Acquires Indigo Consulting to Expand Identity Cybersecurity Capabilities in Canada; stock -3.4%"
+    },
+    {
+     "ticker": "PFE",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.28,
+     "why": "moving -4.3% today, 3.3x its normal daily swing (1.3%)"
+    }
+   ],
+   "woken": [
+    {
+     "ticker": "ATO",
+     "kinds": [
+      "news"
+     ],
+     "cost_usd": 0.0759,
+     "run_id": "ATO-2026-12-15-intraday-20261215T171815Z",
+     "trade_open": true,
+     "stopped": null
+    }
+   ],
+   "spend_usd": 0.07594,
+   "scanned": 514,
+   "headlines": 8,
+   "big_news": [
+    "ACN",
+    "ATO",
+    "ROP"
+   ]
   }
  ],
  "woken": [
   "RJF",
-  "AXP"
+  "AXP",
+  "ATO"
  ],
- "last_news_check": "2026-12-15T16:15:28+00:00"
+ "last_news_check": "2026-12-15T17:18:09+00:00"
 }

@@ -794,6 +794,25 @@
     "voted": true,
     "trade": false
    }
+  },
+  {
+   "id": "council-ATO-42",
+   "kind": "council",
+   "ticker": "ATO",
+   "priority": 0,
+   "run": "watch",
+   "status": "done",
+   "owner": "Council",
+   "blocked_by": [],
+   "created_at": "2026-12-15T17:18:50Z",
+   "notes": [],
+   "lane": "watch",
+   "done_at": "2026-12-15T17:18:50Z",
+   "result": {
+    "run_id": "ATO-2026-12-15-intraday-20261215T171815Z",
+    "voted": true,
+    "trade": true
+   }
   }
  ],
  "as_of": "2026-12-14"
