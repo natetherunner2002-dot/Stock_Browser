@@ -96,9 +96,9 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           MATTHEW_BUDGET_TOKEN: ${{ github.token }}
-          MATTHEW_OPENAI_MODEL: gpt-5-mini
-          MATTHEW_INPUT_USD_PER_MILLION: '0.25'
-          MATTHEW_OUTPUT_USD_PER_MILLION: '2.00'
+          MATTHEW_OPENAI_MODEL: gpt-6.1-terra
+          MATTHEW_INPUT_USD_PER_MILLION: '1.00'
+          MATTHEW_OUTPUT_USD_PER_MILLION: '5.00'
           XAI_API_KEY: ${{ secrets.XAI_API_KEY || secrets.GROK_API }}
           X_AUTH_TOKEN: ${{ secrets.X_AUTH_TOKEN }}
           X_CT0: ${{ secrets.X_CT0 }}
