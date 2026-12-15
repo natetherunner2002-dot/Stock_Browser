@@ -25,7 +25,7 @@ jobs:
           agent-reach add twitter | head -c 4000; echo
       - name: Seed cookies, then search
         run: |
-          python3 trial/seed_x_cookies.py
+          "$(uv tool dir)/agent-reach/bin/python" -I trial/seed_x_cookies.py
           agent-reach twitter search 'NVDA' --limit 5 | head -c 4000; echo
           agent-reach twitter tweets elonmusk --limit 3 | head -c 3000; echo
           agent-reach doctor | head -c 2500; echo
