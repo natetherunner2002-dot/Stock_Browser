@@ -1,0 +1,1165 @@
+{
+  "status": "pending",
+  "run_id": "YUM-2026-12-14-20261215T140341Z",
+  "case": {
+    "case_id": "YUM-2026-12-14",
+    "ticker": "YUM",
+    "source": "Alpaca market data (real)",
+    "as_of": "2026-12-14",
+    "horizon": "next session close",
+    "benchmark": "S&P 500",
+    "benchmark_expected_return_pct": 0.05,
+    "prior_closes_usd": [
+      168.03,
+      169.12,
+      170.59
+    ],
+    "price_history_usd": [
+      144.86,
+      145.73,
+      143.19,
+      142.26,
+      139.86,
+      140.38,
+      141.22,
+      145.37,
+      148.23,
+      150.91,
+      148.15,
+      150.34,
+      151.83,
+      150.82,
+      152.34,
+      151.69,
+      151.41,
+      150.44,
+      149.41,
+      149.33,
+      148.38,
+      147.65,
+      147.42,
+      148.5,
+      147.63,
+      150.57,
+      152.6,
+      153.95,
+      153.43,
+      154.13,
+      157.95,
+      157.22,
+      150.24,
+      151.5,
+      150.62,
+      150.06,
+      149.97,
+      151.15,
+      151.0,
+      152.55,
+      152.58,
+      153.37,
+      155.8,
+      156.57,
+      158.04,
+      159.83,
+      155.92,
+      155.89,
+      156.04,
+      160.16,
+      157.55,
+      158.15,
+      159.86,
+      160.48,
+      161.0,
+      164.09,
+      163.59,
+      162.91,
+      163.38,
+      165.71,
+      160.6,
+      158.23,
+      156.7,
+      156.31,
+      157.79,
+      157.62,
+      156.95,
+      154.35,
+      156.19,
+      158.14,
+      159.48,
+      161.49,
+      156.82,
+      154.09,
+      154.24,
+      156.21,
+      157.14,
+      156.87,
+      153.94,
+      151.81,
+      152.38,
+      153.27,
+      151.53,
+      153.84,
+      155.08,
+      154.9,
+      158.21,
+      158.52,
+      159.44,
+      158.95,
+      159.29,
+      159.8,
+      157.19,
+      160.43,
+      159.48,
+      158.13,
+      156.81,
+      158.45,
+      158.08,
+      152.98,
+      154.28,
+      157.57,
+      157.43,
+      156.1,
+      152.2,
+      151.71,
+      153.78,
+      155.12,
+      149.69,
+      148.12,
+      150.65,
+      147.64,
+      148.54,
+      147.84,
+      150.2,
+      150.04,
+      150.55,
+      152.14,
+      152.96,
+      151.75,
+      150.6,
+      148.64,
+      146.61,
+      146.17,
+      145.21,
+      146.87,
+      146.7,
+      149.46,
+      145.85,
+      150.22,
+      149.81,
+      151.84,
+      152.83,
+      153.26,
+      156.31,
+      152.63,
+      150.61,
+      149.33,
+      150.16,
+      151.61,
+      149.77,
+      154.98,
+      156.68,
+      158.29,
+      160.08,
+      163.15,
+      164.41,
+      165.91,
+      163.7,
+      160.74,
+      162.01,
+      160.21,
+      156.84,
+      151.07,
+      150.92,
+      146.49,
+      146.01,
+      145.73,
+      146.19,
+      145.98,
+      147.46,
+      146.39,
+      148.95,
+      150.58,
+      155.5,
+      151.86,
+      147.41,
+      146.42,
+      150.91,
+      150.89,
+      149.34,
+      144.01,
+      143.33,
+      148.89,
+      149.39,
+      146.79,
+      143.84,
+      143.51,
+      144.52,
+      150.93,
+      151.52,
+      155.86,
+      154.88,
+      152.88,
+      149.3,
+      152.47,
+      151.88,
+      150.68,
+      149.88,
+      151.09,
+      149.21,
+      148.17,
+      144.5,
+      143.09,
+      140.23,
+      145.67,
+      140.25,
+      137.49,
+      135.34,
+      137.5,
+      138.71,
+      139.09,
+      140.09,
+      136.72,
+      137.91,
+      137.66,
+      137.2,
+      135.85,
+      136.05,
+      135.59,
+      136.38,
+      139.16,
+      139.65,
+      142.5,
+      144.2,
+      146.14,
+      146.4,
+      146.02,
+      150.19,
+      149.8,
+      149.16,
+      150.9,
+      150.49,
+      153.73,
+      149.04,
+      148.75,
+      148.87,
+      149.4,
+      153.81,
+      154.69,
+      156.81,
+      156.37,
+      165.53,
+      165.34,
+      160.49,
+      160.2,
+      159.47,
+      159.45,
+      158.59,
+      160.57,
+      161.56,
+      160.6,
+      160.12,
+      158.62,
+      160.05,
+      163.67,
+      165.51,
+      166.35,
+      166.84,
+      164.62,
+      163.29,
+      165.22,
+      166.96,
+      168.59,
+      167.34,
+      168.54,
+      169.16,
+      168.03,
+      169.12,
+      170.59
+    ],
+    "benchmark_history_usd": [
+      721.09,
+      724.57,
+      724.61,
+      703.47,
+      705.35,
+      697.4
+    ],
+    "research": [
+      {
+        "agent": "Dillon",
+        "ticker": "YUM",
+        "source": "Fiscal.Ai via Alpaca",
+        "timestamp": "2026-12-15T12:32:02Z",
+        "finding": "KFC Canada Launches Limited-Edition 'The Whole Friggin' Chicken' for Holidays. KFC Canada has announced the launch of a limited-edition, deep-fried whole chicken available exclusively to rewards members for the holiday season.",
+        "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+        "links": [
+          "https://www.globenewswire.com/news-release/2026/12/15/3421407/0/en/kfc-canada-unveils-the-whole-friggin-chicken-its-most-exclusive-holiday-drop-yet.html"
+        ]
+      }
+    ],
+    "setup": {
+      "name": "breakout",
+      "hold_days": 10,
+      "prior_high": 169.14,
+      "volume_x": 1.5,
+      "why": "breakout: closed at a new 52-week high (above $169.14) on 1.5x normal volume, above its 50-day average (tested rule: hold 10 sessions)"
+    },
+    "team": {
+      "lane": "breakout",
+      "why": "breakout: closed at a new 52-week high (above $169.14) on 1.5x normal volume, above its 50-day average (tested rule: hold 10 sessions)",
+      "findings": {
+        "Clayton": {
+          "r5": 1.94,
+          "r20": 6.24,
+          "avg_move": 0.84,
+          "vs_sma20": 3.24,
+          "text": "$170.59: +1.9% over 5 days, +6.2% over 20, +3.2% vs its 20-day average, moves about 0.8% a day"
+        },
+        "Setups": {
+          "setup": "breakout",
+          "text": "breakout: closed at a new 52-week high (above $169.14) on 1.5x normal volume, above its 50-day average (tested rule: hold 10 sessions)"
+        },
+        "Dillon": {
+          "news": false,
+          "headlines": 1,
+          "words": [],
+          "text": "1 headline(s), nothing that usually moves a stock: KFC Canada Launches Limited-Edition 'The Whole Friggin' Chicken' for Holidays. KFC Canada has announced the launch of a "
+        }
+      },
+      "regime_line": "Market regime today: bear."
+    }
+  },
+  "pub": {
+    "case_id": "YUM-2026-12-14",
+    "ticker": "YUM",
+    "source": "Alpaca market data (real)",
+    "as_of": "2026-12-14",
+    "horizon": "next session close",
+    "benchmark": "S&P 500",
+    "benchmark_expected_return_pct": 0.05,
+    "prior_closes_usd": [
+      168.03,
+      169.12,
+      170.59
+    ],
+    "price_history_usd": [
+      144.86,
+      145.73,
+      143.19,
+      142.26,
+      139.86,
+      140.38,
+      141.22,
+      145.37,
+      148.23,
+      150.91,
+      148.15,
+      150.34,
+      151.83,
+      150.82,
+      152.34,
+      151.69,
+      151.41,
+      150.44,
+      149.41,
+      149.33,
+      148.38,
+      147.65,
+      147.42,
+      148.5,
+      147.63,
+      150.57,
+      152.6,
+      153.95,
+      153.43,
+      154.13,
+      157.95,
+      157.22,
+      150.24,
+      151.5,
+      150.62,
+      150.06,
+      149.97,
+      151.15,
+      151.0,
+      152.55,
+      152.58,
+      153.37,
+      155.8,
+      156.57,
+      158.04,
+      159.83,
+      155.92,
+      155.89,
+      156.04,
+      160.16,
+      157.55,
+      158.15,
+      159.86,
+      160.48,
+      161.0,
+      164.09,
+      163.59,
+      162.91,
+      163.38,
+      165.71,
+      160.6,
+      158.23,
+      156.7,
+      156.31,
+      157.79,
+      157.62,
+      156.95,
+      154.35,
+      156.19,
+      158.14,
+      159.48,
+      161.49,
+      156.82,
+      154.09,
+      154.24,
+      156.21,
+      157.14,
+      156.87,
+      153.94,
+      151.81,
+      152.38,
+      153.27,
+      151.53,
+      153.84,
+      155.08,
+      154.9,
+      158.21,
+      158.52,
+      159.44,
+      158.95,
+      159.29,
+      159.8,
+      157.19,
+      160.43,
+      159.48,
+      158.13,
+      156.81,
+      158.45,
+      158.08,
+      152.98,
+      154.28,
+      157.57,
+      157.43,
+      156.1,
+      152.2,
+      151.71,
+      153.78,
+      155.12,
+      149.69,
+      148.12,
+      150.65,
+      147.64,
+      148.54,
+      147.84,
+      150.2,
+      150.04,
+      150.55,
+      152.14,
+      152.96,
+      151.75,
+      150.6,
+      148.64,
+      146.61,
+      146.17,
+      145.21,
+      146.87,
+      146.7,
+      149.46,
+      145.85,
+      150.22,
+      149.81,
+      151.84,
+      152.83,
+      153.26,
+      156.31,
+      152.63,
+      150.61,
+      149.33,
+      150.16,
+      151.61,
+      149.77,
+      154.98,
+      156.68,
+      158.29,
+      160.08,
+      163.15,
+      164.41,
+      165.91,
+      163.7,
+      160.74,
+      162.01,
+      160.21,
+      156.84,
+      151.07,
+      150.92,
+      146.49,
+      146.01,
+      145.73,
+      146.19,
+      145.98,
+      147.46,
+      146.39,
+      148.95,
+      150.58,
+      155.5,
+      151.86,
+      147.41,
+      146.42,
+      150.91,
+      150.89,
+      149.34,
+      144.01,
+      143.33,
+      148.89,
+      149.39,
+      146.79,
+      143.84,
+      143.51,
+      144.52,
+      150.93,
+      151.52,
+      155.86,
+      154.88,
+      152.88,
+      149.3,
+      152.47,
+      151.88,
+      150.68,
+      149.88,
+      151.09,
+      149.21,
+      148.17,
+      144.5,
+      143.09,
+      140.23,
+      145.67,
+      140.25,
+      137.49,
+      135.34,
+      137.5,
+      138.71,
+      139.09,
+      140.09,
+      136.72,
+      137.91,
+      137.66,
+      137.2,
+      135.85,
+      136.05,
+      135.59,
+      136.38,
+      139.16,
+      139.65,
+      142.5,
+      144.2,
+      146.14,
+      146.4,
+      146.02,
+      150.19,
+      149.8,
+      149.16,
+      150.9,
+      150.49,
+      153.73,
+      149.04,
+      148.75,
+      148.87,
+      149.4,
+      153.81,
+      154.69,
+      156.81,
+      156.37,
+      165.53,
+      165.34,
+      160.49,
+      160.2,
+      159.47,
+      159.45,
+      158.59,
+      160.57,
+      161.56,
+      160.6,
+      160.12,
+      158.62,
+      160.05,
+      163.67,
+      165.51,
+      166.35,
+      166.84,
+      164.62,
+      163.29,
+      165.22,
+      166.96,
+      168.59,
+      167.34,
+      168.54,
+      169.16,
+      168.03,
+      169.12,
+      170.59
+    ],
+    "benchmark_history_usd": [
+      721.09,
+      724.57,
+      724.61,
+      703.47,
+      705.35,
+      697.4
+    ],
+    "research": [
+      {
+        "agent": "Dillon",
+        "ticker": "YUM",
+        "source": "Fiscal.Ai via Alpaca",
+        "timestamp": "2026-12-15T12:32:02Z",
+        "finding": "KFC Canada Launches Limited-Edition 'The Whole Friggin' Chicken' for Holidays. KFC Canada has announced the launch of a limited-edition, deep-fried whole chicken available exclusively to rewards members for the holiday season.",
+        "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+        "links": [
+          "https://www.globenewswire.com/news-release/2026/12/15/3421407/0/en/kfc-canada-unveils-the-whole-friggin-chicken-its-most-exclusive-holiday-drop-yet.html"
+        ]
+      }
+    ],
+    "setup": {
+      "name": "breakout",
+      "hold_days": 10,
+      "prior_high": 169.14,
+      "volume_x": 1.5,
+      "why": "breakout: closed at a new 52-week high (above $169.14) on 1.5x normal volume, above its 50-day average (tested rule: hold 10 sessions)"
+    },
+    "team": {
+      "lane": "breakout",
+      "why": "breakout: closed at a new 52-week high (above $169.14) on 1.5x normal volume, above its 50-day average (tested rule: hold 10 sessions)",
+      "findings": {
+        "Clayton": {
+          "r5": 1.94,
+          "r20": 6.24,
+          "avg_move": 0.84,
+          "vs_sma20": 3.24,
+          "text": "$170.59: +1.9% over 5 days, +6.2% over 20, +3.2% vs its 20-day average, moves about 0.8% a day"
+        },
+        "Setups": {
+          "setup": "breakout",
+          "text": "breakout: closed at a new 52-week high (above $169.14) on 1.5x normal volume, above its 50-day average (tested rule: hold 10 sessions)"
+        },
+        "Dillon": {
+          "news": false,
+          "headlines": 1,
+          "words": [],
+          "text": "1 headline(s), nothing that usually moves a stock: KFC Canada Launches Limited-Edition 'The Whole Friggin' Chicken' for Holidays. KFC Canada has announced the launch of a "
+        }
+      },
+      "regime_line": "Market regime today: bear."
+    }
+  },
+  "stats": {
+    "ticker": "YUM",
+    "horizon": "next session close",
+    "direction": "up",
+    "forecast_usd": 170.59,
+    "expected_return_pct": 0.1,
+    "probability": 0.46,
+    "expected_excess_return_pct": 0.05,
+    "supporting_evidence": [
+      "Long-run market drift adds +0.07%.",
+      "S&p 500 last 5 days adds +0.06%.",
+      "S&p 500 yesterday adds +0.01%.",
+      "1-year average move adds +0.01%.",
+      "5-day average move adds +0.01%.",
+      "Likely range for the next close: 50% $169.18 to $172.35, 80% $167.75 to $173.77.",
+      "Method tested on a later year it never saw (26139 stock-days): average miss 1.71% vs 1.71% for no change; its buy/sell calls were right 55% of the time.",
+      "Price +3.24% vs its 20-day average; +6.24% over 20 days, +1.94% over 5, +13.04% over a year."
+    ],
+    "contradicting_evidence": [
+      "20-day trend line adds -0.03%.",
+      "Yesterday's move adds -0.01%.",
+      "60-day average move adds -0.01%.",
+      "Expected move is 0.074 volatilities, under the 0.1 needed to call a side, so Clayton abstains.",
+      "Daily volatility is 1.38%, so a one-day move of that size is ordinary noise."
+    ],
+    "assumptions": [
+      "Tomorrow's return comes from the same distribution as recent daily returns.",
+      "News and research are not used; only prices."
+    ],
+    "invalidation_conditions": [
+      "A close outside $167.75 to $173.77 (the 80% range) would show the volatility estimate is too low.",
+      "The trend line breaks: price closes back through its 20-day average."
+    ],
+    "action": "abstain",
+    "summary": "YUM leans +0.10% (up, p=0.46), target $170.59 (no change), 50% range $169.18 to $172.35; vol 1.38%/day; abstain (0.074 vols, needs 0.1).",
+    "made_at": "2026-12-15T14:03:44Z"
+  },
+  "proposal": {
+    "symbol": "YUM",
+    "side": "BUY",
+    "qty": 0.2931,
+    "entry_usd": 170.59,
+    "horizon": "up to 10 sessions (the tested hold)",
+    "why": "breakout: closed at a new 52-week high (above $169.14) on 1.5x normal volume, above its 50-day average (tested rule: hold 10 sessions)",
+    "stop_loss_pct": 15.0,
+    "hold_days": 10,
+    "setup": "breakout",
+    "limit_slack_pct": 3.0,
+    "approved_by": "patrick_breakout",
+    "size_usd": 50,
+    "size_why": "$50 risk-sized: voters 45% sure, 1 of 3 yes, stock moves 0.0% a day"
+  },
+  "arguments": {
+    "Patrick": {
+      "stance": "for",
+      "points": [
+        "Tested setup: YUM closed at a new 52-week high ($170.59, above $169.14) on 1.5x volume and above its 50-day average. In past bear markets, breakouts averaged +0.69% per trade with 56% wins over 439 trades.",
+        "Relative strength in a falling market: +13% over a year and +6.2% over 20 days while the S&P sits below its 200-day average. That suggests defensive buying in a staple restaurant name, which can persist over a 10-session hold.",
+        "Risk is bounded. Volatility is about 0.8\u20131.4% a day, so the -15% stop is far away and is very unlikely to be hit in 10 sessions. The loss tail is mostly normal drift, not a blowup."
+      ],
+      "risks": [
+        "Breakouts lagged the average stock by 0.53% per trade in bear markets, and the history flatters buying. The real edge may be about zero.",
+        "Clayton abstains (p=0.46, +0.10%). His stats add no confirmation.",
+        "The only news is a KFC Canada holiday promo, which is immaterial. There is no fundamental catalyst.",
+        "Taylor's trades won only 11 of 32 last week, and bear-market breakouts often fail and reverse back into the range."
+      ],
+      "assumptions": [
+        "The historical bear-market breakout stats roughly apply to YUM now.",
+        "There is no earnings or other major event inside the 10-session window.",
+        "The holiday-season market shows no sharp further leg down that drags defensives too."
+      ],
+      "probability": 0.5,
+      "expected_return_pct": 0.2,
+      "confidence": 0.45,
+      "worth_voting": true,
+      "pass_reason": "",
+      "summary": "Weak bull case. This is a valid tested breakout with relative strength in a bear market, but it lags the average stock in this regime, has no catalyst and no stats support. Odds are about a coin flip with a small positive expected return; I'm leaning yes only marginally.",
+      "made_at": "2026-12-15T14:04:01Z"
+    },
+    "Matthew": {
+      "stance": "against",
+      "confidence": 0.4,
+      "worth_voting": false,
+      "pass_reason": "Too little confirmed information to judge this trade.",
+      "points": [
+        "Dillon: Headline only; Dillon has not checked it against other sources."
+      ],
+      "risks": [
+        "Clayton's stats: YUM leans +0.10% (up, p=0.46), target $170.59 (no change), 50% range $169.18 to $172.35; vol 1.38%/day; abstain (0.074 vols, needs 0.1)."
+      ],
+      "assumptions": [
+        "Much of the good news is already expected by the market."
+      ],
+      "probability": 0.45,
+      "expected_return_pct": -0.3,
+      "summary": "Bear case against BUY YUM: 45% chance it profits, 1 point(s), 1 risk(s) admitted.",
+      "made_at": "2026-12-15T14:04:02Z"
+    }
+  },
+  "gate": {
+    "Patrick": {
+      "worth_voting": false,
+      "reason": "Pass (45% confident): below the confidence bar"
+    },
+    "Matthew": {
+      "worth_voting": false,
+      "reason": "Pass (40% confident): Too little confirmed information to judge this trade."
+    },
+    "Clayton": {
+      "worth_voting": false,
+      "reason": "Sitting out: YUM leans +0.10% (up, p=0.46), target $170.59 (no change), 50% range $169.18 to $172.35; vol 1.38%/day; abstain (0.074 vols, needs 0.1)."
+    }
+  },
+  "votes": {
+    "Patrick": {
+      "vote": "yes",
+      "reason": "Marginal yes. The tested rule fits: a new 52-week high on 1.5x volume, above the 50-day average. In past bear markets these breakouts made +0.69% per trade with 56% wins over 439 trades, and Clayton's test showed +0.3% vs the average stock (+0.8% held out). Matthew's only objection is the unverified KFC promo headline, which the case never relied on. The edge is thin: it lagged the average stock in bear markets, there is no catalyst and the stats abstain. But the position is small and the record is positive, so on balance I place it at about 50-52%."
+    },
+    "Matthew": {
+      "vote": "no",
+      "reason": "Both cases together give 48% odds the trade profits, below my 55% bar."
+    },
+    "Clayton": {
+      "vote": "no",
+      "reason": "Stats lean up (+0.10%) but too weakly to make a call."
+    }
+  },
+  "passed": true,
+  "risk_checks": [
+    [
+      "size fits the position limit",
+      true
+    ],
+    [
+      "position $50 <= $500 limit",
+      true
+    ],
+    [
+      "position $50 <= $1500 cash",
+      true
+    ],
+    [
+      "price $170.59 >= $1",
+      true
+    ],
+    [
+      "trades today 0 < 5",
+      true
+    ],
+    [
+      "setup trade $50 <= $166.67 (same risk at a -15% stop)",
+      true
+    ]
+  ],
+  "trade": {
+    "id": "YUM-2026-12-14-20261215T140341Z-trade",
+    "agent": "Taylor",
+    "symbol": "YUM",
+    "side": "BUY",
+    "qty": 0.2931,
+    "entry_usd": 170.59,
+    "horizon": "up to 10 sessions (the tested hold)",
+    "why": "breakout: closed at a new 52-week high (above $169.14) on 1.5x normal volume, above its 50-day average (tested rule: hold 10 sessions)",
+    "stop_loss_pct": 15.0,
+    "hold_days": 10,
+    "setup": "breakout",
+    "limit_slack_pct": 3.0,
+    "approved_by": "patrick_breakout",
+    "size_usd": 50,
+    "size_why": "$50 risk-sized: voters 45% sure, 1 of 3 yes, stock moves 0.0% a day",
+    "mode": "simulated paper",
+    "votes": {
+      "Patrick": {
+        "vote": "yes",
+        "reason": "Marginal yes. The tested rule fits: a new 52-week high on 1.5x volume, above the 50-day average. In past bear markets these breakouts made +0.69% per trade with 56% wins over 439 trades, and Clayton's test showed +0.3% vs the average stock (+0.8% held out). Matthew's only objection is the unverified KFC promo headline, which the case never relied on. The edge is thin: it lagged the average stock in bear markets, there is no catalyst and the stats abstain. But the position is small and the record is positive, so on balance I place it at about 50-52%."
+      },
+      "Matthew": {
+        "vote": "no",
+        "reason": "Both cases together give 48% odds the trade profits, below my 55% bar."
+      },
+      "Clayton": {
+        "vote": "no",
+        "reason": "Stats lean up (+0.10%) but too weakly to make a call."
+      }
+    }
+  },
+  "rules": {
+    "budget_usd": 1500.0,
+    "max_position_usd": 500.0,
+    "max_trades_per_day": 5,
+    "min_price_usd": 1.0,
+    "stop_loss_pct": 5.0,
+    "min_yes_votes": 2,
+    "min_confident": 2,
+    "min_confidence": 0.5,
+    "fractional_buys": true,
+    "risk_sizing": true,
+    "min_position_usd": 50.0,
+    "setup_rules": true,
+    "setup_stop_pct": 15.0,
+    "setup_limit_slack_pct": 3.0,
+    "setup_same_risk": true,
+    "starter_usd": 50.0,
+    "starter_min_odds": 0.4,
+    "max_starters_per_day": 4,
+    "setup_starters": true
+  },
+  "debate": [
+    {
+      "turn": 1,
+      "speaker": "Matthew",
+      "to": "Patrick",
+      "kind": "rebuttal",
+      "reply": "That point carries less weight than it looks. Dillon: Headline only; Dillon has not checked it against other sources. Until that is settled the trade is a coin flip at best; I'm at 46%.",
+      "answers_point": "Tested setup: YUM closed at a new 52-week high ($170.59, above $169.14) on 1.5x volume and above its 50-day average. In past bear markets, breakouts averaged +0.69% per trade with 56% wins over 439 trades.",
+      "probability": 0.46,
+      "changed_mind": false,
+      "made_at": "2026-12-15T14:04:20Z"
+    },
+    {
+      "turn": 2,
+      "speaker": "Patrick",
+      "to": "Matthew",
+      "kind": "answer",
+      "reply": "Matthew, the unverified headline doesn't bear on my case. I never leaned on the KFC Canada promo; I called it immaterial. The trade rests on the tested breakout rule: a new 52-week high on 1.5x volume above the 50-day average. Clayton confirms +6.2% over 20 days and +0.3% vs the average stock over 10 sessions in testing (+0.8% held out), and bear-market history shows 56% wins over 439 trades. Whether the promo headline checks out changes nothing there. I concede what's true: no catalyst, Clayton's model abstains, and breakouts lagged the average stock in bear markets, so the edge is thin. Thin but positive is still slightly better than a coin flip. I stay at 50%, a marginal yes.",
+      "answers_point": "Matthew's claim that the unverified Dillon headline makes the trade a coin flip. The headline was never part of the bull case; the breakout statistics are.",
+      "probability": 0.5,
+      "changed_mind": false,
+      "made_at": "2026-12-15T14:04:26Z"
+    },
+    {
+      "turn": 3,
+      "speaker": "Matthew",
+      "to": "Patrick",
+      "kind": "final word",
+      "reply": "Last word: Patrick's answer is fair, but this still matters more to me: \"Dillon: Headline only; Dillon has not checked it against other sources.\" I'm at 47%.",
+      "answers_point": "Matthew's claim that the unverified Dillon headline makes the trade a coin flip. The headline was never part of the bull case; the breakout statistics are.",
+      "probability": 0.47,
+      "changed_mind": false,
+      "made_at": "2026-12-15T14:04:28Z"
+    }
+  ],
+  "chat": [
+    {
+      "seq": 1,
+      "agent": "Taylor",
+      "to": [
+        "Dillon"
+      ],
+      "kind": "open",
+      "text": "New round on YUM (last close $170.59). Our goal is $1,000,000, one sound trade at a time. Dillon, what have you got?",
+      "at": "2026-12-15T14:03:41Z"
+    },
+    {
+      "seq": 2,
+      "agent": "Dillon",
+      "to": [
+        "Patrick",
+        "Matthew",
+        "Clayton"
+      ],
+      "kind": "research",
+      "text": "From Fiscal.Ai via Alpaca: KFC Canada Launches Limited-Edition 'The Whole Friggin' Chicken' for Holidays. KFC Canada has announced the launch of a limited-edition, deep-fried whole chicken available exclusively to rewards members for the holiday season. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+      "at": "2026-12-15T14:03:43Z"
+    },
+    {
+      "seq": 3,
+      "agent": "Clayton",
+      "to": [],
+      "kind": "stats",
+      "text": "My numbers: YUM up +0.1% to $170.59 (next session close), abstain. YUM leans +0.10% (up, p=0.46), target $170.59 (no change), 50% range $169.18 to $172.35; vol 1.38%/day; abstain (0.074 vols, needs 0.1).",
+      "at": "2026-12-15T14:03:45Z"
+    },
+    {
+      "seq": 4,
+      "agent": "Taylor",
+      "to": [
+        "Patrick",
+        "Matthew",
+        "Clayton"
+      ],
+      "kind": "proposal",
+      "text": "I propose BUY 0.977 YUM at about $170.59, stop -15%. Why: breakout: closed at a new 52-week high (above $169.14) on 1.5x normal volume, above its 50-day average (tested rule: hold 10 sessions). Patrick, make the case for it; Matthew, against it; Clayton, check the numbers.",
+      "at": "2026-12-15T14:03:47Z"
+    },
+    {
+      "seq": 5,
+      "agent": "Patrick",
+      "to": [
+        "Taylor"
+      ],
+      "kind": "case",
+      "text": "My case for the trade: Weak bull case. This is a valid tested breakout with relative strength in a bear market, but it lags the average stock in this regime, has no catalyst and no stats support. Odds are about a coin flip with a small positive expected return; I'm leaning yes only marginally. Main point: Tested setup: YUM closed at a new 52-week high ($170.59, above $169.14) on 1.5x volume and above its 50-day average. In past bear markets, breakouts averaged +0.69% per trade with 56% wins over 439 trades. I put the odds it makes money at 50%.",
+      "at": "2026-12-15T14:04:03Z"
+    },
+    {
+      "seq": 6,
+      "agent": "Matthew",
+      "to": [
+        "Taylor"
+      ],
+      "kind": "case",
+      "text": "My case against the trade: Bear case against BUY YUM: 45% chance it profits, 1 point(s), 1 risk(s) admitted. Main point: Dillon: Headline only; Dillon has not checked it against other sources. I put the odds it makes money at 45%.",
+      "at": "2026-12-15T14:04:04Z"
+    },
+    {
+      "seq": 7,
+      "agent": "Matthew",
+      "to": [
+        "Clayton"
+      ],
+      "kind": "ask",
+      "text": "Clayton, can you check this? My main worry: Clayton's stats: YUM leans +0.10% (up, p=0.46), target $170.59 (no change), 50% range $169.18 to $172.35; vol 1.38%/day; abstain (0.074 vols, needs 0.1).",
+      "at": "2026-12-15T14:04:05Z"
+    },
+    {
+      "seq": 8,
+      "agent": "Clayton",
+      "to": [
+        "Matthew"
+      ],
+      "kind": "answer",
+      "text": "$170.59: +1.9% over 5 days, +6.2% over 20, +3.2% vs its 20-day average, moves about 0.8% a day. Tested breakout: +0.3% vs the average stock over 10 sessions (+0.8% held out). Market regime today: bear.",
+      "at": "2026-12-15T14:04:06Z"
+    },
+    {
+      "seq": 9,
+      "agent": "Patrick",
+      "to": [
+        "Clayton"
+      ],
+      "kind": "ask",
+      "text": "Clayton, can you check this? My main point: Tested setup: YUM closed at a new 52-week high ($170.59, above $169.14) on 1.5x volume and above its 50-day average. In past bear markets, breakouts averaged +0.69% per trade with 56% wins over 439 trades.",
+      "at": "2026-12-15T14:04:07Z"
+    },
+    {
+      "seq": 10,
+      "agent": "Clayton",
+      "to": [
+        "Patrick"
+      ],
+      "kind": "answer",
+      "text": "$170.59: +1.9% over 5 days, +6.2% over 20, +3.2% vs its 20-day average, moves about 0.8% a day. Tested breakout: +0.3% vs the average stock over 10 sessions (+0.8% held out). Market regime today: bear.",
+      "at": "2026-12-15T14:04:08Z"
+    },
+    {
+      "seq": 11,
+      "agent": "Patrick",
+      "to": [
+        "Taylor"
+      ],
+      "kind": "pass",
+      "text": "Worth a vote? No. Pass (45% confident): below the confidence bar",
+      "at": "2026-12-15T14:04:10Z"
+    },
+    {
+      "seq": 12,
+      "agent": "Matthew",
+      "to": [
+        "Taylor"
+      ],
+      "kind": "pass",
+      "text": "Worth a vote? No. Pass (40% confident): Too little confirmed information to judge this trade.",
+      "at": "2026-12-15T14:04:12Z"
+    },
+    {
+      "seq": 13,
+      "agent": "Clayton",
+      "to": [
+        "Taylor"
+      ],
+      "kind": "pass",
+      "text": "Worth a vote? No. Sitting out: YUM leans +0.10% (up, p=0.46), target $170.59 (no change), 50% range $169.18 to $172.35; vol 1.38%/day; abstain (0.074 vols, needs 0.1).",
+      "at": "2026-12-15T14:04:15Z"
+    },
+    {
+      "seq": 14,
+      "agent": "Taylor",
+      "to": [
+        "Patrick",
+        "Matthew",
+        "Clayton"
+      ],
+      "kind": "gate",
+      "text": "Not enough confidence for a normal vote, but this is a breakout, so it goes to a vote: Patrick's yes is enough.",
+      "at": "2026-12-15T14:04:17Z"
+    },
+    {
+      "seq": 15,
+      "agent": "Clayton",
+      "to": [
+        "Patrick",
+        "Matthew"
+      ],
+      "kind": "referee",
+      "text": "Referee check: stats lean up, the trade's way (+0.10%, p=46%, no call). Patrick puts the trade's odds at 50%, Matthew at 45%; the numbers are too weak to settle it, so it comes down to the research.",
+      "at": "2026-12-15T14:04:19Z"
+    },
+    {
+      "seq": 16,
+      "agent": "Matthew",
+      "to": [
+        "Patrick"
+      ],
+      "kind": "debate",
+      "text": "That point carries less weight than it looks. Dillon: Headline only; Dillon has not checked it against other sources. Until that is settled the trade is a coin flip at best; I'm at 46%. (Now 46% the trade makes money.)",
+      "at": "2026-12-15T14:04:21Z"
+    },
+    {
+      "seq": 17,
+      "agent": "Patrick",
+      "to": [
+        "Matthew"
+      ],
+      "kind": "debate",
+      "text": "Matthew, the unverified headline doesn't bear on my case. I never leaned on the KFC Canada promo; I called it immaterial. The trade rests on the tested breakout rule: a new 52-week high on 1.5x volume above the 50-day average. Clayton confirms +6.2% over 20 days and +0.3% vs the average stock over 10 sessions in testing (+0.8% held out), and bear-market history shows 56% wins over 439 trades. Whether the promo headline checks out changes nothing there. I concede what's true: no catalyst, Clayton's model abstains, and breakouts lagged the average stock in bear markets, so the edge is thin. Thin but positive is still slightly better than a coin flip. I stay at 50%, a marginal yes. (Now 50% the trade makes money.)",
+      "at": "2026-12-15T14:04:27Z"
+    },
+    {
+      "seq": 18,
+      "agent": "Matthew",
+      "to": [
+        "Patrick"
+      ],
+      "kind": "debate",
+      "text": "Last word: Patrick's answer is fair, but this still matters more to me: \"Dillon: Headline only; Dillon has not checked it against other sources.\" I'm at 47%. (Now 47% the trade makes money.)",
+      "at": "2026-12-15T14:04:29Z"
+    },
+    {
+      "seq": 19,
+      "agent": "Clayton",
+      "to": [
+        "Patrick",
+        "Matthew"
+      ],
+      "kind": "referee",
+      "text": "After the debate: stats lean up, the trade's way (+0.10%, p=46%, no call). Patrick puts the trade's odds at 50%, Matthew at 47%; the numbers are too weak to settle it, so it comes down to the research.",
+      "at": "2026-12-15T14:04:32Z"
+    },
+    {
+      "seq": 20,
+      "agent": "Taylor",
+      "to": [
+        "Patrick",
+        "Matthew",
+        "Clayton"
+      ],
+      "kind": "call",
+      "text": "Time to vote: yes to place it, no to skip it.",
+      "at": "2026-12-15T14:04:33Z"
+    },
+    {
+      "seq": 21,
+      "agent": "Patrick",
+      "to": [
+        "Taylor"
+      ],
+      "kind": "vote",
+      "text": "I vote yes. Marginal yes. The tested rule fits: a new 52-week high on 1.5x volume, above the 50-day average. In past bear markets these breakouts made +0.69% per trade with 56% wins over 439 trades, and Clayton's test showed +0.3% vs the average stock (+0.8% held out). Matthew's only objection is the unverified KFC promo headline, which the case never relied on. The edge is thin: it lagged the average stock in bear markets, there is no catalyst and the stats abstain. But the position is small and the record is positive, so on balance I place it at about 50-52%.",
+      "at": "2026-12-15T14:04:41Z"
+    },
+    {
+      "seq": 22,
+      "agent": "Matthew",
+      "to": [
+        "Taylor"
+      ],
+      "kind": "vote",
+      "text": "I vote no. Both cases together give 48% odds the trade profits, below my 55% bar.",
+      "at": "2026-12-15T14:04:44Z"
+    },
+    {
+      "seq": 23,
+      "agent": "Clayton",
+      "to": [
+        "Taylor"
+      ],
+      "kind": "vote",
+      "text": "I vote no. Stats lean up (+0.10%) but too weakly to make a call.",
+      "at": "2026-12-15T14:04:46Z"
+    },
+    {
+      "seq": 24,
+      "agent": "Taylor",
+      "to": [],
+      "kind": "decision",
+      "text": "Vote 1-2 Patrick yes, Matthew no, Clayton no. Breakout: Patrick's yes is enough. Risk checks passed, placing BUY 0.2931 YUM (simulated paper).",
+      "at": "2026-12-15T14:04:49Z"
+    }
+  ],
+  "chat_title": "Pre-market round: YUM",
+  "benchmark_close_usd": 697.4,
+  "regime": "bear",
+  "team": {
+    "lane": "breakout",
+    "why": "breakout: closed at a new 52-week high (above $169.14) on 1.5x normal volume, above its 50-day average (tested rule: hold 10 sessions)",
+    "regime_line": "Market regime today: bear."
+  },
+  "decided_at": "2026-12-15T14:04:50+00:00",
+  "modes": {
+    "Patrick": "claude",
+    "Cameron": "grok",
+    "Matthew": "mock"
+  },
+  "lessons_version": 2
+}

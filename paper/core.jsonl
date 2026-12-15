@@ -1,3 +1,4 @@
 {"at": "2026-12-09T09:55:51.888766-05:00", "order": {"symbol": "SPY", "notional": "1500.00", "side": "buy", "type": "market", "time_in_force": "day", "client_order_id": "taylor-core-202612090955-buy"}, "status": "pending_new"}
 {"at": "2026-12-10T09:55:31.187884-05:00", "order": {"symbol": "SPY", "qty": "0.0853", "side": "sell", "type": "market", "time_in_force": "day", "client_order_id": "taylor-core-202612100955-sell"}, "status": "pending_new"}
 {"at": "2026-12-10T13:08:00.372018-05:00", "order": {"symbol": "SPY", "notional": "30.33", "side": "buy", "type": "market", "time_in_force": "day", "client_order_id": "taylor-core-202612101308-buy"}, "status": "pending_new"}
+{"at": "2026-12-15T09:31:39.355458-05:00", "order": {"symbol": "SPY", "qty": "0.1221", "side": "sell", "type": "market", "time_in_force": "day", "client_order_id": "taylor-core-202612150931-sell"}, "status": "pending_new"}
