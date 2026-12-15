@@ -1,0 +1,1143 @@
+{
+ "status": "pending",
+ "run_id": "PFE-2026-12-15-intraday-20261215T175221Z",
+ "case": {
+  "case_id": "PFE-2026-12-15-intraday",
+  "ticker": "PFE",
+  "source": "Alpaca market data (real, intraday)",
+  "as_of": "2026-12-14",
+  "horizon": "today's close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.02,
+  "prior_closes_usd": [
+   27.81,
+   27.94,
+   26.73
+  ],
+  "price_history_usd": [
+   24.0,
+   24.08,
+   24.39,
+   24.17,
+   23.75,
+   24.16,
+   24.2,
+   24.24,
+   24.8,
+   23.93,
+   23.49,
+   23.47,
+   23.61,
+   23.63,
+   23.32,
+   23.47,
+   23.53,
+   23.44,
+   23.42,
+   23.34,
+   23.6,
+   23.59,
+   23.83,
+   23.67,
+   23.68,
+   23.87,
+   23.69,
+   23.55,
+   23.98,
+   24.26,
+   24.05,
+   23.93,
+   24.28,
+   24.45,
+   24.44,
+   24.65,
+   25.24,
+   24.65,
+   24.85,
+   25.21,
+   25.39,
+   24.52,
+   25.51,
+   25.23,
+   25.93,
+   25.75,
+   26.3,
+   26.41,
+   26.18,
+   26.27,
+   26.09,
+   26.06,
+   25.6,
+   25.42,
+   25.79,
+   25.87,
+   25.83,
+   25.84,
+   26.33,
+   25.95,
+   25.35,
+   25.34,
+   25.34,
+   25.77,
+   25.55,
+   25.88,
+   26.02,
+   25.6,
+   25.35,
+   25.37,
+   26.18,
+   26.04,
+   26.13,
+   25.72,
+   25.52,
+   25.71,
+   26.02,
+   26.26,
+   25.76,
+   26.45,
+   26.75,
+   27.22,
+   27.01,
+   26.53,
+   25.84,
+   26.19,
+   25.92,
+   25.64,
+   26.03,
+   25.85,
+   25.9,
+   25.92,
+   26.26,
+   26.23,
+   26.03,
+   25.52,
+   25.41,
+   25.71,
+   25.55,
+   25.23,
+   25.03,
+   25.44,
+   25.09,
+   25.07,
+   25.2,
+   25.25,
+   25.24,
+   24.86,
+   25.01,
+   25.08,
+   25.15,
+   24.95,
+   24.53,
+   24.52,
+   24.88,
+   24.97,
+   25.13,
+   25.09,
+   25.04,
+   25.39,
+   25.33,
+   25.35,
+   24.84,
+   24.76,
+   24.57,
+   24.89,
+   25.22,
+   24.81,
+   24.87,
+   24.81,
+   25.35,
+   25.39,
+   25.19,
+   25.23,
+   25.12,
+   24.43,
+   24.28,
+   23.95,
+   23.3,
+   22.94,
+   23.52,
+   23.63,
+   23.31,
+   23.15,
+   23.55,
+   23.0,
+   23.32,
+   23.29,
+   23.49,
+   23.43,
+   23.71,
+   23.49,
+   24.02,
+   24.35,
+   24.27,
+   23.97,
+   24.14,
+   24.05,
+   24.21,
+   24.2,
+   24.31,
+   24.9,
+   24.8,
+   24.55,
+   24.67,
+   24.68,
+   25.03,
+   25.42,
+   25.82,
+   26.36,
+   26.66,
+   26.22,
+   25.93,
+   26.41,
+   26.4,
+   26.47,
+   26.87,
+   27.85,
+   27.42,
+   27.66,
+   27.58,
+   28.15,
+   27.91,
+   27.6,
+   27.55,
+   28.06,
+   28.15,
+   28.61,
+   28.4,
+   28.04,
+   27.4,
+   27.39,
+   27.25,
+   27.29,
+   27.33,
+   27.15,
+   27.09,
+   27.23,
+   27.2,
+   27.35,
+   27.53,
+   27.76,
+   28.02,
+   28.27,
+   28.33,
+   28.32,
+   28.12,
+   27.71,
+   27.4,
+   27.02,
+   27.08,
+   27.58,
+   27.43,
+   27.86,
+   28.01,
+   27.97,
+   28.81,
+   29.01,
+   29.14,
+   29.01,
+   29.71,
+   29.43,
+   29.98,
+   29.58,
+   29.36,
+   29.36,
+   29.06,
+   29.52,
+   30.06,
+   30.27,
+   29.55,
+   30.35,
+   29.45,
+   29.39,
+   29.25,
+   29.36,
+   29.45,
+   28.83,
+   28.9,
+   28.88,
+   28.46,
+   28.06,
+   27.57,
+   27.43,
+   27.44,
+   28.48,
+   28.45,
+   28.54,
+   28.56,
+   28.28,
+   28.61,
+   28.3,
+   28.86,
+   28.9,
+   28.71,
+   28.38,
+   28.06,
+   27.81,
+   27.94,
+   26.73
+  ],
+  "benchmark_history_usd": [
+   724.57,
+   724.61,
+   703.47,
+   705.35,
+   697.4,
+   692.57
+  ],
+  "research": [
+   {
+    "agent": "Dillon",
+    "ticker": "PFE",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-15T16:01:51Z",
+    "finding": "Pfizer Exercises Second Field Option Under Novavax License Agreement. Pfizer has exercised its right to designate a second field for development using Novavax's Matrix-M adjuvant technology.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.prnewswire.com/news-releases/novavax-announces-that-pfizer-has-exercised-its-second-field-option-under-matrix-m-adjuvant-license-agreement-302966922.html"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "PFE",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-15T12:31:50Z",
+    "finding": "Pfizer Reaffirms 2026 Guidance and Issues 2027 Financial Outlook. Pfizer Inc. reaffirmed its full-year 2026 financial guidance and provided its initial outlook for the 2027 fiscal year.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.businesswire.com/newsroom/industry/health/pharmaceutical"
+    ]
+   }
+  ],
+  "intraday": {
+   "day": "2026-12-15",
+   "price_usd": 26.73,
+   "at": "2026-12-15T17:52:15.982257822Z",
+   "move_pct": -4.33,
+   "sigma": -3.29,
+   "trigger": {
+    "kinds": [
+     "stats"
+    ],
+    "score": 3.29,
+    "why": "moving -4.3% today, 3.3x its normal daily swing (1.3%)",
+    "headlines": []
+   }
+  }
+ },
+ "pub": {
+  "case_id": "PFE-2026-12-15-intraday",
+  "ticker": "PFE",
+  "source": "Alpaca market data (real, intraday)",
+  "as_of": "2026-12-14",
+  "horizon": "today's close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.02,
+  "prior_closes_usd": [
+   27.81,
+   27.94,
+   26.73
+  ],
+  "price_history_usd": [
+   24.0,
+   24.08,
+   24.39,
+   24.17,
+   23.75,
+   24.16,
+   24.2,
+   24.24,
+   24.8,
+   23.93,
+   23.49,
+   23.47,
+   23.61,
+   23.63,
+   23.32,
+   23.47,
+   23.53,
+   23.44,
+   23.42,
+   23.34,
+   23.6,
+   23.59,
+   23.83,
+   23.67,
+   23.68,
+   23.87,
+   23.69,
+   23.55,
+   23.98,
+   24.26,
+   24.05,
+   23.93,
+   24.28,
+   24.45,
+   24.44,
+   24.65,
+   25.24,
+   24.65,
+   24.85,
+   25.21,
+   25.39,
+   24.52,
+   25.51,
+   25.23,
+   25.93,
+   25.75,
+   26.3,
+   26.41,
+   26.18,
+   26.27,
+   26.09,
+   26.06,
+   25.6,
+   25.42,
+   25.79,
+   25.87,
+   25.83,
+   25.84,
+   26.33,
+   25.95,
+   25.35,
+   25.34,
+   25.34,
+   25.77,
+   25.55,
+   25.88,
+   26.02,
+   25.6,
+   25.35,
+   25.37,
+   26.18,
+   26.04,
+   26.13,
+   25.72,
+   25.52,
+   25.71,
+   26.02,
+   26.26,
+   25.76,
+   26.45,
+   26.75,
+   27.22,
+   27.01,
+   26.53,
+   25.84,
+   26.19,
+   25.92,
+   25.64,
+   26.03,
+   25.85,
+   25.9,
+   25.92,
+   26.26,
+   26.23,
+   26.03,
+   25.52,
+   25.41,
+   25.71,
+   25.55,
+   25.23,
+   25.03,
+   25.44,
+   25.09,
+   25.07,
+   25.2,
+   25.25,
+   25.24,
+   24.86,
+   25.01,
+   25.08,
+   25.15,
+   24.95,
+   24.53,
+   24.52,
+   24.88,
+   24.97,
+   25.13,
+   25.09,
+   25.04,
+   25.39,
+   25.33,
+   25.35,
+   24.84,
+   24.76,
+   24.57,
+   24.89,
+   25.22,
+   24.81,
+   24.87,
+   24.81,
+   25.35,
+   25.39,
+   25.19,
+   25.23,
+   25.12,
+   24.43,
+   24.28,
+   23.95,
+   23.3,
+   22.94,
+   23.52,
+   23.63,
+   23.31,
+   23.15,
+   23.55,
+   23.0,
+   23.32,
+   23.29,
+   23.49,
+   23.43,
+   23.71,
+   23.49,
+   24.02,
+   24.35,
+   24.27,
+   23.97,
+   24.14,
+   24.05,
+   24.21,
+   24.2,
+   24.31,
+   24.9,
+   24.8,
+   24.55,
+   24.67,
+   24.68,
+   25.03,
+   25.42,
+   25.82,
+   26.36,
+   26.66,
+   26.22,
+   25.93,
+   26.41,
+   26.4,
+   26.47,
+   26.87,
+   27.85,
+   27.42,
+   27.66,
+   27.58,
+   28.15,
+   27.91,
+   27.6,
+   27.55,
+   28.06,
+   28.15,
+   28.61,
+   28.4,
+   28.04,
+   27.4,
+   27.39,
+   27.25,
+   27.29,
+   27.33,
+   27.15,
+   27.09,
+   27.23,
+   27.2,
+   27.35,
+   27.53,
+   27.76,
+   28.02,
+   28.27,
+   28.33,
+   28.32,
+   28.12,
+   27.71,
+   27.4,
+   27.02,
+   27.08,
+   27.58,
+   27.43,
+   27.86,
+   28.01,
+   27.97,
+   28.81,
+   29.01,
+   29.14,
+   29.01,
+   29.71,
+   29.43,
+   29.98,
+   29.58,
+   29.36,
+   29.36,
+   29.06,
+   29.52,
+   30.06,
+   30.27,
+   29.55,
+   30.35,
+   29.45,
+   29.39,
+   29.25,
+   29.36,
+   29.45,
+   28.83,
+   28.9,
+   28.88,
+   28.46,
+   28.06,
+   27.57,
+   27.43,
+   27.44,
+   28.48,
+   28.45,
+   28.54,
+   28.56,
+   28.28,
+   28.61,
+   28.3,
+   28.86,
+   28.9,
+   28.71,
+   28.38,
+   28.06,
+   27.81,
+   27.94,
+   26.73
+  ],
+  "benchmark_history_usd": [
+   724.57,
+   724.61,
+   703.47,
+   705.35,
+   697.4,
+   692.57
+  ],
+  "research": [
+   {
+    "agent": "Dillon",
+    "ticker": "PFE",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-15T16:01:51Z",
+    "finding": "Pfizer Exercises Second Field Option Under Novavax License Agreement. Pfizer has exercised its right to designate a second field for development using Novavax's Matrix-M adjuvant technology.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.prnewswire.com/news-releases/novavax-announces-that-pfizer-has-exercised-its-second-field-option-under-matrix-m-adjuvant-license-agreement-302966922.html"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "PFE",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-15T12:31:50Z",
+    "finding": "Pfizer Reaffirms 2026 Guidance and Issues 2027 Financial Outlook. Pfizer Inc. reaffirmed its full-year 2026 financial guidance and provided its initial outlook for the 2027 fiscal year.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.businesswire.com/newsroom/industry/health/pharmaceutical"
+    ]
+   }
+  ],
+  "intraday": {
+   "day": "2026-12-15",
+   "price_usd": 26.73,
+   "at": "2026-12-15T17:52:15.982257822Z",
+   "move_pct": -4.33,
+   "sigma": -3.29,
+   "trigger": {
+    "kinds": [
+     "stats"
+    ],
+    "score": 3.29,
+    "why": "moving -4.3% today, 3.3x its normal daily swing (1.3%)",
+    "headlines": []
+   }
+  }
+ },
+ "stats": {
+  "ticker": "PFE",
+  "horizon": "today's close",
+  "direction": "up",
+  "forecast_usd": 26.73,
+  "expected_return_pct": 0.21,
+  "probability": 0.49,
+  "expected_excess_return_pct": 0.19,
+  "supporting_evidence": [
+   "S&p 500 last 5 days adds +0.08%.",
+   "Long-run market drift adds +0.07%.",
+   "Yesterday's move adds +0.06%.",
+   "1-year average move adds +0.01%.",
+   "S&p 500 yesterday adds +0.01%.",
+   "Likely range for the next close: 50% $26.52 to $27.05, 80% $26.27 to $27.3.",
+   "Method tested on a later year it never saw (26139 stock-days): average miss 1.71% vs 1.71% for no change; its buy/sell calls were right 55% of the time.",
+   "Price -5.14% vs its 20-day average; -7.44% over 20 days, -6.90% over 5, +11.70% over a year."
+  ],
+  "contradicting_evidence": [
+   "5-day average move adds -0.03%.",
+   "Daily volatility is 1.49%, so a one-day move of that size is ordinary noise."
+  ],
+  "assumptions": [
+   "Tomorrow's return comes from the same distribution as recent daily returns.",
+   "News and research are not used; only prices."
+  ],
+  "invalidation_conditions": [
+   "A close outside $26.27 to $27.3 (the 80% range) would show the volatility estimate is too low.",
+   "The trend line breaks: price closes back through its 20-day average."
+  ],
+  "action": "buy",
+  "summary": "PFE leans +0.21% (up, p=0.49), target $26.73 (no change), 50% range $26.52 to $27.05; vol 1.49%/day; buy (0.138 vols).",
+  "made_at": "2026-12-15T17:52:23Z"
+ },
+ "proposal": {
+  "symbol": "PFE",
+  "side": "BUY",
+  "qty": 0.0001,
+  "entry_usd": 26.73,
+  "horizon": "today's close",
+  "why": "research is neutral, so following Clayton's stats (up)",
+  "stop_loss_pct": 5.0,
+  "hold_days": 1,
+  "size_usd": 0.0,
+  "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 42% on average)",
+  "approved_by": "starter"
+ },
+ "arguments": {
+  "Patrick": {
+   "stance": "for",
+   "points": [
+    "Pfizer reaffirmed 2026 guidance and issued a 2027 outlook today. Reaffirmation after a ~4.3% drop from $27.94 to $26.73 can steady a selloff, though the 2027 numbers are unknown and may be why the stock fell.",
+    "The stock is 5.14% below its 20-day average and down 6.9% over 5 days. Dip setups in bear markets have historically returned +0.41% vs the average stock with a 57% win rate across 6408 trades, giving a modest mean-reversion tailwind.",
+    "The Novavax Matrix-M second-field option is a small pipeline positive and is confirmed by a primary PR Newswire link.",
+    "Clayton leans slightly up (+0.21%), and the -5% stop is wide relative to 1.49% daily volatility, so a stop-out within one session is unlikely."
+   ],
+   "risks": [
+    "Clayton's p=0.49 is a coin flip, with a forecast of no change; backtested stats-only trades averaged -0.15% with a 47% win rate.",
+    "Today's drop may be a reaction to a weak 2027 outlook, which could mean continued selling rather than mean reversion.",
+    "We are in a bear market, and this trade is neither of the setups we trade (gap_and_go or breakout).",
+    "Holding only to today's close leaves very little time for any edge to show up; costs eat most of the expected move."
+   ],
+   "assumptions": [
+    "The entry at $26.73 reflects today's post-guidance price.",
+    "The 2027 outlook content is unconfirmed; it could be weak.",
+    "The base rate for Taylor's trades profiting was recently about 34%."
+   ],
+   "probability": 0.44,
+   "expected_return_pct": -0.05,
+   "confidence": 0.35,
+   "worth_voting": true,
+   "pass_reason": "",
+   "summary": "Weak bull case: a dip after a guidance reaffirmation, plus a coin-flip stats lean. The 2027 outlook details are unknown and may explain the drop. Odds are below even; this is a reluctant case for the trade.",
+   "made_at": "2026-12-15T17:52:34Z"
+  },
+  "Matthew": {
+   "stance": "against",
+   "confidence": 0.45,
+   "worth_voting": false,
+   "pass_reason": "Too little confirmed information to judge this trade.",
+   "points": [
+    "Dillon: Headline only; Dillon has not checked it against other sources.",
+    "Dillon: Headline only; Dillon has not checked it against other sources."
+   ],
+   "risks": [
+    "Clayton's stats: PFE leans +0.21% (up, p=0.49), target $26.73 (no change), 50% range $26.52 to $27.05; vol 1.49%/day; buy (0.138 vols)."
+   ],
+   "assumptions": [
+    "Much of the good news is already expected by the market."
+   ],
+   "probability": 0.4,
+   "expected_return_pct": -0.6,
+   "summary": "Bear case against BUY PFE: 40% chance it profits, 2 point(s), 1 risk(s) admitted.",
+   "made_at": "2026-12-15T17:52:35Z"
+  }
+ },
+ "gate": {
+  "Patrick": {
+   "worth_voting": false,
+   "reason": "Pass (35% confident): below the confidence bar"
+  },
+  "Matthew": {
+   "worth_voting": false,
+   "reason": "Pass (45% confident): Too little confirmed information to judge this trade."
+  },
+  "Clayton": {
+   "worth_voting": true,
+   "reason": "Stats make a call: buy (up, p=49%)."
+  }
+ },
+ "votes": {
+  "Patrick": {
+   "vote": "no",
+   "reason": "My own odds are 44%, below even, with expected return about -0.05% after costs. Clayton's p=0.49 is a coin flip, and his target is no change. Stats-only trades averaged -0.15% with a 47% win rate. This isn't one of our setups, and the 2027 outlook may explain the drop. The dip-in-bear-market tailwind (57% win rate) is real but modest, and a same-day hold gives it little room. Blocking a coin-flip trade with negative expected value costs less than backing it. Vote no."
+  },
+  "Matthew": {
+   "vote": "no",
+   "reason": "Both cases together give 43% odds the trade profits, below my 55% bar."
+  },
+  "Clayton": {
+   "vote": "yes",
+   "reason": "Stats call it: buy (up +0.21%, p=49%)."
+  }
+ },
+ "passed": true,
+ "risk_checks": [
+  [
+   "size fits the position limit",
+   true
+  ],
+  [
+   "position $0 <= $100 limit",
+   true
+  ],
+  [
+   "position $0 <= $0.003952 cash",
+   true
+  ],
+  [
+   "price $26.73 >= $1",
+   true
+  ],
+  [
+   "trades today 5 < 5",
+   false
+  ],
+  [
+   "starter $0 <= $50",
+   true
+  ]
+ ],
+ "trade": null,
+ "rules": {
+  "budget_usd": 200.0,
+  "max_position_usd": 100.0,
+  "max_trades_per_day": 5,
+  "min_price_usd": 1.0,
+  "stop_loss_pct": 5.0,
+  "min_yes_votes": 2,
+  "min_confident": 2,
+  "min_confidence": 0.5,
+  "fractional_buys": true,
+  "risk_sizing": false,
+  "min_position_usd": 50.0,
+  "setup_rules": true,
+  "setup_stop_pct": 15.0,
+  "setup_limit_slack_pct": 3.0,
+  "setup_same_risk": true,
+  "starter_usd": 50.0,
+  "starter_min_odds": 0.4,
+  "max_starters_per_day": 4,
+  "setup_starters": true
+ },
+ "debate": [
+  {
+   "turn": 1,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "rebuttal",
+   "reply": "That point carries less weight than it looks. Dillon: Headline only; Dillon has not checked it against other sources. Until that is settled the trade is a coin flip at best; I'm at 41%.",
+   "answers_point": "Pfizer reaffirmed 2026 guidance and issued a 2027 outlook today. Reaffirmation after a ~4.3% drop from $27.94 to $26.73 can steady a selloff, though the 2027 numbers are unknown and may be why the stock fell.",
+   "probability": 0.41,
+   "changed_mind": false,
+   "made_at": "2026-12-15T17:52:43Z"
+  },
+  {
+   "turn": 2,
+   "speaker": "Patrick",
+   "to": "Matthew",
+   "kind": "answer",
+   "reply": "Fair in part: the guidance headline is unverified, and I already flagged that the 2027 outlook content is unknown and may explain the drop. But my case never rested on the headline's details. Dillon classed both items as real news, and the Novavax item has a primary PR Newswire link. The rest is price data, not headlines: PFE is 5.1% below its 20-day average and down 6.9% in 5 days, and Clayton's lean is mildly the trade's way. Dip setups in bear markets have historically won 57% of the time, but stats-only trades averaged -0.15% with a 47% win rate, and a same-day hold leaves little room after costs. So I agree it's below a coin flip. I hold at 44%, a reluctant case, and support only a small starter size.",
+   "answers_point": "Matthew: the headlines are unverified, so the trade is a coin flip at best. I concede the 2027 content is unknown, but the dip and stats case doesn't depend on it.",
+   "probability": 0.44,
+   "changed_mind": false,
+   "made_at": "2026-12-15T17:52:50Z"
+  },
+  {
+   "turn": 3,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "final word",
+   "reply": "Last word: Patrick's answer is fair, but this still matters more to me: \"Dillon: Headline only; Dillon has not checked it against other sources.\" I'm at 42%.",
+   "answers_point": "Matthew: the headlines are unverified, so the trade is a coin flip at best. I concede the 2027 content is unknown, but the dip and stats case doesn't depend on it.",
+   "probability": 0.42,
+   "changed_mind": false,
+   "made_at": "2026-12-15T17:52:51Z"
+  }
+ ],
+ "chat": [
+  {
+   "seq": 1,
+   "agent": "Taylor",
+   "to": [
+    "Dillon"
+   ],
+   "kind": "open",
+   "text": "New round on PFE (last close $26.73). Our goal is $1,000,000, one sound trade at a time. Dillon, what have you got?",
+   "at": "2026-12-15T17:52:21Z"
+  },
+  {
+   "seq": 2,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Pfizer Exercises Second Field Option Under Novavax License Agreement. Pfizer has exercised its right to designate a second field for development using Novavax's Matrix-M adjuvant technology. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-15T17:52:22Z"
+  },
+  {
+   "seq": 3,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Pfizer Reaffirms 2026 Guidance and Issues 2027 Financial Outlook. Pfizer Inc. reaffirmed its full-year 2026 financial guidance and provided its initial outlook for the 2027 fiscal year. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-15T17:52:23Z"
+  },
+  {
+   "seq": 4,
+   "agent": "Clayton",
+   "to": [],
+   "kind": "stats",
+   "text": "My numbers: PFE up +0.2% to $26.73 (today's close), buy. PFE leans +0.21% (up, p=0.49), target $26.73 (no change), 50% range $26.52 to $27.05; vol 1.49%/day; buy (0.138 vols).",
+   "at": "2026-12-15T17:52:24Z"
+  },
+  {
+   "seq": 5,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "proposal",
+   "text": "I propose BUY 3.7411 PFE at about $26.73, stop -5%. Why: research is neutral, so following Clayton's stats (up). Patrick, make the case for it; Matthew, against it; Clayton, check the numbers.",
+   "at": "2026-12-15T17:52:25Z"
+  },
+  {
+   "seq": 6,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case for the trade: Weak bull case: a dip after a guidance reaffirmation, plus a coin-flip stats lean. The 2027 outlook details are unknown and may explain the drop. Odds are below even; this is a reluctant case for the trade. Main point: Pfizer reaffirmed 2026 guidance and issued a 2027 outlook today. Reaffirmation after a ~4.3% drop from $27.94 to $26.73 can steady a selloff, though the 2027 numbers are unknown and may be why the stock fell. I put the odds it makes money at 44%.",
+   "at": "2026-12-15T17:52:35Z"
+  },
+  {
+   "seq": 7,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case against the trade: Bear case against BUY PFE: 40% chance it profits, 2 point(s), 1 risk(s) admitted. Main point: Dillon: Headline only; Dillon has not checked it against other sources. I put the odds it makes money at 40%.",
+   "at": "2026-12-15T17:52:36Z"
+  },
+  {
+   "seq": 8,
+   "agent": "Matthew",
+   "to": [
+    "Clayton"
+   ],
+   "kind": "ask",
+   "text": "Clayton, can you check this? My main worry: Clayton's stats: PFE leans +0.21% (up, p=0.49), target $26.73 (no change), 50% range $26.52 to $27.05; vol 1.49%/day; buy (0.138 vols).",
+   "at": "2026-12-15T17:52:36Z"
+  },
+  {
+   "seq": 9,
+   "agent": "Clayton",
+   "to": [
+    "Matthew"
+   ],
+   "kind": "answer",
+   "text": "$26.73: -6.9% over 5 days, -7.4% over 20, -5.1% vs its 20-day average, moves about 1.2% a day.",
+   "at": "2026-12-15T17:52:37Z"
+  },
+  {
+   "seq": 10,
+   "agent": "Patrick",
+   "to": [
+    "Dillon"
+   ],
+   "kind": "ask",
+   "text": "Dillon, can you check this? My main point: Pfizer reaffirmed 2026 guidance and issued a 2027 outlook today. Reaffirmation after a ~4.3% drop from $27.94 to $26.73 can steady a selloff, though the 2027 numbers are unknown and may be why the stock fell.",
+   "at": "2026-12-15T17:52:37Z"
+  },
+  {
+   "seq": 11,
+   "agent": "Dillon",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "answer",
+   "text": "2 headline(s), real news (guidance, outlook): pfizer exercises second field option under novavax license agreement. pfizer has exercised its right to designate a second field for development using novavax's.",
+   "at": "2026-12-15T17:52:38Z"
+  },
+  {
+   "seq": 12,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "pass",
+   "text": "Worth a vote? No. Pass (35% confident): below the confidence bar",
+   "at": "2026-12-15T17:52:38Z"
+  },
+  {
+   "seq": 13,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "pass",
+   "text": "Worth a vote? No. Pass (45% confident): Too little confirmed information to judge this trade.",
+   "at": "2026-12-15T17:52:39Z"
+  },
+  {
+   "seq": 14,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "gate",
+   "text": "Worth a vote? Yes. Stats make a call: buy (up, p=49%).",
+   "at": "2026-12-15T17:52:40Z"
+  },
+  {
+   "seq": 15,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "gate",
+   "text": "Not enough confidence for a normal vote, but the odds are close to a coin flip (42%), so we vote; if it fails I'll take a small starter.",
+   "at": "2026-12-15T17:52:41Z"
+  },
+  {
+   "seq": 16,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "Referee check: stats lean up, the trade's way (+0.21%, p=49%, a call). Patrick puts the trade's odds at 44%, Matthew at 40%; the numbers back Patrick's side.",
+   "at": "2026-12-15T17:52:42Z"
+  },
+  {
+   "seq": 17,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "That point carries less weight than it looks. Dillon: Headline only; Dillon has not checked it against other sources. Until that is settled the trade is a coin flip at best; I'm at 41%. (Now 41% the trade makes money.)",
+   "at": "2026-12-15T17:52:43Z"
+  },
+  {
+   "seq": 18,
+   "agent": "Patrick",
+   "to": [
+    "Matthew"
+   ],
+   "kind": "debate",
+   "text": "Fair in part: the guidance headline is unverified, and I already flagged that the 2027 outlook content is unknown and may explain the drop. But my case never rested on the headline's details. Dillon classed both items as real news, and the Novavax item has a primary PR Newswire link. The rest is price data, not headlines: PFE is 5.1% below its 20-day average and down 6.9% in 5 days, and Clayton's lean is mildly the trade's way. Dip setups in bear markets have historically won 57% of the time, but stats-only trades averaged -0.15% with a 47% win rate, and a same-day hold leaves little room after costs. So I agree it's below a coin flip. I hold at 44%, a reluctant case, and support only a small starter size. (Now 44% the trade makes money.)",
+   "at": "2026-12-15T17:52:51Z"
+  },
+  {
+   "seq": 19,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "Last word: Patrick's answer is fair, but this still matters more to me: \"Dillon: Headline only; Dillon has not checked it against other sources.\" I'm at 42%. (Now 42% the trade makes money.)",
+   "at": "2026-12-15T17:52:51Z"
+  },
+  {
+   "seq": 20,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "After the debate: stats lean up, the trade's way (+0.21%, p=49%, a call). Patrick puts the trade's odds at 44%, Matthew at 42%; the numbers back Patrick's side.",
+   "at": "2026-12-15T17:52:52Z"
+  },
+  {
+   "seq": 21,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "call",
+   "text": "Time to vote: yes to place it, no to skip it.",
+   "at": "2026-12-15T17:52:53Z"
+  },
+  {
+   "seq": 22,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. My own odds are 44%, below even, with expected return about -0.05% after costs. Clayton's p=0.49 is a coin flip, and his target is no change. Stats-only trades averaged -0.15% with a 47% win rate. This isn't one of our setups, and the 2027 outlook may explain the drop. The dip-in-bear-market tailwind (57% win rate) is real but modest, and a same-day hold gives it little room. Blocking a coin-flip trade with negative expected value costs less than backing it. Vote no.",
+   "at": "2026-12-15T17:52:56Z"
+  },
+  {
+   "seq": 23,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. Both cases together give 43% odds the trade profits, below my 55% bar.",
+   "at": "2026-12-15T17:52:57Z"
+  },
+  {
+   "seq": 24,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote yes. Stats call it: buy (up +0.21%, p=49%).",
+   "at": "2026-12-15T17:52:58Z"
+  },
+  {
+   "seq": 25,
+   "agent": "Taylor",
+   "to": [],
+   "kind": "decision",
+   "text": "No trade: risk check failed: trades today 5 < 5.",
+   "at": "2026-12-15T17:52:59Z"
+  }
+ ],
+ "chat_title": "All-day watch: PFE",
+ "benchmark_close_usd": 692.57,
+ "regime": "bear",
+ "intraday": {
+  "day": "2026-12-15",
+  "price_usd": 26.73,
+  "at": "2026-12-15T17:52:15.982257822Z",
+  "move_pct": -4.33,
+  "sigma": -3.29,
+  "trigger": {
+   "kinds": [
+    "stats"
+   ],
+   "score": 3.29,
+   "why": "moving -4.3% today, 3.3x its normal daily swing (1.3%)",
+   "headlines": []
+  }
+ },
+ "decided_at": "2026-12-15T17:53:00+00:00",
+ "modes": {
+  "Patrick": "claude",
+  "Cameron": "grok",
+  "Matthew": "mock"
+ },
+ "lessons_version": 2
+}

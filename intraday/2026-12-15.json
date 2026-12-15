@@ -212,12 +212,43 @@
     "ATO",
     "ROP"
    ]
+  },
+  {
+   "at": "2026-12-15T17:52:12+00:00",
+   "window": "scan",
+   "triggers": [
+    {
+     "ticker": "PFE",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.29,
+     "why": "moving -4.3% today, 3.3x its normal daily swing (1.3%)"
+    }
+   ],
+   "woken": [
+    {
+     "ticker": "PFE",
+     "kinds": [
+      "stats"
+     ],
+     "cost_usd": 0.0775,
+     "run_id": "PFE-2026-12-15-intraday-20261215T175221Z",
+     "trade_open": false,
+     "stopped": null
+    }
+   ],
+   "spend_usd": 0.077488,
+   "scanned": 514,
+   "headlines": 2,
+   "big_news": []
   }
  ],
  "woken": [
   "RJF",
   "AXP",
-  "ATO"
+  "ATO",
+  "PFE"
  ],
- "last_news_check": "2026-12-15T17:18:09+00:00"
+ "last_news_check": "2026-12-15T17:52:12+00:00"
 }

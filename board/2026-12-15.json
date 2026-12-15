@@ -813,6 +813,25 @@
     "voted": true,
     "trade": true
    }
+  },
+  {
+   "id": "council-PFE-43",
+   "kind": "council",
+   "ticker": "PFE",
+   "priority": 0,
+   "run": "watch",
+   "status": "done",
+   "owner": "Council",
+   "blocked_by": [],
+   "created_at": "2026-12-15T17:53:00Z",
+   "notes": [],
+   "lane": "watch",
+   "done_at": "2026-12-15T17:53:00Z",
+   "result": {
+    "run_id": "PFE-2026-12-15-intraday-20261215T175221Z",
+    "voted": true,
+    "trade": false
+   }
   }
  ],
  "as_of": "2026-12-14"
