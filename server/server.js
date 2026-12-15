@@ -15,7 +15,7 @@ const discordBots = loadBots(process.env.DISCORD_REPORT_BOTS || JSON.stringify([
   publicKey: '8b6462698a51772f5c6ee1dbec7955c8b45a95a09e075062cc8e0bc47067d024',
 }]));
 const {operatorClient} = require('./operator');
-const {roles, validate, activity, modelFor, modelReply} = require('./agent-chat');
+const {roles, validate, activity, roundActivity, modelFor, modelReply} = require('./agent-chat');
 
 const PORT = Number(process.env.PORT) || 8080;
 const WRITE_KEY = process.env.WRITE_KEY || '';
@@ -121,8 +121,10 @@ const server = http.createServer(async (req, res) => {
       return json(res, 400, {error: 'Invalid chat request'});
     }
     if (!chat) return json(res, 400, {error: 'Choose an agent and enter a message of up to 600 characters.'});
-    const {agent, messages} = chat;
+    const {agent, messages, room} = chat;
     const {context, ticker} = activity(history, agent, messages);
+    const round = room ? roundActivity(history, room) : '';
+    const evidence = round ? `Selected group chat round\n${round}\n\nTaylor activity\n${context}` : context;
     const model = chatModels.get(agent);
     if (chatConfigured && model && req.headers.authorization) {
       if (!safeEqual(req.headers.authorization, 'Bearer ' + CHAT_KEY)) {
@@ -133,13 +135,14 @@ const server = http.createServer(async (req, res) => {
       if (paidChats.length >= 20) return json(res, 429, {error: 'AI chat reached its hourly limit. Clear the passcode to read activity reports.'});
       paidChats.push(now);
       try {
-        return json(res, 200, {reply: await modelReply(model, agent, messages, context), mode: model.vendor});
+        return json(res, 200, {reply: await modelReply(model, agent, messages, evidence), mode: model.vendor});
       } catch {
         return json(res, 502, {error: 'The AI could not answer. Retry or clear the passcode to read the activity report.'});
       }
     }
     const heading = ticker ? `Recent ${ticker} activity` : 'Recent logged activity';
-    return json(res, 200, {reply: `${heading}\n${context}`, mode: 'Activity report'});
+    const reply = round ? `Selected group chat round\n${round}` : `${heading}\n${context}`;
+    return json(res, 200, {reply, mode: 'Activity report'});
   }
 
   if (req.method === 'GET' && url.pathname === '/health') return json(res, 200, { ok: true, viewers: viewers.size, agents: [...agentCounts.keys()].filter((k) => !k.startsWith('chat:')).length, events: history.length, history: store.describe() });

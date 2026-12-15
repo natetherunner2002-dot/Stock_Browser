@@ -11,13 +11,15 @@ const roles = new Map(Object.entries({
 }));
 
 function validate(value) {
-  const {agent, messages} = value || {};
+  const {agent, messages, room} = value || {};
+  if (room !== undefined && (agent !== 'Taylor' || typeof room !== 'string' ||
+      !room.trim() || room.length > 128)) return null;
   if (!roles.has(agent) || !Array.isArray(messages) || !messages.length || messages.length > 9 ||
       messages.length % 2 !== 1 || messages.some((m, i) => m?.role !== (i % 2 ? 'assistant' : 'user') ||
           typeof m.content !== 'string' || !m.content.trim() || m.content.length > (i % 2 ? 3500 : 600))) {
     return null;
   }
-  return {agent, messages: messages.map(({role, content}) => ({role, content: content.trim()}))};
+  return {agent, room, messages: messages.map(({role, content}) => ({role, content: content.trim()}))};
 }
 
 function activity(history, agent, messages) {
@@ -28,6 +30,13 @@ function activity(history, agent, messages) {
   const ticker = [...mentions].find(symbol => symbols.has(symbol));
   const context = report(events, agent, ticker, 6, ts => new Date(ts).toISOString());
   return {context, ticker};
+}
+
+function roundActivity(history, room) {
+  const messages = history.filter(event => event.type === 'chat' && event.room === room)
+    .sort((a, b) => b.ts - a.ts).slice(0, 8).reverse();
+  if (!messages.length) return '';
+  return messages.map(event => `• ${event.agent}: ${event.text.slice(0, 340)}`).join('\n');
 }
 
 function modelFor(agent, env) {
@@ -71,4 +80,4 @@ async function modelReply(config, agent, messages, context, request = fetch) {
   return reply.slice(0, 3500);
 }
 
-module.exports = {roles, validate, activity, modelFor, modelReply};
+module.exports = {roles, validate, activity, roundActivity, modelFor, modelReply};
