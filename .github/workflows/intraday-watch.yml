@@ -18,7 +18,7 @@ on:
     inputs:
       code_ref:
         description: "Branch with the agents' code"
-        default: "502c3c6c03450e508c2901c9e433a0889d684447"
+        default: "66b1689ab61998a771d988879b51b7d79430b2e8"
       mode:
         type: choice
         options: [auto, scan, settle]
@@ -57,7 +57,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.code_ref || (github.event_name == 'push' && github.sha) || '502c3c6c03450e508c2901c9e433a0889d684447' }}
+          ref: ${{ inputs.code_ref || (github.event_name == 'push' && github.sha) || '66b1689ab61998a771d988879b51b7d79430b2e8' }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -71,12 +71,21 @@ jobs:
           git fetch --depth 1 origin daily-rounds
           git worktree add data/daily FETCH_HEAD
           git -C data/daily checkout -B daily-rounds
+      - name: X via Agent Reach (free; Grok stays the backup)
+        env:
+          X_AUTH_TOKEN: ${{ secrets.X_AUTH_TOKEN }}
+          X_CT0: ${{ secrets.X_CT0 }}
+          X_SOURCE: ${{ vars.X_SOURCE || 'auto' }}
+        run: bash examples/x_reach_setup.sh || true
       - name: Watch
         env:
           ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
           ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           XAI_API_KEY: ${{ secrets.XAI_API_KEY || secrets.GROK_API }}
+          X_AUTH_TOKEN: ${{ secrets.X_AUTH_TOKEN }}
+          X_CT0: ${{ secrets.X_CT0 }}
+          X_SOURCE: ${{ vars.X_SOURCE || 'auto' }}
           TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
           TEAM_MODE: ${{ vars.TEAM_MODE || 'on' }}
           EVENT: ${{ github.event_name }}
