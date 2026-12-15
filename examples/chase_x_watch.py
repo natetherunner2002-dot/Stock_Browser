@@ -19,6 +19,7 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from research import chase_x  # noqa: E402
 from research.cameron_x import GrokError, SpendCap, SpendCapError  # noqa: E402
+from research import chase_x_reach, x_reach  # noqa: E402
 
 ET = ZoneInfo("America/New_York")
 HORIZONS = (1, 5)  # sessions
@@ -80,7 +81,7 @@ def score(notes, m):
 
 def report(notes, spend_week, spend_all):
     lines = ["# Chase X watch (Trump, Elon and ~18 more accounts; paper notes only)", "",
-             f"Grok spend: ${spend_week:.2f} in the last 7 days, ${spend_all:.2f} in all.", ""]
+             f"X spend (Grok, or Haiku judging Agent Reach posts): ${spend_week:.2f} in the last 7 days, ${spend_all:.2f} in all.", ""]
     for h in HORIZONS:
         calls = [r[f"{h}d_right"] for n in notes for r in n.get("scores", {}).values() if f"{h}d_right" in r]
         if calls:
@@ -131,8 +132,18 @@ def main(argv=None):
             since = None
             if state.get("last_run"):  # overlap 2 h so nothing falls between runs; ids dedupe the rest
                 since = datetime.fromisoformat(state["last_run"].replace("Z", "+00:00")) - timedelta(hours=2)
+            window = chase_x.window_for(now, max(1, min(3, a.days)))
+            scan = None
+            if x_reach.x_source() == "reach":  # free fetch + cheap Haiku judge first; Grok only if that fails
+                try:
+                    scan = chase_x_reach.ReachChaseX(prov.accounts, chase_x_reach.HaikuJudge(
+                        cap, allow_spend=a.allow_spend)).scan(window, since=since)
+                    print(f"Agent Reach: {scan.get('fetched', 0)} posts fetched, judged by {scan['model']}.")
+                except Exception as e:  # noqa: BLE001 - any failure here just means Grok does the run
+                    print(f"Agent Reach failed ({type(e).__name__}: {str(e)[:200]}); using Grok.")
             try:
-                scan = prov.scan(chase_x.window_for(now, max(1, min(3, a.days))), since=since)
+                if scan is None:
+                    scan = prov.scan(window, since=since)
             except (SpendCapError, GrokError, ValueError) as e:
                 print(f"Grok call stopped: {e}")
                 status = 1
@@ -145,7 +156,7 @@ def main(argv=None):
                         have.add(p["id"])
                 state["last_run"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
                 state["last_summary"] = scan["summary"]
-                print(f"Grok: {len(scan['posts'])} checked posts ({len(new)} new), dropped {scan['dropped'] or 'none'}, "
+                print(f"{'Grok' if 'Grok' in scan.get('source', '') else 'Chase'}: {len(scan['posts'])} checked posts ({len(new)} new), dropped {scan['dropped'] or 'none'}, "
                       f"${scan['cost_usd']:.4f}. {scan['summary']}")
                 for p in new:
                     print(f"  @{p['author']} {p['posted_at']} {p['tickers'] or p['sectors']} {p['direction']}/"

@@ -421,6 +421,10 @@ def get_x_provider(name, **kwargs):
     if name == "mock":
         return MockXProvider()
     if name == "grok":
+        from . import x_reach  # Agent Reach first (free) when X_SOURCE says so; Grok stays the backup
+        if x_reach.x_source() == "reach":
+            return x_reach.FallbackXProvider(x_reach.ReachXProvider(source_mode=kwargs.get("source_mode")),
+                                             lambda: GrokXProvider(**kwargs))
         return GrokXProvider(**kwargs)
     raise ValueError(f"Unknown X provider {name!r}. Use mock or grok.")
 
