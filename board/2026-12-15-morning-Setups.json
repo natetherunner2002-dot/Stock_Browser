@@ -1,0 +1,50 @@
+{
+ "YUM": {
+  "setup": "breakout",
+  "text": "breakout: closed at a new 52-week high (above $169.14) on 1.5x normal volume, above its 50-day average (tested rule: hold 10 sessions)"
+ },
+ "AAPL": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "BMY": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "JPM": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "COST": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "PNW": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "EQIX": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "CSX": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "MRK": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "DLR": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "RJF": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "BAC": {
+  "setup": null,
+  "text": "no tested setup"
+ }
+}

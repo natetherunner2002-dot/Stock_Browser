@@ -3,9 +3,9 @@
   "Cameron:hype": {
    "activated": "2026-12-11",
    "agent": "Cameron",
-   "cases": 3,
+   "cases": 5,
    "created": "2026-12-10",
-   "days": 2,
+   "days": 3,
    "evidence": [
     {
      "day": "2026-12-09",
@@ -18,16 +18,24 @@
     {
      "day": "2026-12-10",
      "run_id": "SYK-2026-12-10-intraday-20261210T144828Z"
+    },
+    {
+     "day": "2026-12-14",
+     "run_id": "JNJ-2026-12-11-20261214T140521Z"
+    },
+    {
+     "day": "2026-12-14",
+     "run_id": "NFLX-2026-12-14-intraday-20261214T191045Z"
     }
    ],
    "id": "Cameron:hype",
    "key": "hype",
-   "last_evidence": "2026-12-10",
+   "last_evidence": "2026-12-14",
    "retired": null,
    "status": "active",
-   "text": "In 3 recent rounds where most of what you found was speculation or unvetted accounts, the side it pointed to lost. Say plainly when the conversation is mostly hype, and keep the finding neutral unless a trusted source confirms it.",
+   "text": "In 5 recent rounds where most of what you found was speculation or unvetted accounts, the side it pointed to lost. Say plainly when the conversation is mostly hype, and keep the finding neutral unless a trusted source confirms it.",
    "times_activated": 1,
-   "weight": 2.382
+   "weight": 4.17
   }
  },
  "record": {
@@ -35,6 +43,10 @@
    "2026-W50": {
     "n": 29,
     "right": 7
+   },
+   "2026-W51": {
+    "n": 6,
+    "right": 4
    }
   },
   "Matthew": {
@@ -47,6 +59,10 @@
    "2026-W50": {
     "n": 26,
     "right": 15
+   },
+   "2026-W51": {
+    "n": 6,
+    "right": 5
    }
   }
  },
@@ -63,12 +79,12 @@
    "changed": null,
    "history": [],
    "live_record": {
-    "calls": 17,
-    "right": 2
+    "calls": 21,
+    "right": 5
    },
    "z_call": 0.1
   }
  },
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "version": 2
 }

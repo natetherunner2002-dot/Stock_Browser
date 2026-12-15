@@ -1,0 +1,86 @@
+{
+ "YUM": {
+  "news": false,
+  "headlines": 1,
+  "words": [],
+  "text": "1 headline(s), nothing that usually moves a stock: KFC Canada Launches Limited-Edition 'The Whole Friggin' Chicken' for Holidays. KFC Canada has announced the launch of a "
+ },
+ "AAPL": {
+  "news": false,
+  "headlines": 5,
+  "words": [],
+  "text": "5 headline(s), nothing that usually moves a stock: Apple Begins Mac Mini Final Assembly in Houston. Apple has commenced the final assembly of its Mac Mini computers at a n"
+ },
+ "BMY": {
+  "news": false,
+  "headlines": 1,
+  "words": [],
+  "text": "1 headline(s), nothing that usually moves a stock: RBC Cuts Price Target on Bristol-Myers Squibb to $52 From $64. RBC Capital Markets has lowered its price target for Bris"
+ },
+ "JPM": {
+  "news": true,
+  "headlines": 2,
+  "words": [
+   "outlook"
+  ],
+  "text": "2 headline(s), real news (outlook): JPMorgan Chase Reports Change in Voting Rights in Irish Residential Properties REIT plc. JPMorgan Chase & Co. disclosed a reduction in its total voting rights i"
+ },
+ "COST": {
+  "news": false,
+  "headlines": 1,
+  "words": [],
+  "text": "1 headline(s), nothing that usually moves a stock: Costco Ranks Third in U.S. Gas Brand Market Share. Costco achieved third place in U.S. gas brand market share by visits "
+ },
+ "PNW": {
+  "news": true,
+  "headlines": 1,
+  "words": [
+   "upgrades"
+  ],
+  "text": "1 headline(s), real news (upgrades): Morgan Stanley Upgrades Pinnacle West Capital to Overweight From Equalweight. Morgan Stanley has upgraded its rating for Pinnacle West Capital Corporation from "
+ },
+ "EQIX": {
+  "news": true,
+  "headlines": 1,
+  "words": [
+   "upgrades"
+  ],
+  "text": "1 headline(s), real news (upgrades): Barclays Upgrades Equinix to Overweight. Barclays has upgraded Equinix, Inc. from Equalweight to Overweight, setting a new price target of $1,164."
+ },
+ "CSX": {
+  "news": false,
+  "headlines": 1,
+  "words": [],
+  "text": "1 headline(s), nothing that usually moves a stock: Operation Homefront and CSX Partner to Support Military Families. CSX Corporation and Operation Homefront have renewed t"
+ },
+ "MRK": {
+  "news": true,
+  "headlines": 1,
+  "words": [
+   "results"
+  ],
+  "text": "1 headline(s), real news (results): Merck Announces Positive Phase 3 Results for Tulisokibart in Ulcerative Colitis. Merck reported that its investigational monoclonal antibody, tulisokibart (MK-7"
+ },
+ "DLR": {
+  "news": true,
+  "headlines": 1,
+  "words": [
+   "upgrades"
+  ],
+  "text": "1 headline(s), real news (upgrades): Barclays Upgrades Digital Realty Trust to Overweight. Barclays has upgraded Digital Realty Trust from Equalweight to Overweight, setting a price target of $199 "
+ },
+ "RJF": {
+  "news": true,
+  "headlines": 1,
+  "words": [
+   "partnership"
+  ],
+  "text": "1 headline(s), real news (partnership): Raymond James Wealth Management Expands Strategic Partnership with LTM. Raymond James Wealth Management Limited has extended its strategic partnership with LTM "
+ },
+ "BAC": {
+  "news": false,
+  "headlines": 2,
+  "words": [],
+  "text": "2 headline(s), nothing that usually moves a stock: Bank of America Releases 2026 Global Equity Volatility Insights. Bank of America published its latest Global Equity Vola"
+ }
+}
