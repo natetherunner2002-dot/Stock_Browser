@@ -288,6 +288,84 @@
    "scanned": 514,
    "headlines": 0,
    "big_news": []
+  },
+  {
+   "at": "2026-12-15T20:26:28+00:00",
+   "window": "late",
+   "triggers": [
+    {
+     "ticker": "MO",
+     "kinds": [
+      "news"
+     ],
+     "score": 4.96,
+     "why": "breaking news (rejects, takeover): Imperial Brands Rejects Takeover Bid from Altria and Japan Tobacco; stock -2.9%"
+    },
+    {
+     "ticker": "ZTS",
+     "kinds": [
+      "news"
+     ],
+     "score": 4.39,
+     "why": "breaking news (charges): Zoetis Faces Potential EU Antitrust Charges Regarding Dog Pain Medication; stock -3.0%"
+    },
+    {
+     "ticker": "EBAY",
+     "kinds": [
+      "news"
+     ],
+     "score": 4.03,
+     "why": "breaking news (ceo): Depop CEO Peter Semple to Step Down; eBay Announces Management Restructuring; stock -2.3%"
+    },
+    {
+     "ticker": "ETN",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.84,
+     "why": "breaking news (downgrades): Wells Fargo Downgrades Eaton to Equal-Weight; stock -3.1%"
+    },
+    {
+     "ticker": "PFE",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.8,
+     "why": "moving -5.0% today, 3.8x its normal daily swing (1.3%)"
+    },
+    {
+     "ticker": "DASH",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.64,
+     "why": "breaking news (acquisition): Democratic Lawmakers Scrutinize DoorDash's Proposed $17 Billion Acquisition of Instacart; stock -2.0%"
+    },
+    {
+     "ticker": "ORLY",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.05,
+     "why": "moving -3.9% today, 3.0x its normal daily swing (1.3%)"
+    }
+   ],
+   "woken": [],
+   "spend_usd": 0.0,
+   "scanned": 514,
+   "headlines": 84,
+   "big_news": [
+    "APO",
+    "BEN",
+    "DASH",
+    "EBAY",
+    "ETN",
+    "HAS",
+    "MO",
+    "TTWO",
+    "UNH",
+    "ZTS"
+   ]
   }
  ],
  "woken": [
@@ -296,5 +374,5 @@
   "ATO",
   "PFE"
  ],
- "last_news_check": "2026-12-15T19:01:15+00:00"
+ "last_news_check": "2026-12-15T20:26:28+00:00"
 }
