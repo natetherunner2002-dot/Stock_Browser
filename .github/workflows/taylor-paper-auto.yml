@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '66b1689ab61998a771d988879b51b7d79430b2e8'
+          ref: 'e9b1a9c5ba9ce0cd4830bea2d8d794cea2232949'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
