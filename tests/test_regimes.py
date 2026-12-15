@@ -27,5 +27,13 @@ class RegimeTests(unittest.TestCase):
         self.assertEqual(R.playbook_note(None, pb), "")
 
 
+class SetupSkipTests(unittest.TestCase):
+    def test_skip_table(self):
+        self.assertFalse(R.setup_allowed("breakout", "bear"))
+        self.assertTrue(R.setup_allowed("breakout", "bull_calm"))
+        self.assertFalse(R.setup_allowed("gap_and_go", "crash"))
+        self.assertTrue(R.setup_allowed("gap_and_go", "bear"))
+
+
 if __name__ == "__main__":
     unittest.main()
