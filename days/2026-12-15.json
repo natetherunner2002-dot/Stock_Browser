@@ -1,132 +1,167 @@
 {
  "day": "2026-12-15",
- "ran_at": "2026-12-15T13:42:00+00:00",
- "settled": [
+ "ran_at": "2026-12-15T14:00:56+00:00",
+ "settled": [],
+ "decided": [
   {
-   "ticker": "ABBV",
-   "run_id": "ABBV-2026-12-11-20261214T140708Z",
-   "trade": false,
-   "outcome": {
-    "ticker": "ABBV",
-    "entry_usd": 290.69,
-    "close_usd": 286.55,
-    "return_pct": -1.42,
-    "benchmark_return_pct": -1.127,
-    "excess_return_pct": -0.29,
-    "events_after": [],
-    "open_usd": 291.04,
-    "proposed_trade_pnl_usd": -7.72,
-    "trade_return_pct": -1.54,
-    "date": "2026-12-14"
+   "ticker": "YUM",
+   "run_id": "YUM-2026-12-14-20261215T140341Z",
+   "as_of": "2026-12-14",
+   "proposal": {
+    "symbol": "YUM",
+    "side": "BUY",
+    "qty": 0.2931,
+    "entry_usd": 170.59,
+    "horizon": "up to 10 sessions (the tested hold)",
+    "why": "breakout: closed at a new 52-week high (above $169.14) on 1.5x normal volume, above its 50-day average (tested rule: hold 10 sessions)",
+    "stop_loss_pct": 15.0,
+    "hold_days": 10,
+    "setup": "breakout",
+    "limit_slack_pct": 3.0,
+    "approved_by": "patrick_breakout",
+    "size_usd": 50,
+    "size_why": "$50 risk-sized: voters 45% sure, 1 of 3 yes, stock moves 0.0% a day"
    },
-   "scores": {
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (45% confident): below the confidence bar"
+    },
+    "Matthew": {
+     "worth_voting": false,
+     "reason": "Pass (40% confident): Too little confirmed information to judge this trade."
+    },
     "Clayton": {
-     "actual_direction": "down",
-     "direction_correct": false,
-     "forecast_error_usd": 4.14,
-     "return_error_pct": 1.57,
-     "brier": 0.2209,
+     "worth_voting": false,
+     "reason": "Sitting out: YUM leans +0.10% (up, p=0.46), target $170.59 (no change), 50% range $169.18 to $172.35; vol 1.38%/day; abstain (0.074 vols, needs 0.1)."
+    }
+   },
+   "votes": {
+    "Patrick": {
      "vote": "yes",
-     "vote_correct": false
-    },
-    "Patrick": {
-     "vote": "no",
-     "trade_profitable": false,
-     "vote_correct": true,
-     "brier": 0.2025
+     "reason": "Marginal yes. The tested rule fits: a new 52-week high on 1.5x volume, above the 50-day average. In past bear markets these breakouts made +0.69% per trade with 56% wins over 439 trades, and Clayton's test showed +0.3% vs the average stock (+0.8% held out). Matthew's only objection is the unverified KFC promo headline, which the case never relied on. The edge is thin: it lagged the average stock in bear markets, there is no catalyst and the stats abstain. But the position is small and the record is positive, so on balance I place it at about 50-52%."
     },
     "Matthew": {
      "vote": "no",
-     "trade_profitable": false,
-     "vote_correct": true,
-     "brier": 0.0225
+     "reason": "Both cases together give 48% odds the trade profits, below my 55% bar."
+    },
+    "Clayton": {
+     "vote": "no",
+     "reason": "Stats lean up (+0.10%) but too weakly to make a call."
     }
+   },
+   "trade_open": true,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.1,
+    "probability": 0.46
    }
   },
   {
-   "ticker": "JNJ",
-   "run_id": "JNJ-2026-12-11-20261214T140521Z",
-   "trade": false,
-   "outcome": {
-    "ticker": "JNJ",
-    "entry_usd": 258.51,
-    "close_usd": 259.56,
-    "return_pct": 0.41,
-    "benchmark_return_pct": -1.127,
-    "excess_return_pct": 1.54,
-    "events_after": [],
-    "open_usd": 256.05,
-    "proposed_trade_pnl_usd": -3.51,
-    "trade_return_pct": -1.37,
-    "date": "2026-12-14"
+   "ticker": "JPM",
+   "run_id": "JPM-2026-12-14-20261215T140450Z",
+   "as_of": "2026-12-14",
+   "proposal": {
+    "symbol": "JPM",
+    "side": "BUY",
+    "qty": 0.17,
+    "entry_usd": 294.05,
+    "horizon": "next session close",
+    "why": "research leans positive (+1 net signals)",
+    "stop_loss_pct": 5.0,
+    "hold_days": 1,
+    "size_usd": 50.0,
+    "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 45% on average)",
+    "approved_by": "starter"
    },
-   "scores": {
-    "Clayton": {
-     "actual_direction": "up",
-     "direction_correct": true,
-     "forecast_error_usd": -1.05,
-     "return_error_pct": -0.24,
-     "brier": 0.2704,
-     "vote": "no",
-     "vote_correct": true
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (30% confident): The only real evidence is a weak stats lean (p=0.49) plus an oversold dip. The news is immaterial and unconfirmed, and there is no tested setup. The base rate for proposed trades is low."
     },
+    "Matthew": {
+     "worth_voting": true,
+     "reason": "Confident enough (50%)."
+    },
+    "Clayton": {
+     "worth_voting": true,
+     "reason": "Stats make a call: buy (up, p=49%)."
+    }
+   },
+   "votes": {
     "Patrick": {
      "vote": "no",
-     "trade_profitable": false,
-     "vote_correct": true,
-     "brier": 0.2304
+     "reason": "The best bull case is the oversold dip: JPM is -15.1% over 20 days and 7.3% below its 20-day average, and bear-regime dip-buys averaged +0.41% with 57% wins. But dip isn't a tested setup for us. Clayton's p=0.49 is a coin flip, stats-only calls lost 0.15% per trade in the backtest, and the news is immaterial with no catalyst. Matthew and I both land at 45%, below break-even. Skipping is the honest call."
     },
     "Matthew": {
      "vote": "no",
-     "trade_profitable": false,
-     "vote_correct": true,
-     "brier": 0.0324
+     "reason": "Both cases together give 45% odds the trade profits, below my 55% bar."
+    },
+    "Clayton": {
+     "vote": "yes",
+     "reason": "Stats call it: buy (up +0.20%, p=49%)."
     }
+   },
+   "trade_open": true,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.2,
+    "probability": 0.49
    }
   },
   {
-   "ticker": "LYV",
-   "run_id": "LYV-2026-12-11-20261214T140345Z",
-   "trade": false,
-   "outcome": {
-    "ticker": "LYV",
-    "entry_usd": 195.9,
-    "close_usd": 193.61,
-    "return_pct": -1.17,
-    "benchmark_return_pct": -1.127,
-    "excess_return_pct": -0.04,
-    "events_after": [],
-    "open_usd": 195.03,
-    "proposed_trade_pnl_usd": -1.21,
-    "trade_return_pct": -0.73,
-    "date": "2026-12-14"
+   "ticker": "PNW",
+   "run_id": "PNW-2026-12-14-20261215T140550Z",
+   "as_of": "2026-12-14",
+   "proposal": {
+    "symbol": "PNW",
+    "side": "BUY",
+    "qty": 0.5162,
+    "entry_usd": 96.85,
+    "horizon": "next session close",
+    "why": "research leans positive (+1 net signals)",
+    "stop_loss_pct": 5.0,
+    "hold_days": 1,
+    "size_usd": 50.0,
+    "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 48% on average)",
+    "approved_by": "starter"
    },
-   "scores": {
-    "Clayton": {
-     "actual_direction": "down",
-     "direction_correct": false,
-     "forecast_error_usd": 2.29,
-     "return_error_pct": 1.24,
-     "brier": 0.2116,
-     "vote": "no",
-     "vote_correct": true
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (40% confident): below the confidence bar"
     },
+    "Matthew": {
+     "worth_voting": false,
+     "reason": "Pass (45% confident): Too little confirmed information to judge this trade."
+    },
+    "Clayton": {
+     "worth_voting": true,
+     "reason": "Stats make a call: buy (up, p=46%)."
+    }
+   },
+   "votes": {
     "Patrick": {
      "vote": "no",
-     "trade_profitable": false,
-     "vote_correct": true,
-     "brier": 0.25
+     "reason": "My own odds are 47%, below a coin flip, with expected return near zero. The MS upgrade is single-source and the flat $96.85 close suggests it is already priced in. Clayton's lean (+0.14%, p=0.46, target unchanged) is noise, and his stats-only calls lost money in backtest. The bear-market dip record is the best support, but a one-day hold may not match it. Matthew's case (48%) is no stronger than mine, and neither side shows an edge. Skipping a sub-50% trade protects the account; I'd revisit if confirmation or price follow-through appears."
     },
     "Matthew": {
      "vote": "no",
-     "trade_profitable": false,
-     "vote_correct": true,
-     "brier": 0.0576
+     "reason": "Both cases together give 48% odds the trade profits, below my 55% bar."
+    },
+    "Clayton": {
+     "vote": "yes",
+     "reason": "Stats call it: buy (up +0.14%, p=46%)."
     }
+   },
+   "trade_open": true,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.14,
+    "probability": 0.46
    }
   }
  ],
- "decided": [],
  "report_card": {
   "Patrick": "D",
   "Matthew": "I",
@@ -145,32 +180,11 @@
   "clayton_z_call": 0.1,
   "changes": []
  },
- "stopped": "YUM: stopped, OpenAI generation failed (HTTP 404).",
+ "stopped": null,
  "costs_usd": {
   "Cameron": 0.0,
-  "Patrick": 0.0956,
-  "Patrick_reviews_part": 0.0697
+  "Patrick": 0.2272,
+  "Patrick_reviews_part": 0.0
  },
- "claude_total_spent_usd": 2.1985,
- "matthew_openai": {
-  "completed_calls": 0,
-  "reserved_usd": 0.008578,
-  "total_reserved_usd": 0.225396
- },
- "paper_learning": {
-  "Patrick": {
-   "opportunities": 0,
-   "ballots": 0,
-   "backed": 0,
-   "settled_ballots": 3,
-   "correct": 3
-  },
-  "Matthew": {
-   "opportunities": 0,
-   "ballots": 0,
-   "backed": 0,
-   "settled_ballots": 3,
-   "correct": 3
-  }
- }
+ "claude_total_spent_usd": 2.4257
 }

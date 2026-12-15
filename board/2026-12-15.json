@@ -691,8 +691,8 @@
    "ticker": "YUM",
    "priority": 20,
    "run": "morning",
-   "status": "pending",
-   "owner": null,
+   "status": "done",
+   "owner": "Council",
    "blocked_by": [
     "triage-YUM-1",
     "triage-YUM-2",
@@ -701,7 +701,13 @@
    "created_at": "2026-12-15T13:45:12Z",
    "notes": [],
    "lane": "breakout",
-   "why": "breakout: closed at a new 52-week high (above $169.14) on 1.5x normal volume, above its 50-day average (tested rule: hold 10 sessions)"
+   "why": "breakout: closed at a new 52-week high (above $169.14) on 1.5x normal volume, above its 50-day average (tested rule: hold 10 sessions)",
+   "done_at": "2026-12-15T14:04:50Z",
+   "result": {
+    "run_id": "YUM-2026-12-14-20261215T140341Z",
+    "voted": true,
+    "trade": true
+   }
   },
   {
    "id": "council-JPM-38",
@@ -709,8 +715,8 @@
    "ticker": "JPM",
    "priority": 10,
    "run": "morning",
-   "status": "pending",
-   "owner": null,
+   "status": "done",
+   "owner": "Council",
    "blocked_by": [
     "triage-JPM-10",
     "triage-JPM-11",
@@ -719,7 +725,13 @@
    "created_at": "2026-12-15T13:45:12Z",
    "notes": [],
    "lane": "news",
-   "why": "real news: outlook"
+   "why": "real news: outlook",
+   "done_at": "2026-12-15T14:05:50Z",
+   "result": {
+    "run_id": "JPM-2026-12-14-20261215T140450Z",
+    "voted": true,
+    "trade": true
+   }
   },
   {
    "id": "council-PNW-39",
@@ -727,8 +739,8 @@
    "ticker": "PNW",
    "priority": 10,
    "run": "morning",
-   "status": "pending",
-   "owner": null,
+   "status": "done",
+   "owner": "Council",
    "blocked_by": [
     "triage-PNW-16",
     "triage-PNW-17",
@@ -737,7 +749,13 @@
    "created_at": "2026-12-15T13:45:12Z",
    "notes": [],
    "lane": "news",
-   "why": "real news: upgrades"
+   "why": "real news: upgrades",
+   "done_at": "2026-12-15T14:06:54Z",
+   "result": {
+    "run_id": "PNW-2026-12-14-20261215T140550Z",
+    "voted": true,
+    "trade": true
+   }
   }
  ],
  "as_of": "2026-12-14"

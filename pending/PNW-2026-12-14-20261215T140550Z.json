@@ -1,0 +1,1148 @@
+{
+ "status": "pending",
+ "run_id": "PNW-2026-12-14-20261215T140550Z",
+ "case": {
+  "case_id": "PNW-2026-12-14",
+  "ticker": "PNW",
+  "source": "Alpaca market data (real)",
+  "as_of": "2026-12-14",
+  "horizon": "next session close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.05,
+  "prior_closes_usd": [
+   99.58,
+   96.92,
+   96.85
+  ],
+  "price_history_usd": [
+   85.4,
+   85.46,
+   84.94,
+   85.01,
+   84.2,
+   83.88,
+   83.45,
+   83.56,
+   84.67,
+   85.2,
+   84.69,
+   85.74,
+   85.37,
+   84.2,
+   84.55,
+   84.85,
+   85.19,
+   85.25,
+   85.67,
+   86.06,
+   85.53,
+   84.96,
+   84.56,
+   86.06,
+   84.24,
+   86.11,
+   85.88,
+   86.44,
+   87.84,
+   89.02,
+   89.37,
+   90.33,
+   89.65,
+   90.11,
+   89.13,
+   88.87,
+   89.61,
+   91.42,
+   90.38,
+   89.66,
+   90.21,
+   89.29,
+   91.16,
+   91.52,
+   92.13,
+   91.09,
+   90.72,
+   92.71,
+   93.56,
+   94.76,
+   96.89,
+   96.31,
+   94.91,
+   95.88,
+   95.73,
+   96.98,
+   97.47,
+   97.2,
+   96.94,
+   97.69,
+   97.87,
+   99.33,
+   100.31,
+   99.09,
+   99.76,
+   98.65,
+   98.32,
+   97.98,
+   98.85,
+   100.21,
+   100.39,
+   99.93,
+   98.18,
+   97.49,
+   94.74,
+   95.03,
+   95.31,
+   95.08,
+   95.93,
+   97.02,
+   97.93,
+   98.06,
+   98.87,
+   99.97,
+   99.8,
+   99.55,
+   100.41,
+   101.7,
+   100.91,
+   99.96,
+   100.02,
+   100.12,
+   101.43,
+   101.32,
+   100.22,
+   98.3,
+   98.16,
+   100.77,
+   99.6,
+   99.76,
+   100.44,
+   99.03,
+   101.01,
+   100.81,
+   100.03,
+   99.51,
+   98.4,
+   97.75,
+   97.5,
+   98.0,
+   98.08,
+   97.34,
+   98.02,
+   96.67,
+   98.04,
+   99.73,
+   100.11,
+   100.05,
+   101.12,
+   101.03,
+   100.98,
+   99.05,
+   97.96,
+   95.74,
+   97.06,
+   97.63,
+   98.73,
+   101.27,
+   99.51,
+   100.85,
+   101.25,
+   100.6,
+   101.62,
+   101.42,
+   102.0,
+   100.56,
+   100.54,
+   100.61,
+   102.23,
+   103.48,
+   105.34,
+   106.26,
+   106.01,
+   105.12,
+   104.45,
+   107.46,
+   105.03,
+   106.69,
+   105.9,
+   104.9,
+   106.22,
+   106.69,
+   107.09,
+   105.21,
+   107.36,
+   105.8,
+   104.47,
+   103.77,
+   104.39,
+   103.58,
+   104.26,
+   103.53,
+   103.5,
+   100.48,
+   99.55,
+   99.2,
+   99.97,
+   100.54,
+   100.64,
+   99.95,
+   100.2,
+   98.38,
+   99.14,
+   99.51,
+   99.83,
+   100.57,
+   99.57,
+   99.35,
+   98.52,
+   98.46,
+   96.49,
+   96.86,
+   96.81,
+   97.81,
+   97.02,
+   96.78,
+   96.84,
+   96.82,
+   96.5,
+   97.15,
+   96.62,
+   97.22,
+   96.35,
+   95.74,
+   95.38,
+   94.6,
+   94.06,
+   94.14,
+   94.74,
+   93.4,
+   92.45,
+   92.31,
+   91.25,
+   90.35,
+   90.98,
+   90.53,
+   92.56,
+   92.34,
+   93.79,
+   95.09,
+   95.12,
+   97.2,
+   96.71,
+   97.17,
+   98.03,
+   99.06,
+   100.7,
+   101.18,
+   100.68,
+   102.49,
+   100.27,
+   102.03,
+   103.03,
+   105.66,
+   105.01,
+   104.41,
+   105.36,
+   104.02,
+   105.7,
+   105.44,
+   106.01,
+   107.73,
+   105.5,
+   103.9,
+   104.23,
+   105.29,
+   106.0,
+   107.89,
+   107.07,
+   107.01,
+   105.34,
+   102.82,
+   104.5,
+   102.06,
+   101.33,
+   101.98,
+   102.17,
+   103.23,
+   102.83,
+   103.16,
+   103.07,
+   104.12,
+   104.67,
+   105.28,
+   103.81,
+   101.47,
+   101.57,
+   99.58,
+   96.92,
+   96.85
+  ],
+  "benchmark_history_usd": [
+   721.09,
+   724.57,
+   724.61,
+   703.47,
+   705.35,
+   697.4
+  ],
+  "research": [
+   {
+    "agent": "Dillon",
+    "ticker": "PNW",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-15T12:32:21Z",
+    "finding": "Morgan Stanley Upgrades Pinnacle West Capital to Overweight From Equalweight. Morgan Stanley has upgraded its rating for Pinnacle West Capital Corporation from Equalweight to Overweight.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/morgan-stanley-upgrades-pinnacle-west-capital-to-overweight-from-equalweight-ce7850ded089fe22"
+    ]
+   }
+  ],
+  "team": {
+   "lane": "news",
+   "why": "real news: upgrades",
+   "findings": {
+    "Clayton": {
+     "r5": -6.7,
+     "r20": -9.49,
+     "avg_move": 1.09,
+     "vs_sma20": -5.36,
+     "text": "$96.85: -6.7% over 5 days, -9.5% over 20, -5.4% vs its 20-day average, moves about 1.1% a day"
+    },
+    "Setups": {
+     "setup": null,
+     "text": "no tested setup"
+    },
+    "Dillon": {
+     "news": true,
+     "headlines": 1,
+     "words": [
+      "upgrades"
+     ],
+     "text": "1 headline(s), real news (upgrades): Morgan Stanley Upgrades Pinnacle West Capital to Overweight From Equalweight. Morgan Stanley has upgraded its rating for Pinnacle West Capital Corporation from "
+    }
+   },
+   "regime_line": "Market regime today: bear."
+  }
+ },
+ "pub": {
+  "case_id": "PNW-2026-12-14",
+  "ticker": "PNW",
+  "source": "Alpaca market data (real)",
+  "as_of": "2026-12-14",
+  "horizon": "next session close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.05,
+  "prior_closes_usd": [
+   99.58,
+   96.92,
+   96.85
+  ],
+  "price_history_usd": [
+   85.4,
+   85.46,
+   84.94,
+   85.01,
+   84.2,
+   83.88,
+   83.45,
+   83.56,
+   84.67,
+   85.2,
+   84.69,
+   85.74,
+   85.37,
+   84.2,
+   84.55,
+   84.85,
+   85.19,
+   85.25,
+   85.67,
+   86.06,
+   85.53,
+   84.96,
+   84.56,
+   86.06,
+   84.24,
+   86.11,
+   85.88,
+   86.44,
+   87.84,
+   89.02,
+   89.37,
+   90.33,
+   89.65,
+   90.11,
+   89.13,
+   88.87,
+   89.61,
+   91.42,
+   90.38,
+   89.66,
+   90.21,
+   89.29,
+   91.16,
+   91.52,
+   92.13,
+   91.09,
+   90.72,
+   92.71,
+   93.56,
+   94.76,
+   96.89,
+   96.31,
+   94.91,
+   95.88,
+   95.73,
+   96.98,
+   97.47,
+   97.2,
+   96.94,
+   97.69,
+   97.87,
+   99.33,
+   100.31,
+   99.09,
+   99.76,
+   98.65,
+   98.32,
+   97.98,
+   98.85,
+   100.21,
+   100.39,
+   99.93,
+   98.18,
+   97.49,
+   94.74,
+   95.03,
+   95.31,
+   95.08,
+   95.93,
+   97.02,
+   97.93,
+   98.06,
+   98.87,
+   99.97,
+   99.8,
+   99.55,
+   100.41,
+   101.7,
+   100.91,
+   99.96,
+   100.02,
+   100.12,
+   101.43,
+   101.32,
+   100.22,
+   98.3,
+   98.16,
+   100.77,
+   99.6,
+   99.76,
+   100.44,
+   99.03,
+   101.01,
+   100.81,
+   100.03,
+   99.51,
+   98.4,
+   97.75,
+   97.5,
+   98.0,
+   98.08,
+   97.34,
+   98.02,
+   96.67,
+   98.04,
+   99.73,
+   100.11,
+   100.05,
+   101.12,
+   101.03,
+   100.98,
+   99.05,
+   97.96,
+   95.74,
+   97.06,
+   97.63,
+   98.73,
+   101.27,
+   99.51,
+   100.85,
+   101.25,
+   100.6,
+   101.62,
+   101.42,
+   102.0,
+   100.56,
+   100.54,
+   100.61,
+   102.23,
+   103.48,
+   105.34,
+   106.26,
+   106.01,
+   105.12,
+   104.45,
+   107.46,
+   105.03,
+   106.69,
+   105.9,
+   104.9,
+   106.22,
+   106.69,
+   107.09,
+   105.21,
+   107.36,
+   105.8,
+   104.47,
+   103.77,
+   104.39,
+   103.58,
+   104.26,
+   103.53,
+   103.5,
+   100.48,
+   99.55,
+   99.2,
+   99.97,
+   100.54,
+   100.64,
+   99.95,
+   100.2,
+   98.38,
+   99.14,
+   99.51,
+   99.83,
+   100.57,
+   99.57,
+   99.35,
+   98.52,
+   98.46,
+   96.49,
+   96.86,
+   96.81,
+   97.81,
+   97.02,
+   96.78,
+   96.84,
+   96.82,
+   96.5,
+   97.15,
+   96.62,
+   97.22,
+   96.35,
+   95.74,
+   95.38,
+   94.6,
+   94.06,
+   94.14,
+   94.74,
+   93.4,
+   92.45,
+   92.31,
+   91.25,
+   90.35,
+   90.98,
+   90.53,
+   92.56,
+   92.34,
+   93.79,
+   95.09,
+   95.12,
+   97.2,
+   96.71,
+   97.17,
+   98.03,
+   99.06,
+   100.7,
+   101.18,
+   100.68,
+   102.49,
+   100.27,
+   102.03,
+   103.03,
+   105.66,
+   105.01,
+   104.41,
+   105.36,
+   104.02,
+   105.7,
+   105.44,
+   106.01,
+   107.73,
+   105.5,
+   103.9,
+   104.23,
+   105.29,
+   106.0,
+   107.89,
+   107.07,
+   107.01,
+   105.34,
+   102.82,
+   104.5,
+   102.06,
+   101.33,
+   101.98,
+   102.17,
+   103.23,
+   102.83,
+   103.16,
+   103.07,
+   104.12,
+   104.67,
+   105.28,
+   103.81,
+   101.47,
+   101.57,
+   99.58,
+   96.92,
+   96.85
+  ],
+  "benchmark_history_usd": [
+   721.09,
+   724.57,
+   724.61,
+   703.47,
+   705.35,
+   697.4
+  ],
+  "research": [
+   {
+    "agent": "Dillon",
+    "ticker": "PNW",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-15T12:32:21Z",
+    "finding": "Morgan Stanley Upgrades Pinnacle West Capital to Overweight From Equalweight. Morgan Stanley has upgraded its rating for Pinnacle West Capital Corporation from Equalweight to Overweight.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/morgan-stanley-upgrades-pinnacle-west-capital-to-overweight-from-equalweight-ce7850ded089fe22"
+    ]
+   }
+  ],
+  "team": {
+   "lane": "news",
+   "why": "real news: upgrades",
+   "findings": {
+    "Clayton": {
+     "r5": -6.7,
+     "r20": -9.49,
+     "avg_move": 1.09,
+     "vs_sma20": -5.36,
+     "text": "$96.85: -6.7% over 5 days, -9.5% over 20, -5.4% vs its 20-day average, moves about 1.1% a day"
+    },
+    "Setups": {
+     "setup": null,
+     "text": "no tested setup"
+    },
+    "Dillon": {
+     "news": true,
+     "headlines": 1,
+     "words": [
+      "upgrades"
+     ],
+     "text": "1 headline(s), real news (upgrades): Morgan Stanley Upgrades Pinnacle West Capital to Overweight From Equalweight. Morgan Stanley has upgraded its rating for Pinnacle West Capital Corporation from "
+    }
+   },
+   "regime_line": "Market regime today: bear."
+  }
+ },
+ "stats": {
+  "ticker": "PNW",
+  "horizon": "next session close",
+  "direction": "up",
+  "forecast_usd": 96.85,
+  "expected_return_pct": 0.14,
+  "probability": 0.46,
+  "expected_excess_return_pct": 0.09,
+  "supporting_evidence": [
+   "Long-run market drift adds +0.06%.",
+   "S&p 500 last 5 days adds +0.06%.",
+   "20-day trend line adds +0.01%.",
+   "1-year average move adds +0.01%.",
+   "S&p 500 yesterday adds +0.01%.",
+   "Likely range for the next close: 50% $96.16 to $97.8, 80% $95.43 to $98.54.",
+   "Method tested on a later year it never saw (26139 stock-days): average miss 1.71% vs 1.71% for no change; its buy/sell calls were right 55% of the time.",
+   "Price -5.36% vs its 20-day average; -9.49% over 20 days, -6.70% over 5, +13.67% over a year."
+  ],
+  "contradicting_evidence": [
+   "5-day average move adds -0.03%.",
+   "Daily volatility is 1.25%, so a one-day move of that size is ordinary noise."
+  ],
+  "assumptions": [
+   "Tomorrow's return comes from the same distribution as recent daily returns.",
+   "News and research are not used; only prices."
+  ],
+  "invalidation_conditions": [
+   "A close outside $95.43 to $98.54 (the 80% range) would show the volatility estimate is too low.",
+   "The trend line breaks: price closes back through its 20-day average."
+  ],
+  "action": "buy",
+  "summary": "PNW leans +0.14% (up, p=0.46), target $96.85 (no change), 50% range $96.16 to $97.8; vol 1.25%/day; buy (0.110 vols).",
+  "made_at": "2026-12-15T14:05:54Z"
+ },
+ "proposal": {
+  "symbol": "PNW",
+  "side": "BUY",
+  "qty": 0.5162,
+  "entry_usd": 96.85,
+  "horizon": "next session close",
+  "why": "research leans positive (+1 net signals)",
+  "stop_loss_pct": 5.0,
+  "hold_days": 1,
+  "size_usd": 50.0,
+  "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 48% on average)",
+  "approved_by": "starter"
+ },
+ "arguments": {
+  "Patrick": {
+   "stance": "for",
+   "points": [
+    "Morgan Stanley upgrade to Overweight is a real, specific catalyst; upgrades of a utility after a ~9.5% 20-day drop can draw dip buyers.",
+    "Price is -5.4% vs its 20-day average and -6.7% over 5 days; dip setups in bear markets historically averaged +0.96%/trade, +0.41% vs the average stock, with 57% wins.",
+    "PNW is a low-volatility regulated utility (~1.1-1.25%/day), so the -5% stop is unlikely to be hit overnight and downside is contained.",
+    "Clayton leans slightly up (+0.14%), though p=0.46 and the forecast target equals no change."
+   ],
+   "risks": [
+    "The upgrade headline is dated 12:32Z and is likely already priced in. Today's close of $96.85 was flat after the news, which suggests muted reaction.",
+    "Clayton's stats-only calls lost money in the backtest (-0.15%/trade, 47% wins). The edge is near zero.",
+    "The upgrade is unconfirmed beyond the headline. Persistent selling (-9.5% over 20 days) may reflect a fundamental issue such as rate case or wildfire risk."
+   ],
+   "assumptions": [
+    "The upgrade is genuine and not fully priced into the flat close.",
+    "A one-day hold behaves like the historical dip setup in a bear regime."
+   ],
+   "probability": 0.47,
+   "expected_return_pct": 0.05,
+   "confidence": 0.4,
+   "worth_voting": true,
+   "pass_reason": "",
+   "summary": "Weak bull case: MS upgrade plus a dip in a low-vol utility, but the reaction looks priced in and the stats edge is nil. Odds are roughly a coin flip, slightly below.",
+   "made_at": "2026-12-15T14:06:05Z"
+  },
+  "Matthew": {
+   "stance": "against",
+   "confidence": 0.45,
+   "worth_voting": false,
+   "pass_reason": "Too little confirmed information to judge this trade.",
+   "points": [
+    "Dillon: Headline only; Dillon has not checked it against other sources."
+   ],
+   "risks": [
+    "Dillon: Morgan Stanley Upgrades Pinnacle West Capital to Overweight From Equalweight. Morgan Stanley has upgraded its rating for Pinnacle West Capital Corporation from Equalweight to Overweight.",
+    "Clayton's stats: PNW leans +0.14% (up, p=0.46), target $96.85 (no change), 50% range $96.16 to $97.8; vol 1.25%/day; buy (0.110 vols)."
+   ],
+   "assumptions": [
+    "Much of the good news is already expected by the market."
+   ],
+   "probability": 0.49,
+   "expected_return_pct": -0.06,
+   "summary": "Bear case against BUY PNW: 49% chance it profits, 1 point(s), 2 risk(s) admitted.",
+   "made_at": "2026-12-15T14:06:06Z"
+  }
+ },
+ "gate": {
+  "Patrick": {
+   "worth_voting": false,
+   "reason": "Pass (40% confident): below the confidence bar"
+  },
+  "Matthew": {
+   "worth_voting": false,
+   "reason": "Pass (45% confident): Too little confirmed information to judge this trade."
+  },
+  "Clayton": {
+   "worth_voting": true,
+   "reason": "Stats make a call: buy (up, p=46%)."
+  }
+ },
+ "votes": {
+  "Patrick": {
+   "vote": "no",
+   "reason": "My own odds are 47%, below a coin flip, with expected return near zero. The MS upgrade is single-source and the flat $96.85 close suggests it is already priced in. Clayton's lean (+0.14%, p=0.46, target unchanged) is noise, and his stats-only calls lost money in backtest. The bear-market dip record is the best support, but a one-day hold may not match it. Matthew's case (48%) is no stronger than mine, and neither side shows an edge. Skipping a sub-50% trade protects the account; I'd revisit if confirmation or price follow-through appears."
+  },
+  "Matthew": {
+   "vote": "no",
+   "reason": "Both cases together give 48% odds the trade profits, below my 55% bar."
+  },
+  "Clayton": {
+   "vote": "yes",
+   "reason": "Stats call it: buy (up +0.14%, p=46%)."
+  }
+ },
+ "passed": true,
+ "risk_checks": [
+  [
+   "size fits the position limit",
+   true
+  ],
+  [
+   "position $49.99 <= $500 limit",
+   true
+  ],
+  [
+   "position $49.99 <= $1400.01 cash",
+   true
+  ],
+  [
+   "price $96.85 >= $1",
+   true
+  ],
+  [
+   "trades today 2 < 5",
+   true
+  ],
+  [
+   "starter $49.99 <= $50",
+   true
+  ]
+ ],
+ "trade": {
+  "id": "PNW-2026-12-14-20261215T140550Z-trade",
+  "agent": "Taylor",
+  "symbol": "PNW",
+  "side": "BUY",
+  "qty": 0.5162,
+  "entry_usd": 96.85,
+  "horizon": "next session close",
+  "why": "research leans positive (+1 net signals)",
+  "stop_loss_pct": 5.0,
+  "hold_days": 1,
+  "size_usd": 50.0,
+  "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 48% on average)",
+  "approved_by": "starter",
+  "mode": "simulated paper",
+  "votes": {
+   "Patrick": {
+    "vote": "no",
+    "reason": "My own odds are 47%, below a coin flip, with expected return near zero. The MS upgrade is single-source and the flat $96.85 close suggests it is already priced in. Clayton's lean (+0.14%, p=0.46, target unchanged) is noise, and his stats-only calls lost money in backtest. The bear-market dip record is the best support, but a one-day hold may not match it. Matthew's case (48%) is no stronger than mine, and neither side shows an edge. Skipping a sub-50% trade protects the account; I'd revisit if confirmation or price follow-through appears."
+   },
+   "Matthew": {
+    "vote": "no",
+    "reason": "Both cases together give 48% odds the trade profits, below my 55% bar."
+   },
+   "Clayton": {
+    "vote": "yes",
+    "reason": "Stats call it: buy (up +0.14%, p=46%)."
+   }
+  }
+ },
+ "rules": {
+  "budget_usd": 1500.0,
+  "max_position_usd": 500.0,
+  "max_trades_per_day": 5,
+  "min_price_usd": 1.0,
+  "stop_loss_pct": 5.0,
+  "min_yes_votes": 2,
+  "min_confident": 2,
+  "min_confidence": 0.5,
+  "fractional_buys": true,
+  "risk_sizing": true,
+  "min_position_usd": 50.0,
+  "setup_rules": true,
+  "setup_stop_pct": 15.0,
+  "setup_limit_slack_pct": 3.0,
+  "setup_same_risk": true,
+  "starter_usd": 50.0,
+  "starter_min_odds": 0.4,
+  "max_starters_per_day": 4,
+  "setup_starters": true
+ },
+ "debate": [
+  {
+   "turn": 1,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "rebuttal",
+   "reply": "That point carries less weight than it looks. Dillon: Headline only; Dillon has not checked it against other sources. Until that is settled the trade is a coin flip at best; I'm at 48%.",
+   "answers_point": "Morgan Stanley upgrade to Overweight is a real, specific catalyst; upgrades of a utility after a ~9.5% 20-day drop can draw dip buyers.",
+   "probability": 0.48,
+   "changed_mind": false,
+   "made_at": "2026-12-15T14:06:24Z"
+  },
+  {
+   "turn": 2,
+   "speaker": "Patrick",
+   "to": "Matthew",
+   "kind": "answer",
+   "reply": "Matthew, fair: the headline is single-source and unconfirmed beyond Dillon's feed. But Dillon's check did classify it as real upgrade news, so it isn't nothing. My real problem isn't verification. It's that the $96.85 close was flat after a 12:32Z headline, so the market likely already absorbed it. Clayton's lean is +0.14% with p=0.46 and a target of no change, and his stats-only calls lost money in backtest. The bear-market dip record (+0.96%/trade, 57% wins) is the best thing I have, but a one-day hold may not match it. We basically agree: this is a coin flip, slightly below. I won't push Taylor to take it, and a starter adds little.",
+   "answers_point": "Matthew: headline only, unverified by other sources, so the trade is a coin flip at best.",
+   "probability": 0.47,
+   "changed_mind": false,
+   "made_at": "2026-12-15T14:06:33Z"
+  },
+  {
+   "turn": 3,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "final word",
+   "reply": "Last word: Patrick's answer is fair, but this still matters more to me: \"Dillon: Headline only; Dillon has not checked it against other sources.\" I'm at 48%.",
+   "answers_point": "Matthew: headline only, unverified by other sources, so the trade is a coin flip at best.",
+   "probability": 0.48,
+   "changed_mind": false,
+   "made_at": "2026-12-15T14:06:36Z"
+  }
+ ],
+ "chat": [
+  {
+   "seq": 1,
+   "agent": "Taylor",
+   "to": [
+    "Dillon"
+   ],
+   "kind": "open",
+   "text": "New round on PNW (last close $96.85). Our goal is $1,000,000, one sound trade at a time. Dillon, what have you got?",
+   "at": "2026-12-15T14:05:50Z"
+  },
+  {
+   "seq": 2,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Morgan Stanley Upgrades Pinnacle West Capital to Overweight From Equalweight. Morgan Stanley has upgraded its rating for Pinnacle West Capital Corporation from Equalweight to Overweight. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-15T14:05:53Z"
+  },
+  {
+   "seq": 3,
+   "agent": "Clayton",
+   "to": [],
+   "kind": "stats",
+   "text": "My numbers: PNW up +0.1% to $96.85 (next session close), buy. PNW leans +0.14% (up, p=0.46), target $96.85 (no change), 50% range $96.16 to $97.8; vol 1.25%/day; buy (0.110 vols).",
+   "at": "2026-12-15T14:05:55Z"
+  },
+  {
+   "seq": 4,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "proposal",
+   "text": "I propose BUY 5.1626 PNW at about $96.85, stop -5%. Why: research leans positive (+1 net signals). Patrick, make the case for it; Matthew, against it; Clayton, check the numbers.",
+   "at": "2026-12-15T14:05:57Z"
+  },
+  {
+   "seq": 5,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case for the trade: Weak bull case: MS upgrade plus a dip in a low-vol utility, but the reaction looks priced in and the stats edge is nil. Odds are roughly a coin flip, slightly below. Main point: Morgan Stanley upgrade to Overweight is a real, specific catalyst; upgrades of a utility after a ~9.5% 20-day drop can draw dip buyers. I put the odds it makes money at 47%.",
+   "at": "2026-12-15T14:06:07Z"
+  },
+  {
+   "seq": 6,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case against the trade: Bear case against BUY PNW: 49% chance it profits, 1 point(s), 2 risk(s) admitted. Main point: Dillon: Headline only; Dillon has not checked it against other sources. I put the odds it makes money at 49%.",
+   "at": "2026-12-15T14:06:08Z"
+  },
+  {
+   "seq": 7,
+   "agent": "Matthew",
+   "to": [
+    "Dillon"
+   ],
+   "kind": "ask",
+   "text": "Dillon, can you check this? My main worry: Dillon: Morgan Stanley Upgrades Pinnacle West Capital to Overweight From Equalweight. Morgan Stanley has upgraded its rating for Pinnacle West Capital Corporation from Equalweight to Overweight.",
+   "at": "2026-12-15T14:06:09Z"
+  },
+  {
+   "seq": 8,
+   "agent": "Dillon",
+   "to": [
+    "Matthew"
+   ],
+   "kind": "answer",
+   "text": "1 headline(s), real news (upgrades): morgan stanley upgrades pinnacle west capital to overweight from equalweight. morgan stanley has upgraded its rating for pinnacle west capital corporation from .",
+   "at": "2026-12-15T14:06:11Z"
+  },
+  {
+   "seq": 9,
+   "agent": "Patrick",
+   "to": [
+    "Dillon"
+   ],
+   "kind": "ask",
+   "text": "Dillon, can you check this? My main point: Morgan Stanley upgrade to Overweight is a real, specific catalyst; upgrades of a utility after a ~9.5% 20-day drop can draw dip buyers.",
+   "at": "2026-12-15T14:06:12Z"
+  },
+  {
+   "seq": 10,
+   "agent": "Dillon",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "answer",
+   "text": "1 headline(s), real news (upgrades): morgan stanley upgrades pinnacle west capital to overweight from equalweight. morgan stanley has upgraded its rating for pinnacle west capital corporation from .",
+   "at": "2026-12-15T14:06:13Z"
+  },
+  {
+   "seq": 11,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "pass",
+   "text": "Worth a vote? No. Pass (40% confident): below the confidence bar",
+   "at": "2026-12-15T14:06:15Z"
+  },
+  {
+   "seq": 12,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "pass",
+   "text": "Worth a vote? No. Pass (45% confident): Too little confirmed information to judge this trade.",
+   "at": "2026-12-15T14:06:17Z"
+  },
+  {
+   "seq": 13,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "gate",
+   "text": "Worth a vote? Yes. Stats make a call: buy (up, p=46%).",
+   "at": "2026-12-15T14:06:19Z"
+  },
+  {
+   "seq": 14,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "gate",
+   "text": "Not enough confidence for a normal vote, but the odds are close to a coin flip (48%), so we vote; if it fails I'll take a small starter.",
+   "at": "2026-12-15T14:06:21Z"
+  },
+  {
+   "seq": 15,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "Referee check: stats lean up, the trade's way (+0.14%, p=46%, a call). Patrick puts the trade's odds at 47%, Matthew at 49%; the numbers back Patrick's side.",
+   "at": "2026-12-15T14:06:23Z"
+  },
+  {
+   "seq": 16,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "That point carries less weight than it looks. Dillon: Headline only; Dillon has not checked it against other sources. Until that is settled the trade is a coin flip at best; I'm at 48%. (Now 48% the trade makes money.)",
+   "at": "2026-12-15T14:06:25Z"
+  },
+  {
+   "seq": 17,
+   "agent": "Patrick",
+   "to": [
+    "Matthew"
+   ],
+   "kind": "debate",
+   "text": "Matthew, fair: the headline is single-source and unconfirmed beyond Dillon's feed. But Dillon's check did classify it as real upgrade news, so it isn't nothing. My real problem isn't verification. It's that the $96.85 close was flat after a 12:32Z headline, so the market likely already absorbed it. Clayton's lean is +0.14% with p=0.46 and a target of no change, and his stats-only calls lost money in backtest. The bear-market dip record (+0.96%/trade, 57% wins) is the best thing I have, but a one-day hold may not match it. We basically agree: this is a coin flip, slightly below. I won't push Taylor to take it, and a starter adds little. (Now 47% the trade makes money.)",
+   "at": "2026-12-15T14:06:35Z"
+  },
+  {
+   "seq": 18,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "Last word: Patrick's answer is fair, but this still matters more to me: \"Dillon: Headline only; Dillon has not checked it against other sources.\" I'm at 48%. (Now 48% the trade makes money.)",
+   "at": "2026-12-15T14:06:37Z"
+  },
+  {
+   "seq": 19,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "After the debate: stats lean up, the trade's way (+0.14%, p=46%, a call). Patrick puts the trade's odds at 47%, Matthew at 48%; the numbers back Patrick's side.",
+   "at": "2026-12-15T14:06:39Z"
+  },
+  {
+   "seq": 20,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "call",
+   "text": "Time to vote: yes to place it, no to skip it.",
+   "at": "2026-12-15T14:06:40Z"
+  },
+  {
+   "seq": 21,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. My own odds are 47%, below a coin flip, with expected return near zero. The MS upgrade is single-source and the flat $96.85 close suggests it is already priced in. Clayton's lean (+0.14%, p=0.46, target unchanged) is noise, and his stats-only calls lost money in backtest. The bear-market dip record is the best support, but a one-day hold may not match it. Matthew's case (48%) is no stronger than mine, and neither side shows an edge. Skipping a sub-50% trade protects the account; I'd revisit if confirmation or price follow-through appears.",
+   "at": "2026-12-15T14:06:46Z"
+  },
+  {
+   "seq": 22,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. Both cases together give 48% odds the trade profits, below my 55% bar.",
+   "at": "2026-12-15T14:06:49Z"
+  },
+  {
+   "seq": 23,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote yes. Stats call it: buy (up +0.14%, p=46%).",
+   "at": "2026-12-15T14:06:51Z"
+  },
+  {
+   "seq": 24,
+   "agent": "Taylor",
+   "to": [],
+   "kind": "decision",
+   "text": "Vote 1-2 Patrick no, Matthew no, Clayton yes. Close to a coin flip (48%): $50 starter. Risk checks passed, placing BUY 0.5162 PNW (simulated paper).",
+   "at": "2026-12-15T14:06:53Z"
+  }
+ ],
+ "chat_title": "Pre-market round: PNW",
+ "benchmark_close_usd": 697.4,
+ "regime": "bear",
+ "team": {
+  "lane": "news",
+  "why": "real news: upgrades",
+  "regime_line": "Market regime today: bear."
+ },
+ "decided_at": "2026-12-15T14:06:54+00:00",
+ "modes": {
+  "Patrick": "claude",
+  "Cameron": "grok",
+  "Matthew": "mock"
+ },
+ "lessons_version": 2
+}
