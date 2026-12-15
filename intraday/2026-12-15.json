@@ -242,6 +242,25 @@
    "scanned": 514,
    "headlines": 2,
    "big_news": []
+  },
+  {
+   "at": "2026-12-15T18:18:19+00:00",
+   "window": "scan",
+   "triggers": [
+    {
+     "ticker": "PFE",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.12,
+     "why": "moving -4.1% today, 3.1x its normal daily swing (1.3%)"
+    }
+   ],
+   "woken": [],
+   "spend_usd": 0.0,
+   "scanned": 514,
+   "headlines": 2,
+   "big_news": []
   }
  ],
  "woken": [
@@ -250,5 +269,5 @@
   "ATO",
   "PFE"
  ],
- "last_news_check": "2026-12-15T17:52:12+00:00"
+ "last_news_check": "2026-12-15T18:18:19+00:00"
 }
