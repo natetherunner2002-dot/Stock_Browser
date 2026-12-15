@@ -775,6 +775,25 @@
     "voted": true,
     "trade": true
    }
+  },
+  {
+   "id": "council-AXP-41",
+   "kind": "council",
+   "ticker": "AXP",
+   "priority": 0,
+   "run": "watch",
+   "status": "done",
+   "owner": "Council",
+   "blocked_by": [],
+   "created_at": "2026-12-15T16:16:16Z",
+   "notes": [],
+   "lane": "watch",
+   "done_at": "2026-12-15T16:16:16Z",
+   "result": {
+    "run_id": "AXP-2026-12-15-intraday-20261215T161543Z",
+    "voted": true,
+    "trade": false
+   }
   }
  ],
  "as_of": "2026-12-14"

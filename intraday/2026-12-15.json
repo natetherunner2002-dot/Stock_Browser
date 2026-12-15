@@ -108,10 +108,65 @@
     "XOM",
     "ZBH"
    ]
+  },
+  {
+   "at": "2026-12-15T16:15:28+00:00",
+   "window": "scan",
+   "triggers": [
+    {
+     "ticker": "AXP",
+     "kinds": [
+      "news"
+     ],
+     "score": 4.53,
+     "why": "breaking news (settlement): American Express Agrees to $180 Million Settlement in Antitrust Class Actions; stock -2.1%"
+    },
+    {
+     "ticker": "DASH",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.63,
+     "why": "breaking news (partnership): DoorDash and American Airlines Announce Partnership for AAdvantage Miles; stock -2.0%"
+    },
+    {
+     "ticker": "PFE",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.25,
+     "why": "moving -4.3% today, 3.2x its normal daily swing (1.3%)"
+    }
+   ],
+   "woken": [
+    {
+     "ticker": "AXP",
+     "kinds": [
+      "news"
+     ],
+     "cost_usd": 0.0723,
+     "run_id": "AXP-2026-12-15-intraday-20261215T161543Z",
+     "trade_open": false,
+     "stopped": null
+    }
+   ],
+   "spend_usd": 0.072296,
+   "scanned": 514,
+   "headlines": 45,
+   "big_news": [
+    "AXP",
+    "BLK",
+    "COP",
+    "DASH",
+    "DG",
+    "GOOG",
+    "LLY"
+   ]
   }
  ],
  "woken": [
-  "RJF"
+  "RJF",
+  "AXP"
  ],
- "last_news_check": "2026-12-15T15:18:21+00:00"
+ "last_news_check": "2026-12-15T16:15:28+00:00"
 }
