@@ -813,6 +813,25 @@
     "voted": true,
     "trade": false
    }
+  },
+  {
+   "id": "council-FICO-43",
+   "kind": "council",
+   "ticker": "FICO",
+   "priority": 0,
+   "run": "watch",
+   "status": "done",
+   "owner": "Council",
+   "blocked_by": [],
+   "created_at": "2026-12-16T16:23:12Z",
+   "notes": [],
+   "lane": "watch",
+   "done_at": "2026-12-16T16:23:12Z",
+   "result": {
+    "run_id": "FICO-2026-12-16-intraday-20261216T162250Z",
+    "voted": false,
+    "trade": false
+   }
   }
  ],
  "as_of": "2026-12-15"
