@@ -260,6 +260,17 @@ class SpyCoreTests(unittest.TestCase):
         with patch.dict("os.environ", {"TAYLOR_SPY_CORE": "true"}):
             self.assertEqual(choose_records(api, [rec], self.now), [rec])
 
+    def test_hold_entered_today_and_settled_out_of_pending_is_known(self):
+        # 2026-12-15: YUM's round moved to paper/holding/ the same evening; its buy made later ticks fail.
+        rec = approved_round()
+        rec["rules"] = {"budget_usd": 1500, "max_position_usd": 500}
+        buy = {"client_order_id": plan(rec)["client_order_id"], "symbol": rec["trade"]["symbol"]}
+        api = Mock()
+        api.request.side_effect = lambda path, *a, **k: (
+            [] if path == "/positions" or path.startswith("/orders?status=open") else [buy])
+        with patch.dict("os.environ", {"TAYLOR_SPY_CORE": "true"}):
+            self.assertEqual(choose_records(api, [], self.now, holdings=[rec]), [rec])
+
 
 class UnfreezeApprovalTests(unittest.TestCase):
     """council.py's new approvals (Nate 2026-12-08) are re-checked from the record before any paper order."""
