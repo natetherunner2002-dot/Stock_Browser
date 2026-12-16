@@ -241,6 +241,52 @@
    "scanned": 514,
    "headlines": 0,
    "big_news": []
+  },
+  {
+   "at": "2026-12-16T17:07:25+00:00",
+   "window": "scan",
+   "triggers": [
+    {
+     "ticker": "TRMB",
+     "kinds": [
+      "stats"
+     ],
+     "score": 4.27,
+     "why": "moving +9.1% today, 4.3x its normal daily swing (2.1%)"
+    },
+    {
+     "ticker": "JCI",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.92,
+     "why": "breaking news (upgrades): Evercore ISI Upgrades Johnson Controls to Outperform; stock +2.4%"
+    },
+    {
+     "ticker": "JBL",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.65,
+     "why": "moving +14.1% today, 3.6x its normal daily swing (3.9%)"
+    },
+    {
+     "ticker": "FICO",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.41,
+     "why": "moving +7.5% today, 3.4x its normal daily swing (2.2%)"
+    }
+   ],
+   "woken": [],
+   "spend_usd": 0.0,
+   "scanned": 514,
+   "headlines": 2,
+   "big_news": [
+    "ATO",
+    "JCI"
+   ]
   }
  ],
  "woken": [
@@ -249,5 +295,5 @@
   "ROST",
   "FICO"
  ],
- "last_news_check": "2026-12-16T16:22:15+00:00"
+ "last_news_check": "2026-12-16T17:07:25+00:00"
 }
