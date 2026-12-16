@@ -118,6 +118,10 @@ jobs:
         if: always() && github.event_name != 'push' && inputs.dry_run != true
         run: |
           cd data/daily
+          # The retry below rebases onto the newest daily-rounds; a rebase writes commits, so it needs an identity
+          # too (without it every save that raced another push failed and lost the round, e.g. JBL 2026-12-16).
+          git config user.name "intraday-watch bot"
+          git config user.email "actions@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then echo "Nothing new to save."; exit 0; fi
           git -c user.name="intraday-watch bot" -c user.email="actions@users.noreply.github.com" \
