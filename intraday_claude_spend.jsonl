@@ -52,3 +52,6 @@
 {"at": "2026-12-15T21:39:45Z", "cost_usd": 0.022488, "agent": "Patrick", "task": "review", "model": "claude-opus-5-5", "input_tokens": 2752, "output_tokens": 574}
 {"at": "2026-12-15T21:39:57Z", "cost_usd": 0.028456, "agent": "Patrick", "task": "review", "model": "claude-opus-5-5", "input_tokens": 2844, "output_tokens": 854}
 {"at": "2026-12-16T00:25:10Z", "cost_usd": 0.02868, "agent": "Patrick", "task": "review", "model": "claude-opus-5-5", "input_tokens": 2750, "output_tokens": 884}
+{"at": "2026-12-16T15:20:35Z", "cost_usd": 0.031072, "agent": "Patrick", "task": "argue", "model": "claude-opus-5-5", "input_tokens": 3168, "output_tokens": 920}
+{"at": "2026-12-16T15:20:51Z", "cost_usd": 0.024852, "agent": "Patrick", "task": "debate", "model": "claude-opus-5-5", "input_tokens": 4108, "output_tokens": 421}
+{"at": "2026-12-16T15:21:01Z", "cost_usd": 0.03048, "agent": "Patrick", "task": "ballot", "model": "claude-opus-5-5", "input_tokens": 5015, "output_tokens": 521}

@@ -1,0 +1,108 @@
+{
+ "day": "2026-12-16",
+ "runs": [
+  {
+   "at": "2026-12-16T15:20:17+00:00",
+   "window": "scan",
+   "triggers": [
+    {
+     "ticker": "JBL",
+     "kinds": [
+      "stats",
+      "news"
+     ],
+     "score": 7.81,
+     "why": "moving +14.8% today, 3.8x its normal daily swing (3.9%); breaking news (outlook, raises, results): Jabil Reports Fiscal Q1 2027 Financial Results and Raises Full-Year Outlook"
+    },
+    {
+     "ticker": "PGR",
+     "kinds": [
+      "news"
+     ],
+     "score": 4.12,
+     "why": "breaking news (results): The Progressive Corporation Reports November 2026 Financial Results; stock +1.6%"
+    },
+    {
+     "ticker": "APP",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.93,
+     "why": "breaking news (acquire): AppLovin Submits Bid to Acquire Criteo for $27.50 Per Share; stock +4.2%"
+    },
+    {
+     "ticker": "MU",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.83,
+     "why": "breaking news (partnership): Micron and Apple Expand Strategic Partnership with $8.5 Billion Commitment; stock +6.5%"
+    },
+    {
+     "ticker": "LULU",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.73,
+     "why": "breaking news (lawsuit, tariff): Consumer Class Action Lawsuit Filed Against Lululemon USA Inc. Regarding Tariff Refunds; stock -2.5%"
+    },
+    {
+     "ticker": "TRMB",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.66,
+     "why": "moving +7.8% today, 3.7x its normal daily swing (2.1%)"
+    },
+    {
+     "ticker": "ORCL",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.61,
+     "why": "breaking news (trial): Oracle Collaborates with ObvioHealth for Clinical Trial Solutions; stock +3.2%"
+    }
+   ],
+   "woken": [
+    {
+     "ticker": "JBL",
+     "kinds": [
+      "stats",
+      "news"
+     ],
+     "cost_usd": 0.0864,
+     "run_id": "JBL-2026-12-16-intraday-20261216T152021Z",
+     "trade_open": true,
+     "stopped": null
+    }
+   ],
+   "spend_usd": 0.086404,
+   "scanned": 514,
+   "headlines": 100,
+   "big_news": [
+    "ADM",
+    "APP",
+    "ARES",
+    "BAC",
+    "BX",
+    "GOOG",
+    "JBL",
+    "LLY",
+    "LULU",
+    "MS",
+    "MU",
+    "ORCL",
+    "PGR",
+    "SYY",
+    "UNH",
+    "VLTO",
+    "VZ",
+    "WDAY"
+   ]
+  }
+ ],
+ "woken": [
+  "JBL"
+ ],
+ "last_news_check": "2026-12-16T15:20:17+00:00"
+}
