@@ -402,6 +402,97 @@
    "scanned": 514,
    "headlines": 0,
    "big_news": []
+  },
+  {
+   "at": "2026-12-16T19:22:01+00:00",
+   "window": "scan",
+   "triggers": [
+    {
+     "ticker": "JBL",
+     "kinds": [
+      "stats"
+     ],
+     "score": 4.67,
+     "why": "moving +18.1% today, 4.7x its normal daily swing (3.9%)"
+    },
+    {
+     "ticker": "TRMB",
+     "kinds": [
+      "stats"
+     ],
+     "score": 4.62,
+     "why": "moving +9.8% today, 4.6x its normal daily swing (2.1%)"
+    },
+    {
+     "ticker": "ACN",
+     "kinds": [
+      "news"
+     ],
+     "score": 4.38,
+     "why": "breaking news (results): RBC Analyst Report Projects Inline Q1 Results for Accenture; stock -4.5%"
+    },
+    {
+     "ticker": "IR",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.88,
+     "why": "breaking news (dividend): Ingersoll Rand Trades Ex-Dividend; stock +2.2%"
+    },
+    {
+     "ticker": "IVZ",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.77,
+     "why": "breaking news (outlook): Invesco Fixed Income CIO Robert Waldner Discusses Market Outlook; stock +2.0%"
+    },
+    {
+     "ticker": "CSCO",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.63,
+     "why": "breaking news (dividend): Cisco Announces Dividend Increase Following Annual General Meeting; stock +2.0%"
+    },
+    {
+     "ticker": "FICO",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.6,
+     "why": "moving +8.0% today, 3.6x its normal daily swing (2.2%)"
+    },
+    {
+     "ticker": "RVTY",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.27,
+     "why": "moving +6.6% today, 3.3x its normal daily swing (2.0%)"
+    }
+   ],
+   "woken": [],
+   "spend_usd": 0.0,
+   "scanned": 514,
+   "headlines": 66,
+   "big_news": [
+    "ACN",
+    "APO",
+    "AXP",
+    "BX",
+    "CFG",
+    "CHTR",
+    "CSCO",
+    "IR",
+    "IVZ",
+    "MO",
+    "PEG",
+    "PG",
+    "PPL",
+    "SPG",
+    "UBER"
+   ]
   }
  ],
  "woken": [
@@ -410,5 +501,5 @@
   "ROST",
   "FICO"
  ],
- "last_news_check": "2026-12-16T18:54:30+00:00"
+ "last_news_check": "2026-12-16T19:22:01+00:00"
 }
