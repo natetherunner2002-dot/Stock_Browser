@@ -794,6 +794,25 @@
     "voted": true,
     "trade": true
    }
+  },
+  {
+   "id": "council-ROST-42",
+   "kind": "council",
+   "ticker": "ROST",
+   "priority": 0,
+   "run": "watch",
+   "status": "done",
+   "owner": "Council",
+   "blocked_by": [],
+   "created_at": "2026-12-16T16:20:32Z",
+   "notes": [],
+   "lane": "watch",
+   "done_at": "2026-12-16T16:20:32Z",
+   "result": {
+    "run_id": "ROST-2026-12-16-intraday-20261216T161955Z",
+    "voted": true,
+    "trade": false
+   }
   }
  ],
  "as_of": "2026-12-15"

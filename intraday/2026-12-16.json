@@ -137,11 +137,70 @@
    "scanned": 514,
    "headlines": 0,
    "big_news": []
+  },
+  {
+   "at": "2026-12-16T16:19:53+00:00",
+   "window": "scan",
+   "triggers": [
+    {
+     "ticker": "ROST",
+     "kinds": [
+      "news"
+     ],
+     "score": 4.13,
+     "why": "breaking news (downgrades): Erste Group Downgrades Ross Stores, Inc. to Hold; stock +2.5%"
+    },
+    {
+     "ticker": "JBL",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.7,
+     "why": "moving +14.3% today, 3.7x its normal daily swing (3.9%)"
+    },
+    {
+     "ticker": "TRMB",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.54,
+     "why": "moving +7.5% today, 3.5x its normal daily swing (2.1%)"
+    },
+    {
+     "ticker": "FICO",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.02,
+     "why": "moving +6.7% today, 3.0x its normal daily swing (2.2%)"
+    }
+   ],
+   "woken": [
+    {
+     "ticker": "ROST",
+     "kinds": [
+      "news"
+     ],
+     "cost_usd": 0.0695,
+     "run_id": "ROST-2026-12-16-intraday-20261216T161955Z",
+     "trade_open": false,
+     "stopped": null
+    }
+   ],
+   "spend_usd": 0.069484,
+   "scanned": 514,
+   "headlines": 26,
+   "big_news": [
+    "CTAS",
+    "MCO",
+    "ROST"
+   ]
   }
  ],
  "woken": [
   "JBL",
-  "TRMB"
+  "TRMB",
+  "ROST"
  ],
- "last_news_check": "2026-12-16T15:52:12+00:00"
+ "last_news_check": "2026-12-16T16:19:53+00:00"
 }
