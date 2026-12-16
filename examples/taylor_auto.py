@@ -306,10 +306,12 @@ def choose_records(api, records, now, *, allow_entry=True, batch=None, finished=
                 if o["client_order_id"].startswith("taylor-") and o["client_order_id"].endswith("-buy")
                 and not o["client_order_id"].startswith(CORE_PREFIX)}  # SPY core buy-backs are not trades
     by_id = {plan(r)["client_order_id"]: r for r in records}
-    unknown = existing - set(by_id)
+    # A hold entered today can already be settled out of pending/ (kept in paper/holding/) before the close.
+    held_ids = {plan(r)["client_order_id"] for r in holdings}
+    unknown = existing - set(by_id) - held_ids
     if unknown:
         raise PaperError("A Taylor order today does not match any pending round. Check Alpaca Paper.")
-    managed = list(holdings) + [by_id[i] for i in sorted(existing)]
+    managed = list(holdings) + [by_id[i] for i in sorted(existing) if i in by_id and i not in held_ids]
     if not allow_entry:
         return managed
     held = {r["trade"]["symbol"] for r in managed}
