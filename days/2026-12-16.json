@@ -1,0 +1,348 @@
+{
+ "day": "2026-12-16",
+ "ran_at": "2026-12-16T12:54:52+00:00",
+ "settled": [
+  {
+   "ticker": "JPM",
+   "run_id": "JPM-2026-12-14-20261215T140450Z",
+   "trade": true,
+   "outcome": {
+    "ticker": "JPM",
+    "entry_usd": 294.05,
+    "close_usd": 290.49,
+    "return_pct": -1.21,
+    "benchmark_return_pct": -1.273,
+    "excess_return_pct": 0.06,
+    "events_after": [],
+    "alpaca_paper": {
+     "status": "closed",
+     "qty": "0.17",
+     "entry_price": "293.056",
+     "exit_price": "292.694",
+     "pnl_usd": -0.06154
+    },
+    "open_usd": 292.3,
+    "proposed_trade_pnl_usd": -0.31,
+    "trade_return_pct": -0.62,
+    "taylor_pnl_usd": -0.31,
+    "date": "2026-12-15"
+   },
+   "scores": {
+    "Clayton": {
+     "actual_direction": "down",
+     "direction_correct": false,
+     "forecast_error_usd": 3.56,
+     "return_error_pct": 1.41,
+     "brier": 0.2401,
+     "vote": "yes",
+     "vote_correct": false
+    },
+    "Patrick": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.2025
+    },
+    "Matthew": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.2025
+    }
+   }
+  },
+  {
+   "ticker": "PNW",
+   "run_id": "PNW-2026-12-14-20261215T140550Z",
+   "trade": true,
+   "outcome": {
+    "ticker": "PNW",
+    "entry_usd": 96.85,
+    "close_usd": 98.11,
+    "return_pct": 1.3,
+    "benchmark_return_pct": -1.273,
+    "excess_return_pct": 2.57,
+    "events_after": [],
+    "alpaca_paper": {
+     "status": "unfilled"
+    },
+    "open_usd": 97.16,
+    "proposed_trade_pnl_usd": 0.49,
+    "trade_return_pct": 0.98,
+    "taylor_pnl_usd": 0.49,
+    "date": "2026-12-15"
+   },
+   "scores": {
+    "Clayton": {
+     "actual_direction": "up",
+     "direction_correct": true,
+     "forecast_error_usd": -1.26,
+     "return_error_pct": -1.16,
+     "brier": 0.2916,
+     "vote": "yes",
+     "vote_correct": true
+    },
+    "Patrick": {
+     "vote": "no",
+     "trade_profitable": true,
+     "vote_correct": false,
+     "brier": 0.2809
+    },
+    "Matthew": {
+     "vote": "no",
+     "trade_profitable": true,
+     "vote_correct": false,
+     "brier": 0.2601
+    }
+   }
+  },
+  {
+   "ticker": "YUM",
+   "run_id": "YUM-2026-12-14-20261215T140341Z",
+   "trade": true,
+   "outcome": {
+    "ticker": "YUM",
+    "entry_usd": 170.59,
+    "close_usd": 168.59,
+    "return_pct": -1.17,
+    "benchmark_return_pct": -1.273,
+    "excess_return_pct": 0.1,
+    "events_after": [],
+    "open_usd": 170.97,
+    "proposed_trade_pnl_usd": -0.7,
+    "trade_return_pct": -1.39,
+    "taylor_pnl_usd": -0.7,
+    "date": "2026-12-15"
+   },
+   "scores": {
+    "Clayton": {
+     "actual_direction": "down",
+     "direction_correct": false,
+     "forecast_error_usd": 2.0,
+     "return_error_pct": 1.27,
+     "brier": 0.2116,
+     "vote": "no",
+     "vote_correct": true
+    },
+    "Patrick": {
+     "vote": "yes",
+     "trade_profitable": false,
+     "vote_correct": false,
+     "brier": 0.25
+    },
+    "Matthew": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.2025
+    }
+   }
+  }
+ ],
+ "decided": [
+  {
+   "ticker": "ORCL",
+   "run_id": "ORCL-2026-12-15-20261216T125842Z",
+   "as_of": "2026-12-15",
+   "proposal": {
+    "symbol": "ORCL",
+    "side": "BUY",
+    "qty": 0.7381,
+    "entry_usd": 108.38,
+    "horizon": "up to 10 sessions (the tested hold)",
+    "why": "gap-and-go: opened +4.5% above the prior close, held the gap into the close on 3.0x normal volume (tested rule: hold 10 sessions)",
+    "stop_loss_pct": 15.0,
+    "hold_days": 10,
+    "setup": "gap_and_go",
+    "limit_slack_pct": 3.0,
+    "approved_by": "vote",
+    "size_usd": 80,
+    "size_why": "$80 risk-sized: voters 54% sure, 2 of 3 yes, stock moves 0.0% a day"
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": true,
+     "reason": "Confident enough (50%)."
+    },
+    "Matthew": {
+     "worth_voting": true,
+     "reason": "Confident enough (58%)."
+    },
+    "Clayton": {
+     "worth_voting": false,
+     "reason": "Sitting out: ORCL leans +0.25% (up, p=0.50), target $108.38 (no change), 50% range $105.42 to $111.88; vol 4.42%/day; abstain (0.057 vols, needs 0.1)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "yes",
+     "reason": "The tested gap-and-go record supports a small edge: in bear markets, 133 trades won 57% of the time for +1.19% per trade. A broader held-out sample of 782 trades showed +1.1% vs the average stock over 10 sessions. Both Matthew and I put the odds above 50% (54-56%). Risks are real: the edge over the average stock is only +0.26 pts, headlines are unverified, a fade after the ~10% run is plausible, and a gap could skip the stop. At fixed size this is a modest positive-expectation trade, not a high-conviction one. ~54%."
+    },
+    "Matthew": {
+     "vote": "yes",
+     "reason": "Modest edge, roughly 56% chance of profit: the bear-market setup returned +1.19% per trade over 133 trades, and the broader 10-session test held out positively. Survivorship, costs and stop compatibility remain uncertain; the recent surge may fade, and a gap could exceed the 15% stop. The next-close model abstains."
+    },
+    "Clayton": {
+     "vote": "no",
+     "reason": "Stats lean up (+0.25%) but too weakly to make a call."
+    }
+   },
+   "trade_open": true,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.25,
+    "probability": 0.5
+   }
+  },
+  {
+   "ticker": "WFC",
+   "run_id": "WFC-2026-12-15-20261216T130027Z",
+   "as_of": "2026-12-15",
+   "proposal": {
+    "symbol": "WFC",
+    "side": "SELL",
+    "qty": 0,
+    "entry_usd": 73.24,
+    "horizon": "next session close",
+    "why": "research leans negative (-1 net signals)",
+    "stop_loss_pct": 5.0,
+    "hold_days": 1,
+    "size_usd": 50.0,
+    "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 43% on average)",
+    "approved_by": "starter"
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (25% confident): Research is about Wells Fargo's analyst calls on other stocks, not WFC news; there is no confirmed negative catalyst, no tested setup, and the stats lean slightly up. Too thin to trade."
+    },
+    "Matthew": {
+     "worth_voting": false,
+     "reason": "Pass (55% confident): No verified WFC-specific catalyst or tested setup supports the short, and the numerical forecast is internally unclear."
+    },
+    "Clayton": {
+     "worth_voting": true,
+     "reason": "Stats make a call: buy (up, p=48%)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "no",
+     "reason": "I vote no. Matthew has the stronger case. The 'negative news' is Wells Fargo rating other companies (Unilever, McCormick, Rhythm), so there is no WFC catalyst. Clayton's stats lean slightly up, which is against the short. The bear-regime dip record (+0.41%, 57% wins) favors a bounce after a 13.7% slide. Momentum is my only argument, and it is untested for a one-day short. I put the odds at 44%, below a coin flip, so this is not a plausible borderline idea. Small size limits the loss but does not create an edge."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "Assuming SELL opens a short, the negative headlines concern Wells Fargo's ratings of other companies, not WFC. Momentum could persist, but no tested setup establishes an edge, and the 13.7% decline over 20 days raises rebound risk. Clayton's unclear forecast modestly opposes the short. I estimate a 42% chance of profit; costs and gap risk further weaken the case."
+    },
+    "Clayton": {
+     "vote": "no",
+     "reason": "Stats point up (+0.19%), not down."
+    }
+   },
+   "trade_open": false,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.19,
+    "probability": 0.48
+   }
+  },
+  {
+   "ticker": "PEP",
+   "run_id": "PEP-2026-12-15-20261216T130218Z",
+   "as_of": "2026-12-15",
+   "proposal": {
+    "symbol": "PEP",
+    "side": "BUY",
+    "qty": 0.3639,
+    "entry_usd": 137.4,
+    "horizon": "next session close",
+    "why": "research is neutral, so following Clayton's stats (up)",
+    "stop_loss_pct": 5.0,
+    "hold_days": 1,
+    "size_usd": 50.0,
+    "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 47% on average)",
+    "approved_by": "starter"
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (35% confident): No tested setup, mixed analyst news (downgrade vs target raise), and stats near a coin flip (p=0.49). There is no confirmed edge, and stats-only trades lost money in backtest."
+    },
+    "Matthew": {
+     "worth_voting": false,
+     "reason": "Pass (35% confident): No tested setup or confirmed catalyst, and the forecast's unchanged target and 0.49 probability need clarification before a meaningful vote."
+    },
+    "Clayton": {
+     "worth_voting": true,
+     "reason": "Stats make a call: buy (up, p=49%)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "no",
+     "reason": "I estimate 45% odds. Clayton's lean is only +0.2% at p=0.49, with a forecast equal to the entry price, against 1.45% daily volatility. Stats-only trades lost 0.15% per trade after costs in the backtest. This isn't a tested setup. The Citi target raise is unverified and offset by Piper's downgrade. The bear regime and -4.8% one-year trend don't help a long. My low yes rate is a concern for practice evidence, but this has negative expected value after costs, so it isn't a fair borderline case. Skip it."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "The one-session edge is unproven: the +0.2% forecast conflicts with its unchanged price target, and the 49% up probability needs clarification. Stats-only trades reportedly lost money after costs, though that does not prove this trade will. The Citi target increase is unverified, and the dip-buy average may not apply. A 5% stop cannot guarantee execution through a gap. Estimated profit probability: 49%."
+    },
+    "Clayton": {
+     "vote": "yes",
+     "reason": "Stats call it: buy (up +0.20%, p=49%)."
+    }
+   },
+   "trade_open": true,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.2,
+    "probability": 0.49
+   }
+  }
+ ],
+ "report_card": {
+  "Patrick": "D",
+  "Matthew": "I",
+  "Clayton": "F",
+  "Cameron": "D",
+  "Dillon": "B",
+  "Taylor": "I"
+ },
+ "lessons": {
+  "version": 2,
+  "active": {
+   "Cameron": [
+    "In 5 recent rounds where most of what you found was speculation or unvetted accounts, the side it pointed to lost. Say plainly when the conversation is mostly hype, and keep the finding neutral unless a trusted source confirms it."
+   ]
+  },
+  "clayton_z_call": 0.1,
+  "changes": []
+ },
+ "stopped": null,
+ "costs_usd": {
+  "Cameron": 0.0,
+  "Patrick": 0.3257,
+  "Patrick_reviews_part": 0.0675
+ },
+ "claude_total_spent_usd": 2.7514,
+ "matthew_openai": {
+  "completed_calls": 12,
+  "reserved_usd": 0.278775,
+  "total_reserved_usd": 0.504171
+ },
+ "paper_learning": {
+  "Patrick": {
+   "opportunities": 3,
+   "ballots": 3,
+   "backed": 1,
+   "settled_ballots": 3,
+   "correct": 1
+  },
+  "Matthew": {
+   "opportunities": 3,
+   "ballots": 3,
+   "backed": 1,
+   "settled_ballots": 3,
+   "correct": 2
+  }
+ }
+}

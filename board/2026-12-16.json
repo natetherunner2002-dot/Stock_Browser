@@ -1,0 +1,762 @@
+{
+ "day": "2026-12-16",
+ "tasks": [
+  {
+   "id": "triage-ORCL-1",
+   "kind": "triage",
+   "ticker": "ORCL",
+   "priority": 12,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:25Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Dillon.json",
+    "summary": "3 headline(s), real news (layoffs): Oracle Releases VirtualBox Security Update Amid Reported Layoffs. Oracle has issued a security update for VirtualBox while r"
+   }
+  },
+  {
+   "id": "triage-ORCL-2",
+   "kind": "triage",
+   "ticker": "ORCL",
+   "priority": 12,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:25Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Clayton.json",
+    "summary": "$108.38: +11.5% over 5 days, -9.0% over 20, +3.3% vs its 20-day average, moves about 3.9% a day"
+   }
+  },
+  {
+   "id": "triage-ORCL-3",
+   "kind": "triage",
+   "ticker": "ORCL",
+   "priority": 12,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:25Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Setups.json",
+    "summary": "gap-and-go: opened +4.5% above the prior close, held the gap into the close on 3.0x normal volume (tested rule: hold 10 sessions)"
+   }
+  },
+  {
+   "id": "triage-MAR-4",
+   "kind": "triage",
+   "ticker": "MAR",
+   "priority": 11,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:25Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Dillon.json",
+    "summary": "3 headline(s), nothing that usually moves a stock: Juniper Hotels Partners with Marriott International to Open The Westin Bengaluru Airport Hotel. Juniper Hotel"
+   }
+  },
+  {
+   "id": "triage-MAR-5",
+   "kind": "triage",
+   "ticker": "MAR",
+   "priority": 11,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:25Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Clayton.json",
+    "summary": "$397.96: -7.9% over 5 days, -6.4% over 20, -5.1% vs its 20-day average, moves about 1.1% a day"
+   }
+  },
+  {
+   "id": "triage-MAR-6",
+   "kind": "triage",
+   "ticker": "MAR",
+   "priority": 11,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:25Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-WFC-7",
+   "kind": "triage",
+   "ticker": "WFC",
+   "priority": 10,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:25Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Dillon.json",
+    "summary": "3 headline(s), real news (downgrades): Wells Fargo Initiates Coverage of Unilever. Wells Fargo has initiated coverage of Unilever with an Overweight rating and "
+   }
+  },
+  {
+   "id": "triage-WFC-8",
+   "kind": "triage",
+   "ticker": "WFC",
+   "priority": 10,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:25Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Clayton.json",
+    "summary": "$73.24: -7.8% over 5 days, -13.7% over 20, -8.0% vs its 20-day average, moves about 1.3% a day"
+   }
+  },
+  {
+   "id": "triage-WFC-9",
+   "kind": "triage",
+   "ticker": "WFC",
+   "priority": 10,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:25Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-PEP-10",
+   "kind": "triage",
+   "ticker": "PEP",
+   "priority": 9,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:25Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Dillon.json",
+    "summary": "4 headline(s), real news (downgrades, partnership): Citigroup and Jefferies Adjust PepsiCo Price Targets. Citigroup and Jefferies have both updated their price "
+   }
+  },
+  {
+   "id": "triage-PEP-11",
+   "kind": "triage",
+   "ticker": "PEP",
+   "priority": 9,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:25Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Clayton.json",
+    "summary": "$137.4: +0.2% over 5 days, -5.2% over 20, -1.0% vs its 20-day average, moves about 1.1% a day"
+   }
+  },
+  {
+   "id": "triage-PEP-12",
+   "kind": "triage",
+   "ticker": "PEP",
+   "priority": 9,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:25Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-MSFT-13",
+   "kind": "triage",
+   "ticker": "MSFT",
+   "priority": 8,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:25Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Dillon.json",
+    "summary": "4 headline(s), nothing that usually moves a stock: Microsoft 365 users targeted by 'Hostile Harbor' phishing campaign. Cybersecurity researchers have identified"
+   }
+  },
+  {
+   "id": "triage-MSFT-14",
+   "kind": "triage",
+   "ticker": "MSFT",
+   "priority": 8,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:25Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Clayton.json",
+    "summary": "$422.34: -11.5% over 5 days, -18.3% over 20, -10.6% vs its 20-day average, moves about 1.9% a day"
+   }
+  },
+  {
+   "id": "triage-MSFT-15",
+   "kind": "triage",
+   "ticker": "MSFT",
+   "priority": 8,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:25Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-WM-16",
+   "kind": "triage",
+   "ticker": "WM",
+   "priority": 7,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:25Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Dillon.json",
+    "summary": "2 headline(s), real news (downgrades): Barclays Downgrades Waste Management to Equalweight. Barclays has downgraded Waste Management, Inc. from Overweight to Eq"
+   }
+  },
+  {
+   "id": "triage-WM-17",
+   "kind": "triage",
+   "ticker": "WM",
+   "priority": 7,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:25Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Clayton.json",
+    "summary": "$236.33: -2.9% over 5 days, -2.9% over 20, -2.3% vs its 20-day average, moves about 0.8% a day"
+   }
+  },
+  {
+   "id": "triage-WM-18",
+   "kind": "triage",
+   "ticker": "WM",
+   "priority": 7,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:26Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-AMZN-19",
+   "kind": "triage",
+   "ticker": "AMZN",
+   "priority": 6,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:26Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Dillon.json",
+    "summary": "4 headline(s), real news (contract): Amazon Reportedly Negotiates Extended Payment Terms for Nvidia AI Chips. Amazon has reportedly secured extended payment ter"
+   }
+  },
+  {
+   "id": "triage-AMZN-20",
+   "kind": "triage",
+   "ticker": "AMZN",
+   "priority": 6,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:26Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Clayton.json",
+    "summary": "$250.92: -3.2% over 5 days, -2.7% over 20, -1.8% vs its 20-day average, moves about 1.9% a day"
+   }
+  },
+  {
+   "id": "triage-AMZN-21",
+   "kind": "triage",
+   "ticker": "AMZN",
+   "priority": 6,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:26Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-CL-22",
+   "kind": "triage",
+   "ticker": "CL",
+   "priority": 5,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:26Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Dillon.json",
+    "summary": "2 headline(s), nothing that usually moves a stock: Hill's Pet Nutrition Site Receives 2026 Augury Spotlight Award. The Hill's Pet Nutrition facility in Tonganox"
+   }
+  },
+  {
+   "id": "triage-CL-23",
+   "kind": "triage",
+   "ticker": "CL",
+   "priority": 5,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:26Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Clayton.json",
+    "summary": "$94.75: -4.3% over 5 days, -6.2% over 20, -3.6% vs its 20-day average, moves about 1.0% a day"
+   }
+  },
+  {
+   "id": "triage-CL-24",
+   "kind": "triage",
+   "ticker": "CL",
+   "priority": 5,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:26Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-JPM-25",
+   "kind": "triage",
+   "ticker": "JPM",
+   "priority": 4,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:26Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Dillon.json",
+    "summary": "2 headline(s), nothing that usually moves a stock: JPMorgan Chase Reports Growth in Latin American Wealth Management Assets. JPMorgan Chase & Co. announced that"
+   }
+  },
+  {
+   "id": "triage-JPM-26",
+   "kind": "triage",
+   "ticker": "JPM",
+   "priority": 4,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:26Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Clayton.json",
+    "summary": "$290.49: -6.7% over 5 days, -14.1% over 20, -7.8% vs its 20-day average, moves about 1.3% a day"
+   }
+  },
+  {
+   "id": "triage-JPM-27",
+   "kind": "triage",
+   "ticker": "JPM",
+   "priority": 4,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:26Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-KO-28",
+   "kind": "triage",
+   "ticker": "KO",
+   "priority": 3,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:26Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Dillon.json",
+    "summary": "3 headline(s), nothing that usually moves a stock: Citigroup Adjusts Price Target on The Coca-Cola Company. Citigroup has revised its price target for The Coca-"
+   }
+  },
+  {
+   "id": "triage-KO-29",
+   "kind": "triage",
+   "ticker": "KO",
+   "priority": 3,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:26Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Clayton.json",
+    "summary": "$93.36: -3.8% over 5 days, -5.7% over 20, -2.5% vs its 20-day average, moves about 0.9% a day"
+   }
+  },
+  {
+   "id": "triage-KO-30",
+   "kind": "triage",
+   "ticker": "KO",
+   "priority": 3,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:26Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-HSY-31",
+   "kind": "triage",
+   "ticker": "HSY",
+   "priority": 2,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:26Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Dillon.json",
+    "summary": "2 headline(s), real news (downgrades): Wells Fargo Adjusts Price Target on The Hershey Company. Wells Fargo has increased its price target for The Hershey Compa"
+   }
+  },
+  {
+   "id": "triage-HSY-32",
+   "kind": "triage",
+   "ticker": "HSY",
+   "priority": 2,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:26Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Clayton.json",
+    "summary": "$173.44: -5.5% over 5 days, -0.8% over 20, -2.4% vs its 20-day average, moves about 1.4% a day"
+   }
+  },
+  {
+   "id": "triage-HSY-33",
+   "kind": "triage",
+   "ticker": "HSY",
+   "priority": 2,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:26Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-MDLZ-34",
+   "kind": "triage",
+   "ticker": "MDLZ",
+   "priority": 1,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:26Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Dillon.json",
+    "summary": "3 headline(s), nothing that usually moves a stock: Lobbying Group Representing Mondelez Challenges Proposed Indian Junk Food Sales Ban. A lobbying group represe"
+   }
+  },
+  {
+   "id": "triage-MDLZ-35",
+   "kind": "triage",
+   "ticker": "MDLZ",
+   "priority": 1,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:26Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Clayton.json",
+    "summary": "$63.31: -5.5% over 5 days, -6.3% over 20, -4.3% vs its 20-day average, moves about 0.9% a day"
+   }
+  },
+  {
+   "id": "triage-MDLZ-36",
+   "kind": "triage",
+   "ticker": "MDLZ",
+   "priority": 1,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-16T12:58:26Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-16T12:58:26Z",
+   "done_at": "2026-12-16T12:58:26Z",
+   "result": {
+    "file": "2026-12-16-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "council-ORCL-37",
+   "kind": "council",
+   "ticker": "ORCL",
+   "priority": 30,
+   "run": "morning",
+   "status": "done",
+   "owner": "Council",
+   "blocked_by": [
+    "triage-ORCL-1",
+    "triage-ORCL-2",
+    "triage-ORCL-3"
+   ],
+   "created_at": "2026-12-16T12:58:40Z",
+   "notes": [],
+   "lane": "gap_and_go",
+   "why": "gap-and-go: opened +4.5% above the prior close, held the gap into the close on 3.0x normal volume (tested rule: hold 10 sessions)",
+   "done_at": "2026-12-16T13:00:27Z",
+   "result": {
+    "run_id": "ORCL-2026-12-15-20261216T125842Z",
+    "voted": true,
+    "trade": true
+   }
+  },
+  {
+   "id": "council-WFC-38",
+   "kind": "council",
+   "ticker": "WFC",
+   "priority": 10,
+   "run": "morning",
+   "status": "done",
+   "owner": "Council",
+   "blocked_by": [
+    "triage-WFC-7",
+    "triage-WFC-8",
+    "triage-WFC-9"
+   ],
+   "created_at": "2026-12-16T12:58:40Z",
+   "notes": [],
+   "lane": "news",
+   "why": "real news: downgrades",
+   "done_at": "2026-12-16T13:02:18Z",
+   "result": {
+    "run_id": "WFC-2026-12-15-20261216T130027Z",
+    "voted": true,
+    "trade": false
+   }
+  },
+  {
+   "id": "council-PEP-39",
+   "kind": "council",
+   "ticker": "PEP",
+   "priority": 10,
+   "run": "morning",
+   "status": "done",
+   "owner": "Council",
+   "blocked_by": [
+    "triage-PEP-10",
+    "triage-PEP-11",
+    "triage-PEP-12"
+   ],
+   "created_at": "2026-12-16T12:58:40Z",
+   "notes": [],
+   "lane": "news",
+   "why": "real news: downgrades, partnership",
+   "done_at": "2026-12-16T13:04:04Z",
+   "result": {
+    "run_id": "PEP-2026-12-15-20261216T130218Z",
+    "voted": true,
+    "trade": true
+   }
+  }
+ ],
+ "as_of": "2026-12-15"
+}

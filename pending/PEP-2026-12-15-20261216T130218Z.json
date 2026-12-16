@@ -1,0 +1,1257 @@
+{
+ "status": "pending",
+ "run_id": "PEP-2026-12-15-20261216T130218Z",
+ "case": {
+  "case_id": "PEP-2026-12-15",
+  "ticker": "PEP",
+  "source": "Alpaca market data (real)",
+  "as_of": "2026-12-15",
+  "horizon": "next session close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.05,
+  "prior_closes_usd": [
+   133.96,
+   138.81,
+   137.4
+  ],
+  "price_history_usd": [
+   140.8,
+   139.69,
+   139.26,
+   139.83,
+   138.86,
+   143.73,
+   143.11,
+   144.65,
+   145.23,
+   144.38,
+   144.12,
+   143.42,
+   142.25,
+   141.2,
+   137.96,
+   138.03,
+   138.0,
+   138.48,
+   138.41,
+   137.81,
+   136.53,
+   134.34,
+   133.42,
+   131.55,
+   133.84,
+   134.3,
+   135.71,
+   137.78,
+   140.13,
+   140.71,
+   140.47,
+   141.76,
+   140.87,
+   138.63,
+   138.81,
+   140.02,
+   142.87,
+   142.58,
+   142.75,
+   147.52,
+   148.99,
+   156.42,
+   159.62,
+   160.82,
+   163.67,
+   159.82,
+   160.35,
+   162.42,
+   160.56,
+   159.33,
+   155.46,
+   157.8,
+   158.0,
+   158.35,
+   161.62,
+   162.72,
+   162.44,
+   160.83,
+   163.0,
+   160.55,
+   158.26,
+   157.36,
+   154.31,
+   154.48,
+   156.47,
+   155.73,
+   155.11,
+   153.91,
+   154.89,
+   152.76,
+   151.61,
+   148.72,
+   147.95,
+   145.37,
+   146.13,
+   145.92,
+   146.98,
+   146.12,
+   148.25,
+   151.9,
+   150.42,
+   149.76,
+   152.09,
+   151.8,
+   148.4,
+   149.96,
+   152.55,
+   152.17,
+   151.0,
+   150.81,
+   149.99,
+   153.39,
+   152.76,
+   152.07,
+   150.1,
+   148.98,
+   150.87,
+   150.57,
+   149.27,
+   151.39,
+   150.41,
+   153.49,
+   152.48,
+   149.78,
+   150.18,
+   151.04,
+   151.36,
+   149.74,
+   144.7,
+   147.14,
+   144.55,
+   143.95,
+   144.41,
+   144.39,
+   145.63,
+   144.57,
+   144.19,
+   145.86,
+   141.1,
+   143.07,
+   141.69,
+   139.66,
+   137.09,
+   137.53,
+   138.08,
+   137.69,
+   138.89,
+   137.67,
+   139.73,
+   141.22,
+   140.59,
+   141.28,
+   143.17,
+   143.02,
+   138.62,
+   138.95,
+   137.72,
+   139.03,
+   139.26,
+   136.52,
+   138.25,
+   135.73,
+   132.53,
+   138.23,
+   141.12,
+   140.27,
+   141.93,
+   139.47,
+   134.94,
+   134.48,
+   135.59,
+   132.6,
+   132.63,
+   136.49,
+   134.19,
+   132.62,
+   132.2,
+   132.88,
+   132.1,
+   133.78,
+   136.85,
+   139.83,
+   140.6,
+   137.27,
+   136.66,
+   136.66,
+   136.18,
+   135.89,
+   135.55,
+   136.08,
+   134.83,
+   135.47,
+   135.77,
+   137.66,
+   137.82,
+   135.34,
+   137.18,
+   139.53,
+   139.11,
+   140.44,
+   141.62,
+   139.24,
+   139.2,
+   136.79,
+   138.06,
+   137.42,
+   136.81,
+   137.55,
+   137.05,
+   136.12,
+   137.04,
+   135.27,
+   135.17,
+   134.84,
+   134.88,
+   134.05,
+   132.89,
+   132.19,
+   128.24,
+   128.22,
+   129.83,
+   128.81,
+   126.78,
+   127.26,
+   127.14,
+   127.28,
+   125.42,
+   124.31,
+   124.52,
+   124.32,
+   124.39,
+   122.32,
+   127.13,
+   124.67,
+   125.36,
+   125.94,
+   127.97,
+   127.04,
+   130.11,
+   132.15,
+   132.59,
+   133.26,
+   137.41,
+   134.32,
+   134.03,
+   132.05,
+   131.25,
+   132.39,
+   135.88,
+   138.96,
+   135.77,
+   140.94,
+   141.27,
+   139.81,
+   140.36,
+   142.1,
+   142.45,
+   140.77,
+   143.94,
+   144.92,
+   140.54,
+   140.35,
+   137.53,
+   139.08,
+   138.72,
+   141.23,
+   142.4,
+   143.08,
+   140.61,
+   139.82,
+   139.94,
+   138.05,
+   138.19,
+   137.68,
+   137.09,
+   136.45,
+   134.19,
+   133.96,
+   138.81,
+   137.4
+  ],
+  "benchmark_history_usd": [
+   724.57,
+   724.61,
+   703.47,
+   705.35,
+   697.4,
+   688.52
+  ],
+  "research": [
+   {
+    "agent": "Dillon",
+    "ticker": "PEP",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-16T12:32:18Z",
+    "finding": "Citigroup and Jefferies Adjust PepsiCo Price Targets. Citigroup and Jefferies have both updated their price targets for PepsiCo shares.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/citigroup-adjusts-price-target-on-pepsico-to-140-from-135-ce7850dfd08df623"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "PEP",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-16T12:32:18Z",
+    "finding": "PepsiCo Among Companies Opposing Proposed Food Curbs Near Indian Schools. PepsiCo, along with other major food and beverage companies, is reportedly opposing a potential Indian government ban on the sale of certain high-fat, sugar, and salt products near schools.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.moomoo.com/news/post/1007778721/market-chatter-mondelez-pepsico-coca-cola-among-firms-opposing-india"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "PEP",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-16T11:31:58Z",
+    "finding": "Piper Sandler Downgrades PepsiCo to Neutral From Overweight. Piper Sandler has downgraded its rating for PepsiCo, moving the stock from Overweight to Neutral.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/piper-sandler-downgrades-pepsico-to-neutral-from-overweight-ce7850dfd18cf424"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "PEP",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-15T21:31:45Z",
+    "finding": "FC Barcelona and Gatorade Announce New Global Partnership. PepsiCo's Gatorade brand has entered into a new three-and-a-half-year global partnership with FC Barcelona, naming Gatorade as the club's official hydration partner.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.prnewswire.com/news-releases/gatorade-returns-to-fc-barcelona-as-official-hydration-partner-302968078.html"
+    ]
+   }
+  ],
+  "team": {
+   "lane": "news",
+   "why": "real news: downgrades, partnership",
+   "findings": {
+    "Dillon": {
+     "news": true,
+     "headlines": 4,
+     "words": [
+      "downgrades",
+      "partnership"
+     ],
+     "text": "4 headline(s), real news (downgrades, partnership): Citigroup and Jefferies Adjust PepsiCo Price Targets. Citigroup and Jefferies have both updated their price targets for PepsiCo shares."
+    },
+    "Setups": {
+     "setup": null,
+     "text": "no tested setup"
+    },
+    "Clayton": {
+     "r5": 0.23,
+     "r20": -5.19,
+     "avg_move": 1.06,
+     "vs_sma20": -0.98,
+     "text": "$137.4: +0.2% over 5 days, -5.2% over 20, -1.0% vs its 20-day average, moves about 1.1% a day"
+    }
+   },
+   "regime_line": "Market regime today: bear."
+  }
+ },
+ "pub": {
+  "case_id": "PEP-2026-12-15",
+  "ticker": "PEP",
+  "source": "Alpaca market data (real)",
+  "as_of": "2026-12-15",
+  "horizon": "next session close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.05,
+  "prior_closes_usd": [
+   133.96,
+   138.81,
+   137.4
+  ],
+  "price_history_usd": [
+   140.8,
+   139.69,
+   139.26,
+   139.83,
+   138.86,
+   143.73,
+   143.11,
+   144.65,
+   145.23,
+   144.38,
+   144.12,
+   143.42,
+   142.25,
+   141.2,
+   137.96,
+   138.03,
+   138.0,
+   138.48,
+   138.41,
+   137.81,
+   136.53,
+   134.34,
+   133.42,
+   131.55,
+   133.84,
+   134.3,
+   135.71,
+   137.78,
+   140.13,
+   140.71,
+   140.47,
+   141.76,
+   140.87,
+   138.63,
+   138.81,
+   140.02,
+   142.87,
+   142.58,
+   142.75,
+   147.52,
+   148.99,
+   156.42,
+   159.62,
+   160.82,
+   163.67,
+   159.82,
+   160.35,
+   162.42,
+   160.56,
+   159.33,
+   155.46,
+   157.8,
+   158.0,
+   158.35,
+   161.62,
+   162.72,
+   162.44,
+   160.83,
+   163.0,
+   160.55,
+   158.26,
+   157.36,
+   154.31,
+   154.48,
+   156.47,
+   155.73,
+   155.11,
+   153.91,
+   154.89,
+   152.76,
+   151.61,
+   148.72,
+   147.95,
+   145.37,
+   146.13,
+   145.92,
+   146.98,
+   146.12,
+   148.25,
+   151.9,
+   150.42,
+   149.76,
+   152.09,
+   151.8,
+   148.4,
+   149.96,
+   152.55,
+   152.17,
+   151.0,
+   150.81,
+   149.99,
+   153.39,
+   152.76,
+   152.07,
+   150.1,
+   148.98,
+   150.87,
+   150.57,
+   149.27,
+   151.39,
+   150.41,
+   153.49,
+   152.48,
+   149.78,
+   150.18,
+   151.04,
+   151.36,
+   149.74,
+   144.7,
+   147.14,
+   144.55,
+   143.95,
+   144.41,
+   144.39,
+   145.63,
+   144.57,
+   144.19,
+   145.86,
+   141.1,
+   143.07,
+   141.69,
+   139.66,
+   137.09,
+   137.53,
+   138.08,
+   137.69,
+   138.89,
+   137.67,
+   139.73,
+   141.22,
+   140.59,
+   141.28,
+   143.17,
+   143.02,
+   138.62,
+   138.95,
+   137.72,
+   139.03,
+   139.26,
+   136.52,
+   138.25,
+   135.73,
+   132.53,
+   138.23,
+   141.12,
+   140.27,
+   141.93,
+   139.47,
+   134.94,
+   134.48,
+   135.59,
+   132.6,
+   132.63,
+   136.49,
+   134.19,
+   132.62,
+   132.2,
+   132.88,
+   132.1,
+   133.78,
+   136.85,
+   139.83,
+   140.6,
+   137.27,
+   136.66,
+   136.66,
+   136.18,
+   135.89,
+   135.55,
+   136.08,
+   134.83,
+   135.47,
+   135.77,
+   137.66,
+   137.82,
+   135.34,
+   137.18,
+   139.53,
+   139.11,
+   140.44,
+   141.62,
+   139.24,
+   139.2,
+   136.79,
+   138.06,
+   137.42,
+   136.81,
+   137.55,
+   137.05,
+   136.12,
+   137.04,
+   135.27,
+   135.17,
+   134.84,
+   134.88,
+   134.05,
+   132.89,
+   132.19,
+   128.24,
+   128.22,
+   129.83,
+   128.81,
+   126.78,
+   127.26,
+   127.14,
+   127.28,
+   125.42,
+   124.31,
+   124.52,
+   124.32,
+   124.39,
+   122.32,
+   127.13,
+   124.67,
+   125.36,
+   125.94,
+   127.97,
+   127.04,
+   130.11,
+   132.15,
+   132.59,
+   133.26,
+   137.41,
+   134.32,
+   134.03,
+   132.05,
+   131.25,
+   132.39,
+   135.88,
+   138.96,
+   135.77,
+   140.94,
+   141.27,
+   139.81,
+   140.36,
+   142.1,
+   142.45,
+   140.77,
+   143.94,
+   144.92,
+   140.54,
+   140.35,
+   137.53,
+   139.08,
+   138.72,
+   141.23,
+   142.4,
+   143.08,
+   140.61,
+   139.82,
+   139.94,
+   138.05,
+   138.19,
+   137.68,
+   137.09,
+   136.45,
+   134.19,
+   133.96,
+   138.81,
+   137.4
+  ],
+  "benchmark_history_usd": [
+   724.57,
+   724.61,
+   703.47,
+   705.35,
+   697.4,
+   688.52
+  ],
+  "research": [
+   {
+    "agent": "Dillon",
+    "ticker": "PEP",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-16T12:32:18Z",
+    "finding": "Citigroup and Jefferies Adjust PepsiCo Price Targets. Citigroup and Jefferies have both updated their price targets for PepsiCo shares.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/citigroup-adjusts-price-target-on-pepsico-to-140-from-135-ce7850dfd08df623"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "PEP",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-16T12:32:18Z",
+    "finding": "PepsiCo Among Companies Opposing Proposed Food Curbs Near Indian Schools. PepsiCo, along with other major food and beverage companies, is reportedly opposing a potential Indian government ban on the sale of certain high-fat, sugar, and salt products near schools.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.moomoo.com/news/post/1007778721/market-chatter-mondelez-pepsico-coca-cola-among-firms-opposing-india"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "PEP",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-16T11:31:58Z",
+    "finding": "Piper Sandler Downgrades PepsiCo to Neutral From Overweight. Piper Sandler has downgraded its rating for PepsiCo, moving the stock from Overweight to Neutral.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/piper-sandler-downgrades-pepsico-to-neutral-from-overweight-ce7850dfd18cf424"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "PEP",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-15T21:31:45Z",
+    "finding": "FC Barcelona and Gatorade Announce New Global Partnership. PepsiCo's Gatorade brand has entered into a new three-and-a-half-year global partnership with FC Barcelona, naming Gatorade as the club's official hydration partner.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.prnewswire.com/news-releases/gatorade-returns-to-fc-barcelona-as-official-hydration-partner-302968078.html"
+    ]
+   }
+  ],
+  "team": {
+   "lane": "news",
+   "why": "real news: downgrades, partnership",
+   "findings": {
+    "Dillon": {
+     "news": true,
+     "headlines": 4,
+     "words": [
+      "downgrades",
+      "partnership"
+     ],
+     "text": "4 headline(s), real news (downgrades, partnership): Citigroup and Jefferies Adjust PepsiCo Price Targets. Citigroup and Jefferies have both updated their price targets for PepsiCo shares."
+    },
+    "Setups": {
+     "setup": null,
+     "text": "no tested setup"
+    },
+    "Clayton": {
+     "r5": 0.23,
+     "r20": -5.19,
+     "avg_move": 1.06,
+     "vs_sma20": -0.98,
+     "text": "$137.4: +0.2% over 5 days, -5.2% over 20, -1.0% vs its 20-day average, moves about 1.1% a day"
+    }
+   },
+   "regime_line": "Market regime today: bear."
+  }
+ },
+ "stats": {
+  "ticker": "PEP",
+  "horizon": "next session close",
+  "direction": "up",
+  "forecast_usd": 137.4,
+  "expected_return_pct": 0.2,
+  "probability": 0.49,
+  "expected_excess_return_pct": 0.15,
+  "supporting_evidence": [
+   "S&p 500 last 5 days adds +0.09%.",
+   "Long-run market drift adds +0.07%.",
+   "Yesterday's move adds +0.01%.",
+   "20-day trend line adds +0.01%.",
+   "S&p 500 yesterday adds +0.01%.",
+   "Likely range for the next close: 50% $136.33 to $139.02, 80% $135.12 to $140.23.",
+   "Method tested on a later year it never saw (26139 stock-days): average miss 1.71% vs 1.71% for no change; its buy/sell calls were right 55% of the time.",
+   "Price -0.98% vs its 20-day average; -5.19% over 20 days, +0.23% over 5, -4.83% over a year."
+  ],
+  "contradicting_evidence": [
+   "1-year average move adds -0.01%.",
+   "Daily volatility is 1.45%, so a one-day move of that size is ordinary noise."
+  ],
+  "assumptions": [
+   "Tomorrow's return comes from the same distribution as recent daily returns.",
+   "News and research are not used; only prices."
+  ],
+  "invalidation_conditions": [
+   "A close outside $135.12 to $140.23 (the 80% range) would show the volatility estimate is too low.",
+   "The trend line breaks: price closes back through its 20-day average."
+  ],
+  "action": "buy",
+  "summary": "PEP leans +0.20% (up, p=0.49), target $137.4 (no change), 50% range $136.33 to $139.02; vol 1.45%/day; buy (0.137 vols).",
+  "made_at": "2026-12-16T13:02:29Z"
+ },
+ "proposal": {
+  "symbol": "PEP",
+  "side": "BUY",
+  "qty": 0.3639,
+  "entry_usd": 137.4,
+  "horizon": "next session close",
+  "why": "research is neutral, so following Clayton's stats (up)",
+  "stop_loss_pct": 5.0,
+  "hold_days": 1,
+  "size_usd": 50.0,
+  "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 47% on average)",
+  "approved_by": "starter"
+ },
+ "arguments": {
+  "Patrick": {
+   "stance": "for",
+   "points": [
+    "Citigroup reportedly raised its PEP target to $140 from $135, about 1.9% above the current $137.4. That is a modest positive catalyst.",
+    "PEP is -5.2% over 20 days and about 1% below its 20-day average. In bear regimes, dip buys have averaged +0.96%/trade with 57% wins, and a defensive staple can draw rotation flows.",
+    "Clayton's model leans slightly up (+0.2%) with daily volatility around 1.1-1.45%. A -5% stop sits well outside the 80% range ($135.12-$140.23), so the downside over a one-day hold is bounded."
+   ],
+   "risks": [
+    "Piper Sandler's downgrade to Neutral the same morning offsets the Citi target raise, so the news is mixed. The Jefferies change is unknown.",
+    "Clayton's p=0.49 is a coin flip. Trading on stats calls alone averaged -0.15%/trade after costs in the backtest.",
+    "This is not one of our traded setups (gap_and_go or breakout). The bear regime and the -4.8% one-year trend argue against holding a long.",
+    "The India HFSS curbs are a minor headwind, and the stock fell 1% after the prior +3.6% day."
+   ],
+   "assumptions": [
+    "The Citi target raise headline is accurate.",
+    "The one-day hold is exposed only to normal volatility, with no scheduled catalyst."
+   ],
+   "probability": 0.45,
+   "expected_return_pct": -0.05,
+   "confidence": 0.35,
+   "worth_voting": false,
+   "pass_reason": "No tested setup, mixed analyst news (downgrade vs target raise), and stats near a coin flip (p=0.49). There is no confirmed edge, and stats-only trades lost money in backtest.",
+   "summary": "The bull case is thin: Citi's $140 target and a dip in a defensive name, offset by the Piper downgrade, a coin-flip stats call, and no tested setup. Odds are about 45%. Pass.",
+   "made_at": "2026-12-16T13:02:41Z"
+  },
+  "Matthew": {
+   "stance": "against",
+   "points": [
+    "The forecast's 0.2% expected gain is small against estimated daily volatility of 1.45% and only 0.15 percentage points above the benchmark before costs.",
+    "The quoted forecast price equals the entry price, while the stated up probability is 0.49; the apparent directional edge needs clarification.",
+    "The model's out-of-sample average miss matched a no-change forecast. Its 55% directional accuracy across stock-days does not establish profitability for this stock or this one-session trade.",
+    "No tested setup is identified, so the bear-market setup averages cannot be applied reliably. The reported downgrade and other headlines are unconfirmed and may already be priced in."
+   ],
+   "risks": [
+    "The 5% stop could limit losses but does not guarantee execution at that price, especially through a gap.",
+    "The model's positive expectation could prove correct; the unconfirmed Citigroup target increase and partnership could also support the shares."
+   ],
+   "assumptions": [
+    "Entry is near $137.40 and the position is closed at the next session close unless stopped.",
+    "The 0.49 figure is treated as an approximate profit probability, though its precise definition is unclear.",
+    "Expected return is an illustrative estimate before costs, not a validated trade-specific forecast."
+   ],
+   "probability": 0.49,
+   "expected_return_pct": 0.1,
+   "confidence": 0.35,
+   "worth_voting": false,
+   "pass_reason": "No tested setup or confirmed catalyst, and the forecast's unchanged target and 0.49 probability need clarification before a meaningful vote.",
+   "summary": "Pass: the modeled gain is modest, the evidence is unconfirmed, and a profitable one-session edge is not established.",
+   "made_at": "2026-12-16T13:02:53Z"
+  }
+ },
+ "gate": {
+  "Patrick": {
+   "worth_voting": false,
+   "reason": "Pass (35% confident): No tested setup, mixed analyst news (downgrade vs target raise), and stats near a coin flip (p=0.49). There is no confirmed edge, and stats-only trades lost money in backtest."
+  },
+  "Matthew": {
+   "worth_voting": false,
+   "reason": "Pass (35% confident): No tested setup or confirmed catalyst, and the forecast's unchanged target and 0.49 probability need clarification before a meaningful vote."
+  },
+  "Clayton": {
+   "worth_voting": true,
+   "reason": "Stats make a call: buy (up, p=49%)."
+  }
+ },
+ "votes": {
+  "Patrick": {
+   "vote": "no",
+   "reason": "I estimate 45% odds. Clayton's lean is only +0.2% at p=0.49, with a forecast equal to the entry price, against 1.45% daily volatility. Stats-only trades lost 0.15% per trade after costs in the backtest. This isn't a tested setup. The Citi target raise is unverified and offset by Piper's downgrade. The bear regime and -4.8% one-year trend don't help a long. My low yes rate is a concern for practice evidence, but this has negative expected value after costs, so it isn't a fair borderline case. Skip it."
+  },
+  "Matthew": {
+   "vote": "no",
+   "reason": "The one-session edge is unproven: the +0.2% forecast conflicts with its unchanged price target, and the 49% up probability needs clarification. Stats-only trades reportedly lost money after costs, though that does not prove this trade will. The Citi target increase is unverified, and the dip-buy average may not apply. A 5% stop cannot guarantee execution through a gap. Estimated profit probability: 49%."
+  },
+  "Clayton": {
+   "vote": "yes",
+   "reason": "Stats call it: buy (up +0.20%, p=49%)."
+  }
+ },
+ "passed": true,
+ "risk_checks": [
+  [
+   "size fits the position limit",
+   true
+  ],
+  [
+   "position $50 <= $500 limit",
+   true
+  ],
+  [
+   "position $50 <= $1420 cash",
+   true
+  ],
+  [
+   "price $137.4 >= $1",
+   true
+  ],
+  [
+   "trades today 1 < 5",
+   true
+  ],
+  [
+   "starter $50 <= $50",
+   true
+  ]
+ ],
+ "trade": {
+  "id": "PEP-2026-12-15-20261216T130218Z-trade",
+  "agent": "Taylor",
+  "symbol": "PEP",
+  "side": "BUY",
+  "qty": 0.3639,
+  "entry_usd": 137.4,
+  "horizon": "next session close",
+  "why": "research is neutral, so following Clayton's stats (up)",
+  "stop_loss_pct": 5.0,
+  "hold_days": 1,
+  "size_usd": 50.0,
+  "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 47% on average)",
+  "approved_by": "starter",
+  "mode": "simulated paper",
+  "votes": {
+   "Patrick": {
+    "vote": "no",
+    "reason": "I estimate 45% odds. Clayton's lean is only +0.2% at p=0.49, with a forecast equal to the entry price, against 1.45% daily volatility. Stats-only trades lost 0.15% per trade after costs in the backtest. This isn't a tested setup. The Citi target raise is unverified and offset by Piper's downgrade. The bear regime and -4.8% one-year trend don't help a long. My low yes rate is a concern for practice evidence, but this has negative expected value after costs, so it isn't a fair borderline case. Skip it."
+   },
+   "Matthew": {
+    "vote": "no",
+    "reason": "The one-session edge is unproven: the +0.2% forecast conflicts with its unchanged price target, and the 49% up probability needs clarification. Stats-only trades reportedly lost money after costs, though that does not prove this trade will. The Citi target increase is unverified, and the dip-buy average may not apply. A 5% stop cannot guarantee execution through a gap. Estimated profit probability: 49%."
+   },
+   "Clayton": {
+    "vote": "yes",
+    "reason": "Stats call it: buy (up +0.20%, p=49%)."
+   }
+  }
+ },
+ "rules": {
+  "budget_usd": 1500.0,
+  "max_position_usd": 500.0,
+  "max_trades_per_day": 5,
+  "min_price_usd": 1.0,
+  "stop_loss_pct": 5.0,
+  "min_yes_votes": 2,
+  "min_confident": 2,
+  "min_confidence": 0.5,
+  "fractional_buys": true,
+  "risk_sizing": true,
+  "min_position_usd": 50.0,
+  "setup_rules": true,
+  "setup_stop_pct": 15.0,
+  "setup_limit_slack_pct": 3.0,
+  "setup_same_risk": true,
+  "starter_usd": 50.0,
+  "starter_min_odds": 0.4,
+  "max_starters_per_day": 4,
+  "setup_starters": true
+ },
+ "debate": [
+  {
+   "turn": 1,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "rebuttal",
+   "reply": "Patrick\u2019s strongest point is the reported Citi target increase: if accurate, it could support PEP. But Dillon\u2019s headline confirms only that targets were adjusted, not the $140 figure or direction; any news may already be priced in. The +0.2% forecast is small versus 1.45% daily volatility, and the unchanged target and 49% up probability need clarification. No tested setup is identified, while stats-only trades reportedly lost money after costs. The 5% stop does not guarantee execution at that price through a gap. Pass, including on a starter: a profitable edge remains unproven.",
+   "answers_point": "Reported Citi target increase as a positive catalyst",
+   "probability": 0.49,
+   "changed_mind": false,
+   "made_at": "2026-12-16T13:03:19Z"
+  },
+  {
+   "turn": 2,
+   "speaker": "Patrick",
+   "to": "Matthew",
+   "kind": "answer",
+   "reply": "Matthew is right that Dillon's headline confirms only that Citi and Jefferies adjusted their targets. The $140 figure and its direction are unverified, so my main catalyst is weaker than I framed it. I concede that. It is offset by the Piper downgrade anyway. What remains for the bull side: PEP is -5.2% over 20 days and dip buys in bear regimes averaged +0.96% with 57% wins. But this isn't a tested setup, so that average doesn't cleanly apply. And stats-only trades lost -0.15% after costs. A +0.2% lean at p=0.49 is no edge. I agree with passing, including on a starter. A starter on a coin flip with negative expected value after costs still loses money over many trades. I stay at 45%.",
+   "answers_point": "Dillon's headline confirms only that targets were adjusted, not Citi's $140 figure or direction. I concede this, which weakens my main catalyst.",
+   "probability": 0.45,
+   "changed_mind": false,
+   "made_at": "2026-12-16T13:03:26Z"
+  },
+  {
+   "turn": 3,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "final word",
+   "reply": "Patrick, agreed: the Citi target direction is unverified, and the dip-buy average does not establish an edge for this trade. The reported stats-only loss after costs is a warning, not proof this particular trade has negative expected value. Clayton's +0.2% forecast could be right, but it conflicts with the unchanged target and is small relative to 1.45% daily volatility. The 49% up probability also needs interpretation. Pass, including on a starter; the 5% stop cannot guarantee execution through a gap.",
+   "answers_point": "Whether the dip-buy history and stats justify a starter despite the unverified Citi catalyst",
+   "probability": 0.49,
+   "changed_mind": false,
+   "made_at": "2026-12-16T13:03:35Z"
+  }
+ ],
+ "chat": [
+  {
+   "seq": 1,
+   "agent": "Taylor",
+   "to": [
+    "Dillon"
+   ],
+   "kind": "open",
+   "text": "New round on PEP (last close $137.4). Our goal is $1,000,000, one sound trade at a time. Dillon, what have you got?",
+   "at": "2026-12-16T13:02:18Z"
+  },
+  {
+   "seq": 2,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Citigroup and Jefferies Adjust PepsiCo Price Targets. Citigroup and Jefferies have both updated their price targets for PepsiCo shares. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-16T13:02:21Z"
+  },
+  {
+   "seq": 3,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: PepsiCo Among Companies Opposing Proposed Food Curbs Near Indian Schools. PepsiCo, along with other major food and beverage companies, is reportedly opposing a potential Indian government ban on the sale of certain high-fat, sugar, and salt products near schools. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-16T13:02:23Z"
+  },
+  {
+   "seq": 4,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Piper Sandler Downgrades PepsiCo to Neutral From Overweight. Piper Sandler has downgraded its rating for PepsiCo, moving the stock from Overweight to Neutral. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-16T13:02:25Z"
+  },
+  {
+   "seq": 5,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: FC Barcelona and Gatorade Announce New Global Partnership. PepsiCo's Gatorade brand has entered into a new three-and-a-half-year global partnership with FC Barcelona, naming Gatorade as the club's official hydration partner. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-16T13:02:28Z"
+  },
+  {
+   "seq": 6,
+   "agent": "Clayton",
+   "to": [],
+   "kind": "stats",
+   "text": "My numbers: PEP up +0.2% to $137.4 (next session close), buy. PEP leans +0.20% (up, p=0.49), target $137.4 (no change), 50% range $136.33 to $139.02; vol 1.45%/day; buy (0.137 vols).",
+   "at": "2026-12-16T13:02:30Z"
+  },
+  {
+   "seq": 7,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "proposal",
+   "text": "I propose BUY 3.639 PEP at about $137.4, stop -5%. Why: research is neutral, so following Clayton's stats (up). Patrick, make the case for it; Matthew, against it; Clayton, check the numbers.",
+   "at": "2026-12-16T13:02:32Z"
+  },
+  {
+   "seq": 8,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case for the trade: The bull case is thin: Citi's $140 target and a dip in a defensive name, offset by the Piper downgrade, a coin-flip stats call, and no tested setup. Odds are about 45%. Pass. Main point: Citigroup reportedly raised its PEP target to $140 from $135, about 1.9% above the current $137.4. That is a modest positive catalyst. I put the odds it makes money at 45%.",
+   "at": "2026-12-16T13:02:54Z"
+  },
+  {
+   "seq": 9,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case against the trade: Pass: the modeled gain is modest, the evidence is unconfirmed, and a profitable one-session edge is not established. Main point: The forecast's 0.2% expected gain is small against estimated daily volatility of 1.45% and only 0.15 percentage points above the benchmark before costs. I put the odds it makes money at 49%.",
+   "at": "2026-12-16T13:02:55Z"
+  },
+  {
+   "seq": 10,
+   "agent": "Matthew",
+   "to": [
+    "Clayton"
+   ],
+   "kind": "ask",
+   "text": "Clayton, can you check this? My main worry: The 5% stop could limit losses but does not guarantee execution at that price, especially through a gap.",
+   "at": "2026-12-16T13:02:56Z"
+  },
+  {
+   "seq": 11,
+   "agent": "Clayton",
+   "to": [
+    "Matthew"
+   ],
+   "kind": "answer",
+   "text": "$137.4: +0.2% over 5 days, -5.2% over 20, -1.0% vs its 20-day average, moves about 1.1% a day. Market regime today: bear.",
+   "at": "2026-12-16T13:02:57Z"
+  },
+  {
+   "seq": 12,
+   "agent": "Patrick",
+   "to": [
+    "Dillon"
+   ],
+   "kind": "ask",
+   "text": "Dillon, can you check this? My main point: Citigroup reportedly raised its PEP target to $140 from $135, about 1.9% above the current $137.4. That is a modest positive catalyst.",
+   "at": "2026-12-16T13:02:59Z"
+  },
+  {
+   "seq": 13,
+   "agent": "Dillon",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "answer",
+   "text": "4 headline(s), real news (downgrades, partnership): citigroup and jefferies adjust pepsico price targets. citigroup and jefferies have both updated their price targets for pepsico shares..",
+   "at": "2026-12-16T13:03:00Z"
+  },
+  {
+   "seq": 14,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "pass",
+   "text": "Worth a vote? No. Pass (35% confident): No tested setup, mixed analyst news (downgrade vs target raise), and stats near a coin flip (p=0.49). There is no confirmed edge, and stats-only trades lost money in backtest.",
+   "at": "2026-12-16T13:03:02Z"
+  },
+  {
+   "seq": 15,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "pass",
+   "text": "Worth a vote? No. Pass (35% confident): No tested setup or confirmed catalyst, and the forecast's unchanged target and 0.49 probability need clarification before a meaningful vote.",
+   "at": "2026-12-16T13:03:04Z"
+  },
+  {
+   "seq": 16,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "gate",
+   "text": "Worth a vote? Yes. Stats make a call: buy (up, p=49%).",
+   "at": "2026-12-16T13:03:07Z"
+  },
+  {
+   "seq": 17,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "gate",
+   "text": "Not enough confidence for a normal vote, but the odds are close to a coin flip (47%), so we vote; if it fails I'll take a small starter.",
+   "at": "2026-12-16T13:03:09Z"
+  },
+  {
+   "seq": 18,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "Referee check: stats lean up, the trade's way (+0.20%, p=49%, a call). Patrick puts the trade's odds at 45%, Matthew at 49%; the numbers back Patrick's side.",
+   "at": "2026-12-16T13:03:12Z"
+  },
+  {
+   "seq": 19,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "Patrick\u2019s strongest point is the reported Citi target increase: if accurate, it could support PEP. But Dillon\u2019s headline confirms only that targets were adjusted, not the $140 figure or direction; any news may already be priced in. The +0.2% forecast is small versus 1.45% daily volatility, and the unchanged target and 49% up probability need clarification. No tested setup is identified, while stats-only trades reportedly lost money after costs. The 5% stop does not guarantee execution at that price through a gap. Pass, including on a starter: a profitable edge remains unproven. (Now 49% the trade makes money.)",
+   "at": "2026-12-16T13:03:20Z"
+  },
+  {
+   "seq": 20,
+   "agent": "Patrick",
+   "to": [
+    "Matthew"
+   ],
+   "kind": "debate",
+   "text": "Matthew is right that Dillon's headline confirms only that Citi and Jefferies adjusted their targets. The $140 figure and its direction are unverified, so my main catalyst is weaker than I framed it. I concede that. It is offset by the Piper downgrade anyway. What remains for the bull side: PEP is -5.2% over 20 days and dip buys in bear regimes averaged +0.96% with 57% wins. But this isn't a tested setup, so that average doesn't cleanly apply. And stats-only trades lost -0.15% after costs. A +0.2% lean at p=0.49 is no edge. I agree with passing, including on a starter. A starter on a coin flip with negative expected value after costs still loses money over many trades. I stay at 45%. (Now 45% the trade makes money.)",
+   "at": "2026-12-16T13:03:28Z"
+  },
+  {
+   "seq": 21,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "Patrick, agreed: the Citi target direction is unverified, and the dip-buy average does not establish an edge for this trade. The reported stats-only loss after costs is a warning, not proof this particular trade has negative expected value. Clayton's +0.2% forecast could be right, but it conflicts with the unchanged target and is small relative to 1.45% daily volatility. The 49% up probability also needs interpretation. Pass, including on a starter; the 5% stop cannot guarantee execution through a gap. (Now 49% the trade makes money.)",
+   "at": "2026-12-16T13:03:36Z"
+  },
+  {
+   "seq": 22,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "After the debate: stats lean up, the trade's way (+0.20%, p=49%, a call). Patrick puts the trade's odds at 45%, Matthew at 49%; the numbers back Patrick's side.",
+   "at": "2026-12-16T13:03:38Z"
+  },
+  {
+   "seq": 23,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "call",
+   "text": "Time to vote: yes to place it, no to skip it.",
+   "at": "2026-12-16T13:03:40Z"
+  },
+  {
+   "seq": 24,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. I estimate 45% odds. Clayton's lean is only +0.2% at p=0.49, with a forecast equal to the entry price, against 1.45% daily volatility. Stats-only trades lost 0.15% per trade after costs in the backtest. This isn't a tested setup. The Citi target raise is unverified and offset by Piper's downgrade. The bear regime and -4.8% one-year trend don't help a long. My low yes rate is a concern for practice evidence, but this has negative expected value after costs, so it isn't a fair borderline case. Skip it.",
+   "at": "2026-12-16T13:03:55Z"
+  },
+  {
+   "seq": 25,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. The one-session edge is unproven: the +0.2% forecast conflicts with its unchanged price target, and the 49% up probability needs clarification. Stats-only trades reportedly lost money after costs, though that does not prove this trade will. The Citi target increase is unverified, and the dip-buy average may not apply. A 5% stop cannot guarantee execution through a gap. Estimated profit probability: 49%.",
+   "at": "2026-12-16T13:03:58Z"
+  },
+  {
+   "seq": 26,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote yes. Stats call it: buy (up +0.20%, p=49%).",
+   "at": "2026-12-16T13:04:00Z"
+  },
+  {
+   "seq": 27,
+   "agent": "Taylor",
+   "to": [],
+   "kind": "decision",
+   "text": "Vote 1-2 Patrick no, Matthew no, Clayton yes. Close to a coin flip (47%): $50 starter. Risk checks passed, placing BUY 0.3639 PEP (simulated paper).",
+   "at": "2026-12-16T13:04:03Z"
+  }
+ ],
+ "chat_title": "Pre-market round: PEP",
+ "benchmark_close_usd": 688.52,
+ "regime": "bear",
+ "team": {
+  "lane": "news",
+  "why": "real news: downgrades, partnership",
+  "regime_line": "Market regime today: bear."
+ },
+ "decided_at": "2026-12-16T13:04:04+00:00",
+ "modes": {
+  "Patrick": "claude",
+  "Cameron": "grok",
+  "Matthew": "openai"
+ },
+ "lessons_version": 2
+}

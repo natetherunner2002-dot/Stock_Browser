@@ -1,0 +1,87 @@
+{
+ "ORCL": {
+  "news": true,
+  "headlines": 3,
+  "words": [
+   "layoffs"
+  ],
+  "text": "3 headline(s), real news (layoffs): Oracle Releases VirtualBox Security Update Amid Reported Layoffs. Oracle has issued a security update for VirtualBox while reports emerge regarding the layoff o"
+ },
+ "MAR": {
+  "news": false,
+  "headlines": 3,
+  "words": [],
+  "text": "3 headline(s), nothing that usually moves a stock: Juniper Hotels Partners with Marriott International to Open The Westin Bengaluru Airport Hotel. Juniper Hotels has enter"
+ },
+ "WFC": {
+  "news": true,
+  "headlines": 3,
+  "words": [
+   "downgrades"
+  ],
+  "text": "3 headline(s), real news (downgrades): Wells Fargo Initiates Coverage of Unilever. Wells Fargo has initiated coverage of Unilever with an Overweight rating and an $80 price target."
+ },
+ "PEP": {
+  "news": true,
+  "headlines": 4,
+  "words": [
+   "downgrades",
+   "partnership"
+  ],
+  "text": "4 headline(s), real news (downgrades, partnership): Citigroup and Jefferies Adjust PepsiCo Price Targets. Citigroup and Jefferies have both updated their price targets for PepsiCo shares."
+ },
+ "MSFT": {
+  "news": false,
+  "headlines": 4,
+  "words": [],
+  "text": "4 headline(s), nothing that usually moves a stock: Microsoft 365 users targeted by 'Hostile Harbor' phishing campaign. Cybersecurity researchers have identified a phishing"
+ },
+ "WM": {
+  "news": true,
+  "headlines": 2,
+  "words": [
+   "downgrades"
+  ],
+  "text": "2 headline(s), real news (downgrades): Barclays Downgrades Waste Management to Equalweight. Barclays has downgraded Waste Management, Inc. from Overweight to Equalweight, setting a price target of $2"
+ },
+ "AMZN": {
+  "news": true,
+  "headlines": 4,
+  "words": [
+   "contract"
+  ],
+  "text": "4 headline(s), real news (contract): Amazon Reportedly Negotiates Extended Payment Terms for Nvidia AI Chips. Amazon has reportedly secured extended payment terms of up to 364 days for advanced AI "
+ },
+ "CL": {
+  "news": false,
+  "headlines": 2,
+  "words": [],
+  "text": "2 headline(s), nothing that usually moves a stock: Hill's Pet Nutrition Site Receives 2026 Augury Spotlight Award. The Hill's Pet Nutrition facility in Tonganoxie, Kansas,"
+ },
+ "JPM": {
+  "news": false,
+  "headlines": 2,
+  "words": [],
+  "text": "2 headline(s), nothing that usually moves a stock: JPMorgan Chase Reports Growth in Latin American Wealth Management Assets. JPMorgan Chase & Co. announced that its wealth"
+ },
+ "KO": {
+  "news": false,
+  "headlines": 3,
+  "words": [],
+  "text": "3 headline(s), nothing that usually moves a stock: Citigroup Adjusts Price Target on The Coca-Cola Company. Citigroup has revised its price target for The Coca-Cola Compan"
+ },
+ "HSY": {
+  "news": true,
+  "headlines": 2,
+  "words": [
+   "downgrades"
+  ],
+  "text": "2 headline(s), real news (downgrades): Wells Fargo Adjusts Price Target on The Hershey Company. Wells Fargo has increased its price target for The Hershey Company from $160 to $170."
+ },
+ "MDLZ": {
+  "news": false,
+  "headlines": 3,
+  "words": [],
+  "text": "3 headline(s), nothing that usually moves a stock: Lobbying Group Representing Mondelez Challenges Proposed Indian Junk Food Sales Ban. A lobbying group representing Monde"
+ }
+}

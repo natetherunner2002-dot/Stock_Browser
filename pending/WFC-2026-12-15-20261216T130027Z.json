@@ -1,0 +1,1193 @@
+{
+ "status": "pending",
+ "run_id": "WFC-2026-12-15-20261216T130027Z",
+ "case": {
+  "case_id": "WFC-2026-12-15",
+  "ticker": "WFC",
+  "source": "Alpaca market data (real)",
+  "as_of": "2026-12-15",
+  "horizon": "next session close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.05,
+  "prior_closes_usd": [
+   75.59,
+   73.95,
+   73.24
+  ],
+  "price_history_usd": [
+   87.4,
+   88.24,
+   87.82,
+   88.07,
+   86.97,
+   88.7,
+   90.59,
+   90.74,
+   90.85,
+   90.16,
+   90.55,
+   89.48,
+   90.94,
+   92.19,
+   92.37,
+   93.2,
+   93.18,
+   92.47,
+   92.27,
+   91.18,
+   93.11,
+   94.29,
+   94.26,
+   92.21,
+   93.48,
+   93.82,
+   92.9,
+   91.45,
+   87.3,
+   87.0,
+   86.43,
+   84.75,
+   84.25,
+   86.11,
+   85.06,
+   86.1,
+   86.76,
+   86.09,
+   88.58,
+   88.54,
+   90.26,
+   90.28,
+   91.09,
+   89.96,
+   92.33,
+   92.99,
+   90.35,
+   87.45,
+   84.78,
+   85.46,
+   85.92,
+   87.03,
+   86.05,
+   87.15,
+   83.71,
+   83.09,
+   85.26,
+   84.8,
+   80.04,
+   81.12,
+   81.07,
+   82.47,
+   80.7,
+   79.01,
+   77.5,
+   76.99,
+   75.56,
+   73.96,
+   72.83,
+   74.48,
+   74.93,
+   74.86,
+   75.05,
+   76.36,
+   76.93,
+   78.29,
+   78.89,
+   77.69,
+   75.82,
+   75.48,
+   78.24,
+   79.16,
+   79.22,
+   80.43,
+   80.35,
+   83.24,
+   84.54,
+   83.9,
+   85.15,
+   80.33,
+   78.92,
+   79.82,
+   79.99,
+   80.58,
+   80.12,
+   79.18,
+   79.1,
+   78.04,
+   79.2,
+   80.1,
+   80.13,
+   80.86,
+   79.42,
+   77.87,
+   78.52,
+   79.01,
+   77.8,
+   74.76,
+   72.73,
+   74.3,
+   72.67,
+   72.95,
+   72.58,
+   73.53,
+   73.71,
+   74.91,
+   75.01,
+   75.52,
+   76.63,
+   75.22,
+   75.73,
+   76.63,
+   76.33,
+   78.52,
+   77.78,
+   80.66,
+   81.01,
+   80.01,
+   81.06,
+   80.99,
+   81.46,
+   82.77,
+   82.21,
+   84.08,
+   82.83,
+   81.28,
+   82.88,
+   83.19,
+   83.33,
+   83.77,
+   82.91,
+   82.53,
+   81.66,
+   84.94,
+   84.52,
+   86.43,
+   86.14,
+   84.55,
+   85.9,
+   86.07,
+   86.67,
+   84.37,
+   86.5,
+   87.04,
+   86.5,
+   85.35,
+   86.71,
+   85.43,
+   85.2,
+   85.4,
+   86.26,
+   85.91,
+   82.94,
+   84.44,
+   85.45,
+   86.87,
+   87.32,
+   88.12,
+   86.59,
+   86.75,
+   87.01,
+   86.93,
+   88.43,
+   87.61,
+   88.25,
+   87.03,
+   86.9,
+   85.44,
+   83.19,
+   83.35,
+   84.21,
+   84.29,
+   84.68,
+   84.47,
+   86.17,
+   85.88,
+   86.55,
+   88.75,
+   88.66,
+   89.43,
+   87.45,
+   89.15,
+   88.92,
+   89.75,
+   88.18,
+   89.19,
+   86.55,
+   86.38,
+   85.61,
+   86.04,
+   82.67,
+   81.45,
+   81.72,
+   82.48,
+   80.34,
+   80.03,
+   79.66,
+   79.8,
+   79.98,
+   80.95,
+   81.04,
+   79.79,
+   81.57,
+   83.07,
+   82.81,
+   80.25,
+   80.42,
+   82.28,
+   83.38,
+   81.31,
+   81.69,
+   81.93,
+   82.54,
+   81.89,
+   82.16,
+   82.18,
+   83.24,
+   84.3,
+   82.94,
+   85.4,
+   85.03,
+   86.92,
+   84.31,
+   83.94,
+   85.5,
+   85.77,
+   85.81,
+   85.78,
+   86.05,
+   84.86,
+   82.72,
+   80.93,
+   80.61,
+   78.64,
+   80.04,
+   81.21,
+   80.94,
+   82.3,
+   81.37,
+   81.54,
+   81.87,
+   81.02,
+   80.57,
+   79.85,
+   79.41,
+   79.34,
+   76.82,
+   75.59,
+   73.95,
+   73.24
+  ],
+  "benchmark_history_usd": [
+   724.57,
+   724.61,
+   703.47,
+   705.35,
+   697.4,
+   688.52
+  ],
+  "research": [
+   {
+    "agent": "Dillon",
+    "ticker": "WFC",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-16T11:32:20Z",
+    "finding": "Wells Fargo Initiates Coverage of Unilever. Wells Fargo has initiated coverage of Unilever with an Overweight rating and an $80 price target.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/wells-fargo-initiates-unilever-at-overweight-with-80-price-target-ce7850dfd18ef224"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "WFC",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-16T11:32:20Z",
+    "finding": "Wells Fargo Initiates Coverage of McCormick & Company. Wells Fargo has initiated coverage of McCormick & Company, Incorporated with an Equalweight rating and a $52 price target.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/wells-fargo-initiates-mccormick-company-at-equalweight-with-52-price-target-ce7850dfd18ef227"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "WFC",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-16T11:32:20Z",
+    "finding": "Wells Fargo Downgrades Rhythm Pharmaceuticals. Wells Fargo has downgraded Rhythm Pharmaceuticals, Inc. from Overweight to Equalweight, with a price target of $128.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/wells-fargo-downgrades-rhythm-pharmaceuticals-to-equalweight-from-overweight-price-target-128-ce7850dfd18ef221"
+    ]
+   }
+  ],
+  "team": {
+   "lane": "news",
+   "why": "real news: downgrades",
+   "findings": {
+    "Dillon": {
+     "news": true,
+     "headlines": 3,
+     "words": [
+      "downgrades"
+     ],
+     "text": "3 headline(s), real news (downgrades): Wells Fargo Initiates Coverage of Unilever. Wells Fargo has initiated coverage of Unilever with an Overweight rating and an $80 price target."
+    },
+    "Setups": {
+     "setup": null,
+     "text": "no tested setup"
+    },
+    "Clayton": {
+     "r5": -7.77,
+     "r20": -13.69,
+     "avg_move": 1.28,
+     "vs_sma20": -7.99,
+     "text": "$73.24: -7.8% over 5 days, -13.7% over 20, -8.0% vs its 20-day average, moves about 1.3% a day"
+    }
+   },
+   "regime_line": "Market regime today: bear."
+  }
+ },
+ "pub": {
+  "case_id": "WFC-2026-12-15",
+  "ticker": "WFC",
+  "source": "Alpaca market data (real)",
+  "as_of": "2026-12-15",
+  "horizon": "next session close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.05,
+  "prior_closes_usd": [
+   75.59,
+   73.95,
+   73.24
+  ],
+  "price_history_usd": [
+   87.4,
+   88.24,
+   87.82,
+   88.07,
+   86.97,
+   88.7,
+   90.59,
+   90.74,
+   90.85,
+   90.16,
+   90.55,
+   89.48,
+   90.94,
+   92.19,
+   92.37,
+   93.2,
+   93.18,
+   92.47,
+   92.27,
+   91.18,
+   93.11,
+   94.29,
+   94.26,
+   92.21,
+   93.48,
+   93.82,
+   92.9,
+   91.45,
+   87.3,
+   87.0,
+   86.43,
+   84.75,
+   84.25,
+   86.11,
+   85.06,
+   86.1,
+   86.76,
+   86.09,
+   88.58,
+   88.54,
+   90.26,
+   90.28,
+   91.09,
+   89.96,
+   92.33,
+   92.99,
+   90.35,
+   87.45,
+   84.78,
+   85.46,
+   85.92,
+   87.03,
+   86.05,
+   87.15,
+   83.71,
+   83.09,
+   85.26,
+   84.8,
+   80.04,
+   81.12,
+   81.07,
+   82.47,
+   80.7,
+   79.01,
+   77.5,
+   76.99,
+   75.56,
+   73.96,
+   72.83,
+   74.48,
+   74.93,
+   74.86,
+   75.05,
+   76.36,
+   76.93,
+   78.29,
+   78.89,
+   77.69,
+   75.82,
+   75.48,
+   78.24,
+   79.16,
+   79.22,
+   80.43,
+   80.35,
+   83.24,
+   84.54,
+   83.9,
+   85.15,
+   80.33,
+   78.92,
+   79.82,
+   79.99,
+   80.58,
+   80.12,
+   79.18,
+   79.1,
+   78.04,
+   79.2,
+   80.1,
+   80.13,
+   80.86,
+   79.42,
+   77.87,
+   78.52,
+   79.01,
+   77.8,
+   74.76,
+   72.73,
+   74.3,
+   72.67,
+   72.95,
+   72.58,
+   73.53,
+   73.71,
+   74.91,
+   75.01,
+   75.52,
+   76.63,
+   75.22,
+   75.73,
+   76.63,
+   76.33,
+   78.52,
+   77.78,
+   80.66,
+   81.01,
+   80.01,
+   81.06,
+   80.99,
+   81.46,
+   82.77,
+   82.21,
+   84.08,
+   82.83,
+   81.28,
+   82.88,
+   83.19,
+   83.33,
+   83.77,
+   82.91,
+   82.53,
+   81.66,
+   84.94,
+   84.52,
+   86.43,
+   86.14,
+   84.55,
+   85.9,
+   86.07,
+   86.67,
+   84.37,
+   86.5,
+   87.04,
+   86.5,
+   85.35,
+   86.71,
+   85.43,
+   85.2,
+   85.4,
+   86.26,
+   85.91,
+   82.94,
+   84.44,
+   85.45,
+   86.87,
+   87.32,
+   88.12,
+   86.59,
+   86.75,
+   87.01,
+   86.93,
+   88.43,
+   87.61,
+   88.25,
+   87.03,
+   86.9,
+   85.44,
+   83.19,
+   83.35,
+   84.21,
+   84.29,
+   84.68,
+   84.47,
+   86.17,
+   85.88,
+   86.55,
+   88.75,
+   88.66,
+   89.43,
+   87.45,
+   89.15,
+   88.92,
+   89.75,
+   88.18,
+   89.19,
+   86.55,
+   86.38,
+   85.61,
+   86.04,
+   82.67,
+   81.45,
+   81.72,
+   82.48,
+   80.34,
+   80.03,
+   79.66,
+   79.8,
+   79.98,
+   80.95,
+   81.04,
+   79.79,
+   81.57,
+   83.07,
+   82.81,
+   80.25,
+   80.42,
+   82.28,
+   83.38,
+   81.31,
+   81.69,
+   81.93,
+   82.54,
+   81.89,
+   82.16,
+   82.18,
+   83.24,
+   84.3,
+   82.94,
+   85.4,
+   85.03,
+   86.92,
+   84.31,
+   83.94,
+   85.5,
+   85.77,
+   85.81,
+   85.78,
+   86.05,
+   84.86,
+   82.72,
+   80.93,
+   80.61,
+   78.64,
+   80.04,
+   81.21,
+   80.94,
+   82.3,
+   81.37,
+   81.54,
+   81.87,
+   81.02,
+   80.57,
+   79.85,
+   79.41,
+   79.34,
+   76.82,
+   75.59,
+   73.95,
+   73.24
+  ],
+  "benchmark_history_usd": [
+   724.57,
+   724.61,
+   703.47,
+   705.35,
+   697.4,
+   688.52
+  ],
+  "research": [
+   {
+    "agent": "Dillon",
+    "ticker": "WFC",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-16T11:32:20Z",
+    "finding": "Wells Fargo Initiates Coverage of Unilever. Wells Fargo has initiated coverage of Unilever with an Overweight rating and an $80 price target.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/wells-fargo-initiates-unilever-at-overweight-with-80-price-target-ce7850dfd18ef224"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "WFC",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-16T11:32:20Z",
+    "finding": "Wells Fargo Initiates Coverage of McCormick & Company. Wells Fargo has initiated coverage of McCormick & Company, Incorporated with an Equalweight rating and a $52 price target.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/wells-fargo-initiates-mccormick-company-at-equalweight-with-52-price-target-ce7850dfd18ef227"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "WFC",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-16T11:32:20Z",
+    "finding": "Wells Fargo Downgrades Rhythm Pharmaceuticals. Wells Fargo has downgraded Rhythm Pharmaceuticals, Inc. from Overweight to Equalweight, with a price target of $128.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "links": [
+     "https://www.marketscreener.com/news/wells-fargo-downgrades-rhythm-pharmaceuticals-to-equalweight-from-overweight-price-target-128-ce7850dfd18ef221"
+    ]
+   }
+  ],
+  "team": {
+   "lane": "news",
+   "why": "real news: downgrades",
+   "findings": {
+    "Dillon": {
+     "news": true,
+     "headlines": 3,
+     "words": [
+      "downgrades"
+     ],
+     "text": "3 headline(s), real news (downgrades): Wells Fargo Initiates Coverage of Unilever. Wells Fargo has initiated coverage of Unilever with an Overweight rating and an $80 price target."
+    },
+    "Setups": {
+     "setup": null,
+     "text": "no tested setup"
+    },
+    "Clayton": {
+     "r5": -7.77,
+     "r20": -13.69,
+     "avg_move": 1.28,
+     "vs_sma20": -7.99,
+     "text": "$73.24: -7.8% over 5 days, -13.7% over 20, -8.0% vs its 20-day average, moves about 1.3% a day"
+    }
+   },
+   "regime_line": "Market regime today: bear."
+  }
+ },
+ "stats": {
+  "ticker": "WFC",
+  "horizon": "next session close",
+  "direction": "up",
+  "forecast_usd": 73.24,
+  "expected_return_pct": 0.19,
+  "probability": 0.48,
+  "expected_excess_return_pct": 0.14,
+  "supporting_evidence": [
+   "S&p 500 last 5 days adds +0.09%.",
+   "Long-run market drift adds +0.07%.",
+   "20-day trend line adds +0.03%.",
+   "Yesterday's move adds +0.01%.",
+   "S&p 500 yesterday adds +0.01%.",
+   "60-day average move adds +0.01%.",
+   "20-day average move adds +0.01%.",
+   "Likely range for the next close: 50% $72.59 to $74.16, 80% $71.89 to $74.87."
+  ],
+  "contradicting_evidence": [
+   "5-day average move adds -0.03%.",
+   "1-year average move adds -0.02%.",
+   "Daily volatility is 1.59%, so a one-day move of that size is ordinary noise."
+  ],
+  "assumptions": [
+   "Tomorrow's return comes from the same distribution as recent daily returns.",
+   "News and research are not used; only prices."
+  ],
+  "invalidation_conditions": [
+   "A close outside $71.89 to $74.87 (the 80% range) would show the volatility estimate is too low.",
+   "The trend line breaks: price closes back through its 20-day average."
+  ],
+  "action": "buy",
+  "summary": "WFC leans +0.19% (up, p=0.48), target $73.24 (no change), 50% range $72.59 to $74.16; vol 1.59%/day; buy (0.118 vols).",
+  "made_at": "2026-12-16T13:00:35Z"
+ },
+ "proposal": {
+  "symbol": "WFC",
+  "side": "SELL",
+  "qty": 0,
+  "entry_usd": 73.24,
+  "horizon": "next session close",
+  "why": "research leans negative (-1 net signals)",
+  "stop_loss_pct": 5.0,
+  "hold_days": 1,
+  "size_usd": 50.0,
+  "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 43% on average)",
+  "approved_by": "starter"
+ },
+ "arguments": {
+  "Patrick": {
+   "stance": "for",
+   "points": [
+    "Bear regime (S&P below its 200-day and falling) makes the market backdrop a mild tailwind for shorts.",
+    "WFC is in a clear downtrend: -7.8% over 5 days, -13.7% over 20, 8% below its 20-day average. Short-term momentum can persist for a session in a falling market.",
+    "Clayton's up lean is tiny (+0.19%, p=0.48, 0.118 vols), essentially a coin flip, and his calls alone backtest negative, so the stats don't strongly contradict the short.",
+    "The -5% stop is about 3 daily vols away, so the loss on a 6-share position is capped and small."
+   ],
+   "risks": [
+    "All three research headlines are Wells Fargo analysts rating other companies (Unilever, McCormick, Rhythm). None is news about WFC itself, so the '-1 net signals' rationale is a misread and there is no real negative catalyst.",
+    "Dip setups in bear markets historically beat the average stock (+0.41%, 57% wins). A stock down 13.7% in 20 days is a bounce candidate, which is the opposite of this trade.",
+    "Shorting a one-day hold has no tested setup behind it, and Taylor's proposals profited only 11 of 32 times last week."
+   ],
+   "assumptions": [
+    "The bear regime and WFC's downtrend continue through the next close.",
+    "No WFC-specific catalyst (bank sector rally, rate news) appears overnight."
+   ],
+   "probability": 0.44,
+   "expected_return_pct": -0.1,
+   "confidence": 0.25,
+   "worth_voting": false,
+   "pass_reason": "Research is about Wells Fargo's analyst calls on other stocks, not WFC news; there is no confirmed negative catalyst, no tested setup, and the stats lean slightly up. Too thin to trade.",
+   "summary": "The only bull case for the short is momentum in a bear market. The 'negative news' is irrelevant analyst calls on other companies, and oversold dips tend to bounce in this regime. Odds are near or below a coin flip, so pass.",
+   "made_at": "2026-12-16T13:00:52Z"
+  },
+  "Matthew": {
+   "stance": "against",
+   "points": [
+    "The reported downgrade is Wells Fargo's downgrade of another company, not a downgrade of WFC. The other headlines also describe Wells Fargo's coverage of other companies, so they do not establish a WFC-specific bearish catalyst.",
+    "Clayton estimates WFC's next-session return at +0.19%, which implies a roughly -0.19% gross return for a short before stop effects and costs. The forecast's unchanged price target and 0.48 up probability make its presentation internally unclear.",
+    "WFC has already fallen sharply, including 13.7% over 20 days. That may reflect known concerns rather than a new, unpriced catalyst, and creates rebound risk.",
+    "No tested setup is identified. The bear-market setup records are not directly applicable evidence for this particular one-session short."
+   ],
+   "risks": [
+    "A continued decline could make the trade profitable; the weak bearish news linkage does not prove the stock will rise.",
+    "A 5% stop does not guarantee a 5% maximum loss if prices gap or execution slips. Costs and any short-borrow charges further reduce returns."
+   ],
+   "assumptions": [
+    "SELL means initiating a short position; if it means closing an existing long, the trade's payoff and risk assessment differ.",
+    "The expected return is an approximate gross short return based on Clayton's forecast, without modeling the stop or costs.",
+    "The recent 11-of-32 team result is a small, mixed-trade reference, not a calibrated base rate for this WFC short."
+   ],
+   "probability": 0.42,
+   "expected_return_pct": -0.19,
+   "confidence": 0.55,
+   "worth_voting": false,
+   "pass_reason": "No verified WFC-specific catalyst or tested setup supports the short, and the numerical forecast is internally unclear.",
+   "summary": "Pass: the apparent downgrade concerns another company, while the statistical forecast modestly opposes a short. The evidence is too thin for a reliable vote.",
+   "made_at": "2026-12-16T13:01:11Z"
+  }
+ },
+ "gate": {
+  "Patrick": {
+   "worth_voting": false,
+   "reason": "Pass (25% confident): Research is about Wells Fargo's analyst calls on other stocks, not WFC news; there is no confirmed negative catalyst, no tested setup, and the stats lean slightly up. Too thin to trade."
+  },
+  "Matthew": {
+   "worth_voting": false,
+   "reason": "Pass (55% confident): No verified WFC-specific catalyst or tested setup supports the short, and the numerical forecast is internally unclear."
+  },
+  "Clayton": {
+   "worth_voting": true,
+   "reason": "Stats make a call: buy (up, p=48%)."
+  }
+ },
+ "votes": {
+  "Patrick": {
+   "vote": "no",
+   "reason": "I vote no. Matthew has the stronger case. The 'negative news' is Wells Fargo rating other companies (Unilever, McCormick, Rhythm), so there is no WFC catalyst. Clayton's stats lean slightly up, which is against the short. The bear-regime dip record (+0.41%, 57% wins) favors a bounce after a 13.7% slide. Momentum is my only argument, and it is untested for a one-day short. I put the odds at 44%, below a coin flip, so this is not a plausible borderline idea. Small size limits the loss but does not create an edge."
+  },
+  "Matthew": {
+   "vote": "no",
+   "reason": "Assuming SELL opens a short, the negative headlines concern Wells Fargo's ratings of other companies, not WFC. Momentum could persist, but no tested setup establishes an edge, and the 13.7% decline over 20 days raises rebound risk. Clayton's unclear forecast modestly opposes the short. I estimate a 42% chance of profit; costs and gap risk further weaken the case."
+  },
+  "Clayton": {
+   "vote": "no",
+   "reason": "Stats point up (+0.19%), not down."
+  }
+ },
+ "passed": true,
+ "risk_checks": [
+  [
+   "at least 1 share fits the position limit",
+   false
+  ],
+  [
+   "position $0 <= $500 limit",
+   true
+  ],
+  [
+   "position $0 <= $1420 cash",
+   true
+  ],
+  [
+   "price $73.24 >= $1",
+   true
+  ],
+  [
+   "trades today 1 < 5",
+   true
+  ],
+  [
+   "starter $0 <= $50",
+   true
+  ]
+ ],
+ "trade": null,
+ "rules": {
+  "budget_usd": 1500.0,
+  "max_position_usd": 500.0,
+  "max_trades_per_day": 5,
+  "min_price_usd": 1.0,
+  "stop_loss_pct": 5.0,
+  "min_yes_votes": 2,
+  "min_confident": 2,
+  "min_confidence": 0.5,
+  "fractional_buys": true,
+  "risk_sizing": true,
+  "min_position_usd": 50.0,
+  "setup_rules": true,
+  "setup_stop_pct": 15.0,
+  "setup_limit_slack_pct": 3.0,
+  "setup_same_risk": true,
+  "starter_usd": 50.0,
+  "starter_min_odds": 0.4,
+  "max_starters_per_day": 4,
+  "setup_starters": true
+ },
+ "debate": [
+  {
+   "turn": 1,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "rebuttal",
+   "reply": "Patrick is right that WFC's downtrend in a bear market could persist for another session. But momentum alone does not establish an edge, especially after a 13.7% 20-day decline that may already reflect known concerns and leaves rebound risk. The purported negative headlines are Wells Fargo analyst calls on other companies, not a WFC-specific catalyst. Clayton's +0.19% forecast modestly opposes a short, although its unchanged target and 48% up probability make the signal unclear. A 5% stop does not cap losses if WFC gaps or execution slips; costs also hurt. Assuming SELL opens a short, I still favor passing.",
+   "answers_point": "WFC's downtrend and the bear-market backdrop could support continued short-term momentum.",
+   "probability": 0.42,
+   "changed_mind": false,
+   "made_at": "2026-12-16T13:01:38Z"
+  },
+  {
+   "turn": 2,
+   "speaker": "Patrick",
+   "to": "Matthew",
+   "kind": "answer",
+   "reply": "Matthew, I concede most of this. Momentum is my only real argument for the short, and you're right it isn't a demonstrated edge: no tested setup backs a one-day short, and the bear-regime dip record (+0.41%, 57% wins) points toward a bounce after a 13.7% slide. The headlines are Wells Fargo covering Unilever, McCormick and Rhythm, so the '-1 net signals' rationale is a misread. Clayton's +0.19% lean is near a coin flip, but it is against us. Your gap point is fair too: the stop limits the usual loss, not a gap, though at 6 shares the dollar risk is small. Small size doesn't create an edge. I stay a reluctant pass and hold at 44%. If Taylor takes a starter, keep it minimal.",
+   "answers_point": "Momentum alone doesn't establish an edge after a 13.7% drop; headlines aren't WFC news; Clayton's forecast opposes the short; the stop doesn't cap gap risk.",
+   "probability": 0.44,
+   "changed_mind": false,
+   "made_at": "2026-12-16T13:01:45Z"
+  },
+  {
+   "turn": 3,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "final word",
+   "reply": "Patrick, agreed: momentum in a bear market could continue, but it is not a tested edge for this short. The dip record suggests rebound risk, though it is not a direct test of WFC. The headlines concern Wells Fargo's coverage of other companies, and Clayton's slight upward forecast is internally unclear. Assuming SELL opens a short, I would pass rather than take even a small starter: size reduces exposure, not the lack of an edge. The stop also cannot guarantee a loss limit through a gap or slippage.",
+   "answers_point": "Patrick's concession on momentum and suggestion of a minimal starter",
+   "probability": 0.42,
+   "changed_mind": false,
+   "made_at": "2026-12-16T13:01:55Z"
+  }
+ ],
+ "chat": [
+  {
+   "seq": 1,
+   "agent": "Taylor",
+   "to": [
+    "Dillon"
+   ],
+   "kind": "open",
+   "text": "New round on WFC (last close $73.24). Our goal is $1,000,000, one sound trade at a time. Dillon, what have you got?",
+   "at": "2026-12-16T13:00:27Z"
+  },
+  {
+   "seq": 2,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Wells Fargo Initiates Coverage of Unilever. Wells Fargo has initiated coverage of Unilever with an Overweight rating and an $80 price target. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-16T13:00:29Z"
+  },
+  {
+   "seq": 3,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Wells Fargo Initiates Coverage of McCormick & Company. Wells Fargo has initiated coverage of McCormick & Company, Incorporated with an Equalweight rating and a $52 price target. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-16T13:00:31Z"
+  },
+  {
+   "seq": 4,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Wells Fargo Downgrades Rhythm Pharmaceuticals. Wells Fargo has downgraded Rhythm Pharmaceuticals, Inc. from Overweight to Equalweight, with a price target of $128. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-16T13:00:34Z"
+  },
+  {
+   "seq": 5,
+   "agent": "Clayton",
+   "to": [],
+   "kind": "stats",
+   "text": "My numbers: WFC up +0.2% to $73.24 (next session close), buy. WFC leans +0.19% (up, p=0.48), target $73.24 (no change), 50% range $72.59 to $74.16; vol 1.59%/day; buy (0.118 vols).",
+   "at": "2026-12-16T13:00:36Z"
+  },
+  {
+   "seq": 6,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "proposal",
+   "text": "I propose SELL 6 WFC at about $73.24, stop -5%. Why: research leans negative (-1 net signals). Patrick, make the case for it; Matthew, against it; Clayton, check the numbers.",
+   "at": "2026-12-16T13:00:39Z"
+  },
+  {
+   "seq": 7,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case for the trade: The only bull case for the short is momentum in a bear market. The 'negative news' is irrelevant analyst calls on other companies, and oversold dips tend to bounce in this regime. Odds are near or below a coin flip, so pass. Main point: Bear regime (S&P below its 200-day and falling) makes the market backdrop a mild tailwind for shorts. I put the odds it makes money at 44%.",
+   "at": "2026-12-16T13:01:12Z"
+  },
+  {
+   "seq": 8,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case against the trade: Pass: the apparent downgrade concerns another company, while the statistical forecast modestly opposes a short. The evidence is too thin for a reliable vote. Main point: The reported downgrade is Wells Fargo's downgrade of another company, not a downgrade of WFC. The other headlines also describe Wells Fargo's coverage of other companies, so they do not establish a WFC-specific bearish catalyst. I put the odds it makes money at 42%.",
+   "at": "2026-12-16T13:01:13Z"
+  },
+  {
+   "seq": 9,
+   "agent": "Matthew",
+   "to": [
+    "Dillon"
+   ],
+   "kind": "ask",
+   "text": "Dillon, can you check this? My main worry: A continued decline could make the trade profitable; the weak bearish news linkage does not prove the stock will rise.",
+   "at": "2026-12-16T13:01:14Z"
+  },
+  {
+   "seq": 10,
+   "agent": "Dillon",
+   "to": [
+    "Matthew"
+   ],
+   "kind": "answer",
+   "text": "3 headline(s), real news (downgrades): wells fargo initiates coverage of unilever. wells fargo has initiated coverage of unilever with an overweight rating and an $80 price target..",
+   "at": "2026-12-16T13:01:15Z"
+  },
+  {
+   "seq": 11,
+   "agent": "Patrick",
+   "to": [
+    "Clayton"
+   ],
+   "kind": "ask",
+   "text": "Clayton, can you check this? My main point: Bear regime (S&P below its 200-day and falling) makes the market backdrop a mild tailwind for shorts.",
+   "at": "2026-12-16T13:01:17Z"
+  },
+  {
+   "seq": 12,
+   "agent": "Clayton",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "answer",
+   "text": "$73.24: -7.8% over 5 days, -13.7% over 20, -8.0% vs its 20-day average, moves about 1.3% a day. Market regime today: bear.",
+   "at": "2026-12-16T13:01:18Z"
+  },
+  {
+   "seq": 13,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "pass",
+   "text": "Worth a vote? No. Pass (25% confident): Research is about Wells Fargo's analyst calls on other stocks, not WFC news; there is no confirmed negative catalyst, no tested setup, and the stats lean slightly up. Too thin to trade.",
+   "at": "2026-12-16T13:01:20Z"
+  },
+  {
+   "seq": 14,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "pass",
+   "text": "Worth a vote? No. Pass (55% confident): No verified WFC-specific catalyst or tested setup supports the short, and the numerical forecast is internally unclear.",
+   "at": "2026-12-16T13:01:23Z"
+  },
+  {
+   "seq": 15,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "gate",
+   "text": "Worth a vote? Yes. Stats make a call: buy (up, p=48%).",
+   "at": "2026-12-16T13:01:25Z"
+  },
+  {
+   "seq": 16,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "gate",
+   "text": "Not enough confidence for a normal vote, but the odds are close to a coin flip (43%), so we vote; if it fails I'll take a small starter.",
+   "at": "2026-12-16T13:01:27Z"
+  },
+  {
+   "seq": 17,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "Referee check: stats lean up, against the trade (+0.19%, p=48%, a call). Patrick puts the trade's odds at 44%, Matthew at 42%; the numbers back Matthew's side.",
+   "at": "2026-12-16T13:01:30Z"
+  },
+  {
+   "seq": 18,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "Patrick is right that WFC's downtrend in a bear market could persist for another session. But momentum alone does not establish an edge, especially after a 13.7% 20-day decline that may already reflect known concerns and leaves rebound risk. The purported negative headlines are Wells Fargo analyst calls on other companies, not a WFC-specific catalyst. Clayton's +0.19% forecast modestly opposes a short, although its unchanged target and 48% up probability make the signal unclear. A 5% stop does not cap losses if WFC gaps or execution slips; costs also hurt. Assuming SELL opens a short, I still favor passing. (Now 42% the trade makes money.)",
+   "at": "2026-12-16T13:01:39Z"
+  },
+  {
+   "seq": 19,
+   "agent": "Patrick",
+   "to": [
+    "Matthew"
+   ],
+   "kind": "debate",
+   "text": "Matthew, I concede most of this. Momentum is my only real argument for the short, and you're right it isn't a demonstrated edge: no tested setup backs a one-day short, and the bear-regime dip record (+0.41%, 57% wins) points toward a bounce after a 13.7% slide. The headlines are Wells Fargo covering Unilever, McCormick and Rhythm, so the '-1 net signals' rationale is a misread. Clayton's +0.19% lean is near a coin flip, but it is against us. Your gap point is fair too: the stop limits the usual loss, not a gap, though at 6 shares the dollar risk is small. Small size doesn't create an edge. I stay a reluctant pass and hold at 44%. If Taylor takes a starter, keep it minimal. (Now 44% the trade makes money.)",
+   "at": "2026-12-16T13:01:46Z"
+  },
+  {
+   "seq": 20,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "Patrick, agreed: momentum in a bear market could continue, but it is not a tested edge for this short. The dip record suggests rebound risk, though it is not a direct test of WFC. The headlines concern Wells Fargo's coverage of other companies, and Clayton's slight upward forecast is internally unclear. Assuming SELL opens a short, I would pass rather than take even a small starter: size reduces exposure, not the lack of an edge. The stop also cannot guarantee a loss limit through a gap or slippage. (Now 42% the trade makes money.)",
+   "at": "2026-12-16T13:01:56Z"
+  },
+  {
+   "seq": 21,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "After the debate: stats lean up, against the trade (+0.19%, p=48%, a call). Patrick puts the trade's odds at 44%, Matthew at 42%; the numbers back Matthew's side.",
+   "at": "2026-12-16T13:01:58Z"
+  },
+  {
+   "seq": 22,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "call",
+   "text": "Time to vote: yes to place it, no to skip it.",
+   "at": "2026-12-16T13:02:00Z"
+  },
+  {
+   "seq": 23,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. I vote no. Matthew has the stronger case. The 'negative news' is Wells Fargo rating other companies (Unilever, McCormick, Rhythm), so there is no WFC catalyst. Clayton's stats lean slightly up, which is against the short. The bear-regime dip record (+0.41%, 57% wins) favors a bounce after a 13.7% slide. Momentum is my only argument, and it is untested for a one-day short. I put the odds at 44%, below a coin flip, so this is not a plausible borderline idea. Small size limits the loss but does not create an edge.",
+   "at": "2026-12-16T13:02:10Z"
+  },
+  {
+   "seq": 24,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. Assuming SELL opens a short, the negative headlines concern Wells Fargo's ratings of other companies, not WFC. Momentum could persist, but no tested setup establishes an edge, and the 13.7% decline over 20 days raises rebound risk. Clayton's unclear forecast modestly opposes the short. I estimate a 42% chance of profit; costs and gap risk further weaken the case.",
+   "at": "2026-12-16T13:02:12Z"
+  },
+  {
+   "seq": 25,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. Stats point up (+0.19%), not down.",
+   "at": "2026-12-16T13:02:14Z"
+  },
+  {
+   "seq": 26,
+   "agent": "Taylor",
+   "to": [],
+   "kind": "decision",
+   "text": "No trade: risk check failed: at least 1 share fits the position limit.",
+   "at": "2026-12-16T13:02:17Z"
+  }
+ ],
+ "chat_title": "Pre-market round: WFC",
+ "benchmark_close_usd": 688.52,
+ "regime": "bear",
+ "team": {
+  "lane": "news",
+  "why": "real news: downgrades",
+  "regime_line": "Market regime today: bear."
+ },
+ "decided_at": "2026-12-16T13:02:18+00:00",
+ "modes": {
+  "Patrick": "claude",
+  "Cameron": "grok",
+  "Matthew": "openai"
+ },
+ "lessons_version": 2
+}

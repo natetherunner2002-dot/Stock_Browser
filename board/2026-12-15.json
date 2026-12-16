@@ -834,5 +834,26 @@
    }
   }
  ],
- "as_of": "2026-12-14"
+ "as_of": "2026-12-14",
+ "scorecard": {
+  "session": "2026-12-15",
+  "chosen_avg_pct": -0.34,
+  "skipped_avg_pct": -0.9,
+  "chosen": {
+   "JPM": -0.62,
+   "PNW": 0.98,
+   "YUM": -1.39
+  },
+  "skipped": {
+   "AAPL": -1.45,
+   "BAC": 0.12,
+   "BMY": -1.29,
+   "COST": -2.54,
+   "CSX": -2.09,
+   "DLR": 0.12,
+   "EQIX": 2.0,
+   "MRK": -0.81,
+   "RJF": -2.2
+  }
+ }
 }

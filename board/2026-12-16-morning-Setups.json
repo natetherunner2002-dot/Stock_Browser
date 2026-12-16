@@ -1,0 +1,50 @@
+{
+ "ORCL": {
+  "setup": "gap_and_go",
+  "text": "gap-and-go: opened +4.5% above the prior close, held the gap into the close on 3.0x normal volume (tested rule: hold 10 sessions)"
+ },
+ "MAR": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "WFC": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "PEP": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "MSFT": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "WM": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "AMZN": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "CL": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "JPM": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "KO": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "HSY": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "MDLZ": {
+  "setup": null,
+  "text": "no tested setup"
+ }
+}
