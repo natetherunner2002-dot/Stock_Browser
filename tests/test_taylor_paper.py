@@ -165,6 +165,14 @@ class TaylorSeveralPositionsTests(unittest.TestCase):
         chosen = choose_records(self.api(), recs, now)
         self.assertEqual([r["trade"]["symbol"] for r in chosen], ["AAA", "BBB"])
 
+    def test_small_default_budget_on_first_round_does_not_shrink_the_account(self):
+        now = datetime.fromisoformat("2026-12-08T10:00:00-05:00")
+        recs = self.rounds("AAA", "BBB", "CCC")
+        for r in recs[1:]:
+            r["rules"] = {"budget_usd": 1500, "max_position_usd": 500}
+        chosen = choose_records(self.api(), recs, now)
+        self.assertEqual([r["trade"]["symbol"] for r in chosen], ["AAA", "BBB", "CCC"])
+
     def test_manages_open_one_and_adds_another(self):
         now = datetime.fromisoformat("2026-12-08T11:00:00-05:00")
         a, b = self.rounds("AAA", "BBB")

@@ -325,7 +325,9 @@ def choose_records(api, records, now, *, allow_entry=True, batch=None, finished=
             any(not o.get("client_order_id", "").startswith(mine or ("\0",)) for o in open_orders):
         raise PaperError("An open position or order that Taylor does not manage exists. Check Alpaca Paper.")
     cost = lambda r: Decimal(str(r["trade"]["qty"])) * Decimal(str(r["trade"]["entry_usd"]))
-    budget = Decimal(str((records or holdings)[0]["rules"].get("budget_usd", 200)))
+    # The account's budget is the largest any of today's rounds carries: an all-day round saved with the old $200
+    # default must not shrink the budget for the rest (JBL was never entered on 2026-12-16 because of that).
+    budget = max(Decimal(str(r["rules"].get("budget_usd", 200))) for r in (records or holdings))
     in_use = sum((cost(r) for r in managed if r["run_id"] not in finished), Decimal(0))
     new = []
     for r in records:
