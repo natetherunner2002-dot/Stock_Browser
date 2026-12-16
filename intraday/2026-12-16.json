@@ -287,6 +287,43 @@
     "ATO",
     "JCI"
    ]
+  },
+  {
+   "at": "2026-12-16T17:41:31+00:00",
+   "window": "scan",
+   "triggers": [
+    {
+     "ticker": "TRMB",
+     "kinds": [
+      "stats"
+     ],
+     "score": 4.29,
+     "why": "moving +9.2% today, 4.3x its normal daily swing (2.1%)"
+    },
+    {
+     "ticker": "FICO",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.4,
+     "why": "moving +7.5% today, 3.4x its normal daily swing (2.2%)"
+    },
+    {
+     "ticker": "JBL",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.39,
+     "why": "moving +13.1% today, 3.4x its normal daily swing (3.9%)"
+    }
+   ],
+   "woken": [],
+   "spend_usd": 0.0,
+   "scanned": 514,
+   "headlines": 2,
+   "big_news": [
+    "TEL"
+   ]
   }
  ],
  "woken": [
@@ -295,5 +332,5 @@
   "ROST",
   "FICO"
  ],
- "last_news_check": "2026-12-16T17:07:25+00:00"
+ "last_news_check": "2026-12-16T17:41:31+00:00"
 }
