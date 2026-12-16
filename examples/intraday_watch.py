@@ -35,7 +35,7 @@ import daily_round  # noqa: E402
 from daily_round import State, run_cases  # noqa: E402
 from predictors import intraday, lessons  # noqa: E402
 from predictors.claude_provider import ClaudeError, ClaudeProvider, RoutedProvider, SpendCap, SpendCapError  # noqa: E402
-from predictors.council import BULL, STATS, Taylor  # noqa: E402
+from predictors.council import BULL, STATS, RiskRules, Taylor  # noqa: E402
 from predictors.dillon_news import reports_from_articles  # noqa: E402
 from predictors import regimes  # noqa: E402
 from predictors import report_feedback  # noqa: E402
@@ -134,9 +134,11 @@ def wake(args, state, data, emit, now, picks, ctx, log=print):
     worst = (args.grok_per_stock if paid_grok else 0.0) + (args.claude_per_round if paid_claude else 0.0)
     log(f"Daily cap ${args.daily_cap:.2f}: ${spent_today:.4f} spent today, ${budget.left():.4f} left; "
         f"a round's worst case is ${worst:.2f}.")
-    rules_taylor = Taylor()
-    taylor = Taylor(trades_today=len(trades),
-                    cash_usd=rules_taylor.rules.budget_usd - sum(t["qty"] * t["entry_usd"] for t in trades))
+    # The live account size from TAYLOR_BUDGET_USD etc., same as the morning round. Taylor() alone used the
+    # $200 default: records carried budget_usd 200, so the paper pilot skipped JBL (2026-12-16, over budget).
+    rules = RiskRules.from_env()
+    taylor = Taylor(rules=rules, trades_today=len(trades),
+                    cash_usd=rules.budget_usd - sum(t["qty"] * t["entry_usd"] for t in trades))
     spy_price = (snaps.get(BENCHMARK) or {}).get("price_usd")
     code = 0
     for c in picks:
