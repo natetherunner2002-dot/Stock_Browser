@@ -579,6 +579,51 @@
    "scanned": 514,
    "headlines": 1,
    "big_news": []
+  },
+  {
+   "at": "2026-12-16T20:30:34+00:00",
+   "window": "late",
+   "triggers": [
+    {
+     "ticker": "JBL",
+     "kinds": [
+      "stats"
+     ],
+     "score": 5.04,
+     "why": "moving +19.5% today, 5.0x its normal daily swing (3.9%)"
+    },
+    {
+     "ticker": "TRMB",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.82,
+     "why": "moving +8.1% today, 3.8x its normal daily swing (2.1%)"
+    },
+    {
+     "ticker": "FICO",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.59,
+     "why": "moving +7.9% today, 3.6x its normal daily swing (2.2%)"
+    },
+    {
+     "ticker": "RVTY",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.33,
+     "why": "moving +6.7% today, 3.3x its normal daily swing (2.0%)"
+    }
+   ],
+   "woken": [],
+   "spend_usd": 0.0,
+   "scanned": 514,
+   "headlines": 7,
+   "big_news": [
+    "UBER"
+   ]
   }
  ],
  "woken": [
@@ -587,5 +632,5 @@
   "ROST",
   "FICO"
  ],
- "last_news_check": "2026-12-16T19:58:36+00:00"
+ "last_news_check": "2026-12-16T20:30:34+00:00"
 }
