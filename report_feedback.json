@@ -1,125 +1,125 @@
 {
- "rubric": "v1",
- "week_ending": "2026-12-12",
+ "rubric": "v2",
+ "week_ending": "2026-12-19",
  "agents": {
   "Patrick": {
-   "grade": "D",
-   "score": 67.7,
+   "grade": "B",
+   "score": 80.3,
    "weakest": [
     {
-     "metric": "calibration",
-     "value": "Brier 0.258",
-     "score": 58.7
+     "metric": "cost",
+     "value": "$2.10 total, $0.0913/call",
+     "score": 60.0
     },
     {
-     "metric": "cost",
-     "value": "$2.67 total, $0.0637/call",
-     "score": 60.0
+     "metric": "calibration",
+     "value": "Brier 0.227",
+     "score": 63.7
     }
    ],
    "advice": [
-    "Brier 0.258: your stated chances didn't match how often you were right. With no clear edge, keep the chance near the base rate (Taylor's proposed trades profited 11 of 32 times this week) and move away from it only for specific, confirmed evidence.",
-    "$2.67 total, $0.0637/call. Keep answers short and spend effort where the decision is close."
+    "$2.10 total, $0.0913/call. Keep answers short and spend effort where the decision is close.",
+    "Brier 0.227: your stated chances didn't match how often you were right. With no clear edge, keep the chance near the base rate (Taylor's proposed trades profited 4 of 17 times this week) and move away from it only for specific, confirmed evidence."
    ]
   },
   "Matthew": {
    "grade": "I",
-   "score": 77.1,
+   "score": 88.4,
    "weakest": [
     {
      "metric": "calibration",
-     "value": "Brier 0.232",
-     "score": 62.9
+     "value": "Brier 0.193",
+     "score": 69.1
     },
     {
      "metric": "pass_discipline",
-     "value": "-6% (voted 19, passed 13)",
-     "score": 63.9
+     "value": "+12% (voted 14, passed 6)",
+     "score": 81.9
     }
    ],
    "advice": [
-    "Brier 0.232: your stated chances didn't match how often you were right. With no clear edge, keep the chance near the base rate (Taylor's proposed trades profited 11 of 32 times this week) and move away from it only for specific, confirmed evidence.",
-    "-6% (voted 19, passed 13): you weren't more right when you voted than when you passed. Save your votes for cases that are clearer than usual; pass when the information is thin or unconfirmed."
+    "Brier 0.193: your stated chances didn't match how often you were right. With no clear edge, keep the chance near the base rate (Taylor's proposed trades profited 4 of 17 times this week) and move away from it only for specific, confirmed evidence.",
+    "+12% (voted 14, passed 6): you weren't more right when you voted than when you passed. Save your votes for cases that are clearer than usual; pass when the information is thin or unconfirmed."
    ]
   },
   "Clayton": {
-   "grade": "F",
-   "score": 58.5,
+   "grade": "D",
+   "score": 69.1,
    "weakest": [
     {
-     "metric": "magnitude",
-     "value": "avg miss 3.04% of price",
-     "score": 39.2
+     "metric": "pass_discipline",
+     "value": "-18% (voted 13, passed 7)",
+     "score": 52.4
     },
     {
-     "metric": "pass_discipline",
-     "value": "-25% (voted 14, passed 18)",
-     "score": 44.6
+     "metric": "calibration",
+     "value": "Brier 0.257",
+     "score": 58.9
     }
    ],
    "advice": [
-    "avg miss 3.04% of price. Most single-day moves can't be seen in past prices: keep targets near no change unless there is a specific catalyst, and abstain rather than call a direction you can't support.",
-    "-25% (voted 14, passed 18): you weren't more right when you voted than when you passed. Save your votes for cases that are clearer than usual; pass when the information is thin or unconfirmed."
+    "-18% (voted 13, passed 7): you weren't more right when you voted than when you passed. Save your votes for cases that are clearer than usual; pass when the information is thin or unconfirmed.",
+    "Brier 0.257: your stated chances didn't match how often you were right. With no clear edge, keep the chance near the base rate (Taylor's proposed trades profited 4 of 17 times this week) and move away from it only for specific, confirmed evidence."
    ]
   },
   "Cameron": {
-   "grade": "D",
-   "score": 69.4,
+   "grade": "F",
+   "score": 59.4,
    "weakest": [
     {
-     "metric": "uncertainty",
-     "value": "43/159 state their uncertainty",
-     "score": 27.0
+     "metric": "lean_accuracy",
+     "value": "research lean right 1/4 rounds",
+     "score": 22.5
     },
     {
-     "metric": "lean_accuracy",
-     "value": "research lean right 6/13 rounds",
-     "score": 54.2
+     "metric": "coverage",
+     "value": "8/24 rounds",
+     "score": 33.3
     }
    ],
    "advice": [
-    "43/159 state their uncertainty. On every item, say how sure you are and why (who said it, whether anyone confirmed it).",
-    "research lean right 6/13 rounds. Keep the overall finding neutral unless a trusted source confirms a direction; hype from small accounts has pointed the wrong way."
+    "research lean right 1/4 rounds. Keep the overall finding neutral unless a trusted source confirms a direction; hype from small accounts has pointed the wrong way.",
+    "8/24 rounds. When you find nothing, say so plainly instead of staying silent."
    ]
   },
   "Dillon": {
-   "grade": "B",
-   "score": 84.5,
+   "grade": "D",
+   "score": 68.6,
    "weakest": [
     {
-     "metric": "coverage",
-     "value": "24/43 rounds",
-     "score": 55.8
+     "metric": "lean_accuracy",
+     "value": "research lean right 2/10 rounds",
+     "score": 15.0
     },
     {
-     "metric": "lean_accuracy",
-     "value": "research lean right 5/9 rounds",
-     "score": 68.3
+     "metric": "coverage",
+     "value": "20/24 rounds",
+     "score": 83.3
     }
    ],
    "advice": [
-    "24/43 rounds. When you find nothing, say so plainly instead of staying silent.",
-    "research lean right 5/9 rounds. Keep the overall finding neutral unless a trusted source confirms a direction; hype from small accounts has pointed the wrong way."
+    "research lean right 2/10 rounds. Keep the overall finding neutral unless a trusted source confirms a direction; hype from small accounts has pointed the wrong way.",
+    "20/24 rounds. When you find nothing, say so plainly instead of staying silent."
    ]
   },
   "Taylor": {
-   "grade": "I",
-   "score": 55.4,
+   "grade": "B",
+   "score": 84.9,
    "weakest": [
     {
      "metric": "win_rate",
-     "value": "0/2 trades won",
-     "score": 0.0
+     "value": "6/11 trades won",
+     "score": 66.8
     },
     {
      "metric": "pnl",
-     "value": "$-2.08 on $119.95 put in (-1.73%)",
-     "score": 52.7
+     "value": "$+4.98 on $469.98 put in (+1.06%)",
+     "score": 80.6
     }
    ],
    "advice": [
-    "0/2 trades won. Win rate needs more closed trades before it means much; stick to tested setups and the risk rules.",
-    "$-2.08 on $119.95 put in (-1.73%). Keep losers small with the stop and let tested setups run their tested holding period."
+    "6/11 trades won. Win rate needs more closed trades before it means much; stick to tested setups and the risk rules.",
+    "$+4.98 on $469.98 put in (+1.06%). Keep losers small with the stop and let tested setups run their tested holding period."
    ]
   }
  }
