@@ -315,7 +315,7 @@ def team_brief(case, name, history=None):
 
 def score_boards(root, data, today, emit=lambda event: None, log=print):
     """Free scorecard for each finished board: the next session (open to close) of the stocks the gate sent to
-    the council vs the ones it triaged and skipped. Written into the board file once; the Dec 28 review reads it
+    the council vs the ones it triaged and skipped. Written into the board file once; the Jan 7 review reads it
     to see whether the gate picks better stocks than the old top-3 scan would have."""
     done = []
     for f in sorted(Path(root, "board").glob("????-??-??.json")):
