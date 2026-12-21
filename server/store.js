@@ -61,4 +61,11 @@ async function save(events) {
   sha = (await r.json()).content.sha;
 }
 
-module.exports = { enabled, load, save, describe: () => (enabled ? `${REPO}@${BRANCH}/${FILE}` : 'off') };
+// Another file in the same repository, e.g. one a workflow saves.
+async function readFile(branch, file) {
+  const r = await gh('GET', `/repos/${REPO}/contents/${file}?ref=${encodeURIComponent(branch)}`, null, 'application/vnd.github.raw+json');
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r.text();
+}
+
+module.exports = { enabled, load, save, readFile, describe: () => (enabled ? `${REPO}@${BRANCH}/${FILE}` : 'off') };

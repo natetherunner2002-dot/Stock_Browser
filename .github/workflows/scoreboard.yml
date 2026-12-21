@@ -1,0 +1,42 @@
+name: Paper scoreboard vs SPY
+# Read-only: Taylor's Alpaca Paper book vs SPY since the Dec 9 2026 close, for the scoreboard on the Towers page.
+# Schedules only fire from main. The script lives on claude/scoreboard, whose own copy of this workflow also
+# runs it when scoreboard/run.go is pushed there.
+on:
+  schedule:
+    - cron: "40 14-21 * * 1-5"  # hourly in market hours, ending after the close in winter and summer time
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: scoreboard
+  cancel-in-progress: false
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/scoreboard
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Score
+        env:
+          ALPACA_PAPER_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_PAPER_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+          TAYLOR_BUDGET_USD: ${{ vars.TAYLOR_BUDGET_USD || '1500' }}
+        run: |
+          git fetch --depth=1 origin daily-rounds
+          git worktree add -b daily-rounds data/daily FETCH_HEAD
+          python -I scoreboard/scoreboard.py --out data/daily/scoreboard | tee score.txt
+          grep '^SCOREBOARD' score.txt >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Save
+        run: |
+          cd data/daily
+          git add scoreboard
+          git diff --cached --quiet && exit 0
+          git -c user.name="Scoreboard bot" -c user.email="actions@users.noreply.github.com" commit -m "Paper scoreboard"
+          for i in 1 2 3; do git pull --rebase origin daily-rounds && git push origin daily-rounds && exit 0; sleep 5; done
+          exit 1

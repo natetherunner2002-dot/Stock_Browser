@@ -7,6 +7,8 @@ const path = require('path');
 const crypto = require('crypto');
 const { normalizeEvent } = require('./events');
 const store = require('./store');
+const { historyKeeper } = require('./history');
+const { scoreReader } = require('./scoreboard');
 const {loadBots, interaction} = require('./discord-reports');
 // Discord signing public key; the bot token is never deployed with the server.
 const discordBots = loadBots(process.env.DISCORD_REPORT_BOTS || JSON.stringify([{
@@ -49,6 +51,8 @@ const page = fs.readFileSync(path.join(__dirname, 'public', 'index.html'), 'utf8
 // sees the towers and every agent's log.
 const history = []; // events
 const agentCounts = new Map(); // agent -> number of events kept
+const repeats = historyKeeper(history);
+const readScore = store.enabled ? scoreReader(() => store.readFile('daily-rounds', 'scoreboard/latest.json')) : null;
 const viewers = new Set();
 let dirty = false;
 
@@ -64,11 +68,13 @@ function remember(ev) {
   const key = countKey(ev);
   const n = agentCounts.get(key);
   if (n === undefined && agentCounts.size >= MAX_AGENTS) return false;
+  const replaced = repeats.dropRepeat(ev);
   history.push(ev);
-  agentCounts.set(key, (n || 0) + 1);
+  agentCounts.set(key, (n || 0) + (replaced ? 0 : 1));
   // drop the oldest event of any agent over its limit
   if (agentCounts.get(key) > MAX_PER_AGENT) {
     const i = history.findIndex((e) => countKey(e) === key);
+    repeats.forget(history[i]);
     history.splice(i, 1);
     agentCounts.set(key, agentCounts.get(key) - 1);
   }
@@ -205,6 +211,12 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
+  if (req.method === 'GET' && url.pathname === '/scoreboard') {
+    if (!viewOk) return json(res, 403, { error: 'wrong key' });
+    const score = readScore && await readScore();
+    return score ? json(res, 200, score) : json(res, 404, { error: 'No scoreboard yet' });
+  }
+
   if (req.method === 'GET' && url.pathname === '/agent-chat.js') {
     res.writeHead(200, {'Content-Type': 'text/javascript; charset=utf-8', 'X-Content-Type-Options': 'nosniff'});
     return res.end(fs.readFileSync(path.join(__dirname, 'public', 'agent-chat.js')));
@@ -234,6 +246,7 @@ const server = http.createServer(async (req, res) => {
     if (!safeEqual(key, WRITE_KEY)) return json(res, 401, { error: 'missing or wrong write key' });
     if (url.pathname === '/clear') {
       history.length = 0;
+      repeats.clear();
       agentCounts.clear();
       dirty = true;
       for (const v of viewers) v.write('event: clear\ndata: {}\n\n');
