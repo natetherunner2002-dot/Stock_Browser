@@ -284,6 +284,17 @@ const server = http.createServer(async (req, res) => {
 // keep connections alive through proxies
 setInterval(() => { for (const v of viewers) v.write(': ping\n\n'); }, 20000).unref();
 
+// Render's free plan puts the server to sleep after 15 minutes without a visit from outside, and GitHub
+// often runs the keep-awake job only every 30-50 minutes. So the server also visits its own public address
+// (Render sets RENDER_EXTERNAL_URL). The GitHub job still wakes it if it ever stops.
+if (process.env.RENDER_EXTERNAL_URL) {
+  setInterval(() => {
+    fetch(process.env.RENDER_EXTERNAL_URL + '/health', { signal: AbortSignal.timeout(30000) })
+      .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); })
+      .catch((e) => console.error('Keep-awake visit failed:', e.message));
+  }, (Number(process.env.KEEP_AWAKE_MINUTES) || 10) * 60000).unref();
+}
+
 async function saveHistory() {
   if (!dirty || !store.enabled) return;
   dirty = false;
