@@ -224,6 +224,7 @@ def mock_argue(ctx):
     return {"stance": side, "confidence": confidence, "worth_voting": worth,
             "pass_reason": "" if worth else "Too little confirmed information to judge this trade.", "points": points[:6], "risks": risks[:6], "assumptions": assumptions,
             "probability": p, "expected_return_pct": exp,
+            **({"help_question": f"What do the numbers say about {prop['symbol']}?"} if ctx.get("needs_help") else {}),
             "summary": f"{ctx['role'].capitalize()} case {side} {prop['side']} {prop['symbol']}: "
                        f"{p:.0%} chance it profits, {len(points)} point(s), {len(risks)} risk(s) admitted."}
 
