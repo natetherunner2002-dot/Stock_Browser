@@ -23,7 +23,13 @@ Open `http://localhost:8080/` (plus `?key=...` if you set `VIEW_KEY`).
 
 ## What the page shows
 
-The page is laid out for the team: Cameron and Dillon (research), Patrick, Matthew and Clayton (predict and vote) and Taylor (the big tower that places trades). Research and predictions light blue and amber windows and send signals between rooftops; Taylor's trades light white, then green or red. Click a trade to see why it was placed, which research prompted it, how each predictor called it and voted, and how much it made or lost. The event format is on the page and in `src/events.js`.
+The page is laid out for the team: Cameron and Dillon (research), Patrick, Matthew and Clayton (predict and vote) and Taylor (the big tower that places trades). Research and predictions light blue and amber windows and send signals between rooftops; Taylor's trades light white, then green or red. Pick a trade to see how it turned out, who voted yes or no and why, and which research prompted it. A practice trade and the Alpaca paper order that followed it are shown as one trade, and the paper order's result is the one that counts. The event format is on the page and in `src/events.js`.
+
+The strip at the top says whether the agents are still running. On every day the US market opens, the team (not counting Chase) should post by 10:30 AM New York time and again after the close. The page turns red when the morning posts are missing and shows a yellow warning when only the after-close posts are. Weekends and market holidays are never counted as missed. The rules are in `src/status.js`.
+
+The scoreboard compares the agents' paper profit with the S&P 500. The server reads `scoreboard/latest.json` from the `daily-rounds` branch (saved by the "Paper scoreboard vs SPY" workflow) with the history token below, and sends the page only the profit, the percentages and the share held in the S&P 500 fund. Balances, positions and orders stay behind the paper key.
+
+The page is built: edit `web/template.html`, then run `node web/build.js`. Do not edit `server/public/index.html` directly, because the next build overwrites it.
 
 ## Send trades to it
 
