@@ -60,7 +60,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.code_ref || (vars.TAYLOR_PAPER_VERIFIED == 'true' && 'f7e2c044d5c9d762c0fd167a7db96380c4a006ee') || 'claude/daily-premarket' }}
+          ref: ${{ inputs.code_ref || (vars.TAYLOR_PAPER_VERIFIED == 'true' && '1bf1a7010f91ef12fb67e3e247381884d4a05ed8') || 'claude/daily-premarket' }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -68,6 +68,9 @@ jobs:
         run: pip install "anthropic>=2.17,<3"
       - name: Tests (no paid calls)
         run: pip install -q numpy && python3 -m unittest discover -s tests
+      - name: Track records from the call book (Taylor's vote and setup weights; missing = everyone equal)
+        run: |
+          if git fetch -q --depth 1 origin signal-book; then git show FETCH_HEAD:weights.json > "$RUNNER_TEMP/weights.json" || true; fi
       - name: Load the records (daily-rounds branch)
         if: true
         run: |
@@ -105,6 +108,7 @@ jobs:
           X_SOURCE: ${{ vars.X_SOURCE || 'auto' }}
           TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
           TEAM_MODE: ${{ vars.TEAM_MODE || 'on' }}
+          CALL_BOOK_WEIGHTS: ${{ runner.temp }}/weights.json
           TOP: ${{ inputs.top || '3' }}
           TICKERS: ${{ inputs.tickers || '' }}
           CAMERON: ${{ inputs.cameron || 'grok' }}
