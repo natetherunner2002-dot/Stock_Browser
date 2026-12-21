@@ -141,6 +141,7 @@ def wake(args, state, data, emit, now, picks, ctx, log=print):
     rules = RiskRules.from_env()
     taylor = Taylor(rules=rules, trades_today=len(trades), weights=callbook.live_weights(today),
                     cash_usd=rules.budget_usd - sum(t["qty"] * t["entry_usd"] for t in trades))
+    taylor.shorts_today = sum(t.get("side") == "SELL" for t in trades)
     spy_price = (snaps.get(BENCHMARK) or {}).get("price_usd")
     code = 0
     for c in picks:

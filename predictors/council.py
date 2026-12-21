@@ -36,7 +36,7 @@ from .ledger import utc_now
 from .clayton_stats import forecast as clayton_forecast
 from .headlines import research_lean
 from .providers import mock_review, parse_json
-from .setups import BREAKOUT, GAP_AND_GO
+from .setups import BREAKDOWN, BREAKOUT, GAP_AND_GO
 from .round import TAYLOR, call_text, evidence_lines, public_view, score
 from .schema import FAILURE_CATEGORIES, PREDICTION_SCHEMA, REVIEW_SCHEMA, validate
 
@@ -133,6 +133,11 @@ class RiskRules:
     starter_min_odds: float = 0.40      # Patrick's and Matthew's average odds the trade makes money, for a starter
     max_starters_per_day: int = 4
     setup_starters: bool = True         # a breakout Patrick votes no on still gets a starter (setup with a record)
+    # Nate 2026-12-21 ("use the bear market as an advantage too, can we start them shorting"): real paper shorts, only
+    # on days the market label is bear (examples/taylor_paper.py checks that again). Off unless TAYLOR_SHORTS is on.
+    shorts: bool = False
+    short_max_usd: float = 150.0        # most one short may be; whole shares only, stop at stop_loss_pct
+    max_shorts_per_day: int = 2
 
     @classmethod
     def from_env(cls):
@@ -147,6 +152,7 @@ class RiskRules:
                     raise ValueError(f"{env} must be a positive number")
                 kw[field] = value
         kw["risk_sizing"] = os.environ.get("TAYLOR_RISK_SIZING", "").strip().lower() in {"1", "true", "yes"}
+        kw["shorts"] = os.environ.get("TAYLOR_SHORTS", "").strip().lower() in {"1", "true", "yes", "on"}
         if os.environ.get("TAYLOR_SETUP_RULES", "").strip().lower() in {"0", "false", "no", "off"}:
             kw["setup_rules"] = False
         if os.environ.get("TAYLOR_SETUP_STARTERS", "").strip().lower() in {"0", "false", "no", "off"}:
@@ -169,6 +175,9 @@ class RiskRules:
             raise ValueError("TAYLOR_STARTER_USD can't be more than TAYLOR_MAX_POSITION_USD")
         return rules
 
+    def short_cap_usd(self):
+        return min(self.short_max_usd, self.max_position_usd)
+
 
 class Taylor:
     """The manager. Proposes the trade, counts votes, applies the risk rules, executes (simulated)."""
@@ -182,6 +191,7 @@ class Taylor:
         self.cash_usd = self.rules.budget_usd if cash_usd is None else cash_usd
         self.trades_today = trades_today
         self.starters_today = 0
+        self.shorts_today = 0
 
     def propose(self, case, stats):
         """Side from the research's net signal; if the research is neutral, from Clayton's stats.
@@ -190,8 +200,10 @@ class Taylor:
         shares for buys when fractional_buys is on, whole shares for short sells."""
         signal = sum(research_lean(r) for r in case["research"])
         setup = case.get("setup") if self.rules.setup_rules else None
-        if setup:  # a tested setup is a long idea held for its tested period
-            side, why = "BUY", setup["why"]
+        if setup and setup.get("side") == "SELL" and not self.rules.shorts:
+            setup = None
+        if setup:  # a tested setup is held for its tested period; all are buys except the bear-market short
+            side, why = setup.get("side", "BUY"), setup["why"]
         elif signal > 0:
             side, why = "BUY", f"research leans positive ({signal:+d} net signals)"
         elif signal < 0:
@@ -207,10 +219,12 @@ class Taylor:
         elif side == "BUY" and self.rules.fractional_buys:
             qty = math.floor(self.rules.max_position_usd / price * 10000) / 10000
         else:
-            qty = max(0, math.floor(self.rules.max_position_usd / price))
+            qty = max(0, math.floor(self.rules.short_cap_usd() / price))
         proposal = {"symbol": case["ticker"], "side": side, "qty": qty, "entry_usd": price,
                     "horizon": case["horizon"], "why": why, "stop_loss_pct": self.rules.stop_loss_pct, "hold_days": 1}
-        if setup:
+        if setup and side == "SELL":  # sold at the open, bought back before the close, at the normal stop
+            proposal.update(setup=setup["name"], limit_slack_pct=self.rules.setup_limit_slack_pct)
+        elif setup:
             proposal.update(setup=setup["name"], hold_days=setup["hold_days"], stop_loss_pct=self.rules.setup_stop_pct,
                             limit_slack_pct=self.rules.setup_limit_slack_pct,
                             horizon=f"up to {setup['hold_days']} sessions (the tested hold)")
@@ -234,6 +248,12 @@ class Taylor:
         usd = proposal["qty"] * proposal["entry_usd"] * w
         return self.resize(proposal, usd, f"${usd:.0f}: the {proposal['setup']} setup has a weak record, so x{w:g} size")
 
+    def size_cap_usd(self, proposal):
+        """Most this trade may hold, by its kind: short, setup buy, or normal buy."""
+        if proposal["side"] == "SELL":
+            return self.rules.short_cap_usd()
+        return self.setup_cap_usd() if proposal.get("setup") else self.rules.max_position_usd
+
     def setup_cap_usd(self):
         """Most a setup trade may hold: with setup_same_risk, small enough that its wider stop loses no more than
         a full-size trade at the normal stop (for $500 and 5% vs 15%: about $166)."""
@@ -243,10 +263,8 @@ class Taylor:
         return r.max_position_usd * r.stop_loss_pct / r.setup_stop_pct
 
     def resize(self, proposal, usd, why):
-        """The proposal at `usd` (never above the setup cap for a setup trade, nor above cash)."""
-        if proposal.get("setup"):
-            usd = min(usd, self.setup_cap_usd())
-        usd = max(0.0, min(usd, self.cash_usd))
+        """The proposal at `usd` (never above the cap for its kind of trade, nor above cash)."""
+        usd = max(0.0, min(usd, self.size_cap_usd(proposal), self.cash_usd))
         price = proposal["entry_usd"]
         if price <= 0:
             qty = 0
@@ -288,9 +306,7 @@ class Taylor:
         vol = (sum((x - sum(rets) / len(rets)) ** 2 for x in rets) / (len(rets) - 1)) ** 0.5 if len(rets) > 2 else 0.0
         calm = min(1.0, max(0.3, 0.02 / vol)) if vol > 0 else 1.0
         usd = r.min_position_usd + (r.max_position_usd - r.min_position_usd) * sure * unanimity * calm
-        if proposal.get("setup"):
-            usd = min(usd, self.setup_cap_usd())
-        usd = min(usd, self.cash_usd)
+        usd = min(usd, self.size_cap_usd(proposal), self.cash_usd)
         usd = max(0.0, math.floor(usd / 10) * 10)
         price = proposal["entry_usd"]
         if proposal["side"] == "BUY" and r.fractional_buys:
@@ -313,7 +329,10 @@ class Taylor:
             (f"price ${proposal['entry_usd']:g} >= ${r.min_price_usd:g}", proposal["entry_usd"] >= r.min_price_usd),
             (f"trades today {self.trades_today} < {r.max_trades_per_day}", self.trades_today < r.max_trades_per_day),
         ] + ([(f"setup trade ${cost:g} <= ${self.setup_cap_usd():.2f} (same risk at a -{r.setup_stop_pct:g}% stop)",
-               cost <= round(self.setup_cap_usd(), 2) + 0.01)] if proposal.get("setup") else []) \
+               cost <= round(self.setup_cap_usd(), 2) + 0.01)] if proposal.get("setup") and proposal["side"] == "BUY" else []) \
+          + ([(f"short ${cost:g} <= ${r.short_cap_usd():g} short limit", cost <= r.short_cap_usd()),
+              (f"shorts today {self.shorts_today} < {r.max_shorts_per_day}", self.shorts_today < r.max_shorts_per_day)]
+             if proposal["side"] == "SELL" else []) \
           + ([(f"starter ${cost:g} <= ${r.starter_usd:g}", cost <= r.starter_usd + 0.01)]
              if proposal.get("approved_by") in ("starter", "claude") else [])
 
@@ -351,6 +370,8 @@ class DebateAgent(PredictionAgent):
             f"Taylor proposes: {proposal['side']} {proposal['qty']} {proposal['symbol']} at about "
             f"${proposal['entry_usd']:g}, held to the {proposal['horizon']}, stop-loss -{proposal['stop_loss_pct']:g}%. "
             f"Reason: {proposal['why']}.\n"
+            + ("This is a SHORT: the shares are sold first and bought back before the close, so the trade makes money "
+               "if the price FALLS and loses money if it rises.\n" if proposal["side"] == "SELL" else "") +
             f"Prior closes (oldest first, USD): {case['prior_closes_usd']}\n"
             f"Benchmark ({case.get('benchmark', 'market')}) expected return: "
             f"{case.get('benchmark_expected_return_pct', 0.0)}%\n"
@@ -688,7 +709,8 @@ def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=No
     learning_vote = any(getattr(agent, "paper_learning", "") for agent in (bull, bear))
     if len(confident) < taylor.rules.min_confident and (setup or close_call or learning_vote):
         reason = ({GAP_AND_GO: "this is a gap-and-go, so it goes to a vote, but the tested rule decides",
-                   BREAKOUT: "this is a breakout, so it goes to a vote: Patrick's yes is enough"}.get(setup)
+                   BREAKOUT: "this is a breakout, so it goes to a vote: Patrick's yes is enough",
+                   BREAKDOWN: "this is a bear-market short, so it goes to a vote, but the practice rule decides"}.get(setup)
                   or (f"the odds are close to a coin flip ({odds:.0%}), so we vote; if it fails I'll take a small starter"
                       if close_call else "paper learning records a ballot despite low confidence"))
         ledger.append("gate_override", run_id, {"reason": reason, "setup": setup, "odds": odds}, agent=TAYLOR)
@@ -740,6 +762,9 @@ def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=No
     elif setup == BREAKOUT and votes[BULL]["vote"] == "yes":
         approved_by = "patrick_breakout"
         tally_text += ". Breakout: Patrick's yes is enough"
+    elif setup == BREAKDOWN:
+        approved_by = "short_rule"
+        tally_text += ". Bear-market short: the practice rule takes it, the vote is recorded for learning"
     elif setup and taylor.setup_weights.get(setup, 1.0) > 1:
         approved_by = "proven_setup"
         tally_text += f". The {setup} setup has earned a winning record, so it goes ahead at normal setup size"
@@ -808,6 +833,7 @@ def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=No
         trade = {"id": trade_id, "agent": TAYLOR, **proposal, "mode": "simulated paper", "votes": votes}
         taylor.trades_today += 1
         taylor.starters_today += approved_by in ("starter", "claude")
+        taylor.shorts_today += proposal["side"] == "SELL"
         taylor.cash_usd -= round(proposal["qty"] * proposal["entry_usd"], 2)  # the budget carries across the day
         ledger.append("trade", run_id, trade, agent=TAYLOR)
         emit({"agent": TAYLOR, "id": trade_id, "status": "open", "symbol": ticker, "side": proposal["side"],

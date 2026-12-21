@@ -304,11 +304,12 @@ def bars_through(bars, decide_on):
     return bars[:i + 2]
 
 
-def attach_setups(cases, data, log=lambda msg: None, feed="sip"):
+def attach_setups(cases, data, log=lambda msg: None, feed="sip", shorts=0, short_max_usd=150.0):
     """Mark each live case whose last session was a gap-and-go or a breakout (predictors/setups.py):
     case["setup"] = {"name", "why", "hold_days", ...}. Needs a year of full bars (open, volume); one extra free
-    request per 100 stocks. Returns the number found; on a data error the check is skipped (logged)."""
-    from .setups import detect
+    request per 100 stocks. Returns the number found; on a data error the check is skipped (logged).
+    shorts: in a bear market, also mark this many of the busiest stocks at a new 52-week low as shorts."""
+    from .setups import detect, detect_short
     if not cases or not hasattr(data, "daily_bars"):
         return 0
     try:
@@ -316,17 +317,24 @@ def attach_setups(cases, data, log=lambda msg: None, feed="sip"):
     except MarketDataError as e:
         log(f"Setup check skipped (no full bars): {e}")
         return 0
-    found = 0
+    found, lows = 0, []
     for c in cases:
         b = [x for x in bars.get(c["ticker"]) or [] if x[0] <= c["as_of"]]
-        if b and b[-1][0] == c["as_of"] and (setup := detect(b)):
+        if not b or b[-1][0] != c["as_of"]:
+            continue
+        if setup := detect(b):
             c["setup"] = setup
             found += 1
-    return found
+        elif shorts and (setup := detect_short(b, max_price=short_max_usd)):
+            lows.append((setup, c))
+    lows.sort(key=lambda x: -x[0]["volume_x"])
+    for setup, c in lows[:shorts]:
+        c["setup"] = setup
+    return found + len(lows[:shorts])
 
 
 def alpaca_cases(tickers=None, mode="replay", data=None, feed="iex", news=False, scan=None, top=5, log=None,
-                 decide_on=None, setups=False):
+                 decide_on=None, setups=False, shorts=0, short_max_usd=150.0):
     """Real cases. decide_on='YYYY-MM-DD' replays a past day: the agents decide at that close and the
     outcome is the next session's close (nothing after the decision close is put in the case). scan='nasdaq100', 'sp500' or 'both' looks at every stock in the index and keeps the `top` most
     promising (scan_score); news=True has Dillon attach the session's headlines from Alpaca."""
@@ -376,7 +384,7 @@ def alpaca_cases(tickers=None, mode="replay", data=None, feed="iex", news=False,
         from .dillon_news import attach_news
         attach_news(cases, data)
     if setups and mode == "live":
-        n = attach_setups(cases, data, log)
+        n = attach_setups(cases, data, log, shorts=shorts, short_max_usd=short_max_usd)
         log(f"Setups found: {n} ("
             + (", ".join(f"{c['ticker']} {c['setup']['name']}" for c in cases if c.get("setup"))[:400] or "none")
             + ")")
@@ -389,8 +397,8 @@ def alpaca_cases(tickers=None, mode="replay", data=None, feed="iex", news=False,
                 failed.append(f"{c['ticker']} ({e})")
         if failed:
             log(f"Clayton could not score {len(failed)} stock(s), skipped: " + ", ".join(failed[:10]))
-        # A tested setup goes first (gap-and-go, then breakouts by volume), then Clayton's scan score.
-        rank = {"gap_and_go": 2, "breakout": 1}
+        # A tested setup goes first (gap-and-go, then breakouts, then bear-market shorts, by volume), then Clayton's scan score.
+        rank = {"gap_and_go": 3, "breakout": 2, "breakdown_short": 1}
         scored.sort(key=lambda x: (-rank.get((x[1].get("setup") or {}).get("name"), 0),
                                    -(x[1].get("setup") or {}).get("volume_x", 0), -x[0]))
         log(f"Scanned {len(cases)} stocks ({scan})" + (f" ({len(missing)} had no prices)" if missing else "")

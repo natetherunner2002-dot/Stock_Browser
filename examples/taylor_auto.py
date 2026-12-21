@@ -1,4 +1,4 @@
-"""Reconcile a single approved long trade on Alpaca Paper."""
+"""Reconcile Taylor's approved trades on Alpaca Paper: buys, held setups and bear-market shorts."""
 
 import argparse
 import json
@@ -10,7 +10,8 @@ from decimal import Decimal, ROUND_DOWN
 from pathlib import Path
 from urllib.parse import quote, urlencode
 
-from examples.taylor_paper import NY, PaperAlpaca, PaperError, execute, no_open_orders, order_by_id, plan
+from examples.taylor_paper import (NY, PaperAlpaca, PaperError, ShortUnavailable, execute, is_short,
+                                   no_open_orders, order_by_id, plan)
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from predictors.towers import TowersSender  # noqa: E402
@@ -120,6 +121,86 @@ def reconcile(api, record, now, cutoff, pause=time.sleep, *, market_open=True):
     return {"status": "exit_filled_awaiting_reconciliation"}
 
 
+def cover(api, symbol, qty, order_id, **fields):
+    """Buy back `qty` shorted shares."""
+    position = api.request("/positions/" + quote(symbol), allow_missing=True)
+    if not position or position.get("side") != "short" or abs(Decimal(position["qty"])) != qty:
+        raise PaperError("The short position does not match Taylor's fills. Check Alpaca Paper.")
+    no_open_orders(api, symbol)
+    return submit(api, {"symbol": symbol, "qty": str(qty), "side": "buy", "time_in_force": "day",
+                        "client_order_id": order_id, **fields})
+
+
+def reconcile_short(api, record, now, cutoff, pause=time.sleep, *, market_open=True):
+    """A one-session short: sell at the open, a buy stop above the fill, buy back before the close.
+
+    A short's loss has no ceiling, so the stop is good-till-canceled: it stays at the broker even if this job
+    stops running (as it did 2026-12-17 to 21). A short left over from an earlier day is bought back at once."""
+    target = plan(record)
+    symbol, sale = target["symbol"], target["client_order_id"]
+    stop_id, exit_id = (sale.removesuffix("-buy") + suffix for suffix in ("-stop", "-exit"))
+    today = datetime.fromisoformat(record["decided_at"]).astimezone(NY).date() == now.date()
+    due = now >= cutoff or not today
+    entry = order_by_id(api, sale)
+    if not entry:
+        if due or not market_open:
+            return {"status": "entry_window_closed"}
+        try:
+            entry = execute(api, record, "enter", now=now)
+        except ShortUnavailable as error:
+            return {"status": "unfilled", "reason": str(error)}
+    if entry["status"] not in TERMINAL and not filled(entry) and not due:
+        for _ in range(8):
+            pause(2)
+            entry = order_by_id(api, sale) or entry
+            if filled(entry) or entry["status"] in TERMINAL:
+                break
+    if entry["status"] not in TERMINAL:
+        if not market_open:
+            raise PaperError("Market closed before the paper short reached a terminal status.")
+        entry = cancel(api, entry, pause)
+    sold = filled(entry)
+    if not sold:
+        return {"status": "unfilled"}
+
+    stop, exit_order = order_by_id(api, stop_id), order_by_id(api, exit_id)
+    remaining = sold - filled(stop) - filled(exit_order)
+    if remaining < 0:
+        raise PaperError("Paper buy-back fills exceed the short. Check Alpaca Paper.")
+    if remaining == 0:
+        if api.request("/positions/" + quote(symbol), allow_missing=True):
+            raise PaperError("Paper fills net to zero but the position is still open.")
+        average = Decimal(entry["filled_avg_price"])
+        cost = sum(filled(o) * Decimal(o["filled_avg_price"]) for o in (stop, exit_order) if filled(o))
+        return {"status": "closed", "side": "short", "qty": str(sold), "entry_price": str(average),
+                "exit_price": str(cost / sold), "pnl_usd": float(average * sold - cost)}
+    if not market_open:
+        raise PaperError(f"The market closed with {symbol} still short. Its stop stays at the broker; it is bought back "
+                         "at the next open.")
+    if exit_order:
+        if exit_order["status"] in TERMINAL:
+            raise PaperError("The paper buy-back finished with shares still short.")
+        return {"status": "exit_working"}
+    if not due and stop is None:
+        pct = Decimal(str(record["trade"]["stop_loss_pct"]))
+        price = (Decimal(entry["filled_avg_price"]) * (1 + pct / 100)).quantize(Decimal("0.01"), rounding=ROUND_DOWN)
+        try:
+            stop = cover(api, symbol, remaining, stop_id, type="stop", stop_price=str(price), time_in_force="gtc")
+        except PaperError:
+            stop = order_by_id(api, stop_id)
+            if not stop:
+                cover(api, symbol, remaining, exit_id, type="market")
+                return {"status": "emergency_exit"}
+    if not due and stop["status"] in STOP_WORKING:
+        return {"status": "protected"}
+    stop = cancel(api, stop, pause)
+    remaining = sold - filled(stop)
+    if remaining > 0:
+        cover(api, symbol, remaining, exit_id, type="market")
+        return {"status": "exit_working" if due else "emergency_exit"}
+    return {"status": "exit_filled_awaiting_reconciliation"}
+
+
 def hold_days(record):
     return int(record["trade"].get("hold_days", 1))
 
@@ -222,7 +303,7 @@ def holding_dir(root):
 
 
 def load_holdings(root):
-    """Multi-day trades still open: copies saved at entry, since the round itself is settled the next morning."""
+    """Multi-day trades and shorts still open: copies saved at entry, since the round itself is settled the next morning."""
     finished = {p.stem for p in (root / "paper").glob("*.json")}
     out = []
     for path in sorted(holding_dir(root).glob("*.json")):
@@ -330,12 +411,17 @@ def choose_records(api, records, now, *, allow_entry=True, batch=None, finished=
     budget = max(Decimal(str(r["rules"].get("budget_usd", 200))) for r in (records or holdings))
     in_use = sum((cost(r) for r in managed if r["run_id"] not in finished), Decimal(0))
     new = []
+    shorts = sum(1 for i in existing if i in by_id and is_short(by_id[i]))
     for r in records:
         sym = r["trade"]["symbol"]
+        if is_short(r) and r not in managed:
+            if shorts >= int(r["rules"].get("max_shorts_per_day", 0)):
+                continue
         if r in managed or r.get("manual_batch") != batch or sym in held or in_use + cost(r) > budget \
                 or (sym == CORE and core_enabled()):
             continue
         new.append(r)
+        shorts += is_short(r)
         held.add(sym)
         in_use += cost(r)
     return managed + new
@@ -354,7 +440,16 @@ def settle_one(api, root, record, now, close, emit, market_open):
     path = root / "paper" / f"{run_id}.json"
     if path.exists():
         return json.loads(path.read_text(encoding="utf-8"))
-    if hold_days(record) > 1:
+    if is_short(record):
+        # Kept before any order goes out: a short must stay managed even if a later step fails or its round is settled.
+        held = holding_dir(root) / f"{run_id}.json"
+        if not held.exists():
+            held.parent.mkdir(parents=True, exist_ok=True)
+            held.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+        result = reconcile_short(api, record, now, close - timedelta(minutes=25), market_open=market_open)
+        if result["status"] == "entry_window_closed":
+            held.unlink(missing_ok=True)
+    elif hold_days(record) > 1:
         due = sessions_held(api, record, now) >= hold_days(record)
         result = reconcile_held(api, record, now, close - timedelta(minutes=25), market_open=market_open,
                                 exit_due=due)
@@ -370,7 +465,7 @@ def settle_one(api, root, record, now, close, emit, market_open):
             event.update(status="closed", pnl=result["pnl_usd"], qty=float(result["qty"]),
                          feedback="Alpaca Paper recorded the entry and exit fills.")
         else:
-            event.update(status="canceled", reason="Alpaca Paper entry ended without a fill.")
+            event.update(status="canceled", reason=result.get("reason", "Alpaca Paper entry ended without a fill."))
         emit(event)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
@@ -378,6 +473,9 @@ def settle_one(api, root, record, now, close, emit, market_open):
     elif result["status"] == "protected" and hold_days(record) > 1:
         emit({**event, "status": "open", "side": "buy",
               "reason": f"Alpaca Paper position held with today's stop (hold up to {hold_days(record)} sessions)."})
+    elif result["status"] == "protected" and is_short(record):
+        emit({**event, "status": "open", "side": "short",
+              "reason": "Alpaca Paper short filled and its buy-back stop confirmed. It is bought back before the close."})
     elif result["status"] == "protected":
         emit({**event, "status": "open", "side": "buy", "reason": "Alpaca Paper entry filled and stop confirmed."})
     elif result["status"] == "emergency_exit":

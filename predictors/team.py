@@ -38,13 +38,13 @@ from pathlib import Path
 
 from .intraday import big_news_words
 from .ledger import utc_now
-from .setups import BREAKOUT, GAP_AND_GO
+from .setups import BREAKDOWN, BREAKOUT, GAP_AND_GO
 
 LEAD = "Taylor"
 BOARD_SIZE = 12      # candidates the free teammates triage each morning
 EXPLORE_SLOTS = 1    # practice councils on stocks with no setup and no news (keeps the training going)
 TRIAGERS = ("Dillon", "Clayton", "Setups")
-PRIORITY = {GAP_AND_GO: 30, BREAKOUT: 20, "news": 10, "explore": 0}
+PRIORITY = {GAP_AND_GO: 30, BREAKOUT: 20, BREAKDOWN: 15, "news": 10, "explore": 0}
 _NEWS_TOPIC = re.compile(r"news|headline|earning|guidance|report|announce|catalyst|analyst|upgrade|downgrade|"
                          r"lawsuit|fda|deal|merger|acqui|ceo|sec\b|investigat|contract|launch|tariff", re.I)
 
@@ -197,7 +197,7 @@ def triage(board, cases, run="morning", log=print):
 def gate(findings):
     """The quality gate: which lane a triaged stock goes to (setup, news, explore) and why."""
     setup = findings.get("Setups", {}).get("setup")
-    if setup in (GAP_AND_GO, BREAKOUT):
+    if setup in (GAP_AND_GO, BREAKOUT, BREAKDOWN):
         return setup, findings["Setups"]["text"]
     if findings.get("Dillon", {}).get("news"):
         return "news", "real news: " + ", ".join(findings["Dillon"]["words"][:4])
@@ -376,7 +376,9 @@ def _answer(who, case, question_text):
     if s:
         text += {GAP_AND_GO: " Tested gap-and-go: +1.1% per trade vs the average stock over 10 sessions "
                              "(782 trades, held out +1.1%); about 0% if sold the same day.",
-                 BREAKOUT: " Tested breakout: +0.3% vs the average stock over 10 sessions (+0.8% held out)."
+                 BREAKOUT: " Tested breakout: +0.3% vs the average stock over 10 sessions (+0.8% held out).",
+                 BREAKDOWN: " Bear-market short: about +0.06% a trade after costs in 10 years of bear days (290 "
+                            "trades), so close to break-even; it lost money when held for more than a day."
                  }.get(s["name"], "")
     if case.get("team", {}).get("regime_line"):
         text += " " + case["team"]["regime_line"]
