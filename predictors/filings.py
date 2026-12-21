@@ -10,13 +10,13 @@ Everything here is plain code. predictors/filing_reader.py has the model that re
 """
 import html
 import json
+import os
 import re
 import time
 import urllib.error
 import urllib.request
 from html.parser import HTMLParser
 
-UA = {"User-Agent": "stock-research-script/1.0", "Accept-Encoding": "identity"}
 TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
 SUBMISSIONS = "https://data.sec.gov/submissions/CIK{cik:010d}.json"
 ARCHIVE = "https://www.sec.gov/Archives/edgar/data/{cik}/{acc}/"
@@ -29,19 +29,24 @@ class FilingError(RuntimeError):
 
 
 class Edgar:
-    """GETs from sec.gov, under its limit of 10 requests a second."""
+    """GETs from sec.gov, under its limit of 10 requests a second. The SEC refuses scripts that don't give a contact
+    address (HTTP 403), so SEC_CONTACT must hold a real email. It is a repo secret and is only ever sent to sec.gov."""
 
-    def __init__(self, opener=None, pause=0.13):
+    def __init__(self, opener=None, pause=0.13, contact=None):
+        self.contact = (os.environ.get("SEC_CONTACT", "") if contact is None else contact).strip()
         self.opener, self.pause, self._last = opener or urllib.request.urlopen, pause, 0.0
 
     def get(self, url, tries=3):
+        if not self.contact:
+            raise FilingError("the SEC needs a contact email (add the repo secret SEC_CONTACT)")
+        headers = {"User-Agent": f"stock-research-script/1.0 {self.contact}", "Accept-Encoding": "identity"}
         for k in range(tries):
             wait = self.pause - (time.time() - self._last)
             if wait > 0:
                 time.sleep(wait)
             self._last = time.time()
             try:
-                with self.opener(urllib.request.Request(url, headers=UA), timeout=60) as r:
+                with self.opener(urllib.request.Request(url, headers=headers), timeout=60) as r:
                     return r.read().decode("utf-8", errors="replace")
             except urllib.error.HTTPError as e:
                 if e.code in (403, 404) or k == tries - 1:

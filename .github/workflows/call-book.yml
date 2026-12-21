@@ -62,6 +62,7 @@ jobs:
           ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}   # an email; the SEC refuses scripts without one
           MODE: ${{ inputs.mode || 'claude' }}
         run: |
           set -o pipefail

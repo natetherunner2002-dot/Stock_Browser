@@ -27,10 +27,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from predictors import callbook as cb  # noqa: E402
-from predictors import filings  # noqa: E402
+from predictors import filings, lessons  # noqa: E402
 from predictors.agents import AgentError  # noqa: E402
 from predictors.claude_provider import ClaudeError, ClaudeProvider, SpendCap, SpendCapError  # noqa: E402
-from predictors.clayton_stats import _phi, analyze  # noqa: E402
+from predictors.clayton_stats import analyze  # noqa: E402
 from predictors.dillon_news import reports_from_articles  # noqa: E402
 from predictors.filing_reader import Quinn, SheetPatrick  # noqa: E402
 from predictors.market_data import (BENCHMARK, AlpacaData, MarketDataError, _ny_date, _ny_offset,  # noqa: E402
@@ -100,7 +100,7 @@ def numbers(bars):
             "from_high": pct(max(c[-252:]), c[-1]), "volume_x": round(v[-1] / avg_v, 2) if avg_v else None}
 
 
-def free_calls(bars, news, now):
+def free_calls(bars, news, now, z_call=None):
     """Clayton, Dillon and the chart setups on every stock."""
     out, setups = [], {}
     spy = [b[4] for b in bars[BENCHMARK]]
@@ -108,8 +108,9 @@ def free_calls(bars, news, now):
         if t == BENCHMARK:
             continue
         try:
-            z = analyze([x[4] for x in b], spy[-6:])["z"]
-            out.append(cb.make_call("Clayton", "sheet", t, _phi(z), now, why=f"z {z:+.3f}"))
+            s = analyze([x[4] for x in b], spy[-6:], z_call)
+            if s["call"]:   # his own rule for when the numbers are strong enough to say something
+                out.append(cb.make_call("Clayton", "sheet", t, 0.5 + math.copysign(LEAN, s["z"]), now, why=f"z {s['z']:+.3f}"))
         except (ValueError, ZeroDivisionError, KeyError):
             pass
         if s := detect(b):
@@ -119,8 +120,7 @@ def free_calls(bars, news, now):
         if lean:
             out.append(cb.make_call("Dillon", "headlines", t, 0.5 + math.copysign(LEAN, lean), now,
                                     why=f"{lean:+d} over {len(news[t])} headline(s)"))
-    # Clayton's no-opinion rows would be hundreds a day and are never graded
-    return [c for c in out if abs(c["p_beat"] - 0.5) >= cb.COUNTS_FROM], setups
+    return out, setups
 
 
 def pick_sheet(bars, news, setups, running, size, seed):
@@ -228,7 +228,8 @@ def run(args, data, edgar, provider, emit, now, log=print):
         names = [t for t in bars if t != BENCHMARK]
         articles = data.news(names, close_time_utc(raw[BENCHMARK][-2][0]), now, max_pages=40)
         news = {t: r for t in names if (r := reports_from_articles(articles, t))}
-        free, setups = free_calls(bars, news, now)
+        z_call = lessons.load(Path(args.rounds))["settings"]["Clayton"]["z_call"] if args.rounds else None
+        free, setups = free_calls(bars, news, now, z_call)
         new += book.add(free)
         running = {c["symbol"] for c in book.open_calls() if c["track"] == "Patrick:sheet"}
         sheet = pick_sheet(bars, news, setups, running, args.sheet, latest)
