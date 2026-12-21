@@ -18,7 +18,7 @@ on:
     inputs:
       code_ref:
         description: "Branch with the agents' code"
-        default: "c1776248ddf7b80ce0e550b39f09456ff8a92113"
+        default: "d76942b3adccece57be79295172fc38b400dbf94"
       mode:
         type: choice
         options: [auto, scan, settle]
@@ -57,7 +57,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.code_ref || (github.event_name == 'push' && github.sha) || 'c1776248ddf7b80ce0e550b39f09456ff8a92113' }}
+          ref: ${{ inputs.code_ref || (github.event_name == 'push' && github.sha) || 'd76942b3adccece57be79295172fc38b400dbf94' }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -99,6 +99,7 @@ jobs:
           TAYLOR_MAX_POSITION_USD: ${{ vars.TAYLOR_MAX_POSITION_USD || '500' }}
           TAYLOR_MIN_POSITION_USD: ${{ vars.TAYLOR_MIN_POSITION_USD || '50' }}
           TAYLOR_RISK_SIZING: ${{ vars.TAYLOR_RISK_SIZING || 'true' }}
+          TAYLOR_SHORTS: ${{ vars.TAYLOR_SHORTS || 'true' }}
           EVENT: ${{ github.event_name }}
           MODE: ${{ inputs.mode || 'auto' }}
           CAMERON: ${{ inputs.cameron || 'grok' }}
