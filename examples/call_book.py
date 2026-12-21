@@ -53,7 +53,10 @@ class MockProvider(ModelProvider):
             return json.dumps({"what_changed": ["test"], "guidance": "none given", "tone": "same", "p_beat": 0.5,
                                "already_priced": "test", "against": "test", "summary": "Mock reading."})
         rows = [json.loads(x) for x in request.prompt.split("\n") if x.startswith('{"ticker"')]
-        return json.dumps({"calls": [{"ticker": r["ticker"], "p_beat": 0.5, "why": "mock"} for r in rows]})
+        k = max(1, len(rows) // 4)
+        return json.dumps({"calls": [{"ticker": r["ticker"], "p_beat": 0.5, "why": "mock",
+                                      "side": "best" if i < k else "worst" if i < 2 * k else "middle"}
+                                     for i, r in enumerate(rows)]})
 
 
 # ------------------------------------------------------------------ budget
@@ -236,7 +239,8 @@ def run(args, data, edgar, provider, emit, now, log=print):
         rows = [{"ticker": t, **numbers(bars[t]), "headlines": [r["finding"][:160] for r in news.get(t, [])[:2]]} for t in sheet]
         try:
             rated = SheetPatrick(provider).rate(rows)
-            new += book.add([cb.make_call("Patrick", "sheet", t, c["p_beat"], now, why=c["why"]) for t, c in rated.items()])
+            new += book.add([cb.make_call("Patrick", "sheet", t, c["p_beat"], now, why=c["why"],
+                                          lean={"best": 1, "worst": -1}.get(c["side"], 0)) for t, c in rated.items()])
             state["sheet_for"] = latest
             top = sorted(rated.items(), key=lambda x: -x[1]["p_beat"])
             text = (f"Practice sheet, no trades: rated {len(rated)} stocks for the next {cb.HORIZON} sessions. Most likely to "

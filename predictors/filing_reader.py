@@ -31,9 +31,10 @@ READ_SCHEMA = {
 SHEET_SCHEMA = {
     "type": "object", "additionalProperties": False, "required": ["calls"],
     "properties": {"calls": {"type": "array", "minItems": 1, "maxItems": 60, "items": {
-        "type": "object", "additionalProperties": False, "required": ["ticker", "p_beat", "why"],
+        "type": "object", "additionalProperties": False, "required": ["ticker", "p_beat", "side", "why"],
         "properties": {"ticker": {"type": "string", "minLength": 1, "maxLength": 10},
                        "p_beat": {"type": "number", "minimum": 0, "maximum": 1},
+                       "side": {"type": "string", "enum": ["best", "worst", "middle"]},
                        "why": {"type": "string", "minLength": 1, "maxLength": 140}}}}},
 }
 
@@ -87,14 +88,17 @@ class SheetPatrick(PredictionAgent):
         return f"{self.persona} {COMMON}"
 
     def rate(self, rows):
-        """rows: [{"ticker", numbers..., "headlines"}]. Returns {ticker: {"p_beat", "why"}} for every row."""
+        """rows: [{"ticker", numbers..., "headlines"}]. Returns {ticker: {"p_beat", "side", "why"}} for every row.
+        He has to name a best and a worst quarter: left alone he puts nearly everything within 3 points of 50%."""
         want = {r["ticker"] for r in rows}
+        k = max(1, len(rows) // 4)
         prompt = (
             f"Here are {len(rows)} stocks after today's close (percent moves; vol = daily volatility in percent; "
             f"from_high = distance from the 52-week high; volume_x = today's volume against its 20-day average):\n"
             + "\n".join(json.dumps(r) for r in rows)
             + f"\n\nRate every stock, once each. No trade is placed; this is how we measure your judgment. {SCORING}"
-              f"Rank them against each other rather than calling the market as a whole. why is at most 12 words."
+              f"Rank them against each other rather than calling the market as a whole: mark exactly {k} as best (most "
+              f"likely to beat it), exactly {k} as worst, the rest middle. Best and worst are what you are graded on. why is at most 12 words."
         )
 
         def check(r):
@@ -102,6 +106,12 @@ class SheetPatrick(PredictionAgent):
             if set(got) != want or len(got) != len(want):
                 raise SchemaError(f"rate each stock exactly once; missing {sorted(want - set(got))[:8]}, "
                                   f"unknown {sorted(set(got) - want)[:8]}")
+            for side in ("best", "worst"):
+                if (n := sum(c["side"] == side for c in r["calls"])) != k:
+                    raise SchemaError(f"mark exactly {k} stocks as {side}, not {n}")
+            if min(c["p_beat"] for c in r["calls"] if c["side"] == "best") < max(
+                    c["p_beat"] for c in r["calls"] if c["side"] == "worst"):
+                raise SchemaError("a worst stock has a higher p_beat than a best one")
 
         r = self._ask("rate_sheet", prompt, SHEET_SCHEMA, {}, check)
         return {c["ticker"].upper(): c for c in r["calls"]}

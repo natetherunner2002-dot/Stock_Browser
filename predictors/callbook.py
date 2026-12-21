@@ -113,10 +113,12 @@ class Book:
 
 
 def edge(call):
-    """What following the call would have earned over SPY after costs, or None when it had no opinion."""
-    if "void" in call or abs(call["p_beat"] - 0.5) < COUNTS_FROM:
-        return None
-    return (1 if call["p_beat"] > 0.5 else -1) * call["excess_pct"] - COST_PCT
+    """What following the call would have earned over SPY after costs, or None when it had no opinion. A call can name
+    its side outright (lean 1, -1 or 0: Patrick's best and worst of the sheet); otherwise the probability decides."""
+    lean = call.get("lean")
+    if lean is None:
+        lean = 0 if abs(call["p_beat"] - 0.5) < COUNTS_FROM else 1 if call["p_beat"] > 0.5 else -1
+    return None if "void" in call or not lean else lean * call["excess_pct"] - COST_PCT
 
 
 def t_score(daily, lag):

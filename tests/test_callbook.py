@@ -51,6 +51,8 @@ class Scoring(unittest.TestCase):
         self.assertAlmostEqual(cb.edge(r), 7.9)
         self.assertAlmostEqual(cb.edge({**r, "p_beat": 0.4}), -8.1)
         self.assertIsNone(cb.edge({**r, "p_beat": 0.51}))
+        self.assertAlmostEqual(cb.edge({**r, "p_beat": 0.51, "lean": -1}), -8.1)
+        self.assertIsNone(cb.edge({**r, "p_beat": 0.6, "lean": 0}))
         self.assertIn("void", cb.result(c, [bar("2026-12-22", 50, 51)], spy))
 
     def test_book_keeps_one_call_per_day_and_settles_once(self):
