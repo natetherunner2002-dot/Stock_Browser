@@ -1,0 +1,94 @@
+# The call book (examples/call_book.py): predictions on many stocks, written down before the open and scored later
+# against the S&P 500. No orders. Quinn reads new earnings reports and filings (SEC, free) and Patrick rates about 30
+# stocks a day; both run on Claude. Clayton, Dillon's headlines and the chart setups are free.
+# Paid caps: $0.90 a run, $3.50 a week, and never past $15 a week for all of Nate's agents together.
+# Records: the signal-book branch (open.jsonl, settled.jsonl, report.md, weights.json). Each run is a normal commit, so
+# the history shows every call was saved before its outcome.
+# Schedules only fire from main. Repo variable CALL_BOOK=off pauses them.
+# Pushing call-book-test.env on the branch does a test run: MODE=mock is free and saves nothing.
+name: Call book
+on:
+  schedule:
+    - cron: "40 22 * * 1-5"   # 5:40 PM New York in winter: score old calls, today's sheet, after-close reports
+    - cron: "37 12 * * 1-5"   # 7:37 AM: reports that came out before the open
+  workflow_dispatch:
+    inputs:
+      code_ref:
+        description: "Branch or commit with the code"
+        default: "claude/signal-tracks"
+      mode:
+        type: choice
+        options: [claude, mock]
+        default: claude
+  push:
+    branches: [claude/signal-tracks]
+    paths: [call-book-test.env]
+permissions:
+  contents: write   # only to save records on the signal-book branch
+concurrency:
+  group: call-book
+  cancel-in-progress: false
+jobs:
+  book:
+    if: github.event_name != 'schedule' || vars.CALL_BOOK != 'off'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.code_ref || (github.event_name == 'push' && github.sha) || 'claude/signal-tracks' }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy "anthropic>=2.17,<3"
+      - name: Tests (push only; no paid calls)
+        if: github.event_name == 'push'
+        run: python3 -m unittest discover -s tests > /dev/null
+      - name: Records so far, and the other agents' records and spend logs
+        run: |
+          if git ls-remote --exit-code --heads origin signal-book >/dev/null; then
+            git fetch -q --depth 1 origin signal-book
+            git worktree add data/book FETCH_HEAD
+            git -C data/book checkout -q -B signal-book
+          else
+            git worktree add --orphan -b signal-book data/book
+          fi
+          for b in daily-rounds live-reps chase-watch; do
+            git fetch -q --depth 1 origin "$b" && git worktree add "data/$b" FETCH_HEAD
+          done
+      - name: Call book
+        env:
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}   # an email; the SEC refuses scripts without one
+          MODE: ${{ inputs.mode || 'claude' }}
+        run: |
+          set -o pipefail
+          if [ "${{ github.event_name }}" = "push" ]; then . ./call-book-test.env; fi
+          echo "MODE=$MODE" >> "$GITHUB_ENV"
+          extra=()
+          if [ "$MODE" = "claude" ]; then
+            extra=(--claude --allow-spend)
+            [ -n "$TOWERS_KEY" ] && export TOWERS_URL=https://agent-towers.onrender.com/events
+          fi
+          python3 examples/call_book.py --store data/book --rounds data/daily-rounds \
+            --spend-log 'data/daily-rounds/claude_spend.jsonl' --spend-log 'data/daily-rounds/grok_spend.jsonl' \
+            --spend-log 'data/daily-rounds/intraday_claude_spend.jsonl' --spend-log 'data/daily-rounds/intraday_grok_spend.jsonl' \
+            --spend-log 'data/live-reps/spend-*.jsonl' --spend-log 'data/chase-watch/chase_x_spend.jsonl' \
+            "${extra[@]}" | tee run.txt
+          cat data/book/report.md
+      - name: Save the records
+        if: always() && env.MODE == 'claude'
+        run: |
+          cd data/book
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing new to save."; exit 0; fi
+          git -c user.name="call-book bot" -c user.email="actions@users.noreply.github.com" \
+            commit -q -m "Call book $(TZ=America/New_York date +%F' '%H:%M) ET"
+          git push -q origin signal-book
+      - name: Summary
+        if: always()
+        run: |
+          { echo '```'; cat run.txt 2>/dev/null; echo '```'; cat data/book/report.md 2>/dev/null; } >> "$GITHUB_STEP_SUMMARY"

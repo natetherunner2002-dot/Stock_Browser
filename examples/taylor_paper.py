@@ -48,7 +48,9 @@ MAX_HOLD_DAYS = 10
 def approved(record):
     """Who approved the trade, checked against the record itself (council.py sets trade["approved_by"]):
     vote = two yes votes; gap_and_go_rule = a gap-and-go with the setup rules on; patrick_breakout = a breakout
-    with Patrick's yes; starter = a small position no bigger than the round's starter_usd."""
+    with Patrick's yes; starter = a small position no bigger than the round's starter_usd; weighted_vote = more than
+    half of the voters' weight said yes, with the weights saved in the round; proven_setup = a setup whose saved
+    weight is above 1."""
     trade, votes, rules = record["trade"], record.get("votes", {}), record.get("rules", {})
     kind = trade.get("approved_by", "vote")
     yes = sum(votes.get(agent, {}).get("vote") == "yes" for agent in ("Patrick", "Matthew", "Clayton"))
@@ -62,6 +64,13 @@ def approved(record):
     elif kind == "patrick_breakout":
         ok = (rules.get("setup_rules") is True and trade.get("setup") == "breakout"
               and votes.get("Patrick", {}).get("vote") == "yes")
+    elif kind == "weighted_vote":
+        weights = {a: float((record.get("vote_weights") or {}).get(a, 1)) for a in ("Patrick", "Matthew", "Clayton")}
+        ok = (bool(record.get("vote_weights")) and all(0 <= w <= 1.5 for w in weights.values())
+              and sum(w for a, w in weights.items() if votes.get(a, {}).get("vote") == "yes") > sum(weights.values()) / 2)
+    elif kind == "proven_setup":
+        ok = (rules.get("setup_rules") is True and trade.get("setup") in ("gap_and_go", "breakout")
+              and 1 < float((record.get("setup_weights") or {}).get(trade["setup"], 1)) <= 1.5)
     elif kind == "starter":
         cap = Decimal(str(rules.get("starter_usd", 0)))
         ok = cap > 0 and Decimal(str(trade["qty"])) * Decimal(str(trade["entry_usd"])) <= cap + Decimal("0.01")
