@@ -1,0 +1,39 @@
+# Read-only, free: can the Alpaca Paper account short, and which stocks would the bear-market short pick today? No orders.
+name: Short check (read-only)
+on:
+  push:
+    branches: [claude/short-check]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+      ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+      ALPACA_PAPER_KEY_ID: ${{ secrets.ALPACA_PAPER_KEY_ID || secrets.ALPACA_API_KEY_ID }}
+      ALPACA_PAPER_SECRET_KEY: ${{ secrets.ALPACA_PAPER_SECRET_KEY || secrets.ALPACA_API_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy
+      - run: |
+          python3 - <<'PY'
+          from examples.taylor_paper import PaperAlpaca
+          from predictors import regimes
+          from predictors.market_data import AlpacaData, alpaca_cases
+          api = PaperAlpaca()
+          a = api.request("/account")
+          print("status", a.get("status"), "shorting_enabled", a.get("shorting_enabled"), "no_shorting", api.request("/account/configurations").get("no_shorting"))
+          data = AlpacaData()
+          print("regime", regimes.block_for_data(data)[1])
+          cases = alpaca_cases(mode="live", data=data, scan="both", top=12, setups=True, shorts=2, log=lambda m: print(str(m)[:400]))
+          for c in cases:
+              s = c.get("setup")
+              if s:
+                  x = api.request("/assets/" + c["ticker"])
+                  print(c["as_of"], c["ticker"], c["prior_closes_usd"][-1], s["name"], s["volume_x"], "shortable", x.get("shortable"), "etb", x.get("easy_to_borrow"))
+          PY
