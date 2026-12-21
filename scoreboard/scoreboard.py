@@ -30,7 +30,7 @@ def spy_closes(start, end):
         try:
             q = urlencode({"timeframe": "1Day", "start": start.isoformat(), "end": min(datetime.combine(end + timedelta(days=1), datetime.min.time(), NY),
                                                            datetime.now(NY) - timedelta(minutes=16)).isoformat(),
-                           "feed": feed, "adjustment": "all", "limit": 50})
+                           "feed": feed, "adjustment": "all", "limit": 1000})
             bars = get(DATA, "/stocks/SPY/bars?" + q).get("bars") or []
             if bars:
                 return {datetime.fromisoformat(b["t"].replace("Z", "+00:00")).astimezone(NY).date().isoformat(): b["c"]
