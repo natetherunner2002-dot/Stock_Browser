@@ -30,6 +30,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from predictors.claude_provider import ClaudeError, ClaudeProvider, RoutedProvider, SpendCap, SpendCapError  # noqa: E402
 from predictors import callbook  # noqa: E402
+from predictors import coach  # noqa: E402
 from predictors import lessons  # noqa: E402
 from predictors import regimes  # noqa: E402
 from predictors import report_feedback  # noqa: E402
@@ -107,6 +108,14 @@ def make_providers(args, state, emit):
                                              log_path=str(state.claude_log)))
         provider = RoutedProvider({BULL: claude}, default=provider)
     return provider, claude
+
+
+def make_coach_provider(args, state, log_name, run_limit=coach.RUN_LIMIT):
+    """Claude, for the final call when agents are failing (predictors/coach.py). None when he is off or unpaid."""
+    if not (coach.enabled() and args.patrick == "claude" and args.allow_spend):
+        return None
+    return ClaudeProvider(model=coach.MODEL, effort="medium", allow_spend=True, max_tokens=coach.MAX_TOKENS,
+                          cap=coach.WeekCap(state.root, log_name, run_limit=run_limit))
 
 
 def make_review_providers(args, state, emit):
@@ -195,7 +204,7 @@ def settle(state, data, provider, emit, log=print, now=None, matthew=None, free_
     return done
 
 
-def decide(args, state, data, provider, emit, cameron_provider=None, log=print, store=None):
+def decide(args, state, data, provider, emit, cameron_provider=None, log=print, store=None, coach_provider=None):
     """Scan, research and run today's council rounds; each is saved as pending.
 
     store: the lessons memory. Patrick reads his live lessons in his prompt, Clayton uses his re-tuned call
@@ -219,11 +228,13 @@ def decide(args, state, data, provider, emit, cameron_provider=None, log=print, 
             if regime:
                 c["team"]["regime_line"] = f"Market regime today: {regime}."
     return run_cases(args, state, cases, provider, emit, cameron_provider, log=log, store=store,
-                     benchmark=lambda case: spy.get(case["as_of"]), regime_note=regime_note, regime=regime)
+                     benchmark=lambda case: spy.get(case["as_of"]), regime_note=regime_note, regime=regime,
+                     coach_provider=coach_provider)
 
 
 def run_cases(args, state, cases, provider, emit, cameron_provider=None, log=print, store=None, taylor=None,
-              benchmark=lambda case: None, cost_check=None, regime_note="", regime=None):
+              benchmark=lambda case: None, cost_check=None, regime_note="", regime=None,
+              coach_provider=None):
     """Cameron's research, then a council round per case, each saved as pending. Used by the morning round
     and by the all-day watch (examples/intraday_watch.py). cost_check(case) may return a reason to stop
     before a case (the watch's daily cap)."""
@@ -236,6 +247,12 @@ def run_cases(args, state, cases, provider, emit, cameron_provider=None, log=pri
         log(f"Track records in use: votes {taylor.vote_weights or 'equal'}, setups {taylor.setup_weights or 'equal'}")
     rounds, costs, stopped = [], {"Cameron": 0.0}, None
     use_team = team.enabled()
+    failing, record = {}, (0, 0)
+    if coach_provider:
+        past = lessons.settled_results(state.root)
+        failing, record = coach.struggles(past, card, card_day), coach.track_record(past)
+        log("Needs help, so Claude makes the final call: " + "; ".join(f"{a} ({w})" for a, w in failing.items())
+            if failing else "Nobody is failing; the team decides on its own.")
     for case in cases:
         if cost_check and (why := cost_check(case)):
             stopped = f"{case['ticker']}: not started, {why}"
@@ -278,6 +295,15 @@ def run_cases(args, state, cases, provider, emit, cameron_provider=None, log=pri
                 hist = team.stock_history(state.root, case["ticker"])
                 bull.lessons = report_feedback.join(team.team_brief(case, BULL, hist), bull.lessons)
                 bear.lessons = report_feedback.join(team.team_brief(case, BEAR, hist), bear.lessons)
+            helper = None
+            if coach_provider:
+                advised = (bull, bear) if use_openai else (bull,)
+                for debater in advised:
+                    debater.lessons = report_feedback.join(debater.lessons,
+                                                           coach.latest_advice(state.root, debater.name, card_day))
+                    if debater.name in failing:
+                        debater.help = coach.help_block(failing[debater.name])
+                helper = coach.Coach(coach_provider, failing, record)
             if getattr(args, "paper_learning", False):
                 for debater in (bull, bear):
                     debater.paper_learning = ballot_guidance(state.ledger, debater.name)
@@ -286,7 +312,8 @@ def run_cases(args, state, cases, provider, emit, cameron_provider=None, log=pri
                                     chat_title=(f"All-day watch: {case['ticker']}" if case.get("intraday") else
                                                 f"Pre-market round: {case['ticker']}"),
                                     matthew_rebuttal=use_openai,
-                                    ask=(lambda pub, a, say: team.ask_teammates(pub, a, say)) if use_team else None)
+                                    ask=(lambda pub, a, say: team.ask_teammates(pub, a, say)) if use_team else None,
+                                    coach=helper)
         except (SpendCapError, ClaudeError, OpenAIError) as e:
             stopped = f"{case['ticker']}: stopped, {e}"
             log(stopped)
@@ -465,7 +492,11 @@ def main(argv=None, data=None, now=None):
                                                   report_feedback.prompt_block(card, "Cameron", today))
                 return xp.report(ticker, days=max(1, min(7, args.cameron_days)))
         try:
-            rounds, costs, stopped = decide(args, state, data, provider, emit, cam, store=store)
+            coach_provider = make_coach_provider(args, state, state.claude_log.name)
+            rounds, costs, stopped = decide(args, state, data, provider, emit, cam, store=store,
+                                            coach_provider=coach_provider)
+            if coach_provider:
+                costs["Claude"] = coach_provider.cap.run_spent
         except MarketDataError as e:
             print(f"Alpaca: {e}")
             return 1
@@ -481,6 +512,7 @@ def main(argv=None, data=None, now=None):
     costs["Patrick"] = (claude.cap.run_spent if claude else 0.0) + (review_claude.cap.run_spent if review_claude else 0.0)
     state.add_costs(today, costs)
     summary["costs_usd"] = {"Cameron": round(costs["Cameron"], 4), "Patrick": round(costs["Patrick"], 4),
+                            "Claude_final_calls": round(costs.get("Claude", 0.0), 4),
                             "Patrick_reviews_part": round(review_claude.cap.run_spent if review_claude else 0.0, 4)}
     if claude:
         summary["claude_total_spent_usd"] = round(claude.cap.total_spent(), 4)
@@ -508,7 +540,8 @@ def main(argv=None, data=None, now=None):
             }
     report_path.write_text(json.dumps(summary, indent=1))
     state.ledger.verify()
-    print(f"\nSpend today: Cameron ${costs['Cameron']:.4f}, Patrick ${costs['Patrick']:.4f}. "
+    print(f"\nSpend today: Cameron ${costs['Cameron']:.4f}, Patrick ${costs['Patrick']:.4f}, "
+          f"Claude's final calls ${costs.get('Claude', 0.0):.4f}. "
           f"Pending rounds: {len(state.pending())}.")
     if sender.urls:
         print(f"Towers: {sender.accepted} of {sender.sent} events accepted")

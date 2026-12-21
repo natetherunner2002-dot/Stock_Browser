@@ -307,6 +307,8 @@ def team_brief(case, name, history=None):
         lines.append(f"{who} found: {f.get('text', '')[:200]}")
     if t.get("regime_line"):
         lines.append(t["regime_line"])
+    lines.append("If you are unsure or have been losing, say so and ask a teammate or Claude, who runs the team, for help. "
+                 "When someone is failing, Claude makes the final call after the vote.")
     lines.append("This stock's recent council history: " + ("; ".join(history) if history else "none, first time."))
     return "\n".join(lines)
 
