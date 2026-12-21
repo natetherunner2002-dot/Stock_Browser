@@ -106,7 +106,14 @@ def main():
     fills = [{"symbol": o["symbol"], "side": o["side"], "qty": o["filled_qty"], "price": o["filled_avg_price"],
               "at": o["filled_at"], "id": o["client_order_id"]}
              for o in get(PAPER, "/orders?" + q) if o.get("filled_at")]
-    out = {"generated_at": datetime.now(NY).isoformat(timespec="seconds"), "baseline": b, "baseline_equity": base_eq,
+    open_orders = [{"symbol": o["symbol"], "side": o["side"], "type": o["type"], "qty": o["qty"],
+                    "stop_price": o.get("stop_price"), "tif": o["time_in_force"], "status": o["status"],
+                    "id": o["client_order_id"], "created_at": o["created_at"]}
+                   for o in get(PAPER, "/orders?status=open&limit=100")]
+    recent = [{"symbol": o["symbol"], "type": o["type"], "status": o["status"], "tif": o["time_in_force"],
+               "id": o["client_order_id"], "created_at": o["created_at"]}
+              for o in get(PAPER, "/orders?" + urlencode({"status": "all", "limit": 20, "direction": "desc"}))]
+    out = {"open_orders": open_orders, "recent_orders": recent, "generated_at": datetime.now(NY).isoformat(timespec="seconds"), "baseline": b, "baseline_equity": base_eq,
            "budget_usd": a.budget, "spy_feed": feed, "account_equity": float(acct["equity"]), "today_priced_at": priced, "days": rows,
            "positions": positions, "fills_since_baseline": fills}
     a.out.mkdir(parents=True, exist_ok=True)
