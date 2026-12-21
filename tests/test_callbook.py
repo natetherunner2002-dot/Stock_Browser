@@ -133,6 +133,14 @@ class Filings(unittest.TestCase):
         self.assertEqual((len(added), len(gone), reused), (1, 1, 0.5))
         self.assertIn("material slowdown", added[0])
 
+    def test_managements_discussion_comes_first(self):
+        toc = ["Management's Discussion and Analysis 20", "Quantitative and Qualitative Disclosures About Market Risk 40"]
+        body = ["Risk one", "Item 7. Management\u2019s Discussion and Analysis", "Sales", "Margins",
+                "Item 7A. Quantitative and Qualitative Disclosures about Market Risk", "Notes"]
+        got = filings.discussion_first("\n".join(toc + body)).split("\n")
+        self.assertEqual(got[1:3], ["Sales", "Margins"])
+        self.assertEqual(sorted(got), sorted(toc + body))
+
     def test_exhibit_99_only(self):
         sub = ("<DOCUMENT>\n<TYPE>8-K\n<FILENAME>a.htm\n<TEXT><p>cover</p></TEXT>\n</DOCUMENT>"
                "<DOCUMENT>\n<TYPE>EX-99.1\n<FILENAME>b.htm\n<TEXT><p>Record&nbsp;results</p><script>x</script></TEXT>\n</DOCUMENT>"

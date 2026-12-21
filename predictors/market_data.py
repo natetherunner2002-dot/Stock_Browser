@@ -285,9 +285,9 @@ def live_case(symbol, bars, history=HISTORY_DAYS, now=None, bench_bars=None):
 def scan_score(case, stats):
     """How promising a case looks before any vote: a Clayton call counts most, then
     how much single-stock news there is and how one-sided it is."""
-    from .providers import _sentiment
+    from .headlines import research_lean
     confident = stats["call"]
-    net = sum(_sentiment(r["finding"]) for r in case["research"])
+    net = sum(research_lean(r) for r in case["research"])
     return round(2.0 * confident + 0.2 * min(len(case["research"]), 5) + 0.3 * min(abs(net), 3)
                  + min(abs(stats["z"]), 0.2) * 2.5, 3)
 

@@ -35,6 +35,7 @@ from predictors import lessons  # noqa: E402
 from predictors import regimes  # noqa: E402
 from predictors import report_feedback  # noqa: E402
 from predictors import team  # noqa: E402
+from predictors.headlines import read  # noqa: E402
 from predictors.chat import GroupChat  # noqa: E402
 from predictors.paper_learning import ballot_guidance, broker_reviews  # noqa: E402
 from predictors.openai_provider import OpenAIError, OpenAIProvider  # noqa: E402
@@ -51,7 +52,7 @@ def cameron_research(report):
     """Cameron's X report as research items: a summary item, then one item per post (dated by the post)."""
     items = [{"agent": "Cameron", "ticker": report["ticker"], "source": report["source"],
               "timestamp": report["timestamp"], "finding": report["finding"][:400],
-              "uncertainty": report["uncertainty"][:450], "links": report.get("source_links", [])[:8]}]
+              "uncertainty": report["uncertainty"][:450], "links": report.get("source_links", [])[:8], "lean": 0}]
     for kind, key in (("Fact", "facts"), ("Speculation", "speculation")):
         for i in report.get(key, [])[:4]:
             label = "Unconfirmed claim (small or unverified account)" if i.get("unconfirmed") else kind
@@ -60,7 +61,10 @@ def cameron_research(report):
             items.append({"agent": "Cameron", "ticker": report["ticker"],
                           "source": f"X post by @{i['author']}" + (f" ({tier})" if tier else ""),
                           "timestamp": i["posted_at"], "finding": f"{label}: {i['claim']}"[:300],
-                          "uncertainty": cameron_x.item_uncertainty(i, kind), "links": [i["url"]]})
+                          "uncertainty": cameron_x.item_uncertainty(i, kind), "links": [i["url"]],
+                          # Only a sourced fact may help choose the trade's direction; guesses are for the debate.
+                          "lean": (read(i["claim"], report["ticker"])["lean"]
+                                   if kind == "Fact" and not i.get("unconfirmed") else 0)})
     return items
 
 

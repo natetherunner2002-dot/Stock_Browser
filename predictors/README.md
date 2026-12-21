@@ -262,3 +262,19 @@ refresh with `python3 -m predictors.market_data --refresh-sp500`) and keeps the 
 `scan_score`: a confident Clayton counts most, then the amount and one-sidedness of single-stock news.
 `--news` has Dillon (`dillon_news.py`, Drew's agent) attach real Benzinga headlines from Alpaca's free news
 feed, only those published before the decision close, skipping market wraps that name more than 3 tickers.
+
+## Reading headlines (predictors/headlines.py, 2026-12-21)
+
+Taylor picks a trade's direction from the research. Until now that used the practice word list, which matched letters
+anywhere ("cut" in "Executive") and never asked who the news was about ("Goldman Sachs Downgrades Target" counted against
+Goldman). `read(headline, ticker)` first checks that the headline is about the company, then looks for whole phrases.
+Neutral is the default. It is free and uses no model.
+
+- Dillon leaves out headlines where the company only rates somebody else; the all-day watch no longer wakes on them.
+- Of Cameron's posts, only sourced facts can point a direction. Guesses still reach the debate.
+- Settled rounds keep both readings (`learning.reading`), and the call book scores both (`Dillon:reading` next to
+  `Dillon:headlines`), so new days show whether this helps.
+- On 70,000 headline tags (Apr 29 to Dec 7, 2026) neither reading predicted the next day well enough to trade on. This
+  fixes a misreading; it is not a proven edge.
+
+`team.stock_history` now also reads settled rounds. They have no "case", so every stock used to look like "first time".

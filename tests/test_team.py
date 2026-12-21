@@ -159,6 +159,15 @@ class TeamworkTest(unittest.TestCase):
         for must in ("Your output:", "AGAINST", "Who reads it:", "Patrick", "breakout", "up 3% in 5 days",
                      "2026-12-09: Patrick yes; traded; stock +1.20%"):
             self.assertIn(must, brief)
+        # a settled round as settle_council_round really saves it: no "case", just the ticker and case_id
+        with tempfile.TemporaryDirectory() as root:
+            Path(root, "settled", "2026-12-14").mkdir(parents=True)
+            Path(root, "settled", "2026-12-14", "r.json").write_text(json.dumps(
+                {"case_id": "BRK.B-2026-12-11", "ticker": "BRK.B", "votes": {}, "trade": None,
+                 "outcome": {"return_pct": 0.41, "trade_return_pct": -1.37}}))
+            self.assertEqual(team.stock_history(root, "BRK.B"), [
+                "2026-12-11: no vote; no trade; stock +0.41% next session, the proposed trade -1.37%"])
+            self.assertEqual(team.stock_history(root, "MSFT"), [])
         self.assertIn("none, first time", team.team_brief(case("NEW"), "Patrick", []))
 
     def test_team_mode_off_switch(self):

@@ -15,7 +15,7 @@ READER = "Quinn"
 
 READ_SCHEMA = {
     "type": "object", "additionalProperties": False,
-    "required": ["what_changed", "guidance", "tone", "already_priced", "against", "p_beat", "summary"],
+    "required": ["what_changed", "guidance", "tone", "already_priced", "against", "p_beat", "side", "summary"],
     "properties": {
         "what_changed": {"type": "array", "minItems": 1, "maxItems": 6,
                          "items": {"type": "string", "minLength": 1, "maxLength": 300}},
@@ -24,6 +24,7 @@ READ_SCHEMA = {
         "already_priced": {"type": "string", "minLength": 1, "maxLength": 300},
         "against": {"type": "string", "minLength": 1, "maxLength": 300},
         "p_beat": {"type": "number", "minimum": 0, "maximum": 1},
+        "side": {"type": "string", "enum": ["beat", "trail"]},
         "summary": {"type": "string", "minLength": 1, "maxLength": 300},
     },
 }
@@ -68,6 +69,8 @@ class Quinn(PredictionAgent):
                         f"of the filing is reused wording)", "Sentences from the previous one that are gone")
         else:
             new, old = f"The new {what}", f"The previous {what}"
+        if docs.get("old_filed"):
+            old += f", filed {docs['old_filed']}"
         prompt = (
             f"{ticker} filed a new {what} on {filing['filed']}.\n"
             f"Recent prices: {prices}\n\n"
@@ -75,8 +78,15 @@ class Quinn(PredictionAgent):
             f"<previous title=\"{old}\">\n{docs['old'] or '(none available)'}\n</previous>\n\n"
             f"What changed that matters to the share price? In already_priced, say how much of it the move so far "
             f"already reflects. In against, give the best reason your call is wrong. {SCORING}"
+            f"In side, name the likelier outcome, beat or trail the S&P 500, however thin the edge: every reading is "
+            f"graded on it, and p_beat must agree with it."
         )
-        return self._ask("read_filing", prompt, READ_SCHEMA, {"ticker": ticker}, lambda r: None)
+
+        def check(r):
+            if (r["side"] == "beat" and r["p_beat"] < 0.5) or (r["side"] == "trail" and r["p_beat"] > 0.5):
+                raise SchemaError("side and p_beat disagree")
+
+        return self._ask("read_filing", prompt, READ_SCHEMA, {"ticker": ticker}, check)
 
 
 class SheetPatrick(PredictionAgent):

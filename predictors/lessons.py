@@ -24,6 +24,8 @@ from datetime import date
 
 from .clayton_stats import YEAR, analyze, bench_for, closes_for
 from .clayton_stats import Z_CALL as BASE_Z_CALL
+from .headlines import research_lean
+from .providers import _sentiment
 
 LESSONS_FILE = "lessons.json"
 LOG_FILE = "lessons_log.jsonl"
@@ -83,6 +85,11 @@ def digest(rec):
         out["cameron"] = {"items": len(items), "speculation": spec, "unvetted": unvetted}
     prop = rec.get("proposal") or {}
     out["proposal_from"] = "research" if "research leans" in prop.get("why", "") else ("stats" if prop else None)
+    research = pub.get("research", [])
+    if any("lean" in r for r in research):
+        # What the old word list would have said, next to the reading Taylor used, so the change can be judged later.
+        out["reading"] = {"lean": sum(research_lean(r) for r in research),
+                          "old_word_list": sum(_sentiment(r.get("finding", "")) for r in research)}
     return out
 
 

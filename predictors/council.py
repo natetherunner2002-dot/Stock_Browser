@@ -34,7 +34,8 @@ from .agents import COMMON, PredictionAgent
 from .chat import GroupChat
 from .ledger import utc_now
 from .clayton_stats import forecast as clayton_forecast
-from .providers import _sentiment, mock_review, parse_json
+from .headlines import research_lean
+from .providers import mock_review, parse_json
 from .setups import BREAKOUT, GAP_AND_GO
 from .round import TAYLOR, call_text, evidence_lines, public_view, score
 from .schema import FAILURE_CATEGORIES, PREDICTION_SCHEMA, REVIEW_SCHEMA, validate
@@ -187,7 +188,7 @@ class Taylor:
 
         Returns None when neither gives a direction. Size fills the position limit: fractional
         shares for buys when fractional_buys is on, whole shares for short sells."""
-        signal = sum(_sentiment(r["finding"]) for r in case["research"])
+        signal = sum(research_lean(r) for r in case["research"])
         setup = case.get("setup") if self.rules.setup_rules else None
         if setup:  # a tested setup is a long idea held for its tested period
             side, why = "BUY", setup["why"]
@@ -325,6 +326,12 @@ class Taylor:
 
 # ------------------------------------------------------------------ the three voters
 
+def _for_reading(research):
+    """Research as the debaters see it: without Taylor's bookkeeping (his copy of the headline and its lean), so
+    they judge the news themselves."""
+    return [{k: v for k, v in r.items() if k not in ("headline", "about", "lean")} for r in research]
+
+
 class DebateAgent(PredictionAgent):
     """Patrick (bull) or Matthew (bear): a model argues one side, then votes honestly."""
 
@@ -348,7 +355,7 @@ class DebateAgent(PredictionAgent):
             f"Benchmark ({case.get('benchmark', 'market')}) expected return: "
             f"{case.get('benchmark_expected_return_pct', 0.0)}%\n"
             f"Clayton's statistics forecast:\n{json.dumps(_stats_brief(stats), indent=2)}\n"
-            f"Research reports:\n{json.dumps(case['research'], indent=2)}\n\n"
+            f"Research reports:\n{json.dumps(_for_reading(case['research']), indent=2)}\n\n"
             f"Argue {self.stance.upper()} this trade. Set stance to \"{self.stance}\". Give your main points, the "
             f"risks or counterpoints you see, your assumptions, the probability (0-1) that the trade makes money, "
             f"the expected % return of the trade itself (positive means the trade profits), and a short summary.\n"

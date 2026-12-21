@@ -9,6 +9,7 @@ New calls each run (whichever apply):
   Quinn:report       each new 10-Q / 10-K, read against the last one (paid)
   Clayton:sheet      every stock where his statistics lean one way (free)
   Dillon:headlines   every stock whose headlines since the last close lean one way (free)
+  Dillon:reading     the same headlines, read by predictors/headlines.py (free)
   Setups:<name>      every gap-and-go and breakout, over its tested 10-day hold (free)
   Patrick/Matthew:council   their votes in the morning rounds, scored open to close (read from the records)
 
@@ -50,7 +51,7 @@ class MockProvider(ModelProvider):
 
     def generate(self, request):
         if request.task == "read_filing":
-            return json.dumps({"what_changed": ["test"], "guidance": "none given", "tone": "same", "p_beat": 0.5,
+            return json.dumps({"what_changed": ["test"], "guidance": "none given", "tone": "same", "p_beat": 0.5, "side": "beat",
                                "already_priced": "test", "against": "test", "summary": "Mock reading."})
         rows = [json.loads(x) for x in request.prompt.split("\n") if x.startswith('{"ticker"')]
         k = max(1, len(rows) // 4)
@@ -119,6 +120,12 @@ def free_calls(bars, news, now, z_call=None):
         if s := detect(b):
             setups[t] = s
             out.append(cb.make_call("Setups", s["name"], t, 0.5 + LEAN, now, horizon=s["hold_days"], why=s["why"]))
+        # Two readings of the same headlines, scored side by side: the old word list, and the reader the council
+        # uses since 2026-12-22 (predictors/headlines.py). Only new days can say which one is worth more.
+        lean = sum(r["lean"] for r in news.get(t, []))
+        if lean:
+            out.append(cb.make_call("Dillon", "reading", t, 0.5 + math.copysign(LEAN, lean), now,
+                                    why=f"{lean:+d} over {len(news[t])} headline(s)"))
         lean = sum(_sentiment(r["finding"]) for r in news.get(t, []))
         if lean:
             out.append(cb.make_call("Dillon", "headlines", t, 0.5 + math.copysign(LEAN, lean), now,
@@ -172,7 +179,7 @@ def read_filings(args, edgar, reader, bars, seen, now, emit, log):
             log(f"Quinn: stopped at {args.max_filings} filings this run")
             break
         try:
-            docs = filings.compare(edgar, f, prior)
+            docs = {**filings.compare(edgar, f, prior), "old_filed": prior["filed"] if prior else None}
             n = numbers(bars[t])
             prices = (f"close ${n['close']:g} on {bars[t][-1][0]}; {n['d1']:+.1f}% that day, {n['d5']:+.1f}% over 5 days, "
                       f"{n['d20']:+.1f}% over 20, {n['d60']:+.1f}% over 60 (S&P 500 {numbers(bars[BENCHMARK])['d5']:+.1f}% "
@@ -194,8 +201,8 @@ def read_filings(args, edgar, reader, bars, seen, now, emit, log):
                                   why=r["summary"], form=f["form"], filed=f["filed"], link=filings.link(f),
                                   compared_with=prior["filed"] if prior else None, reused=docs["reused"],
                                   guidance=r["guidance"], tone=r["tone"], what_changed=r["what_changed"],
-                                  against=r["against"]))
-        log(f"Quinn: {t} {f['form']} ({f['kind']}) p={r['p_beat']:.2f}, guidance {r['guidance']}, tone {r['tone']}: {r['summary']}")
+                                  against=r["against"], lean=1 if r["side"] == "beat" else -1))
+        log(f"Quinn: {t} {f['form']} ({f['kind']}) p={r['p_beat']:.2f} ({r['side']}), guidance {r['guidance']}, tone {r['tone']}: {r['summary']}")
         emit({"type": "research", "agent": "Quinn", "id": f"quinn-{f['acc']}", "source": f"SEC {f['form']}",
               "symbols": [t], "links": [filings.link(f)],
               "summary": f"{r['summary']} Odds it beats the S&P 500 over {cb.HORIZON} sessions: {r['p_beat']:.0%}. "
@@ -230,7 +237,7 @@ def run(args, data, edgar, provider, emit, now, log=print):
     else:
         names = [t for t in bars if t != BENCHMARK]
         articles = data.news(names, close_time_utc(raw[BENCHMARK][-2][0]), now, max_pages=40)
-        news = {t: r for t in names if (r := reports_from_articles(articles, t))}
+        news = {t: r for t in names if (r := reports_from_articles(articles, t, everything=True))}
         z_call = lessons.load(Path(args.rounds))["settings"]["Clayton"]["z_call"] if args.rounds else None
         free, setups = free_calls(bars, news, now, z_call)
         new += book.add(free)
