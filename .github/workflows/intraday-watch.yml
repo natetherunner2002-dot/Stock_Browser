@@ -18,7 +18,7 @@ on:
     inputs:
       code_ref:
         description: "Branch with the agents' code"
-        default: "1bf1a7010f91ef12fb67e3e247381884d4a05ed8"
+        default: "247ff6d23b621d50d1e058f44b8119f1cde32f8a"
       mode:
         type: choice
         options: [auto, scan, settle]
@@ -57,7 +57,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.code_ref || (github.event_name == 'push' && github.sha) || '1bf1a7010f91ef12fb67e3e247381884d4a05ed8' }}
+          ref: ${{ inputs.code_ref || (github.event_name == 'push' && github.sha) || '247ff6d23b621d50d1e058f44b8119f1cde32f8a' }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -91,6 +91,7 @@ jobs:
           X_SOURCE: ${{ vars.X_SOURCE || 'auto' }}
           TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
           TEAM_MODE: ${{ vars.TEAM_MODE || 'on' }}
+          CLAUDE_COACH: ${{ vars.CLAUDE_COACH || 'on' }}
           CALL_BOOK_WEIGHTS: ${{ runner.temp }}/weights.json
           # Same account size as the morning round and the paper pilot (without these, the all-day Taylor used the
           # small default budget and ran out of cash after a few trades: ATO starter sized $0.02 on 2026-12-15).
