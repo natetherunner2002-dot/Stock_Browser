@@ -21,7 +21,7 @@ on:
         options: [claude, mock]
         default: claude
   push:
-    branches: [claude/signal-tracks]
+    branches: [claude/call-book-test]
     paths: [call-book-test.env]
 permissions:
   contents: write   # only to save records on the signal-book branch
@@ -71,16 +71,16 @@ jobs:
           extra=()
           if [ "$MODE" = "claude" ]; then
             extra=(--claude --allow-spend)
-            [ -n "$TOWERS_KEY" ] && export TOWERS_URL=https://agent-towers.onrender.com/events
+            :
           fi
-          python3 examples/call_book.py --store data/book --rounds data/daily-rounds \
+          python3 examples/call_book.py --store data/scratch --rounds data/daily-rounds \
             --spend-log 'data/daily-rounds/claude_spend.jsonl' --spend-log 'data/daily-rounds/grok_spend.jsonl' \
             --spend-log 'data/daily-rounds/intraday_claude_spend.jsonl' --spend-log 'data/daily-rounds/intraday_grok_spend.jsonl' \
             --spend-log 'data/live-reps/spend-*.jsonl' --spend-log 'data/chase-watch/chase_x_spend.jsonl' \
             "${extra[@]}" | tee run.txt
-          cat data/book/report.md
+          cat data/scratch/open.jsonl | grep Patrick:sheet | cut -c1-420; cat data/scratch/spend.jsonl
       - name: Save the records
-        if: always() && env.MODE == 'claude'
+        if: always() && false
         run: |
           cd data/book
           git add -A
