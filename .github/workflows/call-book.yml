@@ -67,6 +67,7 @@ jobs:
         run: |
           set -o pipefail
           if [ "${{ github.event_name }}" = "push" ]; then . ./call-book-test.env; fi
+          if [ "$MODE" = "probe" ]; then echo "MODE=probe" >> "$GITHUB_ENV"; python3 examples/smallcap_probe.py | tee run.txt; exit 0; fi
           echo "MODE=$MODE" >> "$GITHUB_ENV"
           extra=()
           if [ "$MODE" = "claude" ]; then
