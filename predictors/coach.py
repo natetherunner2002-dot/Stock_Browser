@@ -188,7 +188,9 @@ class Coach(PredictionAgent):
             f"{stands} Your ruling is final: go or no_go. no_go stops the trade. go on a trade the team turned down "
             f"buys a small ${starter_usd:g} starter. Taylor's risk checks still apply after you.\n"
             f"Give your probability (0-1) that the trade makes money and a short plain reason. In advice, answer "
-            f"each agent who asked for help with one specific thing to do better next time; leave the others empty."
+            f"each agent who asked for help with one specific thing to do better next time; leave the others empty. "
+            f"Patrick and Matthew are models and will read it next round; Clayton and Taylor run on fixed code, so "
+            f"theirs should be one rule change for Nate to consider."
         )
         self.problem = None
         try:
