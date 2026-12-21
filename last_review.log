@@ -1,0 +1,24 @@
+24 practice ideas, 14 mistakes to review
+  short_momentum_losers TTD   turned it down and it made money: [too_cautious] When the edge is near a coin flip with low confidence, don't skip a setup that matches a known pattern with a clear mechanism; a strong recent pop in a laggard can still be a reasonable short, so check the setup's historical hit rate first.
+  short_breakdown       FIS   turned it down and it made money: [too_cautious] When a breakdown setup has volume confirmation and a clear trend, don't skip it just because volatility is high and the edge looks small; a 0.47 estimate near a coin flip is still worth taking if the expected payoff is positive.
+  short_fade_runup      IBM   turned it down and it made money: [too_cautious] When a stretched run-up has a clear reversal setup and no known catalyst, weigh the base-rate edge instead of defaulting to skip at near-coin-flip confidence; a 0.49 estimate can still hide a profitable short.
+  short_breakdown       FIS   turned it down and it made money: [too_cautious] When a volume-confirmed breakdown to a 52-week low coincides with no headlines, a neutral model alone shouldn't drive a skip; weigh the momentum pattern's historical hit rate before passing.
+  short_momentum_losers TTD   turned it down and it made money: [too_cautious] When a setup's edge is near zero but the realized payoff is positive, check whether a small, well-founded tilt still justifies the trade; don't pass on coin-flip estimates without weighing the cross-sectional context.
+  short_breakdown       COF   turned it down and it made money: [too_cautious] When a breakdown setup has a coin-flip model edge but strong volume confirmation, don't skip on near-50% odds alone; check whether confirming signals like volume and trend justify a small position.
+  short_momentum_losers FICO  turned it down and it made money: [too_cautious] When a factor signal is weak but the trade is cheap to take, don't pass on a thin edge estimate alone; check whether the base-rate expectation is actually negative before skipping a laggard short.
+Stopped: run limit $0.05 reached (spent $0.0008 this run)
+{
+ "summary": {
+  "ideas": 24,
+  "backed": 0,
+  "backed_avg_pct": 0.0,
+  "skipped_avg_pct": 0.519,
+  "mistakes": 14,
+  "reviewed": 7,
+  "cost_usd": 0.0008
+ },
+ "watch_outs": [
+  "short breakdown: When a breakdown setup has volume confirmation and a clear trend, don't skip it just because volatility is high and the edge looks small; a 0.47 estimate near a coin flip is still worth taking if the expected payoff is positive.",
+  "short momentum losers: When the edge is near a coin flip with low confidence, don't skip a setup that matches a known pattern with a clear mechanism; a strong recent pop in a laggard can still be a reasonable short, so check the setup's historical hit rate first."
+ ]
+}

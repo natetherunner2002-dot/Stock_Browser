@@ -1,0 +1,326 @@
+{
+ "split": "2026-09-30",
+ "rows": 300,
+ "live_rows": 24,
+ "learn_rows": 150,
+ "check_rows": 150,
+ "by_setup": {
+  "breakout": {
+   "all": {
+    "n": 40,
+    "yes": 9,
+    "no": 31,
+    "yes_excess": 0.804,
+    "no_excess": 0.784,
+    "all_excess": 0.789,
+    "gap": 0.02
+   },
+   "learn": {
+    "n": 18,
+    "yes": 4,
+    "no": 14,
+    "yes_excess": -2.908,
+    "no_excess": 2.613,
+    "all_excess": 1.386,
+    "gap": -5.521
+   },
+   "check": {
+    "n": 22,
+    "yes": 5,
+    "no": 17,
+    "yes_excess": 3.774,
+    "no_excess": -0.722,
+    "all_excess": 0.3,
+    "gap": 4.496
+   }
+  },
+  "dip": {
+   "all": {
+    "n": 45,
+    "yes": 0,
+    "no": 45,
+    "yes_excess": null,
+    "no_excess": 1.002,
+    "all_excess": 1.002,
+    "gap": null
+   },
+   "learn": {
+    "n": 23,
+    "yes": 0,
+    "no": 23,
+    "yes_excess": null,
+    "no_excess": 2.294,
+    "all_excess": 2.294,
+    "gap": null
+   },
+   "check": {
+    "n": 22,
+    "yes": 0,
+    "no": 22,
+    "yes_excess": null,
+    "no_excess": -0.349,
+    "all_excess": -0.349,
+    "gap": null
+   }
+  },
+  "earnings_move": {
+   "all": {
+    "n": 40,
+    "yes": 14,
+    "no": 26,
+    "yes_excess": 0.362,
+    "no_excess": 0.559,
+    "all_excess": 0.49,
+    "gap": -0.197
+   },
+   "learn": {
+    "n": 14,
+    "yes": 4,
+    "no": 10,
+    "yes_excess": -3.088,
+    "no_excess": -0.583,
+    "all_excess": -1.298,
+    "gap": -2.506
+   },
+   "check": {
+    "n": 26,
+    "yes": 10,
+    "no": 16,
+    "yes_excess": 1.742,
+    "no_excess": 1.273,
+    "all_excess": 1.454,
+    "gap": 0.469
+   }
+  },
+  "gap_and_go": {
+   "all": {
+    "n": 76,
+    "yes": 54,
+    "no": 22,
+    "yes_excess": -0.148,
+    "no_excess": 3.672,
+    "all_excess": 0.958,
+    "gap": -3.819
+   },
+   "learn": {
+    "n": 43,
+    "yes": 33,
+    "no": 10,
+    "yes_excess": 0.328,
+    "no_excess": 5.03,
+    "all_excess": 1.421,
+    "gap": -4.702
+   },
+   "check": {
+    "n": 33,
+    "yes": 21,
+    "no": 12,
+    "yes_excess": -0.895,
+    "no_excess": 2.54,
+    "all_excess": 0.354,
+    "gap": -3.435
+   }
+  },
+  "momentum": {
+   "all": {
+    "n": 40,
+    "yes": 1,
+    "no": 39,
+    "yes_excess": -17.823,
+    "no_excess": -1.0,
+    "all_excess": -1.42,
+    "gap": -16.823
+   },
+   "learn": {
+    "n": 25,
+    "yes": 0,
+    "no": 25,
+    "yes_excess": null,
+    "no_excess": 5.43,
+    "all_excess": 5.43,
+    "gap": null
+   },
+   "check": {
+    "n": 15,
+    "yes": 1,
+    "no": 14,
+    "yes_excess": -17.823,
+    "no_excess": -12.481,
+    "all_excess": -12.837,
+    "gap": -5.342
+   }
+  },
+  "random": {
+   "all": {
+    "n": 40,
+    "yes": 0,
+    "no": 40,
+    "yes_excess": null,
+    "no_excess": -1.305,
+    "all_excess": -1.305,
+    "gap": null
+   },
+   "learn": {
+    "n": 27,
+    "yes": 0,
+    "no": 27,
+    "yes_excess": null,
+    "no_excess": -2.486,
+    "all_excess": -2.486,
+    "gap": null
+   },
+   "check": {
+    "n": 13,
+    "yes": 0,
+    "no": 13,
+    "yes_excess": null,
+    "no_excess": 1.147,
+    "all_excess": 1.147,
+    "gap": null
+   }
+  },
+  "short_breakdown": {
+   "all": {
+    "n": 7,
+    "yes": 0,
+    "no": 7,
+    "yes_excess": null,
+    "no_excess": 2.135,
+    "all_excess": 2.135,
+    "gap": null
+   },
+   "learn": {
+    "n": 0,
+    "yes": 0,
+    "no": 0,
+    "yes_excess": null,
+    "no_excess": null,
+    "all_excess": null,
+    "gap": null
+   },
+   "check": {
+    "n": 7,
+    "yes": 0,
+    "no": 7,
+    "yes_excess": null,
+    "no_excess": 2.135,
+    "all_excess": 2.135,
+    "gap": null
+   }
+  },
+  "short_fade_runup": {
+   "all": {
+    "n": 4,
+    "yes": 0,
+    "no": 4,
+    "yes_excess": null,
+    "no_excess": -1.743,
+    "all_excess": -1.743,
+    "gap": null
+   },
+   "learn": {
+    "n": 0,
+    "yes": 0,
+    "no": 0,
+    "yes_excess": null,
+    "no_excess": null,
+    "all_excess": null,
+    "gap": null
+   },
+   "check": {
+    "n": 4,
+    "yes": 0,
+    "no": 4,
+    "yes_excess": null,
+    "no_excess": -1.743,
+    "all_excess": -1.743,
+    "gap": null
+   }
+  },
+  "short_gap_down": {
+   "all": {
+    "n": 1,
+    "yes": 0,
+    "no": 1,
+    "yes_excess": null,
+    "no_excess": 0.581,
+    "all_excess": 0.581,
+    "gap": null
+   },
+   "learn": {
+    "n": 0,
+    "yes": 0,
+    "no": 0,
+    "yes_excess": null,
+    "no_excess": null,
+    "all_excess": null,
+    "gap": null
+   },
+   "check": {
+    "n": 1,
+    "yes": 0,
+    "no": 1,
+    "yes_excess": null,
+    "no_excess": 0.581,
+    "all_excess": 0.581,
+    "gap": null
+   }
+  },
+  "short_momentum_losers": {
+   "all": {
+    "n": 7,
+    "yes": 0,
+    "no": 7,
+    "yes_excess": null,
+    "no_excess": 0.302,
+    "all_excess": 0.302,
+    "gap": null
+   },
+   "learn": {
+    "n": 0,
+    "yes": 0,
+    "no": 0,
+    "yes_excess": null,
+    "no_excess": null,
+    "all_excess": null,
+    "gap": null
+   },
+   "check": {
+    "n": 7,
+    "yes": 0,
+    "no": 7,
+    "yes_excess": null,
+    "no_excess": 0.302,
+    "all_excess": 0.302,
+    "gap": null
+   }
+  }
+ },
+ "calibration": {
+  "avg_probability": 0.506,
+  "beat_avg_stock_rate": 0.493
+ },
+ "check": {
+  "patrick_as_is": {
+   "avg_excess": -0.009,
+   "ideas": 37
+  },
+  "with_lessons": {
+   "avg_excess": 0.615,
+   "ideas": 49
+  },
+  "rule_alone": {
+   "avg_excess": -0.791,
+   "ideas": 150
+  }
+ },
+ "lessons": {
+  "gap_and_go": "trust_rule"
+ },
+ "shipped": true,
+ "agents": {
+  "Patrick": [
+   "On gap-and-go ideas your vetoes have cost money: the ones you rejected beat the ones you backed by 4.7 points vs the average stock (10 vetoed, 33 backed). Say no only for a concrete, dated reason in the research, not because the move already looks big."
+  ]
+ }
+}

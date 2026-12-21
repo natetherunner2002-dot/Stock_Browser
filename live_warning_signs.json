@@ -1,0 +1,134 @@
+{
+ "summary": {
+  "ideas": 24,
+  "backed": 0,
+  "backed_avg_pct": 0.0,
+  "skipped_avg_pct": 0.519,
+  "mistakes": 14,
+  "reviewed": 7,
+  "cost_usd": 0.0008
+ },
+ "groups": [
+  {
+   "setup": "short_breakdown",
+   "mistake": "turned it down and it made money",
+   "cases": 3,
+   "main_cause": "too_cautious",
+   "causes": {
+    "too_cautious": 3
+   },
+   "warning_signs": [
+    "When a breakdown setup has volume confirmation and a clear trend, don't skip it just because volatility is high and the edge looks small; a 0.47 estimate near a coin flip is still worth taking if the expected payoff is positive.",
+    "When a volume-confirmed breakdown to a 52-week low coincides with no headlines, a neutral model alone shouldn't drive a skip; weigh the momentum pattern's historical hit rate before passing.",
+    "When a breakdown setup has a coin-flip model edge but strong volume confirmation, don't skip on near-50% odds alone; check whether confirming signals like volume and trend justify a small position."
+   ],
+   "trust": "repeat"
+  },
+  {
+   "setup": "short_fade_runup",
+   "mistake": "turned it down and it made money",
+   "cases": 1,
+   "main_cause": "too_cautious",
+   "causes": {
+    "too_cautious": 1
+   },
+   "warning_signs": [
+    "When a stretched run-up has a clear reversal setup and no known catalyst, weigh the base-rate edge instead of defaulting to skip at near-coin-flip confidence; a 0.49 estimate can still hide a profitable short."
+   ],
+   "trust": "one-off"
+  },
+  {
+   "setup": "short_momentum_losers",
+   "mistake": "turned it down and it made money",
+   "cases": 3,
+   "main_cause": "too_cautious",
+   "causes": {
+    "too_cautious": 3
+   },
+   "warning_signs": [
+    "When the edge is near a coin flip with low confidence, don't skip a setup that matches a known pattern with a clear mechanism; a strong recent pop in a laggard can still be a reasonable short, so check the setup's historical hit rate first.",
+    "When a setup's edge is near zero but the realized payoff is positive, check whether a small, well-founded tilt still justifies the trade; don't pass on coin-flip estimates without weighing the cross-sectional context.",
+    "When a factor signal is weak but the trade is cheap to take, don't pass on a thin edge estimate alone; check whether the base-rate expectation is actually negative before skipping a laggard short."
+   ],
+   "trust": "repeat"
+  }
+ ],
+ "reviews": [
+  {
+   "setup": "short_momentum_losers",
+   "side": "SELL",
+   "symbol": "TTD",
+   "decided": "2026-12-09",
+   "mistake": "turned it down and it made money",
+   "net_pct": 5.664,
+   "category": "too_cautious",
+   "warning_sign": "When the edge is near a coin flip with low confidence, don't skip a setup that matches a known pattern with a clear mechanism; a strong recent pop in a laggard can still be a reasonable short, so check the setup's historical hit rate first."
+  },
+  {
+   "setup": "short_breakdown",
+   "side": "SELL",
+   "symbol": "FIS",
+   "decided": "2026-12-08",
+   "mistake": "turned it down and it made money",
+   "net_pct": 8.65,
+   "category": "too_cautious",
+   "warning_sign": "When a breakdown setup has volume confirmation and a clear trend, don't skip it just because volatility is high and the edge looks small; a 0.47 estimate near a coin flip is still worth taking if the expected payoff is positive."
+  },
+  {
+   "setup": "short_fade_runup",
+   "side": "SELL",
+   "symbol": "IBM",
+   "decided": "2026-12-08",
+   "mistake": "turned it down and it made money",
+   "net_pct": 3.118,
+   "category": "too_cautious",
+   "warning_sign": "When a stretched run-up has a clear reversal setup and no known catalyst, weigh the base-rate edge instead of defaulting to skip at near-coin-flip confidence; a 0.49 estimate can still hide a profitable short."
+  },
+  {
+   "setup": "short_breakdown",
+   "side": "SELL",
+   "symbol": "FIS",
+   "decided": "2026-12-09",
+   "mistake": "turned it down and it made money",
+   "net_pct": 4.373,
+   "category": "too_cautious",
+   "warning_sign": "When a volume-confirmed breakdown to a 52-week low coincides with no headlines, a neutral model alone shouldn't drive a skip; weigh the momentum pattern's historical hit rate before passing."
+  },
+  {
+   "setup": "short_momentum_losers",
+   "side": "SELL",
+   "symbol": "TTD",
+   "decided": "2026-12-11",
+   "mistake": "turned it down and it made money",
+   "net_pct": 2.17,
+   "category": "too_cautious",
+   "warning_sign": "When a setup's edge is near zero but the realized payoff is positive, check whether a small, well-founded tilt still justifies the trade; don't pass on coin-flip estimates without weighing the cross-sectional context."
+  },
+  {
+   "setup": "short_breakdown",
+   "side": "SELL",
+   "symbol": "COF",
+   "decided": "2026-12-10",
+   "mistake": "turned it down and it made money",
+   "net_pct": 3.305,
+   "category": "too_cautious",
+   "warning_sign": "When a breakdown setup has a coin-flip model edge but strong volume confirmation, don't skip on near-50% odds alone; check whether confirming signals like volume and trend justify a small position."
+  },
+  {
+   "setup": "short_momentum_losers",
+   "side": "SELL",
+   "symbol": "FICO",
+   "decided": "2026-12-14",
+   "mistake": "turned it down and it made money",
+   "net_pct": 2.465,
+   "category": "too_cautious",
+   "warning_sign": "When a factor signal is weak but the trade is cheap to take, don't pass on a thin edge estimate alone; check whether the base-rate expectation is actually negative before skipping a laggard short."
+  }
+ ],
+ "agents": {
+  "Patrick": [
+   "short breakdown: When a breakdown setup has volume confirmation and a clear trend, don't skip it just because volatility is high and the edge looks small; a 0.47 estimate near a coin flip is still worth taking if the expected payoff is positive.",
+   "short momentum losers: When the edge is near a coin flip with low confidence, don't skip a setup that matches a known pattern with a clear mechanism; a strong recent pop in a laggard can still be a reasonable short, so check the setup's historical hit rate first."
+  ]
+ }
+}
