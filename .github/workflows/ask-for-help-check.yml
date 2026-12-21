@@ -1,0 +1,23 @@
+# One-off paid check (capped at $0.30): Claude's final call on real past rounds. No orders, nothing saved.
+name: Ask-for-help check
+on:
+  push:
+    branches: [claude/ask-for-help-check]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy "anthropic>=2.17,<3"
+      - run: |
+          git fetch --depth 1 origin daily-rounds
+          git worktree add data/daily FETCH_HEAD
+      - env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python3 examples/ask_for_help_check.py
