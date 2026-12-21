@@ -179,6 +179,20 @@ def changes(new, old):
     return added, gone, round(sum(_key(s) in ok for s in ns) / len(ns), 3) if ns else None
 
 
+def discussion_first(text):
+    """A 10-Q/10-K with management's discussion moved to the front, so a long filing is never cut before it."""
+    lines = text.split("\n")
+    starts = [i for i, ln in enumerate(lines) if len(ln) < 160 and re.search(r"management.s discussion and analysis", ln, re.I)]
+    best = (0, 0)
+    for i in starts:   # the table of contents and cross-references also match; the real section is the longest
+        end = next((j for j in range(i + 1, len(lines)) if len(lines[j]) < 160 and
+                    re.search(r"quantitative and qualitative disclosures? about market risk", lines[j], re.I)), len(lines))
+        if end - i > best[1] - best[0]:
+            best = (i, end)
+    a, b = best
+    return "\n".join(lines[a:b] + lines[:a] + lines[b:])
+
+
 def clip(text, limit):
     return text if len(text) <= limit else text[:limit] + f"\n[cut here: {len(text) - limit:,} more characters]"
 
@@ -190,6 +204,6 @@ def compare(edgar, filing, prior):
         raise FilingError(f"only {len(new)} characters of text")
     old = edgar.text(prior) if prior else ""
     if filing["kind"] == "report" and old:
-        added, gone, reused = changes(new, old)
+        added, gone, reused = changes(discussion_first(new), discussion_first(old))
         return {"new": clip("\n".join(added), MAX_NEW), "old": clip("\n".join(gone), MAX_OLD), "reused": reused}
     return {"new": clip(new, MAX_NEW), "old": clip(old, MAX_OLD), "reused": None}

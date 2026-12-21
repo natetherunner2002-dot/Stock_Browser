@@ -50,7 +50,7 @@ class MockProvider(ModelProvider):
 
     def generate(self, request):
         if request.task == "read_filing":
-            return json.dumps({"what_changed": ["test"], "guidance": "none given", "tone": "same", "p_beat": 0.5,
+            return json.dumps({"what_changed": ["test"], "guidance": "none given", "tone": "same", "p_beat": 0.5, "side": "beat",
                                "already_priced": "test", "against": "test", "summary": "Mock reading."})
         rows = [json.loads(x) for x in request.prompt.split("\n") if x.startswith('{"ticker"')]
         k = max(1, len(rows) // 4)
@@ -172,7 +172,7 @@ def read_filings(args, edgar, reader, bars, seen, now, emit, log):
             log(f"Quinn: stopped at {args.max_filings} filings this run")
             break
         try:
-            docs = filings.compare(edgar, f, prior)
+            docs = {**filings.compare(edgar, f, prior), "old_filed": prior["filed"] if prior else None}
             n = numbers(bars[t])
             prices = (f"close ${n['close']:g} on {bars[t][-1][0]}; {n['d1']:+.1f}% that day, {n['d5']:+.1f}% over 5 days, "
                       f"{n['d20']:+.1f}% over 20, {n['d60']:+.1f}% over 60 (S&P 500 {numbers(bars[BENCHMARK])['d5']:+.1f}% "
@@ -194,8 +194,8 @@ def read_filings(args, edgar, reader, bars, seen, now, emit, log):
                                   why=r["summary"], form=f["form"], filed=f["filed"], link=filings.link(f),
                                   compared_with=prior["filed"] if prior else None, reused=docs["reused"],
                                   guidance=r["guidance"], tone=r["tone"], what_changed=r["what_changed"],
-                                  against=r["against"]))
-        log(f"Quinn: {t} {f['form']} ({f['kind']}) p={r['p_beat']:.2f}, guidance {r['guidance']}, tone {r['tone']}: {r['summary']}")
+                                  against=r["against"], lean=1 if r["side"] == "beat" else -1))
+        log(f"Quinn: {t} {f['form']} ({f['kind']}) p={r['p_beat']:.2f} ({r['side']}), guidance {r['guidance']}, tone {r['tone']}: {r['summary']}")
         emit({"type": "research", "agent": "Quinn", "id": f"quinn-{f['acc']}", "source": f"SEC {f['form']}",
               "symbols": [t], "links": [filings.link(f)],
               "summary": f"{r['summary']} Odds it beats the S&P 500 over {cb.HORIZON} sessions: {r['p_beat']:.0%}. "
