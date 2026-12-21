@@ -18,7 +18,7 @@ on:
     inputs:
       code_ref:
         description: "Branch with the agents' code"
-        default: "f7e2c044d5c9d762c0fd167a7db96380c4a006ee"
+        default: "1bf1a7010f91ef12fb67e3e247381884d4a05ed8"
       mode:
         type: choice
         options: [auto, scan, settle]
@@ -57,7 +57,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.code_ref || (github.event_name == 'push' && github.sha) || 'f7e2c044d5c9d762c0fd167a7db96380c4a006ee' }}
+          ref: ${{ inputs.code_ref || (github.event_name == 'push' && github.sha) || '1bf1a7010f91ef12fb67e3e247381884d4a05ed8' }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -66,6 +66,9 @@ jobs:
       - name: Tests (push test only; no paid calls)
         if: github.event_name == 'push'
         run: python3 -m unittest discover -s tests
+      - name: Track records from the call book (Taylor's vote and setup weights; missing = everyone equal)
+        run: |
+          if git fetch -q --depth 1 origin signal-book; then git show FETCH_HEAD:weights.json > "$RUNNER_TEMP/weights.json" || true; fi
       - name: Load the records (daily-rounds branch)
         run: |
           git fetch --depth 1 origin daily-rounds
@@ -88,6 +91,7 @@ jobs:
           X_SOURCE: ${{ vars.X_SOURCE || 'auto' }}
           TOWERS_KEY: ${{ secrets.TOWERS_KEY }}
           TEAM_MODE: ${{ vars.TEAM_MODE || 'on' }}
+          CALL_BOOK_WEIGHTS: ${{ runner.temp }}/weights.json
           # Same account size as the morning round and the paper pilot (without these, the all-day Taylor used the
           # small default budget and ran out of cash after a few trades: ATO starter sized $0.02 on 2026-12-15).
           TAYLOR_BUDGET_USD: ${{ vars.TAYLOR_BUDGET_USD || '1500' }}
