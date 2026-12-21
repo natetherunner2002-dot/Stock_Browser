@@ -172,8 +172,12 @@ class RiskRules:
 class Taylor:
     """The manager. Proposes the trade, counts votes, applies the risk rules, executes (simulated)."""
 
-    def __init__(self, rules=None, cash_usd=None, trades_today=0):
+    def __init__(self, rules=None, cash_usd=None, trades_today=0, weights=None):
         self.rules = rules or RiskRules()
+        # Earned track records (predictors/callbook.py): {"votes": {agent: w}, "setups": {name: w}}, only entries
+        # that differ from 1. Empty = every vote and setup counts the same.
+        weights = weights or {}
+        self.vote_weights, self.setup_weights = dict(weights.get("votes") or {}), dict(weights.get("setups") or {})
         self.cash_usd = self.rules.budget_usd if cash_usd is None else cash_usd
         self.trades_today = trades_today
         self.starters_today = 0
@@ -211,6 +215,23 @@ class Taylor:
                             horizon=f"up to {setup['hold_days']} sessions (the tested hold)")
             proposal = self.resize(proposal, self.rules.max_position_usd, "")
         return proposal
+
+    def vote_passes(self, yes):
+        """Do the yes votes carry it? By count (2 of 3), unless track records have moved a weight: then the yes side
+        needs more than half of the total weight. A voter at weight 0 no longer counts either way."""
+        if not self.vote_weights:
+            return len(yes) >= self.rules.min_yes_votes, None
+        w = {n: self.vote_weights.get(n, 1.0) for n in VOTERS}
+        got, total = sum(w[n] for n in yes), sum(w.values())
+        return got > total / 2, f"weighted {got:g} of {total:g}"
+
+    def scale_setup(self, proposal):
+        """A setup with a losing record trades smaller. A winning record never lifts it over the setup cap."""
+        w = self.setup_weights.get(proposal.get("setup"), 1.0)
+        if w >= 1:
+            return proposal
+        usd = proposal["qty"] * proposal["entry_usd"] * w
+        return self.resize(proposal, usd, f"${usd:.0f}: the {proposal['setup']} setup has a weak record, so x{w:g} size")
 
     def setup_cap_usd(self):
         """Most a setup trade may hold: with setup_same_risk, small enough that its wider stop loses no more than
@@ -687,14 +708,20 @@ def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=No
     tally_text = f"Vote {len(yes)}-{len(VOTERS) - len(yes)} " + ", ".join(f"{n} {votes[n]['vote']}" for n in VOTERS)
     # Who approved the trade: the vote, the gap-and-go rule (Patrick's no is not a veto there), Patrick alone on a
     # breakout (his proven strength), or a small starter when the vote failed close to a coin flip.
-    if len(yes) >= taylor.rules.min_yes_votes:
-        approved_by = "vote"
+    vote_ok, weighed = taylor.vote_passes(yes)
+    if weighed:
+        tally_text += f" ({weighed})"
+    if vote_ok:
+        approved_by = "weighted_vote" if weighed else "vote"
     elif setup == GAP_AND_GO:
         approved_by = "gap_and_go_rule"
         tally_text += ". Gap-and-go: the tested rule takes it, the vote is recorded for learning"
     elif setup == BREAKOUT and votes[BULL]["vote"] == "yes":
         approved_by = "patrick_breakout"
         tally_text += ". Breakout: Patrick's yes is enough"
+    elif setup and taylor.setup_weights.get(setup, 1.0) > 1:
+        approved_by = "proven_setup"
+        tally_text += f". The {setup} setup has earned a winning record, so it goes ahead at normal setup size"
     elif (started := taylor.starter(proposal, odds, setup)) is not None:
         approved_by, proposal = "starter", started
         tally_text += (f". {started['size_why'].split(':')[0]} (tested setup)" if setup else
@@ -716,6 +743,9 @@ def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=No
             ledger.append("sizing", run_id, {"qty": proposal["qty"], "why": proposal["size_why"]}, agent=TAYLOR)
             emit({"type": "note", "agent": TAYLOR, "kind": "sizing", "symbol": ticker, "ref": trade_id,
                   "text": proposal["size_why"].capitalize() + "."})
+    if passed and proposal.get("setup") and (scaled := taylor.scale_setup(proposal)) is not proposal:
+        proposal = scaled
+        ledger.append("sizing", run_id, {"qty": proposal["qty"], "why": proposal["size_why"]}, agent=TAYLOR)
     checks = taylor.risk_checks(proposal) if passed else []
     trade = None
     if passed and all(ok for _, ok in checks):
@@ -758,6 +788,7 @@ def _end(run_id, case, pub, stats, proposal, arguments, votes, trade, checks, pa
     return {"status": "pending", "run_id": run_id, "case": case, "pub": pub, "stats": stats, "proposal": proposal,
             "arguments": arguments, "gate": gate, "votes": votes, "passed": passed,
             "risk_checks": [list(c) for c in checks], "trade": trade, "rules": asdict(taylor.rules),
+            "vote_weights": taylor.vote_weights, "setup_weights": taylor.setup_weights,
             "debate": debate or [], "chat": chat.messages if chat else [], "chat_title": chat.title if chat else None}
 
 

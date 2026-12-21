@@ -33,6 +33,7 @@ FALLBACK_BETA = "server-side-fallback-2026-07-01"
 # Cache writes cost 1.25x input and cache reads 0.1x input or less; counted at the input rate here
 # and below, which only overestimates.
 PRICES = {
+    "claude-opus-5-6": (4.00, 20.00),
     "claude-opus-5-5": (4.00, 20.00),
     "claude-opus-5": (5.00, 25.00),
     "claude-opus-4-8": (5.00, 25.00),

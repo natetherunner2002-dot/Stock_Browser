@@ -1,0 +1,326 @@
+"""Run the call book: settle old calls, write down new ones, update the weights. No orders anywhere.
+
+    python3 examples/call_book.py --store runs/book                                   # free: mock models
+    python3 examples/call_book.py --store runs/book --claude --allow-spend            # paid, capped
+
+New calls each run (whichever apply):
+  Patrick:sheet      about 30 stocks a day, rated in one call after the close (paid)
+  Quinn:earnings     each new earnings report, read next to last quarter's (paid)
+  Quinn:report       each new 10-Q / 10-K, read against the last one (paid)
+  Clayton:sheet      every stock where his statistics lean one way (free)
+  Dillon:headlines   every stock whose headlines since the last close lean one way (free)
+  Setups:<name>      every gap-and-go and breakout, over its tested 10-day hold (free)
+  Patrick/Matthew:council   their votes in the morning rounds, scored open to close (read from the records)
+
+Budget: --run-cap a run, --week-cap a week for this work, and never past --team-cap for all of Nate's agents together
+in a Monday-Sunday week. The team's other spend is read from their own logs (--spend-log), and what they may still
+spend this week is set aside first.
+"""
+import argparse
+import glob
+import json
+import math
+import random
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from predictors import callbook as cb  # noqa: E402
+from predictors import filings  # noqa: E402
+from predictors.agents import AgentError  # noqa: E402
+from predictors.claude_provider import ClaudeError, ClaudeProvider, SpendCap, SpendCapError  # noqa: E402
+from predictors.clayton_stats import _phi, analyze  # noqa: E402
+from predictors.dillon_news import reports_from_articles  # noqa: E402
+from predictors.filing_reader import Quinn, SheetPatrick  # noqa: E402
+from predictors.market_data import (BENCHMARK, AlpacaData, MarketDataError, _ny_date, _ny_offset,  # noqa: E402
+                                    close_time_utc, universe)
+from predictors.providers import ModelProvider, _sentiment  # noqa: E402
+from predictors.setups import detect  # noqa: E402
+from predictors.towers import TowersSender  # noqa: E402
+
+LEAN = 0.06                 # the free rules only say "up" or "down"; written down as 56% / 44%
+OTHERS_PER_DAY = 2.20       # most the other agents usually spend on a trading day (all-day cap 2.00 + training reps)
+FILING_AGE_DAYS = 3         # older filings are skipped, never read late
+
+
+class MockProvider(ModelProvider):
+    """Free stand-in for test runs: no opinion on anything."""
+    name = "mock"
+
+    def generate(self, request):
+        if request.task == "read_filing":
+            return json.dumps({"what_changed": ["test"], "guidance": "none given", "tone": "same", "p_beat": 0.5,
+                               "already_priced": "test", "against": "test", "summary": "Mock reading."})
+        rows = [json.loads(x) for x in request.prompt.split("\n") if x.startswith('{"ticker"')]
+        return json.dumps({"calls": [{"ticker": r["ticker"], "p_beat": 0.5, "why": "mock"} for r in rows]})
+
+
+# ------------------------------------------------------------------ budget
+
+def week_spend(paths, today):
+    """USD logged since Monday (New York) in the given jsonl spend logs."""
+    day = datetime.fromisoformat(today)
+    monday = (day - timedelta(days=day.weekday())).strftime("%Y-%m-%d")
+    total = 0.0
+    for p in paths:
+        for row in cb.read_jsonl(p):
+            at = datetime.fromisoformat(row["at"].replace("Z", "+00:00"))
+            if monday <= _ny_date(at) <= today:
+                total += float(row.get("cost_usd") or 0)
+    return total
+
+
+def allowance(run_cap, week_cap, team_cap, own, others, now):
+    """USD this run may spend. Money the other agents may still need this week is set aside first."""
+    ny = now + _ny_offset(now)
+    days_left = max(0, 5 - ny.weekday()) - (1 if ny.weekday() < 5 and ny.hour >= 16 else 0)
+    return max(0.0, min(run_cap, week_cap - own, team_cap - own - others - OTHERS_PER_DAY * days_left))
+
+
+# ------------------------------------------------------------------ the calls
+
+def market_open(now):
+    ny = now + _ny_offset(now)
+    return ny.weekday() < 5 and (9, 25) <= (ny.hour, ny.minute) < (16, 15)
+
+
+def pct(a, b):
+    return round((b / a - 1) * 100, 2)
+
+
+def numbers(bars):
+    c, v = [b[4] for b in bars], [b[5] for b in bars]
+    r = [math.log(y / x) for x, y in zip(c[-61:], c[-60:])]
+    m = sum(r) / len(r)
+    avg_v = sum(v[-21:-1]) / 20
+    return {"close": round(c[-1], 2), "d1": pct(c[-2], c[-1]), "d5": pct(c[-6], c[-1]), "d20": pct(c[-21], c[-1]),
+            "d60": pct(c[-61], c[-1]), "d250": pct(c[-251], c[-1]) if len(c) > 250 else None,
+            "vol": round(math.sqrt(sum((x - m) ** 2 for x in r) / len(r)) * 100, 2),
+            "from_high": pct(max(c[-252:]), c[-1]), "volume_x": round(v[-1] / avg_v, 2) if avg_v else None}
+
+
+def free_calls(bars, news, now):
+    """Clayton, Dillon and the chart setups on every stock."""
+    out, setups = [], {}
+    spy = [b[4] for b in bars[BENCHMARK]]
+    for t, b in bars.items():
+        if t == BENCHMARK:
+            continue
+        try:
+            z = analyze([x[4] for x in b], spy[-6:])["z"]
+            out.append(cb.make_call("Clayton", "sheet", t, _phi(z), now, why=f"z {z:+.3f}"))
+        except (ValueError, ZeroDivisionError, KeyError):
+            pass
+        if s := detect(b):
+            setups[t] = s
+            out.append(cb.make_call("Setups", s["name"], t, 0.5 + LEAN, now, horizon=s["hold_days"], why=s["why"]))
+        lean = sum(_sentiment(r["finding"]) for r in news.get(t, []))
+        if lean:
+            out.append(cb.make_call("Dillon", "headlines", t, 0.5 + math.copysign(LEAN, lean), now,
+                                    why=f"{lean:+d} over {len(news[t])} headline(s)"))
+    # Clayton's no-opinion rows would be hundreds a day and are never graded
+    return [c for c in out if abs(c["p_beat"] - 0.5) >= cb.COUNTS_FROM], setups
+
+
+def pick_sheet(bars, news, setups, running, size, seed):
+    """Half the sheet is where something happened (setups, then most headlines), the rest is drawn at random so the
+    record says how he does on ordinary stocks too. Stocks he still has a call running on wait their turn."""
+    free = sorted(t for t in bars if t != BENCHMARK and t not in running)
+    eventful = sorted((t for t in free if t in setups or news.get(t)), key=lambda t: (t not in setups, -len(news.get(t, [])), t))
+    first = eventful[:size // 2]
+    rest = [t for t in free if t not in first]
+    return first + random.Random(seed).sample(rest, min(size - len(first), len(rest)))
+
+
+def council_calls(root):
+    """Patrick's and Matthew's votes in settled morning rounds, as calls on the session they voted on. Rounds with a
+    mock voter don't count, nor do all-day rounds (they start mid-session, so the open is the wrong entry)."""
+    out = []
+    for f in sorted(Path(root).glob("settled/*/*.json")):
+        try:
+            r = json.loads(f.read_text())
+        except ValueError:
+            continue
+        modes = (r.get("learning") or {}).get("modes") or {}
+        if "-intraday-" in f.name or not r.get("proposal") or not r["outcome"].get("open_usd"):
+            continue
+        for agent, real in (("Patrick", "claude"), ("Matthew", "openai")):
+            vote = (r.get("votes") or {}).get(agent)
+            if not vote or modes.get(agent) != real:
+                continue
+            up = (vote["vote"] == "yes") == (r["proposal"]["side"] == "BUY")
+            out.append({"id": f"{agent}:council:{r['run_id']}", "track": f"{agent}:council", "agent": agent,
+                        "kind": "council", "symbol": r["ticker"], "p_beat": 0.5 + (LEAN if up else -LEAN), "horizon": 1,
+                        "made_at": r["run_id"].rsplit("-", 1)[-1], "entry_day": r["outcome"]["date"],
+                        "entry_inclusive": True, "why": f"voted {vote['vote']} on {r['proposal']['side']}"})
+    return out
+
+
+def read_filings(args, edgar, reader, bars, seen, now, emit, log):
+    """Quinn's calls on new filings, biggest companies first, earnings before 10-Q/10-K."""
+    since = (now - timedelta(days=FILING_AGE_DAYS)).strftime("%Y-%m-%d")
+    found = filings.new_filings(edgar, [t for t in bars if t != BENCHMARK], since, seen, log)
+    size = {t: sum(x[4] * x[5] for x in b[-20:]) for t, b in bars.items()}
+    found.sort(key=lambda x: (x[1]["kind"] != "earnings", -size[x[0]]))
+    calls = []
+    for t, f, prior in found:
+        if len(calls) >= args.max_filings:
+            log(f"Quinn: stopped at {args.max_filings} filings this run")
+            break
+        try:
+            docs = filings.compare(edgar, f, prior)
+            n = numbers(bars[t])
+            prices = (f"close ${n['close']:g} on {bars[t][-1][0]}; {n['d1']:+.1f}% that day, {n['d5']:+.1f}% over 5 days, "
+                      f"{n['d20']:+.1f}% over 20, {n['d60']:+.1f}% over 60 (S&P 500 {numbers(bars[BENCHMARK])['d5']:+.1f}% "
+                      f"over 5); moves about {n['vol']:.1f}% a day. Filing accepted {f['accepted']}.")
+            r = reader.read(t, f, docs, prices)
+        except filings.FilingError as e:
+            log(f"Quinn: {t} {f['form']} skipped, {e}")
+            seen.append(f["acc"])
+            continue
+        except AgentError as e:
+            log(f"Quinn: {t} {f['form']} no valid reading, {e}")
+            seen.append(f["acc"])
+            continue
+        except (SpendCapError, ClaudeError) as e:
+            log(f"Quinn stopped at {t}: {e}")
+            break
+        seen.append(f["acc"])
+        calls.append(cb.make_call("Quinn", f["kind"], t, r["p_beat"], datetime.now(timezone.utc) if args.now is None else now,
+                                  why=r["summary"], form=f["form"], filed=f["filed"], link=filings.link(f),
+                                  compared_with=prior["filed"] if prior else None, reused=docs["reused"],
+                                  guidance=r["guidance"], tone=r["tone"], what_changed=r["what_changed"],
+                                  against=r["against"]))
+        log(f"Quinn: {t} {f['form']} ({f['kind']}) p={r['p_beat']:.2f}, guidance {r['guidance']}, tone {r['tone']}: {r['summary']}")
+        emit({"type": "research", "agent": "Quinn", "id": f"quinn-{f['acc']}", "source": f"SEC {f['form']}",
+              "symbols": [t], "links": [filings.link(f)],
+              "summary": f"{r['summary']} Odds it beats the S&P 500 over {cb.HORIZON} sessions: {r['p_beat']:.0%}. "
+                         f"Changed: {' '.join(r['what_changed'])}"[:890], "uncertainty": r["against"][:390]})
+    return calls
+
+
+# ------------------------------------------------------------------ one run
+
+def run(args, data, edgar, provider, emit, now, log=print):
+    book = cb.Book(args.store)
+    state_file = book.root / "state.json"
+    state = json.loads(state_file.read_text()) if state_file.exists() else {"seen": [], "sheet_for": None}
+
+    symbols = sorted(set(universe("both")) | {BENCHMARK} | {c["symbol"] for c in book.open_calls()})
+    raw = data.daily_bars(symbols, days=260, now=now, feed=args.feed)
+    if len(raw.get(BENCHMARK) or []) < 65:
+        raise MarketDataError("no S&P 500 (SPY) prices")
+    if args.rounds:
+        added = book.add(council_calls(args.rounds))
+        log(f"Council votes added: {len(added)}")
+    done = book.settle(raw)
+    log(f"Settled {len(done)} call(s) ({sum('void' in c for c in done)} without a price); {len(book.open_calls())} running")
+
+    latest = raw[BENCHMARK][-1][0]
+    bars = {t: b for t, b in raw.items() if len(b) >= 65 and b[-1][0] == latest and all(x[4] > 0 for x in b)}
+    new = []
+    if market_open(now):
+        log("Market is open: no daily sheet until the close.")
+    elif state["sheet_for"] == latest:
+        log(f"The sheet for {latest} is already done.")
+    else:
+        names = [t for t in bars if t != BENCHMARK]
+        articles = data.news(names, close_time_utc(raw[BENCHMARK][-2][0]), now, max_pages=40)
+        news = {t: r for t in names if (r := reports_from_articles(articles, t))}
+        free, setups = free_calls(bars, news, now)
+        new += book.add(free)
+        running = {c["symbol"] for c in book.open_calls() if c["track"] == "Patrick:sheet"}
+        sheet = pick_sheet(bars, news, setups, running, args.sheet, latest)
+        rows = [{"ticker": t, **numbers(bars[t]), "headlines": [r["finding"][:160] for r in news.get(t, [])[:2]]} for t in sheet]
+        try:
+            rated = SheetPatrick(provider).rate(rows)
+            new += book.add([cb.make_call("Patrick", "sheet", t, c["p_beat"], now, why=c["why"]) for t, c in rated.items()])
+            state["sheet_for"] = latest
+            top = sorted(rated.items(), key=lambda x: -x[1]["p_beat"])
+            text = (f"Practice sheet, no trades: rated {len(rated)} stocks for the next {cb.HORIZON} sessions. Most likely to "
+                    f"beat the S&P 500: " + ", ".join(f"{t} {c['p_beat']:.0%}" for t, c in top[:3]) + ". Least likely: "
+                    + ", ".join(f"{t} {c['p_beat']:.0%}" for t, c in top[-3:]) + ".")
+            log(f"Patrick: {text}")
+            emit({"type": "note", "agent": "Patrick", "kind": "sheet", "text": text})
+        except (SpendCapError, ClaudeError, AgentError) as e:
+            log(f"Patrick's sheet skipped: {e}")
+
+    try:
+        new += book.add(read_filings(args, edgar, Quinn(provider), bars, state["seen"], now, emit, log))
+    except filings.FilingError as e:
+        log(f"Filings skipped: {e}")
+    state["seen"] = state["seen"][-3000:]
+    state_file.write_text(json.dumps(state))
+
+    graded = cb.grades(book.settled())
+    w = cb.weights(graded, now)
+    (book.root / "weights.json").write_text(json.dumps(w, indent=1))
+    spent = sum(r["cost_usd"] for r in cb.read_jsonl(book.root / "spend.jsonl"))
+    (book.root / "report.md").write_text(cb.report(graded, book.open_calls(), spent))
+    changed = {t: v["weight"] for t, v in w["tracks"].items() if v["weight"] != 1}
+    if changed:
+        emit({"type": "note", "agent": "Taylor", "kind": "weights",
+              "text": "Track records now count: " + ", ".join(f"{t} x{x:g}" for t, x in changed.items())})
+    counts = {}
+    for c in new:
+        counts[c["track"]] = counts.get(c["track"], 0) + 1
+    log("New calls: " + (", ".join(f"{t} {n}" for t, n in sorted(counts.items())) or "none"))
+    return new
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--store", default="runs/book")
+    ap.add_argument("--rounds", help="the daily-rounds records, for the council votes")
+    ap.add_argument("--spend-log", action="append", default=[], help="glob of another agent's spend log (repeatable)")
+    ap.add_argument("--claude", action="store_true", help="real models (paid); otherwise a free stand-in")
+    ap.add_argument("--allow-spend", action="store_true")
+    ap.add_argument("--patrick-model", default=None, help="default: the model Patrick uses in the live rounds")
+    ap.add_argument("--quinn-model", default="claude-opus-5-6")
+    ap.add_argument("--run-cap", type=float, default=0.90)
+    ap.add_argument("--week-cap", type=float, default=3.50)
+    ap.add_argument("--team-cap", type=float, default=15.00)
+    ap.add_argument("--sheet", type=int, default=30)
+    ap.add_argument("--max-filings", type=int, default=8)
+    ap.add_argument("--feed", default="sip")
+    args = ap.parse_args(argv)
+    args.now = None
+    now = datetime.now(timezone.utc)
+    provider = MockProvider()
+    if args.claude:
+        log_path = Path(args.store) / "spend.jsonl"
+        own = week_spend([log_path], _ny_date(now))
+        paths = [p for g in args.spend_log for p in glob.glob(g)]
+        if args.spend_log and len(paths) < len(args.spend_log):
+            print("A spend log is missing, so the weekly budget can't be checked. Nothing paid will run.")
+            left = 0.0
+        else:
+            others = week_spend(paths, _ny_date(now))
+            left = allowance(args.run_cap, args.week_cap, args.team_cap, own, others, now)
+            print(f"Budget: ${own:.2f} spent here and ${others:.2f} by the other agents this week; up to ${left:.2f} this run.")
+        cap = SpendCap(run_limit=left, total_limit=math.inf, log_path=str(log_path))
+        provider = PerAgent(
+            Patrick=ClaudeProvider(model=args.patrick_model, effort="medium", cap=cap, allow_spend=args.allow_spend, max_tokens=12000),
+            Quinn=ClaudeProvider(model=args.quinn_model, effort="medium", cap=cap, allow_spend=args.allow_spend, max_tokens=8000))
+    sender = TowersSender(pace=0.5)
+    try:
+        run(args, AlpacaData(), filings.Edgar(), provider, sender if sender.urls else (lambda e: None), now)
+    except MarketDataError as e:
+        print(f"Alpaca: {e}")
+        return 1
+    if sender.errors:
+        print("Towers: " + "; ".join(sender.errors[:3]))
+    return 0
+
+
+class PerAgent(ModelProvider):
+    def __init__(self, **by_agent):
+        self.by_agent = by_agent
+
+    def generate(self, request):
+        return self.by_agent[request.agent].generate(request)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

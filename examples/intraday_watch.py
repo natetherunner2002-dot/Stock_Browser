@@ -33,7 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import daily_round  # noqa: E402
 from daily_round import State, run_cases  # noqa: E402
-from predictors import intraday, lessons  # noqa: E402
+from predictors import callbook, intraday, lessons  # noqa: E402
 from predictors.claude_provider import ClaudeError, ClaudeProvider, RoutedProvider, SpendCap, SpendCapError  # noqa: E402
 from predictors.council import BULL, STATS, RiskRules, Taylor  # noqa: E402
 from predictors.dillon_news import reports_from_articles  # noqa: E402
@@ -137,7 +137,7 @@ def wake(args, state, data, emit, now, picks, ctx, log=print):
     # The live account size from TAYLOR_BUDGET_USD etc., same as the morning round. Taylor() alone used the
     # $200 default: records carried budget_usd 200, so the paper pilot skipped JBL (2026-12-16, over budget).
     rules = RiskRules.from_env()
-    taylor = Taylor(rules=rules, trades_today=len(trades),
+    taylor = Taylor(rules=rules, trades_today=len(trades), weights=callbook.live_weights(today),
                     cash_usd=rules.budget_usd - sum(t["qty"] * t["entry_usd"] for t in trades))
     spy_price = (snaps.get(BENCHMARK) or {}).get("price_usd")
     code = 0

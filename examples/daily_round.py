@@ -29,6 +29,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from predictors.claude_provider import ClaudeError, ClaudeProvider, RoutedProvider, SpendCap, SpendCapError  # noqa: E402
+from predictors import callbook  # noqa: E402
 from predictors import lessons  # noqa: E402
 from predictors import regimes  # noqa: E402
 from predictors import report_feedback  # noqa: E402
@@ -229,7 +230,10 @@ def run_cases(args, state, cases, provider, emit, cameron_provider=None, log=pri
     store = store or lessons.empty_store()
     card, card_day = report_feedback.load(state.root), _ny_date(datetime.now(timezone.utc))
     z_call = store["settings"]["Clayton"]["z_call"]
-    taylor = taylor or Taylor(rules=RiskRules.from_env())  # one Taylor for the day: the trade limit and cash carry across the picks
+    # One Taylor for the day: the trade limit and cash carry across the picks.
+    taylor = taylor or Taylor(rules=RiskRules.from_env(), weights=callbook.live_weights(card_day))
+    if taylor.vote_weights or taylor.setup_weights:
+        log(f"Track records in use: votes {taylor.vote_weights or 'equal'}, setups {taylor.setup_weights or 'equal'}")
     rounds, costs, stopped = [], {"Cameron": 0.0}, None
     use_team = team.enabled()
     for case in cases:
@@ -244,6 +248,9 @@ def run_cases(args, state, cases, provider, emit, cameron_provider=None, log=pri
         if case.get("setup") and regime and not regimes.setup_allowed(case["setup"]["name"], regime):
             log(f"  Setup {case['setup']['name']} not used: it has lost money in {regime} markets (normal vote only)")
             case["setup_skipped"] = {"name": case["setup"]["name"], "regime": regime}
+            case["setup"] = None
+        if case.get("setup") and taylor.setup_weights.get(case["setup"]["name"]) == 0:
+            log(f"  Setup {case['setup']['name']} not used: its live record is losing money (normal vote only)")
             case["setup"] = None
         if case.get("setup"):
             log(f"  Setup: {case['setup']['why']}")
