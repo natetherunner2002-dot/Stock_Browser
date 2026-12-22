@@ -18,7 +18,7 @@ on:
     inputs:
       code_ref:
         description: "Branch with the agents' code"
-        default: "c1776248ddf7b80ce0e550b39f09456ff8a92113"
+        default: "8ca76c2dbf1af924d2a0e186b2fb93d71fffce3d"
       mode:
         type: choice
         options: [auto, scan, settle]
@@ -57,7 +57,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.code_ref || (github.event_name == 'push' && github.sha) || 'c1776248ddf7b80ce0e550b39f09456ff8a92113' }}
+          ref: ${{ inputs.code_ref || (github.event_name == 'push' && github.sha) || '8ca76c2dbf1af924d2a0e186b2fb93d71fffce3d' }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -105,6 +105,9 @@ jobs:
           # CAMERON_X=grok turns it back on.
           CAMERON: ${{ inputs.cameron || vars.CAMERON_X || 'off' }}
           PATRICK: ${{ inputs.patrick || 'claude' }}
+          # Patrick's paid reviews of finished rounds are off since 2026-12-22 (no lesson from them ever went live);
+          # rounds are still scored for free. Repo variable PATRICK_REVIEWS=on turns them back on.
+          PATRICK_REVIEWS: ${{ vars.PATRICK_REVIEWS || 'off' }}
           DAILY_CAP: ${{ inputs.daily_cap || vars.INTRADAY_DAILY_CAP || '2.00' }}
           DRY_RUN: ${{ inputs.dry_run || false }}
           IGNORE_HOURS: ${{ inputs.ignore_hours || false }}
