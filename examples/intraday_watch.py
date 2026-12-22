@@ -234,7 +234,7 @@ def settle_evening(args, state, data, emit, now, log=print):
     spent_today, spent_month = intraday.costs_today(load_json(state.root / "costs.json", {}), today)
     budget = intraday.DayBudget(args.daily_cap, spent_today, args.month_cap, spent_month)
     provider, claude = get_provider("mock"), None
-    if args.patrick == "claude":
+    if args.patrick == "claude" and daily_round.paid_reviews():
         if budget.left() < 0.20:
             log(f"Settle: left for the morning round (only ${budget.left():.2f} of today's cap left for "
                 "Patrick's reviews).")
