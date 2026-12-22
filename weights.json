@@ -6,10 +6,12 @@
    "calls": 3,
    "no_opinion": 0,
    "days": 1,
+   "horizon": 1,
    "right_pct": 66.7,
    "edge_pct": 0.018,
    "t": 0.0,
    "brier": 0.2336,
+   "vs_spy_pct": null,
    "weight": 1.0,
    "ready": false
   },
@@ -17,10 +19,12 @@
    "calls": 20,
    "no_opinion": 0,
    "days": 7,
+   "horizon": 1,
    "right_pct": 50.0,
    "edge_pct": -0.162,
    "t": -0.35,
    "brier": 0.2536,
+   "vs_spy_pct": null,
    "weight": 1.0,
    "ready": false
   }

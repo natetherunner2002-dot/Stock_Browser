@@ -10,6 +10,9 @@ Every call is written down before the open and scored against the S&P 500 later.
 | Patrick:sheet | 0 (30 running) | 0 | - | - | - | 1.0 |
 | Quinn:earnings | 0 (2 running) | 0 | - | - | - | 1.0 |
 | Quinn:report | 0 (3 running) | 0 | - | - | - | 1.0 |
+| Quinn:small | 0 (2 running) | 0 | - | - | - | 1.0 |
+
+Quinn:small covers companies worth $150M-$2B, held 20 sessions and graded against the Russell 2000 (IWM) after realistic small-stock trading costs. It needs 60 days before it counts.
 
 Weights stay at 1.0 until 100 graded calls on 20 different days.
-Spent on this so far: $0.52.
+Spent on this so far: $0.78.
