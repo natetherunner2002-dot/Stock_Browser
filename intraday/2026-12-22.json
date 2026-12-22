@@ -223,6 +223,44 @@
    "scanned": 514,
    "headlines": 0,
    "big_news": []
+  },
+  {
+   "at": "2026-12-22T20:11:36+00:00",
+   "window": "late",
+   "triggers": [
+    {
+     "ticker": "CDNS",
+     "kinds": [
+      "stats"
+     ],
+     "score": 4.13,
+     "why": "moving -13.0% today, 4.1x its normal daily swing (3.1%)"
+    },
+    {
+     "ticker": "ORCL",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.63,
+     "why": "breaking news (results): Oracle Corporation Japan Reports First Half Fiscal Results; stock -3.1%"
+    },
+    {
+     "ticker": "NVDA",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.53,
+     "why": "breaking news (downgrades, outlook): S&P Global Ratings Downgrades NVIDIA to 'AA-' with Negative Outlook; stock -4.5%"
+    }
+   ],
+   "woken": [],
+   "spend_usd": 0.0,
+   "scanned": 514,
+   "headlines": 8,
+   "big_news": [
+    "NVDA",
+    "ORCL"
+   ]
   }
  ],
  "woken": [
@@ -230,5 +268,5 @@
   "NVDA",
   "CDNS"
  ],
- "last_news_check": "2026-12-22T19:26:31+00:00"
+ "last_news_check": "2026-12-22T20:11:36+00:00"
 }
