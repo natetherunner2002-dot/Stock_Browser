@@ -710,7 +710,7 @@ function tower(name,type){
   let h=0;for(const c of name)h=(h*31+c.charCodeAt(0))%997;
   e.style.height=role==='manager'?'100%':(62+h%22)+'%';
   document.getElementById('g-'+(role==='watch'?'research':role)).appendChild(e);
-  t={name,role,e,b,st:base.querySelector('.stats'),reports:0,small:0,preds:0,picks:0,pickWins:0,pickLosses:0,skipped:0,lights:new Map()};
+  t={name,role,e,b,st:base.querySelector('.stats'),reports:0,small:0,preds:0,gos:0,picks:0,pickWins:0,pickLosses:0,skipped:0,lights:new Map()};
   towers.set(name.toLowerCase(),t);
   if(role==='manager'||role==='watch')b.addEventListener('click',ev=>{const id=ev.target.dataset&&ev.target.dataset.id;if(id)show(id)});
   base.addEventListener('click',()=>openLog(name,true));base.title=`Open ${name}'s log`;
@@ -721,6 +721,7 @@ function stats(t){
   t.st.innerHTML='';
   const add=(txt,cls)=>t.st.appendChild(el('div',cls,txt));
   if(t.name==='Quinn'){add(`Large co. ${t.reports-t.small}`);add(`Small co. ${t.small}`)}
+  else if(t.name==='Claude'){add(`Go ${t.gos}`);add(`No go ${t.preds-t.gos}`)}
   else if(t.role==='research'){add(`Reports ${t.reports}`)}
   else if(t.role==='predict'){add(`Calls ${t.preds}`);if(demoOn){add(`Picked ${t.picks}`);const c=t.pickWins+t.pickLosses;add(`Picks right ${c?Math.round(t.pickWins/c*100)+'%':'–'}`,'pnl')}}
   else{ // once an agent has real paper orders, only those count; practice rounds would flatter the record
@@ -779,9 +780,17 @@ function settle(tr){
   tr.pnl=tr.status==='win'||tr.status==='loss'?lead.pnl:null;
 }
 
+// Claude only speaks in the group chat, so those final calls are what fill Claude's tower and log.
+function finalCall(ev){
+  const go=ev.agent==='Claude'&&ev.kind==='ruling'&&/^Final call: (no )?go\b/.exec(ev.text);if(!go)return;
+  const t=tower(ev.agent);if(t.lights.has(ev.id))return;
+  t.preds++;if(!go[1])t.gos++;
+  light(t,ev.id,'pred',`${ev.symbol||''} ${ev.text}`.trim());stats(t);logAdd({...ev,type:'note'});
+}
+
 function apply(ev,live=true){
   seen(ev);
-  if(ev.type==='chat'){chatAdd(ev,live);if(live)say([[ev.agent,1],[ev.to&&ev.to.length?` → ${ev.to.join(', ')}: `:': '],[ev.text]]);return}
+  if(ev.type==='chat'){chatAdd(ev,live);finalCall(ev);if(live)say([[ev.agent,1],[ev.to&&ev.to.length?` → ${ev.to.join(', ')}: `:': '],[ev.text]]);return}
   if(ev.type==='trade'){ // Taylor re-posts a held position every couple of minutes; that is not news
     const tr=trades.get(tradeKey(ev.id)),leg=tr&&(/-alpaca-paper$/.test(ev.id)?tr.paper:tr.sim);
     if(leg&&ev.status==='open'&&leg.status==='open'&&leg.reason===ev.reason)return;
@@ -1017,7 +1026,7 @@ function entry(ev){
   const head=el('div');let kind,cls;
   if(ev.type==='research'){kind='Research';cls='research'}
   else if(ev.type==='prediction'){kind='Prediction';cls='prediction'}
-  else if(ev.type==='note'){kind=ev.kind.charAt(0).toUpperCase()+ev.kind.slice(1);cls=ev.kind}
+  else if(ev.type==='note'){kind=ev.kind==='ruling'?'Final call':ev.kind.charAt(0).toUpperCase()+ev.kind.slice(1);cls=ev.kind}
   else{kind=ev.status==='open'?'Trade placed':ev.status==='canceled'?'Canceled':'Trade closed';cls=ev.status}
   head.appendChild(el('span','kind '+cls,kind));body.appendChild(head);
   if(ev.type==='research'){
@@ -1428,7 +1437,8 @@ function ownRecord(name){ // results that come from the live events rather than 
   if(name==='Taylor'){const own=[...trades.values()].filter(t=>t.agent===name&&t.paper),n=s=>own.filter(t=>t.status===s).length,sum=own.reduce((a,t)=>a+(t.pnl||0),0);
     return own.length?`Paper trades: ${n('win')} won, ${n('loss')} lost, ${n('open')} open, ${sum>0?'+':''}${money(sum)}`:'No paper trades yet'}
   if(name==='Claude'){let yes=0,no=0;for(const r of rooms.values())for(const m of r.msgs)if(m.agent===name){const x=/My final call was .* it was (right|wrong)/.exec(m.text);if(x)x[1]==='right'?yes++:no++}
-    return yes+no?`Final calls: ${yes} right, ${no} wrong`:'No final calls graded yet'}
+    const t=towers.get('claude');
+    return yes+no?`Final calls: ${yes} right, ${no} wrong`:t?`Final calls: ${t.gos} go, ${t.preds-t.gos} no go, none graded yet`:'No final calls yet'}
   return'Not graded'
 }
 function drawReport(){
