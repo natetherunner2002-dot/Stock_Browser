@@ -1,0 +1,47 @@
+{
+ "day": "2026-12-22",
+ "runs": [
+  {
+   "at": "2026-12-22T15:19:47+00:00",
+   "window": "scan",
+   "triggers": [
+    {
+     "ticker": "PAYX",
+     "kinds": [
+      "news"
+     ],
+     "score": 4.34,
+     "why": "breaking news (results): Paychex, Inc. Reports Fiscal 2027 Second Quarter Financial Results; stock +2.2%"
+    }
+   ],
+   "woken": [
+    {
+     "ticker": "PAYX",
+     "kinds": [
+      "news"
+     ],
+     "cost_usd": 0.1234,
+     "run_id": "PAYX-2026-12-22-intraday-20261222T151953Z",
+     "trade_open": false,
+     "stopped": null
+    }
+   ],
+   "spend_usd": 0.1234,
+   "scanned": 514,
+   "headlines": 37,
+   "big_news": [
+    "ABBV",
+    "APO",
+    "COST",
+    "DAL",
+    "PAYX",
+    "SWK",
+    "UBER"
+   ]
+  }
+ ],
+ "woken": [
+  "PAYX"
+ ],
+ "last_news_check": "2026-12-22T15:19:47+00:00"
+}
