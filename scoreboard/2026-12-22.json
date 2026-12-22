@@ -1,28 +1,5 @@
 {
-  "open_orders": [
-    {
-      "symbol": "YUM",
-      "side": "sell",
-      "type": "stop",
-      "qty": "0.2931",
-      "stop_price": "145.44",
-      "tif": "day",
-      "status": "new",
-      "id": "taylor-d42019037830f57520634d1c-stop-20261222",
-      "created_at": "2026-12-22T14:31:56.934655946Z"
-    },
-    {
-      "symbol": "LH",
-      "side": "sell",
-      "type": "stop",
-      "qty": "0.1811",
-      "stop_price": "323.54",
-      "tif": "day",
-      "status": "new",
-      "id": "taylor-ab6df68e6169819dfe10d79b-stop-20261222",
-      "created_at": "2026-12-22T14:31:55.501849Z"
-    }
-  ],
+  "open_orders": [],
   "recent_orders": [
     {
       "symbol": "SPY",
@@ -30,20 +7,20 @@
       "status": "filled",
       "tif": "day",
       "id": "taylor-core-202612220931-sell",
-      "created_at": "2026-12-22T14:31:57.901048463Z"
+      "created_at": "2026-12-22T14:31:57.901048Z"
     },
     {
       "symbol": "YUM",
       "type": "stop",
-      "status": "new",
+      "status": "expired",
       "tif": "day",
       "id": "taylor-d42019037830f57520634d1c-stop-20261222",
-      "created_at": "2026-12-22T14:31:56.934655946Z"
+      "created_at": "2026-12-22T14:31:56.934656Z"
     },
     {
       "symbol": "LH",
       "type": "stop",
-      "status": "new",
+      "status": "expired",
       "tif": "day",
       "id": "taylor-ab6df68e6169819dfe10d79b-stop-20261222",
       "created_at": "2026-12-22T14:31:55.501849Z"
@@ -185,13 +162,13 @@
       "created_at": "2026-12-15T16:18:26.834028Z"
     }
   ],
-  "generated_at": "2026-12-22T15:20:56-05:00",
+  "generated_at": "2026-12-22T16:15:02-05:00",
   "baseline": "2026-12-09",
   "baseline_equity": 99995.14,
   "budget_usd": 1500.0,
   "spy_feed": "sip",
-  "account_equity": 100000.65,
-  "today_priced_at": "live",
+  "account_equity": 100003.61,
+  "today_priced_at": "close",
   "days": [
     {
       "date": "2026-12-09",
@@ -276,35 +253,35 @@
     },
     {
       "date": "2026-12-22",
-      "equity": 100000.65,
-      "book_pnl_usd": 5.51,
-      "book_pct": 0.367,
-      "spy_close": 727.0099,
-      "spy_pct": 0.638,
-      "edge_pct": -0.271
+      "equity": 100003.72,
+      "book_pnl_usd": 8.58,
+      "book_pct": 0.572,
+      "spy_close": 728.7,
+      "spy_pct": 0.872,
+      "edge_pct": -0.3
     }
   ],
   "positions": [
     {
       "symbol": "LH",
       "qty": "0.1811",
-      "value": 68.718395,
-      "unrealized_pl": -0.214785,
-      "change_today_pct": -0.27
+      "value": 68.627845,
+      "unrealized_pl": -0.305335,
+      "change_today_pct": -0.4
     },
     {
       "symbol": "SPY",
       "qty": "1.894872723",
-      "value": 1377.667213,
-      "unrealized_pl": 9.527395,
-      "change_today_pct": -0.61
+      "value": 1380.680061,
+      "unrealized_pl": 12.540243,
+      "change_today_pct": -0.39
     },
     {
       "symbol": "YUM",
       "qty": "0.2931",
-      "value": 48.105038,
-      "unrealized_pl": -2.048475,
-      "change_today_pct": 1.28
+      "value": 48.153399,
+      "unrealized_pl": -2.000114,
+      "change_today_pct": 1.38
     }
   ],
   "fills_since_baseline": [
@@ -457,7 +434,7 @@
       "side": "sell",
       "qty": "0.0845",
       "price": "728.278",
-      "at": "2026-12-22T14:31:57.903664596Z",
+      "at": "2026-12-22T14:31:57.903665Z",
       "id": "taylor-core-202612220931-sell"
     }
   ]
