@@ -2,6 +2,8 @@
 # Patrick and scored when their hold ends. No orders. Settings: examples/live_reps.env (PATRICK=claude is
 # PAID: DAY_LIMIT dollars a day, MONTH_LIMIT a month). Records are kept on the live-reps branch, and the
 # lessons are rebuilt from the past-trade reps (rule-judgment branch) plus the settled live ones.
+# OFF since 2026-12-22: Patrick backed 0 of 24 live ideas, and the call book now grades him on 30 stocks a day.
+# Repo variable PATRICK_PRACTICE=on turns the schedule back on.
 name: Live training reps
 on:
   schedule:
@@ -19,6 +21,7 @@ permissions:
 concurrency: live-reps
 jobs:
   live:
+    if: github.event_name != 'schedule' || vars.PATRICK_PRACTICE == 'on'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
