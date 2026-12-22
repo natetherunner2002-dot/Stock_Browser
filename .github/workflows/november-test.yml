@@ -1,0 +1,49 @@
+# One look back at November 2026 filings (examples/november_test.py). No orders. Runs only when november-test.env is
+# pushed on claude/november-test; every stage saves its result to the november-test-data branch before the next can run.
+name: November test
+on:
+  push:
+    branches: [claude/november-test]
+    paths: [november-test.env]
+permissions:
+  contents: write
+concurrency:
+  group: november-test
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy "anthropic>=2.17,<3"
+      - run: python3 -m unittest discover -s tests > /dev/null
+      - name: Results so far
+        run: |
+          if git ls-remote --exit-code --heads origin november-test-data >/dev/null; then
+            git fetch -q --depth 1 origin november-test-data
+            git worktree add data/nov FETCH_HEAD
+            git -C data/nov checkout -q -B november-test-data
+          else
+            git worktree add --orphan -b november-test-data data/nov
+          fi
+      - name: Run the stage
+        env:
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+        run: |
+          . ./november-test.env
+          python3 -u examples/november_test.py "$STAGE" --root data/nov $ARGS
+      - name: Save
+        if: always()
+        run: |
+          cd data/nov
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing new to save."; exit 0; fi
+          git -c user.name="call-book bot" -c user.email="actions@users.noreply.github.com" commit -q -m "November test: $(. ../../november-test.env; echo $STAGE)"
+          git push -q origin november-test-data

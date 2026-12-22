@@ -124,14 +124,14 @@ class AlpacaData:
         """{symbol: [(YYYY-MM-DD, close), ...]} oldest first, only finished sessions, last `days` of them."""
         return {s: [(b[0], b[4]) for b in bars] for s, bars in self.daily_bars(symbols, days, now).items()}
 
-    def daily_bars(self, symbols, days=HISTORY_DAYS + 1, now=None, feed=None):
+    def daily_bars(self, symbols, days=HISTORY_DAYS + 1, now=None, feed=None, adjustment="all"):
         """{symbol: [(YYYY-MM-DD, open, high, low, close, volume), ...]}, like daily_closes. feed overrides
         the default feed (the setup check uses "sip": full-market volume, free for bars older than 15 minutes)."""
         now = now or datetime.now(timezone.utc)
         end = now - timedelta(minutes=16)
         start = end - timedelta(days=int(days * 1.6) + 10)
         params = {"symbols": ",".join(symbols), "timeframe": "1Day", "start": start.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                  "end": end.strftime("%Y-%m-%dT%H:%M:%SZ"), "adjustment": "all", "feed": feed or self.feed, "limit": 10000}
+                  "end": end.strftime("%Y-%m-%dT%H:%M:%SZ"), "adjustment": adjustment, "feed": feed or self.feed, "limit": 10000}
         out = {s: [] for s in symbols}
         for i in range(0, len(symbols), 100):  # 100 symbols per request keeps URLs short
             params["symbols"] = ",".join(symbols[i:i + 100])

@@ -217,6 +217,50 @@ def quinn_call(t, f, prior, docs, r, now, kind, **extra):
                         lean=1 if r["side"] == "beat" else -1, **extra)
 
 
+def try_compare(edgar, filing, prior):
+    try:
+        return filings.compare(edgar, filing, prior)
+    except filings.FilingError:
+        return None
+
+
+def small_queue(edgar, ok, bars, since, seen, seed, limit, until="9999", each=None):
+    """([((ticker, cik, filing, prior), docs or None)] in reading order, unread earnings reports, unread 10-Q/10-K).
+    `until` hides later filings (the November test looks back); `each` runs the comparisons, e.g. in parallel."""
+    earnings, reports = [], []
+    for c, t in sorted(ok.items(), key=lambda x: x[1]):
+        try:
+            fs = edgar.filings(c)
+        except (filings.FilingError, KeyError, ValueError):
+            continue
+        for i, f in enumerate(fs):
+            if f["filed"] < since or f["sic"] == smallcaps.BLANK_CHECK:
+                break
+            if f["acc"] not in seen and f["filed"] <= until:
+                prior = next((p for p in fs[i + 1:] if p["form"] == f["form"] and p["filed"] < f["filed"]), None)
+                if prior:   # without an earlier one there is nothing to compare
+                    (earnings if f["kind"] == "earnings" else reports).append((t, c, f, prior))
+    random.Random(seed).shuffle(reports)
+    some = reports[:limit]   # downloading both versions is free but slow, so busy days are sampled
+    ranked = []
+    for item, docs in zip(some, each(some) if each else (try_compare(edgar, x[2], x[3]) for x in some)):
+        if docs is None:
+            seen.append(item[2]["acc"])
+        else:
+            ranked.append((docs["reused"] if docs["reused"] is not None else 1.0, item, docs))
+    ranked = [(i, d) for _, i, d in sorted(ranked, key=lambda x: (x[0], x[1][0]))]
+    cheap = [(i, None) for i in sorted(earnings, key=lambda x: smallcaps.dollars(bars[x[0]]))]
+    return [x for pair in itertools.zip_longest(ranked, cheap) for x in pair if x], len(earnings), len(reports)
+
+
+def small_prices(b, count, n_iwm, f):
+    n, cap = numbers(b), b[-1][4] * count
+    return cap, (f"close ${n['close']:g} on {b[-1][0]}, company worth about ${cap / 1e6:,.0f} million; {n['d1']:+.1f}% that "
+                 f"day, {n['d5']:+.1f}% over 5 days, {n['d20']:+.1f}% over 20, {n['d60']:+.1f}% over 60 (Russell 2000 "
+                 f"{n_iwm['d5']:+.1f}% over 5, {n_iwm['d20']:+.1f}% over 20); moves about {n['vol']:.1f}% a day. "
+                 f"Filing accepted {f['accepted']}.")
+
+
 def read_small(args, data, edgar, reader, iwm, seen, now, emit, log, running=()):
     """Quinn on smaller companies. What gets read is a fixed free rule, because most can't be: in turn, the 10-Q or
     10-K with the most new wording, then the earnings release of the least-traded company. One call per company at a
@@ -231,33 +275,9 @@ def read_small(args, data, edgar, reader, iwm, seen, now, emit, log, running=())
     bars = data.daily_bars(sorted(ciks.values()), days=260, now=now, feed=args.feed) if ciks else {}
     latest = iwm[-1][0]
     ok = {c: t for c, t in ciks.items() if (b := bars.get(t)) and b[-1][0] == latest and not smallcaps.why_not(b, count[c])}
-    earnings, reports, since = [], [], min(days)
-    for c, t in sorted(ok.items(), key=lambda x: x[1]):
-        try:
-            fs = edgar.filings(c)
-        except (filings.FilingError, KeyError, ValueError):
-            continue
-        for i, f in enumerate(fs):
-            if f["filed"] < since or f["sic"] == smallcaps.BLANK_CHECK:
-                break
-            if f["acc"] not in seen:
-                prior = next((p for p in fs[i + 1:] if p["form"] == f["form"] and p["filed"] < f["filed"]), None)
-                if prior:   # without an earlier one there is nothing to compare
-                    (earnings if f["kind"] == "earnings" else reports).append((t, c, f, prior))
+    queue, n_earn, n_rep = small_queue(edgar, ok, bars, min(days), seen, today, args.small_compare)
     log(f"Small companies: {len(forms)} filers {min(days)} to {max(days)}, {len(ok)} qualify; "
-        f"{len(earnings)} earnings report(s) and {len(reports)} 10-Q/10-K unread")
-    random.Random(today).shuffle(reports)
-    ranked = []
-    for item in reports[:args.small_compare]:   # downloading both versions is free but slow, so busy days are sampled
-        try:
-            docs = filings.compare(edgar, item[2], item[3])
-        except filings.FilingError:
-            seen.append(item[2]["acc"])
-            continue
-        ranked.append((docs["reused"] if docs["reused"] is not None else 1.0, item, docs))
-    ranked = [(i, d) for _, i, d in sorted(ranked, key=lambda x: (x[0], x[1][0]))]
-    earnings = [(i, None) for i in sorted(earnings, key=lambda x: smallcaps.dollars(bars[x[0]]))]
-    queue = [x for pair in itertools.zip_longest(ranked, earnings) for x in pair if x]
+        f"{n_earn} earnings report(s) and {n_rep} 10-Q/10-K unread")
     calls, n_iwm, running = [], numbers(iwm), set(running)
     for (t, c, f, prior), docs in queue:
         if len(calls) >= args.max_small:
@@ -267,11 +287,7 @@ def read_small(args, data, edgar, reader, iwm, seen, now, emit, log, running=())
             continue
         try:
             docs = {**(docs or filings.compare(edgar, f, prior)), "old_filed": prior["filed"]}
-            n, cap = numbers(bars[t]), bars[t][-1][4] * count[c]
-            prices = (f"close ${n['close']:g} on {latest}, company worth about ${cap / 1e6:,.0f} million; {n['d1']:+.1f}% that "
-                      f"day, {n['d5']:+.1f}% over 5 days, {n['d20']:+.1f}% over 20, {n['d60']:+.1f}% over 60 (Russell 2000 "
-                      f"{n_iwm['d5']:+.1f}% over 5, {n_iwm['d20']:+.1f}% over 20); moves about {n['vol']:.1f}% a day. "
-                      f"Filing accepted {f['accepted']}.")
+            cap, prices = small_prices(bars[t], count[c], n_iwm, f)
             r = reader.read(t, f, docs, prices, horizon=smallcaps.HORIZON, against="the Russell 2000", note=SMALL)
         except (filings.FilingError, AgentError) as e:
             log(f"Quinn small: {t} {f['form']} skipped, {e}")
