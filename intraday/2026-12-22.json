@@ -204,6 +204,25 @@
     "DASH",
     "GOOG"
    ]
+  },
+  {
+   "at": "2026-12-22T19:26:31+00:00",
+   "window": "scan",
+   "triggers": [
+    {
+     "ticker": "CDNS",
+     "kinds": [
+      "stats"
+     ],
+     "score": 4.1,
+     "why": "moving -12.9% today, 4.1x its normal daily swing (3.1%)"
+    }
+   ],
+   "woken": [],
+   "spend_usd": 0.0,
+   "scanned": 514,
+   "headlines": 0,
+   "big_news": []
   }
  ],
  "woken": [
@@ -211,5 +230,5 @@
   "NVDA",
   "CDNS"
  ],
- "last_news_check": "2026-12-22T19:19:54+00:00"
+ "last_news_check": "2026-12-22T19:26:31+00:00"
 }
