@@ -8,7 +8,8 @@ const crypto = require('crypto');
 const { normalizeEvent } = require('./events');
 const store = require('./store');
 const { historyKeeper } = require('./history');
-const { scoreReader } = require('./scoreboard');
+const { scoreReader, cached } = require('./scoreboard');
+const { reportReader } = require('./agent-report');
 const {loadBots, interaction} = require('./discord-reports');
 // Discord signing public key; the bot token is never deployed with the server.
 const discordBots = loadBots(process.env.DISCORD_REPORT_BOTS || JSON.stringify([{
@@ -53,6 +54,7 @@ const history = []; // events
 const agentCounts = new Map(); // agent -> number of events kept
 const repeats = historyKeeper(history);
 const readScore = store.enabled ? scoreReader(() => store.readFile('daily-rounds', 'scoreboard/latest.json')) : null;
+const readReport = store.enabled ? cached('Agent report', reportReader(store.readFile), 15) : null;
 const viewers = new Set();
 let dirty = false;
 
@@ -215,6 +217,12 @@ const server = http.createServer(async (req, res) => {
     if (!viewOk) return json(res, 403, { error: 'wrong key' });
     const score = readScore && await readScore();
     return score ? json(res, 200, score) : json(res, 404, { error: 'No scoreboard yet' });
+  }
+
+  if (req.method === 'GET' && url.pathname === '/agent-report') {
+    if (!viewOk) return json(res, 403, { error: 'wrong key' });
+    const report = readReport && await readReport();
+    return report ? json(res, 200, report) : json(res, 404, { error: 'No report yet' });
   }
 
   if (req.method === 'GET' && url.pathname === '/agent-chat.js') {

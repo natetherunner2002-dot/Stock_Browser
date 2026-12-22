@@ -19,25 +19,29 @@ function publicScore(raw) {
   };
 }
 
-// read: () => Promise<string>. Keeps the last good score when a read fails.
-function scoreReader(read, now = Date.now) {
-  let score = null, nextRead = 0, pending = null;
+// load: () => Promise<value>. Keeps the last good value when a load fails, and loads at most every `minutes`.
+function cached(name, load, minutes, now = Date.now) {
+  let value = null, nextLoad = 0, pending = null;
   return async function current() {
-    if (now() < nextRead) return score;
+    if (now() < nextLoad) return value;
     pending ||= (async () => {
       try {
-        const fresh = publicScore(JSON.parse(await read()));
-        if (!fresh) throw new Error('unexpected scoreboard file');
-        score = fresh;
-        nextRead = now() + 5 * 60000;
+        value = await load();
+        nextLoad = now() + minutes * 60000;
       } catch (e) {
-        console.error('Scoreboard read failed:', e.message);
-        nextRead = now() + 60000;
+        console.error(`${name} read failed:`, e.message);
+        nextLoad = now() + 60000;
       } finally { pending = null; }
     })();
     await pending;
-    return score;
+    return value;
   };
 }
 
-module.exports = { publicScore, scoreReader };
+const scoreReader = (read, now) => cached('Scoreboard', async () => {
+  const score = publicScore(JSON.parse(await read()));
+  if (!score) throw new Error('unexpected scoreboard file');
+  return score;
+}, 5, now);
+
+module.exports = { publicScore, scoreReader, cached };

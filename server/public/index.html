@@ -34,7 +34,7 @@ label.inline{display:flex;gap:8px;align-items:center;color:var(--muted);font-siz
 .wrap{margin:14px max(4vw,16px) 0}
 .skyline{position:relative;border-radius:14px 14px 0 0;background:radial-gradient(ellipse at 60% 120%,#24345f 0,transparent 60%),linear-gradient(#070b17,var(--sky));
   height:clamp(420px,64vh,660px);display:flex;align-items:flex-end;gap:clamp(8px,1.2vw,18px);padding:56px clamp(12px,2vw,28px) 0;overflow-x:auto;overflow-y:hidden}
-.group{display:flex;align-items:flex-end;gap:clamp(8px,1.2vw,16px);height:100%;position:relative;flex:var(--f,3) 1 0}
+.group{display:flex;align-items:flex-end;gap:clamp(8px,1.2vw,16px);height:100%;position:relative;flex:var(--f,3) 1 0;min-width:min-content}
 .group+.group{margin-left:clamp(10px,2vw,30px)}
 .group:last-of-type{flex:0 1 auto}
 .glabel{position:absolute;top:-40px;left:0;font-size:13px;color:var(--muted);white-space:nowrap}
@@ -127,7 +127,7 @@ input[type=file]{font-size:14px;color:var(--muted)}
 .paper-list{padding:0;margin:0;list-style:none;max-height:24rem;overflow-y:auto}
 .paper-list li{border-top:1px solid var(--line);padding:9px 0}
 .paper-list strong{display:block}.paper-list span{font-size:.875rem;color:var(--muted)}
-.run-panel{padding-top:0;padding-bottom:0}
+.run-panel{padding-top:0}
 .run-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .run-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;border:1px solid var(--line);background:#0d1428;border-radius:10px;padding:12px}
 .run-card button{width:100%;text-align:left}.run-card .note{margin:0}
@@ -201,6 +201,17 @@ input[type=file]{font-size:14px;color:var(--muted)}
 .edge svg{display:block;width:100%;height:120px;touch-action:pan-y}
 .edge .ends{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
 .edge .picked{min-height:21px;font-size:13px;margin:4px 0 0;color:var(--ink)}
+/* agent report */
+.keep{margin:0 0 12px;max-width:66ch}
+.agents{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:0 32px}
+.agent{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-content:start;padding:12px 0;border-top:1px solid var(--line)}
+.agent .cost{text-align:right;font-size:14px;white-space:nowrap}
+.agent .line{grid-column:1/-1;font-size:14px;color:var(--muted)}.agent .line b{color:var(--ink);font-weight:500}
+.agent .pill{margin-left:8px}
+.bar{height:4px;border-radius:2px;background:#2b3a66;margin-top:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--res)}
+.pill.good{background:var(--win)}.pill.bad{background:var(--loss);color:#fff}.pill.unclear{background:#8b93a7}
+.short{display:inline-block;font:800 12px/20px Archivo,sans-serif;padding:0 7px;margin-right:6px;border-radius:4px;color:#071022;background:#ff9f6b;vertical-align:1px}
+.big .short{font-size:15px;line-height:26px;margin-right:10px;vertical-align:4px}
 /* trade list */
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .seg button{border:0;border-radius:0}.seg button[aria-pressed=true]{background:#24305e}
@@ -247,44 +258,37 @@ input[type=file]{font-size:14px;color:var(--muted)}
   </div>
 </section>
 <nav class="band jump" aria-label="Dashboard sections">
-  <a href="#run-controls">Run</a><a href="#sky">Towers</a><a href="#chat">Group chat</a><a href="#ask-agent" id="ask-agent-link" hidden>Ask an agent</a><a href="#trades">Trades</a><a href="#logs">Agent logs</a>
-  <a href="#paper" id="paper-jump" hidden>Paper account</a>
+  <a href="#agents" id="agents-link" hidden>Agents</a><a href="#trades">Trades</a><a href="#sky">Towers</a><a href="#chat">Group chat</a><a href="#ask-agent" id="ask-agent-link" hidden>Ask an agent</a><a href="#paper" id="paper-jump" hidden>Paper account</a><a href="#logs">Agent logs</a><a href="#run-controls">Run</a>
 </nav>
-<section class="band run-panel" id="run-controls" aria-label="Run controls">
+<section class="band" id="agents" hidden>
   <div class="card">
-    <h2>Run controls</h2>
-    <div class="run-grid">
-      <div class="run-card"><button id="demo" class="primary">Run demo</button><p class="note">Animation only. No AI calls or orders.</p></div>
-      <div class="run-card"><button id="run-paper" type="button" disabled>Run paper test</button><p class="note">Uses AI credits. Sends an Alpaca Paper order only if the council approves.</p></div>
-      <div class="run-card"><button id="run-actual" type="button" disabled>Run live trade</button><p class="note">Inactive. Live-market orders are unavailable.</p></div>
-    </div>
-    <div class="switch-row">
-      <label class="switch"><input type="checkbox" id="paper-schedule" role="switch" disabled> Morning paper trading</label>
-      <label class="switch"><input type="checkbox" id="live-schedule" role="switch" disabled> Morning live trading</label>
-    </div>
-    <form id="operator-login" class="row" hidden>
-      <label for="operator-key">Operator passcode</label>
-      <input id="operator-key" class="paper-key" type="password" required autocomplete="off">
-      <button type="submit">Unlock paper controls</button>
-    </form>
-    <div class="row" id="operator-confirm" hidden>
-      <span>This test may spend AI credits and submit an eligible Alpaca Paper order.</span>
-      <button id="confirm-paper" type="button">Start paper test</button>
-      <button id="cancel-paper" type="button">Cancel</button>
-    </div>
-    <button type="button" id="operator-lock" hidden>Lock operator controls</button>
-    <p id="operator-status" class="note run-message" role="status">Paper actions require the hosted operator panel.</p>
+    <h2>Which agents are worth keeping?</h2>
+    <p class="keep" id="keep"></p>
+    <div class="agents" id="agent-rows"></div>
+    <p class="note" id="agent-note"></p>
   </div>
-  <div class="controls">
-    <label class="inline" for="speed" id="demo-speed">Speed
-      <select id="speed"><option value="2.2">Slow</option><option value="1" selected>Normal</option><option value="0.35">Fast</option></select>
-    </label>
-    <button id="clear">Clear towers</button>
-  </div>
-  <p class="note" id="mode">Ready to play the demo locally.</p>
 </section>
+
+<section class="band grid" id="trades">
+  <div class="card">
+    <div class="chathead"><h2 style="margin:0">Trades</h2>
+      <div class="seg" id="tfilter" role="group" aria-label="Which trades to show" hidden>
+        <button type="button" data-show="paper">Paper orders</button><button type="button" data-show="all">All, with practice</button>
+      </div></div>
+    <p class="note" style="margin:0 0 10px">Tap a trade to see who voted yes or no, why, and how it turned out.</p>
+    <div id="tlist"></div>
+    <button type="button" id="tmore" hidden>Show more trades</button>
+    <p class="empty" id="tempty">No trades yet.</p>
+  </div>
+  <div class="card story" id="story" tabindex="-1">
+    <h2>Why this trade</h2>
+    <p class="empty" id="sempty">Pick a trade to see who voted yes or no, why, and how it turned out.</p>
+    <div id="sbody" hidden></div>
+  </div>
+</section>
+
 <div class="band top about">
-  <p class="sub">Cameron and Dillon research, Chase follows what Congress buys (paper picks only, never real orders), Patrick, Matthew and Clayton predict and vote, and Taylor places the trades. Tap any window on Taylor's tower, or a trade in the list, to see why that trade happened.</p>
+  <p class="sub">Cameron and Dillon research, Quinn reads company filings and makes calls that are graded but not traded, Chase follows what Congress buys (paper picks only, never real orders), Patrick, Matthew and Clayton predict and vote, and Taylor places the trades. Tap any window on Taylor's tower, or a trade in the list, to see why that trade happened.</p>
   <div class="legend" aria-label="Legend">
     <span><i class="lg res"></i>Research report</span><span><i class="lg pred"></i>Prediction</span><span><i class="lg pick"></i>Prediction that won the vote</span>
     <span><i class="lg open"></i>Trade open</span><span><i class="lg win"></i>Made money</span><span><i class="lg loss"></i>Lost money</span>
@@ -292,7 +296,7 @@ input[type=file]{font-size:14px;color:var(--muted)}
 </div>
 <div class="wrap">
   <main class="skyline" id="sky">
-    <div class="group" style="--f:3"><span class="glabel">Research</span><div class="slot" id="g-research" style="display:contents"></div></div>
+    <div class="group" style="--f:4"><span class="glabel">Research</span><div class="slot" id="g-research" style="display:contents"></div></div>
     <div class="group" style="--f:3"><span class="glabel">Prediction and vote</span><div class="slot" id="g-predict" style="display:contents"></div></div>
     <div class="group" style="--f:2"><span class="glabel">Master manager, places trades</span><div class="slot" id="g-manager" style="display:contents"></div></div>
     <svg class="flow" id="flow" aria-hidden="true"></svg>
@@ -354,24 +358,6 @@ input[type=file]{font-size:14px;color:var(--muted)}
   </div>
 </section>
 
-<section class="band grid" id="trades">
-  <div class="card">
-    <div class="chathead"><h2 style="margin:0">Trades</h2>
-      <div class="seg" id="tfilter" role="group" aria-label="Which trades to show" hidden>
-        <button type="button" data-show="paper">Paper orders</button><button type="button" data-show="all">All, with practice</button>
-      </div></div>
-    <p class="note" style="margin:0 0 10px">Tap a trade to see who voted yes or no, why, and how it turned out.</p>
-    <div id="tlist"></div>
-    <button type="button" id="tmore" hidden>Show more trades</button>
-    <p class="empty" id="tempty">No trades yet.</p>
-  </div>
-  <div class="card story" id="story" tabindex="-1">
-    <h2>Why this trade</h2>
-    <p class="empty" id="sempty">Pick a trade to see who voted yes or no, why, and how it turned out.</p>
-    <div id="sbody" hidden></div>
-  </div>
-</section>
-
 <section class="band" id="paper" hidden>
   <div class="card">
     <h2 id="paper-title">Alpaca Paper</h2>
@@ -418,6 +404,40 @@ input[type=file]{font-size:14px;color:var(--muted)}
     <div class="loglist" id="loglist" role="tabpanel"></div>
     <p class="empty" id="logempty">Nothing posted yet.</p>
   </div>
+</section>
+
+<section class="band run-panel" id="run-controls" aria-label="Run controls">
+  <div class="card">
+    <h2>Run controls</h2>
+    <div class="run-grid">
+      <div class="run-card"><button id="demo" class="primary">Run demo</button><p class="note">Animation only. No AI calls or orders.</p></div>
+      <div class="run-card"><button id="run-paper" type="button" disabled>Run paper test</button><p class="note">Uses AI credits. Sends an Alpaca Paper order only if the council approves.</p></div>
+      <div class="run-card"><button id="run-actual" type="button" disabled>Run live trade</button><p class="note">Inactive. Live-market orders are unavailable.</p></div>
+    </div>
+    <div class="switch-row">
+      <label class="switch"><input type="checkbox" id="paper-schedule" role="switch" disabled> Morning paper trading</label>
+      <label class="switch"><input type="checkbox" id="live-schedule" role="switch" disabled> Morning live trading</label>
+    </div>
+    <form id="operator-login" class="row" hidden>
+      <label for="operator-key">Operator passcode</label>
+      <input id="operator-key" class="paper-key" type="password" required autocomplete="off">
+      <button type="submit">Unlock paper controls</button>
+    </form>
+    <div class="row" id="operator-confirm" hidden>
+      <span>This test may spend AI credits and submit an eligible Alpaca Paper order.</span>
+      <button id="confirm-paper" type="button">Start paper test</button>
+      <button id="cancel-paper" type="button">Cancel</button>
+    </div>
+    <button type="button" id="operator-lock" hidden>Lock operator controls</button>
+    <p id="operator-status" class="note run-message" role="status">Paper actions require the hosted operator panel.</p>
+  </div>
+  <div class="controls">
+    <label class="inline" for="speed" id="demo-speed">Speed
+      <select id="speed"><option value="2.2">Slow</option><option value="1" selected>Normal</option><option value="0.35">Fast</option></select>
+    </label>
+    <button id="clear">Clear towers</button>
+  </div>
+  <p class="note" id="mode">Ready to play the demo locally.</p>
 </section>
 
 <section class="band grid" id="tools">
@@ -659,11 +679,15 @@ if (typeof window !== 'undefined') window.teamStatus = teamStatus;
 const TEAM=[
   {name:'Cameron',role:'research',desc:'Watches X'},
   {name:'Dillon',role:'research',desc:'Reads news sites'},
-  {name:'Chase',role:'watch',desc:'Copies Congress buys (paper)'},
+  {name:'Quinn',role:'research',desc:'Reads company filings',solo:true},
+  {name:'Chase',role:'watch',desc:'Copies Congress buys (paper)',solo:true},
   {name:'Patrick',role:'predict',desc:'Predicts and votes'},
   {name:'Matthew',role:'predict',desc:'Predicts and votes'},
   {name:'Clayton',role:'predict',desc:'Market data, predicts and votes'},
+  {name:'Claude',role:'predict',desc:'Makes the final call',later:true},
   {name:'Taylor',role:'manager',desc:'Master manager, places trades'}];
+// solo: works on a separate schedule, outside the daily rounds. later: gets a tower with the first post.
+const member=name=>TEAM.find(x=>x.name.toLowerCase()===String(name).toLowerCase());
 const MAXW=300;
 const towers=new Map(),trades=new Map();
 const sky=document.getElementById('sky'),flow=document.getElementById('flow'),ticker=document.getElementById('ticker');
@@ -686,7 +710,7 @@ function tower(name,type){
   let h=0;for(const c of name)h=(h*31+c.charCodeAt(0))%997;
   e.style.height=role==='manager'?'100%':(62+h%22)+'%';
   document.getElementById('g-'+(role==='watch'?'research':role)).appendChild(e);
-  t={name,role,e,b,st:base.querySelector('.stats'),reports:0,preds:0,picks:0,pickWins:0,pickLosses:0,skipped:0,lights:new Map()};
+  t={name,role,e,b,st:base.querySelector('.stats'),reports:0,small:0,preds:0,picks:0,pickWins:0,pickLosses:0,skipped:0,lights:new Map()};
   towers.set(name.toLowerCase(),t);
   if(role==='manager'||role==='watch')b.addEventListener('click',ev=>{const id=ev.target.dataset&&ev.target.dataset.id;if(id)show(id)});
   base.addEventListener('click',()=>openLog(name,true));base.title=`Open ${name}'s log`;
@@ -696,8 +720,9 @@ function tower(name,type){
 function stats(t){
   t.st.innerHTML='';
   const add=(txt,cls)=>t.st.appendChild(el('div',cls,txt));
-  if(t.role==='research'){add(`Reports ${t.reports}`)}
-  else if(t.role==='predict'){add(`Calls ${t.preds}`);add(`Picked ${t.picks}`);const c=t.pickWins+t.pickLosses;add(`Picks right ${c?Math.round(t.pickWins/c*100)+'%':'–'}`,'pnl')}
+  if(t.name==='Quinn'){add(`Large co. ${t.reports-t.small}`);add(`Small co. ${t.small}`)}
+  else if(t.role==='research'){add(`Reports ${t.reports}`)}
+  else if(t.role==='predict'){add(`Calls ${t.preds}`);if(demoOn){add(`Picked ${t.picks}`);const c=t.pickWins+t.pickLosses;add(`Picks right ${c?Math.round(t.pickWins/c*100)+'%':'–'}`,'pnl')}}
   else{ // once an agent has real paper orders, only those count; practice rounds would flatter the record
     let own=[...trades.values()].filter(x=>x.agent===t.name);const paper=own.filter(x=>x.paper);if(paper.length)own=paper;
     const n=s=>own.filter(x=>x.status===s).length,wins=n('win'),done=wins+n('loss'),sum=own.reduce((a,x)=>a+(x.pnl||0),0);
@@ -769,9 +794,9 @@ function apply(ev,live=true){
     return;
   }
   if(ev.type==='research'){
-    const t=tower(ev.agent,'research');t.reports++;
+    const t=tower(ev.agent,'research');t.reports++;if(/small company/i.test(ev.source||''))t.small++;
     light(t,ev.id,'res',[ev.source,ev.summary].filter(Boolean).join(': '));stats(t);
-    if(live){const to=ev.to&&ev.to.length?ev.to:predictors();to.forEach((p,i)=>pulse(ev.agent,p,'#6cc3ff',i*120));
+    if(live){const to=ev.to&&ev.to.length?ev.to:member(ev.agent)?.solo?[]:predictors();to.forEach((p,i)=>pulse(ev.agent,p,'#6cc3ff',i*120));
       say([[ev.agent,1],[` (${ev.source||'research'}): `],[ev.summary||'new finding'],[ev.symbols&&ev.symbols.length?` · ${ev.symbols.join(', ')}`:'']])}
     return;
   }
@@ -795,7 +820,7 @@ function apply(ev,live=true){
   tr[leg]=overlay(tr[leg]||{},ev);
   settle(tr);trades.set(key,tr);score(tr);
   if(tr.status==='unfilled')dropLight(t,key);
-  else light(t,key,tr.status,`${tr.side||''} ${tr.symbol||''} · ${tr.status==='open'?'open':tr.status==='win'?'made '+money(tr.pnl||0):'lost '+money(Math.abs(tr.pnl||0))} · tap for why`.trim()).status=tr.status;
+  else light(t,key,tr.status,`${isShort(tr)?'SHORT':tr.side||''} ${tr.symbol||''} · ${tr.status==='open'?'open':tr.status==='win'?'made '+money(tr.pnl||0):'lost '+money(Math.abs(tr.pnl||0))} · tap for why`.trim()).status=tr.status;
   stats(t);
   // mark the winning prediction on the winner's tower
   if(tr.winner&&!prev){const p=towers.get(tr.winner.toLowerCase());if(p&&p.role==='predict'){const last=[...p.lights.values()].pop();if(last)last.el.classList.add('pick')}}
@@ -804,7 +829,7 @@ function apply(ev,live=true){
     if(ev.status==='canceled')say([[ev.agent,1],[`'s order for ${tr.symbol||'a trade'} never filled`]]);
     else if(ev.status==='open'){
       if(paper)say([[ev.agent,1],[`'s ${tr.symbol||''} order filled on Alpaca Paper`]]);
-      else if(!prev)say([[ev.agent,1],[` places ${tr.side||'a trade'} ${tr.symbol||''}`],[tr.winner?`, going with ${tr.winner}'s call${tr.tiebreak?' (tie, Taylor decided)':''}`:''],[tr.reason?`: ${tr.reason}`:'']]);
+      else if(!prev)say([[ev.agent,1],[isShort(tr)?` shorts ${tr.symbol||''}`:` places ${tr.side||'a trade'} ${tr.symbol||''}`],[tr.winner?`, going with ${tr.winner}'s call${tr.tiebreak?' (tie, Taylor decided)':''}`:''],[tr.reason?`: ${tr.reason}`:'']]);
     }else{const c=ev.status==='win'?'#2bd46b':'#ff4d4d';predictors().forEach((p,i)=>pulse(ev.agent,p,c,i*120));
       say([[ev.agent,1],[` closed ${tr.symbol||'a trade'}${tr.paper&&!paper?' (practice version)':''}: `],[ev.pnl!=null?(ev.pnl>=0?'made ':'lost ')+money(Math.abs(ev.pnl)):ev.status],[ev.feedback?`. Feedback: ${ev.feedback}`:'']])}
   }
@@ -835,6 +860,9 @@ function votesOf(tr){
 }
 const yesNo=v=>/^(yes|no)$/i.test(v||'')?v.toLowerCase():null;
 function tally(tr){const v=votesOf(tr).map(p=>yesNo(p.vote)).filter(Boolean);return v.length?{yes:v.filter(x=>x==='yes').length,no:v.filter(x=>x==='no').length}:null}
+// every trade opens with its first order, so a sale that opens one is a short
+const isShort=tr=>/^(sell|short)$/i.test(tr.side||'');
+function tradeName(tr,tag,cls){const n=el(tag,cls);if(isShort(tr))n.append(el('span','short','SHORT'));else if(tr.side)n.append(tr.side.toUpperCase()+' ');n.append(tr.symbol||tr.id);return n}
 const amount=tr=>tr.status==='open'?'Open':tr.status==='unfilled'?'Not filled':tr.pnl!=null?(tr.pnl>0?'+':'')+money(tr.pnl):tr.status==='win'?'Made money':'Lost money';
 function drawTrades(){if(!tradesDue){tradesDue=true;requestAnimationFrame(renderTrades)}}
 function renderTrades(){
@@ -844,7 +872,7 @@ function renderTrades(){
   for(const tr of list.slice(0,tradeLimit)){
     const b=el('button','trow'+(selected===tr.id?' sel':''));b.type='button';b.dataset.trade=tr.id;b.setAttribute('aria-expanded',selected===tr.id);
     const v=tally(tr);
-    b.append(el('b',null,`${(tr.side||'').toUpperCase()} ${tr.symbol||tr.id}`.trim()),el('span','amt '+(tr.pnl>0?'pos':tr.pnl<0?'neg':''),amount(tr)),
+    b.append(tradeName(tr,'b'),el('span','amt '+(tr.pnl>0?'pos':tr.pnl<0?'neg':''),amount(tr)),
       el('span','sm',`${dayhm(tr.opened)} · ${kindOf(tr)}`),el('span','sm',v?`${v.yes} yes, ${v.no} no`:tr.winner?`${tr.winner}'s call`:''));
     b.addEventListener('click',()=>{if(selected===tr.id&&!wide.matches)closeStory();else show(tr.id,false);b.isConnected||tlist.querySelector(`[data-trade="${CSS.escape(tr.id)}"]`)?.scrollIntoView({block:'nearest'})});
     tlist.append(b);
@@ -881,7 +909,7 @@ function show(id,jump=true){
 }
 function howItWent(tr){
   const got=v=>v>0?'made '+money(v):v<0?'lost '+money(-v):'broke even',sim=tr.sim&&tr.sim.pnl;
-  if(tr.status==='unfilled')return'The order never filled, so no paper money was made or lost.'+(sim!=null?` In practice scoring it would have ${got(sim)}.`:'');
+  if(tr.status==='unfilled')return(/can't be shorted/.test(tr.paper?.reason||'')?'The broker had no shares to lend, so the short was skipped.':'The order never filled, so no paper money was made or lost.')+(sim!=null?` In practice scoring it would have ${got(sim)}.`:'');
   if(tr.status==='open')return tr.paper?'Taylor still holds it, so there is no result yet.':'No result yet.';
   const did=tr.pnl!=null?got(tr.pnl):tr.status==='win'?'made money':'lost money';
   return tr.paper?`The paper order ${did}.`:`This was practice with no order sent. It ${did}.`;
@@ -889,11 +917,12 @@ function howItWent(tr){
 function fillStory(tr){
   const s=storyEl;s.innerHTML='';
   const head=el('div','head'),res=el('div');
-  head.append(el('div','big',`${(tr.side||'').toUpperCase()} ${tr.symbol||''}`.trim()||tr.id),res);
+  head.append(tradeName(tr,'div','big'),res);
   res.append(el('span','pill '+tr.status,{open:'Open',win:'Made money',loss:'Lost money',unfilled:'Not filled'}[tr.status]));
   if(tr.pnl!=null)res.append(el('span','big '+(tr.pnl>=0?'pos':'neg'),' '+(tr.pnl>0?'+':'')+money(tr.pnl)));
   s.append(head,el('p','note',[kindOf(tr),dayhm(tr.opened),tr.qty?`${tr.qty} share${tr.qty===1?'':'s'}`:''].filter(Boolean).join(' · ')));
 
+  if(isShort(tr))s.append(el('p',null,`A short is a bet that the price falls. ${tr.agent} sells borrowed shares, then buys them back. It makes money if they get cheaper and loses if they go up.`));
   s.append(el('h3',null,'How it turned out'),el('p',null,howItWent(tr)));
   if(tr.feedback)s.append(el('p','note',(tr.paper?'Practice scoring, so the dollars can differ from the paper order: ':'')+tr.feedback));
 
@@ -1008,7 +1037,7 @@ function entry(ev){
     body.append(el('div',null,ev.text));
   }else{
     const tr=trades.get(tradeKey(ev.id))||{};
-    head.append(document.createTextNode(`${ev.side||tr.side||''} ${ev.symbol||tr.symbol||''}`.trim()));
+    const trade={side:ev.side||tr.side,symbol:ev.symbol||tr.symbol,id:''};head.append(tradeName(trade,'span'));
     if(ev.status==='open'){
       if(ev.winner)body.append(el('div',null,`Going with ${ev.winner}'s prediction${ev.tiebreak?' after a tied vote':''}${ev.qty?` · ${ev.qty} share${ev.qty===1?'':'s'}`:''}`));
       if(ev.reason)body.append(el('div','sub2',ev.reason));
@@ -1088,7 +1117,7 @@ function clearChat(){rooms.clear();activeRoom=null;renderChat()}
 function clearAll(){
   clearChat();
   for(const t of towers.values())t.e.remove();towers.clear();trades.clear();logs.clear();tabsEl.innerHTML='';ballots.clear();flow.innerHTML='';closeStory();
-  for(const m of TEAM)tower(m.name);
+  for(const m of TEAM)if(!m.later)tower(m.name);
   openLog(activeLog&&TEAM.some(m=>m.name===activeLog)?activeLog:'Taylor',false);
   ticker.textContent='Waiting for the next research run…';
 }
@@ -1137,12 +1166,12 @@ function cycle(){
     text:(p.dir===w.dir)===right?pick([`My ${s} call held up. ${p.evidence.length>1?'Both sources pointed the same way.':'The volume signal was useful.'}`,`Right direction on ${s}. I'll keep weighting confirmed news over buzz.`]):pick([`I missed on ${s}. I assumed "${p.assumptions[0].toLowerCase()}" without checking.`,`Wrong on ${s}. Next time I'll lower confidence when only social posts support the call.`,`${s} went against me; timing, not direction, looks like the problem.`])}).event),3400+closeAt+600+i*400));
 }
 const demoBtn=document.getElementById('demo'),modeEl=document.getElementById('mode');
-function startDemo(){stopReplay();liveStream?.close();liveStream=null;demoOn=true;clearInterval(timer);cycle();timer=setInterval(cycle,4200*speed);demoBtn.textContent=window.TOWERS_LIVE?'Return to live view':'Pause demo';document.getElementById('demo-speed').hidden=false;modeEl.textContent='Showing a simulated team with made-up trades, not real ones.';drawHealth();drawScore()}
+function startDemo(){stopReplay();liveStream?.close();liveStream=null;demoOn=true;clearInterval(timer);cycle();timer=setInterval(cycle,4200*speed);demoBtn.textContent=window.TOWERS_LIVE?'Return to live view':'Pause demo';document.getElementById('demo-speed').hidden=false;modeEl.textContent='Showing a simulated team with made-up trades, not real ones.';drawHealth();drawScore();drawReport()}
 function stopDemo(){demoOn=false;clearInterval(timer);timer=null;pending.forEach(clearTimeout);pending.clear();demoBtn.textContent='Run demo'}
 demoBtn.addEventListener('click',()=>{
   if(timer){stopDemo();if(window.TOWERS_LIVE)startLive();else modeEl.textContent='Demo paused.';return}
   if(window.TOWERS_LIVE||modeEl.dataset.replay){clearAll();delete modeEl.dataset.replay}
-  startDemo();
+  startDemo();sky.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
 });
 document.getElementById('speed').addEventListener('change',e=>{speed=+e.target.value;if(timer){clearInterval(timer);timer=setInterval(cycle,4200*speed)}});
 document.getElementById('clear').addEventListener('click',clearAll);
@@ -1172,7 +1201,7 @@ document.getElementById('file').addEventListener('change',e=>{const f=e.target.f
   if(f.size>20e6){msg.className='msg err';msg.textContent='That file is over 20 MB.';return}
   f.text().then(replay).catch(()=>{msg.className='msg err';msg.textContent='Could not read that file.'})});
 
-for(const m of TEAM)tower(m.name);
+for(const m of TEAM)if(!m.later)tower(m.name);
 renderTrades();
 {const n=[...tabsEl.children].find(b=>'#'+slug(b.dataset.agent)===location.hash.toLowerCase());openLog(n?n.dataset.agent:'Taylor',!!n)}
 
@@ -1343,9 +1372,9 @@ function initOperator(){
 }
 
 // ---------- are the agents running? ----------
-// Chase runs on a separate schedule, so posts from Chase alone do not count as the team working.
+// Solo agents and Patrick's nightly rating sheet run on separate schedules, so they do not show that the rounds are running.
 const healthEl=document.getElementById('health');let lastSeen=null,lostAt=0;
-function seen(ev){if(roleOf(ev.agent,ev.type)!=='watch')lastSeen=Math.max(lastSeen||0,Math.min(ev.ts,Date.now()))}
+function seen(ev){if(!member(ev.agent)?.solo&&ev.kind!=='sheet')lastSeen=Math.max(lastSeen||0,Math.min(ev.ts,Date.now()))}
 const longTime=ts=>new Date(ts).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
 function ago(ts){const m=Math.floor((Date.now()-ts)/60000);return m<1?'just now':m<60?`${m} min ago`:m<1440?`${Math.floor(m/60)} hr ago`:longTime(ts)}
 function drawHealth(){
@@ -1357,10 +1386,10 @@ function drawHealth(){
   document.title=(down?'STOPPED · ':'')+'Agent Towers';
   if(healthEl.hidden)return;
   const say=(bold,rest)=>text.replaceChildren(el('b',null,bold),' '+rest);
-  if(down)say('The agents have stopped.',`Last update ${longTime(lastSeen)}. They were due by ${longTime(s.due)}. The towers, chats and trades below are old.`);
+  if(down)say('Trading rounds have stopped.',`Last one: ${longTime(lastSeen)}. Missed: ${longTime(s.due)}.`);
   else if(lost)say('This page lost its connection.','Reconnecting. What you see may be out of date.');
-  else if(s.level==='late')say('No results after the last close.',`Last update ${longTime(lastSeen)}. The next morning round will show whether the agents are still running.`);
-  else say('Agents are on schedule.',`Last update ${ago(lastSeen)}.`);
+  else if(s.level==='late')say('No results after the last close.',`Last update ${longTime(lastSeen)}. The next morning round will show if they are still running.`);
+  else say('Trading rounds are on schedule.',`Last post ${ago(lastSeen)}.`);
 }
 
 // ---------- scoreboard ----------
@@ -1386,6 +1415,40 @@ function drawScore(){
     (d.indexShare>=.5?`About ${Math.round(d.indexShare*100)}% of their money sits in an S&P 500 fund between trades, so the two numbers move together.`:'');
   drawEdge(d.days.slice(1));
 }
+const JOB={Patrick:'Argues for trades',Matthew:'Argues against trades',Clayton:'Runs the numbers',Quinn:'Reads company filings',Claude:'Makes the final call',
+  Dillon:'Reads the news',Cameron:'Finds posts on X',Chase:'Watches Congress and big names on X',Taylor:'Places the trades'};
+let reportData=null;
+async function loadReport(){
+  if(!liveStream||document.hidden)return;
+  const key=new URLSearchParams(location.search).get('key');
+  try{const r=await fetch('agent-report'+(key?'?key='+encodeURIComponent(key):''),{cache:'no-store'});if(r.ok)reportData=await r.json()}catch{}
+  drawReport();
+}
+function ownRecord(name){ // results that come from the live events rather than the call book
+  if(name==='Taylor'){const own=[...trades.values()].filter(t=>t.agent===name&&t.paper),n=s=>own.filter(t=>t.status===s).length,sum=own.reduce((a,t)=>a+(t.pnl||0),0);
+    return own.length?`Paper trades: ${n('win')} won, ${n('loss')} lost, ${n('open')} open, ${sum>0?'+':''}${money(sum)}`:'No paper trades yet'}
+  if(name==='Claude'){let yes=0,no=0;for(const r of rooms.values())for(const m of r.msgs)if(m.agent===name){const x=/My final call was .* it was (right|wrong)/.exec(m.text);if(x)x[1]==='right'?yes++:no++}
+    return yes+no?`Final calls: ${yes} right, ${no} wrong`:'No final calls graded yet'}
+  return'Not graded'
+}
+function drawReport(){
+  const d=reportData,box=document.getElementById('agents');box.hidden=document.getElementById('agents-link').hidden=!d||demoOn||!liveStream;if(box.hidden)return;
+  const usd=n=>d.agents[n]?.cost?.usd||0,names=Object.keys(JOB).sort((a,b)=>usd(b)-usd(a));
+  const verdicts=v=>names.filter(n=>d.agents[n]?.tracks.some(t=>t.verdict===v)),good=verdicts('good'),bad=verdicts('bad');
+  document.getElementById('keep').textContent=good.length||bad.length?[good.length&&`Earning their place: ${good.join(', ')}.`,bad.length&&`Making things worse: ${bad.join(', ')}.`,'The rest are not proven either way.'].filter(Boolean).join(' ')
+    :verdicts('unclear').length?'No agent has shown a clear edge yet.'
+    :'Too early to tell for all of them. An agent needs at least 100 graded calls over 20 trading days before its record means anything.';
+  document.getElementById('agent-rows').replaceChildren(...names.map(n=>{
+    const a=d.agents[n],row=el('div','agent'),who=el('div'),cost=!usd(n)?(n==='Claude'?'No cost yet':'Free'):a.cost.days>=d.runDays?`${money(usd(n))} a week`:`New, ${money(usd(n))} so far`;
+    who.append(el('b',null,n));for(const t of a?.tracks||[])if(t.verdict)who.append(el('span','pill '+t.verdict,{good:'Worth keeping',bad:'Not helping',unclear:'No clear edge'}[t.verdict]));
+    row.append(who,el('div','cost',cost),el('div','line',JOB[n]+(a?.tracks.length?'':'. '+ownRecord(n)+'.')));
+    for(const t of a?.tracks||[]){
+      const line=el('div','line');line.append(el('b',null,t.label+': '),[t.calls?`${t.calls} graded, ${Math.round(t.right)}% right, ${signed(t.edge,'%')} each`:'',t.waiting?`${t.waiting} waiting for a result`:''].filter(Boolean).join(' · '));
+      if(!t.verdict&&t.calls){const bar=el('div','bar'),fill=el('i');fill.style.width=Math.min(t.calls/t.needCalls,t.days/t.needDays)*100+'%';bar.append(fill);bar.title=`${t.calls} of ${t.needCalls} calls, ${t.days} of ${t.needDays} days`;line.append(bar)}
+      row.append(line)}
+    return row}));
+  document.getElementById('agent-note').textContent='A week is the last 5 trading days the rounds ran. Matthew is on a separate bill. 50% right is a coin flip. "Each" is the average gain or loss against the market per call after costs. The bar shows how close an agent is to having enough calls to judge. Small-company calls take longest, 60 trading days.';
+}
 function drawEdge(days){
   const svg=document.getElementById('edge'),ns='http://www.w3.org/2000/svg',W=svg.clientWidth||320,H=120,P=8;
   const gaps=days.map(d=>+(d.agents-d.spy).toFixed(2)),hi=Math.max(0,...gaps),lo=Math.min(0,...gaps),span=hi-lo||1;
@@ -1403,8 +1466,8 @@ function drawEdge(days){
   pick(days.length-1);
 }
 if(window.TOWERS_LIVE){
-  setInterval(drawHealth,15000);setInterval(loadScore,5*60000);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden){drawHealth();loadScore()}});
+  setInterval(drawHealth,15000);setInterval(loadScore,5*60000);setInterval(loadReport,15*60000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){drawHealth();loadScore();loadReport()}});
   addEventListener('resize',drawScore);
 }
 
@@ -1416,8 +1479,8 @@ function startLive(){
   modeEl.textContent='Connecting to live activity…';
   const es=new EventSource('stream'+(key?'?key='+encodeURIComponent(key):''));
   liveStream=es;
-  es.addEventListener('snapshot',e=>{lostAt=0;lastSeen=null;clearAll();const evs=JSON.parse(e.data).sort((a,b)=>(a.ts||0)-(b.ts||0));for(const ev of evs)apply(ev,false);modeEl.textContent='Live: showing your agents as they work.';drawHealth()});
-  loadScore();
+  es.addEventListener('snapshot',e=>{lostAt=0;lastSeen=null;clearAll();const evs=JSON.parse(e.data).sort((a,b)=>(a.ts||0)-(b.ts||0));for(const ev of evs)apply(ev,false);modeEl.textContent='Live: showing your agents as they work.';drawHealth();drawReport()});
+  loadScore();loadReport();
   es.addEventListener('clear',()=>clearAll());
   es.onmessage=e=>{for(const ev of JSON.parse(e.data))apply(ev);drawHealth()};
   es.onerror=()=>{lostAt||=Date.now();drawHealth();modeEl.textContent='Connection lost. Reconnecting…'};
