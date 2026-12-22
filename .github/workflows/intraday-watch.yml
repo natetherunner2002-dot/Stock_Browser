@@ -18,7 +18,7 @@ on:
     inputs:
       code_ref:
         description: "Branch with the agents' code"
-        default: "8ca76c2dbf1af924d2a0e186b2fb93d71fffce3d"
+        default: "073dc9be729cdf5131deecf3c4701622858664a6"
       mode:
         type: choice
         options: [auto, scan, settle]
@@ -57,7 +57,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.code_ref || (github.event_name == 'push' && github.sha) || '8ca76c2dbf1af924d2a0e186b2fb93d71fffce3d' }}
+          ref: ${{ inputs.code_ref || (github.event_name == 'push' && github.sha) || '073dc9be729cdf5131deecf3c4701622858664a6' }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -99,6 +99,7 @@ jobs:
           TAYLOR_MAX_POSITION_USD: ${{ vars.TAYLOR_MAX_POSITION_USD || '500' }}
           TAYLOR_MIN_POSITION_USD: ${{ vars.TAYLOR_MIN_POSITION_USD || '50' }}
           TAYLOR_RISK_SIZING: ${{ vars.TAYLOR_RISK_SIZING || 'true' }}
+          TAYLOR_SHORTS: ${{ vars.TAYLOR_SHORTS || 'true' }}
           EVENT: ${{ github.event_name }}
           MODE: ${{ inputs.mode || 'auto' }}
           # Cameron's paid X reading is off since 2026-12-22 (2 sourced facts in 33 rounds). Repo variable
