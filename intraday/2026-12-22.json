@@ -48,10 +48,54 @@
    "scanned": 514,
    "headlines": 0,
    "big_news": []
+  },
+  {
+   "at": "2026-12-22T16:17:11+00:00",
+   "window": "scan",
+   "triggers": [
+    {
+     "ticker": "NVDA",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.5,
+     "why": "breaking news (ceo): CEO Jensen Huang Confirms Succession Plan for NVIDIA; stock -4.2%"
+    },
+    {
+     "ticker": "CDNS",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.44,
+     "why": "moving -10.8% today, 3.4x its normal daily swing (3.1%)"
+    }
+   ],
+   "woken": [
+    {
+     "ticker": "NVDA",
+     "kinds": [
+      "news"
+     ],
+     "cost_usd": 0.1352,
+     "run_id": "NVDA-2026-12-22-intraday-20261222T161719Z",
+     "trade_open": false,
+     "stopped": null
+    }
+   ],
+   "spend_usd": 0.135212,
+   "scanned": 514,
+   "headlines": 21,
+   "big_news": [
+    "BLK",
+    "CB",
+    "CMCSA",
+    "NVDA"
+   ]
   }
  ],
  "woken": [
-  "PAYX"
+  "PAYX",
+  "NVDA"
  ],
- "last_news_check": "2026-12-22T15:27:43+00:00"
+ "last_news_check": "2026-12-22T16:17:11+00:00"
 }
