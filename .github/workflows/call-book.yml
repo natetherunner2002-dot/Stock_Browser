@@ -1,7 +1,7 @@
 # The call book (examples/call_book.py): predictions on many stocks, written down before the open and scored later
 # against the S&P 500. No orders. Quinn reads new earnings reports and filings (SEC, free) and Patrick rates about 30
 # stocks a day; both run on Claude. Clayton, Dillon's headlines and the chart setups are free.
-# Paid caps: $0.90 a run, $3.50 a week, and never past $15 a week for all of Nate's agents together.
+# Paid caps: $0.90 a run, $3.50 a week ($2 of it for small companies), and never past $15 a week for all of Nate's agents.
 # Records: the signal-book branch (open.jsonl, settled.jsonl, report.md, weights.json). Each run is a normal commit, so
 # the history shows every call was saved before its outcome.
 # Schedules only fire from main. Repo variable CALL_BOOK=off pauses them.
@@ -67,7 +67,6 @@ jobs:
         run: |
           set -o pipefail
           if [ "${{ github.event_name }}" = "push" ]; then . ./call-book-test.env; fi
-          if [ "$MODE" = "probe" ]; then echo "MODE=probe" >> "$GITHUB_ENV"; python3 examples/smallcap_probe.py | tee run.txt; exit 0; fi
           echo "MODE=$MODE" >> "$GITHUB_ENV"
           extra=()
           if [ "$MODE" = "claude" ]; then

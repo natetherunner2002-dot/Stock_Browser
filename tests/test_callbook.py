@@ -6,12 +6,15 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from types import SimpleNamespace
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "examples")]
 import call_book  # noqa: E402
 from predictors import callbook as cb  # noqa: E402
-from predictors import filings  # noqa: E402
+from predictors import filings, smallcaps  # noqa: E402
+from predictors.claude_provider import SpendCap, SpendCapError  # noqa: E402
+from predictors.filing_reader import Quinn  # noqa: E402
 from predictors.council import RiskRules, Taylor  # noqa: E402
 from predictors.market_data import _ny_date  # noqa: E402
 from taylor_paper import PaperError, approved  # noqa: E402
@@ -53,7 +56,7 @@ class Scoring(unittest.TestCase):
         self.assertIsNone(cb.edge({**r, "p_beat": 0.51}))
         self.assertAlmostEqual(cb.edge({**r, "p_beat": 0.51, "lean": -1}), -8.1)
         self.assertIsNone(cb.edge({**r, "p_beat": 0.6, "lean": 0}))
-        self.assertIn("void", cb.result(c, [bar("2026-12-22", 50, 51)], spy))
+        self.assertIn("void", cb.result(c, [bar("2026-12-23", 50, 51)], spy))
 
     def test_book_keeps_one_call_per_day_and_settles_once(self):
         with tempfile.TemporaryDirectory() as d:
@@ -160,6 +163,73 @@ class Filings(unittest.TestCase):
         self.assertEqual([(t, f["acc"], p["acc"]) for t, f, p in got], [("GOOG", "a", "d")])
 
 
+class SmallCompanies(unittest.TestCase):
+    def test_graded_against_the_small_index_after_its_own_cost(self):
+        c = cb.make_call("Quinn", "small", "X", 0.5, PRE, horizon=2, bench="IWM", cost_pct=0.75, lean=1)
+        days = ("2026-12-22", "2026-12-23")
+        spy, iwm = [bar(d, 100, 100) for d in days], [bar(days[0], 100, 100), bar(days[1], 100, 104)]
+        x = [bar(days[0], 50, 50), bar(days[1], 50, 55)]
+        self.assertIsNone(cb.result(c, x, spy, iwm[:1]))
+        r = cb.result(c, x, spy, iwm)
+        self.assertEqual((r["excess_pct"], r["vs_spy_pct"]), (6.0, 10.0))
+        self.assertAlmostEqual(cb.edge(r), 5.25)
+        self.assertAlmostEqual(cb.grades([r])["Quinn:small"]["vs_spy_pct"], 9.25)
+        gone = cb.result(c, x[:1], spy, iwm)          # bought out on day one: last price counts
+        self.assertEqual((gone["return_pct"], gone["closed"]), (0.0, days[0]))
+
+    def test_long_holds_need_more_days(self):
+        g = {"calls": 500, "horizon": 20, "t": 9}
+        self.assertEqual((cb.weight({**g, "days": 59}), cb.weight({**g, "days": 60})), (1.0, 1.5))
+
+    def test_who_qualifies(self):
+        def b(price, vol=1e6, n=260):
+            return [bar(str(i), price, price, vol) for i in range(n)]
+        self.assertIsNone(smallcaps.why_not(b(20), 25e6))
+        self.assertEqual(smallcaps.why_not(b(4), 100e6), "under $5")
+        self.assertEqual(smallcaps.why_not(b(20), 200e6), "not $150M-$2B")
+        self.assertEqual(smallcaps.why_not(b(20, 1e4), 25e6), "barely trades")
+        self.assertEqual(smallcaps.why_not(b(20)[:-5] + b(41, n=5), 25e6), "doubled in a month")
+        self.assertEqual((smallcaps.cost(b(2)), smallcaps.cost(b(20)), smallcaps.cost(b(90))), (1.55, 0.4, 0.25))
+
+    def test_daily_index(self):
+        class E(filings.Edgar):
+            def get(self, url, tries=3):
+                return ("Form Type   Company Name   CIK   Date Filed  File Name\n----\n"
+                        "8-K         10-Q HOLDINGS INC 7      1234      20261221    edgar/data/1234/0001.txt\n"
+                        "8-K/A       OTHER             99        20261221    edgar/data/99/0002.txt\n"
+                        "10-Q        SMALL CO          1234      20261221    edgar/data/1234/0003.txt\n")
+        self.assertEqual(smallcaps.filers(E(), "2026-12-21"), {1234: {"8-K", "10-Q"}})
+
+    def test_reads_most_rewritten_and_keeps_both_budgets(self):
+        days = weekdays("2026-12-21", 260)
+        flat = [bar(d, 20, 20, 1e6) for d in days]
+        f = {"form": "10-Q", "kind": "report", "accepted": "x", "doc": "d", "sic": "1"}
+
+        class E:
+            def filings(self, c):
+                if c == 3:
+                    return [{**f, "cik": c, "filed": "2026-12-21", "acc": "s", "sic": "6770"}]
+                return [{**f, "cik": c, "filed": "2026-12-21", "acc": f"n{c}"}, {**f, "cik": c, "filed": "2026-09-21", "acc": "o"}]
+
+        docs = {"n1": 0.9, "n2": 0.4}
+        with mock.patch.multiple(smallcaps, recent_filers=lambda e, t: ({1: {"10-Q"}, 2: {"10-Q"}, 3: {"10-Q"}}, ["2026-12-21"]),
+                                 listed=lambda e: {1: "AA", 2: "BB", 3: "CC"}, shares=lambda e, t: {1: 25e6, 2: 25e6, 3: 25e6}), \
+                mock.patch.object(filings, "compare", lambda e, a, b: {"new": "n", "old": "o", "reused": docs[a["acc"]]}):
+            args = SimpleNamespace(feed="sip", max_small=1, small_compare=40, now=EVE)
+            data = SimpleNamespace(daily_bars=lambda s, **k: {t: flat for t in s})
+            seen = []
+            got = call_book.read_small(args, data, E(), Quinn(call_book.MockProvider(), "QuinnSmall"), flat, seen, EVE,
+                                       lambda e: None, lambda m: None)
+        self.assertEqual([(c["track"], c["symbol"], c["horizon"], c["bench"], c["cost_pct"]) for c in got],
+                         [("Quinn:small", "BB", 20, "IWM", 0.4)])
+        self.assertEqual(seen, ["n2"])
+        main = SpendCap(run_limit=1, log_path=None)
+        small = call_book.SharedCap(main, 0.9, run_limit=0.5, total_limit=9, log_path=None)
+        small.check(0.4)
+        main.run_spent = 0.6
+        self.assertRaises(SpendCapError, small.check, 0.4)
+
+
 class Runner(unittest.TestCase):
     def test_budget(self):
         def left(day_hour, own=0.0, others=0.0):
@@ -209,7 +279,7 @@ class Runner(unittest.TestCase):
 
         spy, aapl, msft = series(), series(jump=True), series()
         with tempfile.TemporaryDirectory() as d:
-            args = SimpleNamespace(store=d, rounds=None, feed="sip", sheet=30, max_filings=8, now=EVE)
+            args = SimpleNamespace(store=d, rounds=None, feed="sip", sheet=30, max_filings=8, now=EVE, max_small=0)
             events = []
             new = call_book.run(args, Data(), E(), call_book.MockProvider(), events.append, EVE, log=lambda m: None)
             tracks = {(c["track"], c["symbol"]) for c in new}

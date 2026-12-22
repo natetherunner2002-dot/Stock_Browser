@@ -63,13 +63,14 @@ class Edgar:
 
     def filings(self, cik):
         """The company's recent earnings 8-Ks, 10-Qs and 10-Ks, newest first."""
-        r = json.loads(self.get(SUBMISSIONS.format(cik=cik)))["filings"]["recent"]
-        out = []
+        d = json.loads(self.get(SUBMISSIONS.format(cik=cik)))
+        r, out = d["filings"]["recent"], []
         for i, form in enumerate(r["form"]):
             if form in FORMS or (form == "8-K" and "2.02" in (r["items"][i] or "").split(",")):
                 out.append({"cik": cik, "form": form, "kind": "earnings" if form == "8-K" else "report",
                             "filed": r["filingDate"][i], "accepted": r["acceptanceDateTime"][i],
-                            "acc": r["accessionNumber"][i], "doc": r["primaryDocument"][i]})
+                            "acc": r["accessionNumber"][i], "doc": r["primaryDocument"][i],
+                            "sic": str(d.get("sic") or "")})
         return out
 
     def text(self, f):

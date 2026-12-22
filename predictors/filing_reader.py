@@ -47,22 +47,33 @@ QUINN = (
     "matches the given schema and nothing else."
 )
 
-SCORING = (
-    f"Give p_beat: the probability that the stock returns more than the S&P 500 from the next session's open to the "
-    f"close of the {HORIZON}th session. You are scored on every call, so be honest: 0.50 means no opinion, and most "
-    f"stocks belong between 0.40 and 0.60. "
+
+
+def scoring(horizon=HORIZON, against="the S&P 500"):
+    return (
+        f"Give p_beat: the probability that the stock returns more than {against} from the next session's open to the "
+        f"close of the {horizon}th session. You are scored on every call, so be honest: 0.50 means no opinion, and most "
+        f"stocks belong between 0.40 and 0.60. "
+    )
+
+
+SMALL = (
+    "This is a small company that few analysts follow, so news in its filings can take weeks to reach the price. Look "
+    "hardest for changes a quick reader would miss: customer or lender trouble, going-concern or covenant wording, "
+    "share sales or warrants that dilute holders, related-party deals, late or restated accounts, backlog, and one-off "
+    "items flattering the result. Be skeptical of promotion. "
 )
 
 
 class Quinn(PredictionAgent):
-    def __init__(self, provider):
-        super().__init__(READER, provider, persona=QUINN)
+    def __init__(self, provider, name=READER):
+        super().__init__(name, provider, persona=QUINN)
 
     @property
     def system(self):
         return self.persona
 
-    def read(self, ticker, filing, docs, prices):
+    def read(self, ticker, filing, docs, prices, horizon=HORIZON, against="the S&P 500", note=""):
         what = "earnings press release" if filing["kind"] == "earnings" else f"form {filing['form']}"
         if filing["kind"] == "report" and docs["old"]:
             new, old = (f"Sentences in the new {filing['form']} that were not in the previous one ({docs['reused']:.0%} "
@@ -76,9 +87,9 @@ class Quinn(PredictionAgent):
             f"Recent prices: {prices}\n\n"
             f"<new title=\"{new}\">\n{docs['new']}\n</new>\n\n"
             f"<previous title=\"{old}\">\n{docs['old'] or '(none available)'}\n</previous>\n\n"
-            f"What changed that matters to the share price? In already_priced, say how much of it the move so far "
-            f"already reflects. In against, give the best reason your call is wrong. {SCORING}"
-            f"In side, name the likelier outcome, beat or trail the S&P 500, however thin the edge: every reading is "
+            f"{note}What changed that matters to the share price? In already_priced, say how much of it the move so far "
+            f"already reflects. In against, give the best reason your call is wrong. "
+            f"{scoring(horizon, against)}In side, name the likelier outcome, beat or trail {against}, however thin the edge: every reading is "
             f"graded on it, and p_beat must agree with it."
         )
 
@@ -106,7 +117,7 @@ class SheetPatrick(PredictionAgent):
             f"Here are {len(rows)} stocks after today's close (percent moves; vol = daily volatility in percent; "
             f"from_high = distance from the 52-week high; volume_x = today's volume against its 20-day average):\n"
             + "\n".join(json.dumps(r) for r in rows)
-            + f"\n\nRate every stock, once each. No trade is placed; this is how we measure your judgment. {SCORING}"
+            + f"\n\nRate every stock, once each. No trade is placed; this is how we measure your judgment. {scoring()}"
               f"Rank them against each other rather than calling the market as a whole: mark exactly {k} as best (most "
               f"likely to beat it), exactly {k} as worst, the rest middle. Best and worst are what you are graded on. why is at most 12 words."
         )

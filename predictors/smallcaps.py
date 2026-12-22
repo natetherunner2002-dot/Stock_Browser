@@ -20,6 +20,11 @@ WEIGHTED = "us-gaap/WeightedAverageNumberOfSharesOutstandingBasic"   # for compa
 MIN_CAP, MAX_CAP = 150e6, 2e9
 MIN_PRICE, MIN_DOLLARS, MIN_SESSIONS = 5.0, 1e6, 250
 BLANK_CHECK = "6770"
+HORIZON = 20          # sessions: the idea is that the news reaches the price slowly, so five would be too short
+INDEX = "IWM"         # Russell 2000 fund, so that small stocks moving together doesn't look like skill
+# Round-trip cost by average dollars traded a day: the 75th-percentile quoted spread of 80 samples per row (Dec 15
+# and 18, 2026, 11 AM and 2 PM), rounded up.
+COSTS = ((3e6, 1.55), (10e6, 0.75), (30e6, 0.40), (float("inf"), 0.25))
 
 
 def listed(edgar):
@@ -108,4 +113,9 @@ def dollars(bars):
     return sum(b[4] * b[5] for b in bars[-20:]) / 20
 
 
-__all__ = ["FORMS", "listed", "shares", "filers", "recent_filers", "why_not", "dollars", "BLANK_CHECK"]
+def cost(bars):
+    d = dollars(bars)
+    return next(c for limit, c in COSTS if d < limit)
+
+
+__all__ = ["cost", "HORIZON", "INDEX", "FORMS", "listed", "shares", "filers", "recent_filers", "why_not", "dollars", "BLANK_CHECK"]

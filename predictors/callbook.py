@@ -24,7 +24,7 @@ from .market_data import BENCHMARK, _ny_date, _ny_offset
 
 HORIZON = 5            # sessions
 COUNTS_FROM = 0.03     # a probability within 3 points of 50% is "no opinion": recorded, not graded as a call
-COST_PCT = 0.10        # round-trip cost charged to every graded call
+COST_PCT = 0.10        # round-trip cost charged to every graded call, unless the call names its own (cost_pct)
 MIN_CALLS, MIN_DAYS = 100, 20
 # t-score of the average daily edge -> weight, checked top to bottom.
 # Simulated no-skill callers who lean on one market style pass a bar of 2.0 about 7% of the time, too often with
@@ -63,18 +63,26 @@ def window(bars, call):
     return ok[:call["horizon"]] if len(ok) >= call["horizon"] else None
 
 
-def result(call, bars, spy):
+def result(call, bars, spy, bench_bars=None):
     """The scored call, {"void": why} when it can't be scored, or None while it is still running."""
     s = window(spy, call)
     if s is None:
         return None
     b = {x[0]: x for x in bars}
-    first, last = b.get(s[0][0]), b.get(s[-1][0])
+    # A company bought out before the window ends stops trading: its last price is the result, not a missing one.
+    first, last = b.get(s[0][0]), next((b[x[0]] for x in reversed(s) if x[0] in b), None)
     if not first or not last or min(first[1], last[4], s[0][1]) <= 0:
-        return {**call, "void": f"no price on {s[0][0] if not first else s[-1][0]}"}
+        return {**call, "void": f"no price on {s[0][0]}"}
     ret, bench = (last[4] / first[1] - 1) * 100, (s[-1][4] / s[0][1] - 1) * 100
-    return {**call, "entered": s[0][0], "closed": s[-1][0], "return_pct": round(ret, 3), "spy_pct": round(bench, 3),
-            "excess_pct": round(ret - bench, 3)}
+    out = {**call, "entered": s[0][0], "closed": last[0], "return_pct": round(ret, 3), "spy_pct": round(bench, 3),
+           "excess_pct": round(ret - bench, 3)}
+    if call.get("bench"):   # graded against its own index; the S&P 500 comparison is kept next to it
+        own = {x[0]: x for x in bench_bars or []}
+        if s[0][0] not in own or s[-1][0] not in own:
+            return None
+        other = (own[s[-1][0]][4] / own[s[0][0]][1] - 1) * 100
+        out.update(bench_pct=round(other, 3), excess_pct=round(ret - other, 3), vs_spy_pct=round(ret - bench, 3))
+    return out
 
 
 class Book:
@@ -103,7 +111,7 @@ class Book:
     def settle(self, bars):
         still, done = [], []
         for c in self.open_calls():
-            r = result(c, bars.get(c["symbol"]) or [], bars.get(BENCHMARK) or [])
+            r = result(c, bars.get(c["symbol"]) or [], bars.get(BENCHMARK) or [], bars.get(c.get("bench")))
             (still if r is None else done).append(c if r is None else r)
         if done:
             with (self.root / "settled.jsonl").open("a") as f:
@@ -112,13 +120,13 @@ class Book:
         return done
 
 
-def edge(call):
-    """What following the call would have earned over SPY after costs, or None when it had no opinion. A call can name
+def edge(call, against="excess_pct"):
+    """What following the call would have earned over its benchmark after costs, or None when it had no opinion. A call can name
     its side outright (lean 1, -1 or 0: Patrick's best and worst of the sheet); otherwise the probability decides."""
     lean = call.get("lean")
     if lean is None:
         lean = 0 if abs(call["p_beat"] - 0.5) < COUNTS_FROM else 1 if call["p_beat"] > 0.5 else -1
-    return None if "void" in call or not lean else lean * call["excess_pct"] - COST_PCT
+    return None if "void" in call or not lean else lean * call[against] - call.get("cost_pct", COST_PCT)
 
 
 def t_score(daily, lag):
@@ -153,16 +161,24 @@ def grades(settled):
         lag = max((c["horizon"] for c, _ in rows), default=1) - 1
         out[track] = {
             "calls": n, "no_opinion": sum("void" not in c for c in calls) - n, "days": len(by_day),
-            "right_pct": round(100 * sum(e + COST_PCT > 0 for _, e in rows) / n, 1) if n else None,
+            "horizon": lag + 1,
+            "right_pct": round(100 * sum(e + c.get("cost_pct", COST_PCT) > 0 for c, e in rows) / n, 1) if n else None,
             "edge_pct": round(sum(e for _, e in rows) / n, 3) if n else None,
             "t": round(t_score(daily, lag), 2),
             "brier": round(sum((c["p_beat"] - (c["excess_pct"] > 0)) ** 2 for c, _ in rows) / n, 4) if n else None,
+            "vs_spy_pct": round(sum(edge(c, "vs_spy_pct") for c, _ in rows) / n, 3)
+            if n and all("vs_spy_pct" in c for c, _ in rows) else None,
         }
     return out
 
 
+def ready(g):
+    """Enough to judge: MIN_CALLS calls on MIN_DAYS days, or for holds past 10 sessions, three full holds' worth."""
+    return g["calls"] >= MIN_CALLS and g["days"] >= (MIN_DAYS if g["horizon"] <= 10 else 3 * g["horizon"])
+
+
 def weight(g):
-    if g["calls"] < MIN_CALLS or g["days"] < MIN_DAYS:
+    if not ready(g):
         return 1.0
     for bar, w in STEPS:
         if g["t"] >= bar:
@@ -176,7 +192,7 @@ def weight(g):
 def weights(graded, now=None):
     now = now or datetime.now(timezone.utc)
     return {"updated": _ny_date(now), "rule": f"1.0 until {MIN_CALLS}+ graded calls on {MIN_DAYS}+ days",
-            "tracks": {t: {**g, "weight": weight(g), "ready": g["calls"] >= MIN_CALLS and g["days"] >= MIN_DAYS}
+            "tracks": {t: {**g, "weight": weight(g), "ready": ready(g)}
                        for t, g in graded.items()}}
 
 
@@ -229,6 +245,11 @@ def report(graded, open_calls, spent=None):
             continue
         lines.append(f"| {t} | {g['calls']} ({waiting.get(t, 0)} running) | {g['days']} | {g['right_pct']:g}% | "
                      f"{g['edge_pct']:+.2f}% | {g['t']:+.2f} | {weight(g):g} |")
+    if "Quinn:small" in graded or "Quinn:small" in waiting:
+        lines += ["", "Quinn:small covers companies worth $150M-$2B, held 20 sessions and graded against the Russell 2000 "
+                      "(IWM) after realistic small-stock trading costs. It needs 60 days before it counts."]
+        if (s := graded.get("Quinn:small")) and s.get("vs_spy_pct") is not None:
+            lines.append(f"The same calls against the S&P 500 after costs: {s['vs_spy_pct']:+.2f}% each.")
     lines += ["", f"Weights stay at 1.0 until {MIN_CALLS} graded calls on {MIN_DAYS} different days."]
     if spent is not None:
         lines.append(f"Spent on this so far: ${spent:.2f}.")
