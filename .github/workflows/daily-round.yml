@@ -27,8 +27,8 @@ on:
         default: ""
       cameron:
         type: choice
-        options: [grok, mock, off]
-        default: grok
+        options: ['off', grok, mock]
+        default: 'off'
       patrick:
         type: choice
         options: [claude, mock]
@@ -60,7 +60,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.code_ref || (vars.TAYLOR_PAPER_VERIFIED == 'true' && 'd76942b3adccece57be79295172fc38b400dbf94') || 'claude/daily-premarket' }}
+          ref: ${{ inputs.code_ref || (vars.TAYLOR_PAPER_VERIFIED == 'true' && '073dc9be729cdf5131deecf3c4701622858664a6') || 'claude/daily-premarket' }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -113,9 +113,13 @@ jobs:
           CALL_BOOK_WEIGHTS: ${{ runner.temp }}/weights.json
           TOP: ${{ inputs.top || '3' }}
           TICKERS: ${{ inputs.tickers || '' }}
-          CAMERON: ${{ inputs.cameron || 'grok' }}
+          # Cameron's paid X reading is off since 2026-12-22; repo variable CAMERON_X=grok turns it back on.
+          CAMERON: ${{ inputs.cameron || vars.CAMERON_X || 'off' }}
           CAMERON_SOURCE_MODE: ${{ inputs.cameron_sources || 'downgrade' }}
           PATRICK: ${{ inputs.patrick || 'claude' }}
+          # Patrick's paid reviews of finished rounds are off since 2026-12-22 (no lesson from them ever went live);
+          # rounds are still scored for free. Repo variable PATRICK_REVIEWS=on turns them back on.
+          PATRICK_REVIEWS: ${{ vars.PATRICK_REVIEWS || 'off' }}
           GROK_PER_STOCK: ${{ inputs.grok_per_stock || '0.15' }}
           SETTLE_ONLY: ${{ inputs.settle_only || false }}
           FORCE: ${{ inputs.force || false }}

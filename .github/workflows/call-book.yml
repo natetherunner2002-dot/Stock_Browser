@@ -1,7 +1,7 @@
 # The call book (examples/call_book.py): predictions on many stocks, written down before the open and scored later
 # against the S&P 500. No orders. Quinn reads new earnings reports and filings (SEC, free) and Patrick rates about 30
 # stocks a day; both run on Claude. Clayton, Dillon's headlines and the chart setups are free.
-# Paid caps: $0.90 a run, $3.50 a week, and never past $15 a week for all of Nate's agents together.
+# Paid caps: $0.90 a run, $3.50 a week ($2 of it for small companies), and never past $15 a week for all of Nate's agents.
 # Records: the signal-book branch (open.jsonl, settled.jsonl, report.md, weights.json). Each run is a normal commit, so
 # the history shows every call was saved before its outcome.
 # Schedules only fire from main. Repo variable CALL_BOOK=off pauses them.
@@ -15,7 +15,7 @@ on:
     inputs:
       code_ref:
         description: "Branch or commit with the code"
-        default: "c1776248ddf7b80ce0e550b39f09456ff8a92113"
+        default: "fbb0bb78f97813ec0b61eac8e9acda6d13073498"
       mode:
         type: choice
         options: [claude, mock]
@@ -36,7 +36,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.code_ref || (github.event_name == 'push' && github.sha) || 'c1776248ddf7b80ce0e550b39f09456ff8a92113' }}
+          ref: ${{ inputs.code_ref || (github.event_name == 'push' && github.sha) || 'fbb0bb78f97813ec0b61eac8e9acda6d13073498' }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

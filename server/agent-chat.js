@@ -8,6 +8,7 @@ const roles = new Map(Object.entries({
   Patrick: 'Make and defend the thesis, then reassess it against subsequent evidence.',
   Taylor: 'Explain proposals, votes, paper orders, and trade outcomes.',
   Chase: 'Explain the paper watch for reported congressional purchases.',
+  Quinn: 'Explain company filings, what changed in them, and the graded calls based on them.',
 }));
 
 function validate(value) {

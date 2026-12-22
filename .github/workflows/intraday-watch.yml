@@ -18,15 +18,15 @@ on:
     inputs:
       code_ref:
         description: "Branch with the agents' code"
-        default: "d76942b3adccece57be79295172fc38b400dbf94"
+        default: "073dc9be729cdf5131deecf3c4701622858664a6"
       mode:
         type: choice
         options: [auto, scan, settle]
         default: auto
       cameron:
         type: choice
-        options: [grok, mock, off]
-        default: grok
+        options: ['off', grok, mock]
+        default: 'off'
       patrick:
         type: choice
         options: [claude, mock]
@@ -57,7 +57,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.code_ref || (github.event_name == 'push' && github.sha) || 'd76942b3adccece57be79295172fc38b400dbf94' }}
+          ref: ${{ inputs.code_ref || (github.event_name == 'push' && github.sha) || '073dc9be729cdf5131deecf3c4701622858664a6' }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -102,8 +102,13 @@ jobs:
           TAYLOR_SHORTS: ${{ vars.TAYLOR_SHORTS || 'true' }}
           EVENT: ${{ github.event_name }}
           MODE: ${{ inputs.mode || 'auto' }}
-          CAMERON: ${{ inputs.cameron || 'grok' }}
+          # Cameron's paid X reading is off since 2026-12-22 (2 sourced facts in 33 rounds). Repo variable
+          # CAMERON_X=grok turns it back on.
+          CAMERON: ${{ inputs.cameron || vars.CAMERON_X || 'off' }}
           PATRICK: ${{ inputs.patrick || 'claude' }}
+          # Patrick's paid reviews of finished rounds are off since 2026-12-22 (no lesson from them ever went live);
+          # rounds are still scored for free. Repo variable PATRICK_REVIEWS=on turns them back on.
+          PATRICK_REVIEWS: ${{ vars.PATRICK_REVIEWS || 'off' }}
           DAILY_CAP: ${{ inputs.daily_cap || vars.INTRADAY_DAILY_CAP || '2.00' }}
           DRY_RUN: ${{ inputs.dry_run || false }}
           IGNORE_HOURS: ${{ inputs.ignore_hours || false }}
