@@ -185,12 +185,12 @@
       "created_at": "2026-12-15T16:18:26.834028Z"
     }
   ],
-  "generated_at": "2026-12-22T10:25:10-05:00",
+  "generated_at": "2026-12-22T11:27:25-05:00",
   "baseline": "2026-12-09",
   "baseline_equity": 99995.14,
   "budget_usd": 1500.0,
   "spy_feed": "sip",
-  "account_equity": 100002.61,
+  "account_equity": 99999.23,
   "today_priced_at": "live",
   "days": [
     {
@@ -276,35 +276,35 @@
     },
     {
       "date": "2026-12-22",
-      "equity": 100002.61,
-      "book_pnl_usd": 7.47,
-      "book_pct": 0.498,
-      "spy_close": 728.2195,
-      "spy_pct": 0.806,
-      "edge_pct": -0.308
+      "equity": 99999.23,
+      "book_pnl_usd": 4.09,
+      "book_pct": 0.273,
+      "spy_close": 726.25,
+      "spy_pct": 0.533,
+      "edge_pct": -0.26
     }
   ],
   "positions": [
     {
       "symbol": "LH",
       "qty": "0.1811",
-      "value": 68.936132,
-      "unrealized_pl": 0.002952,
-      "change_today_pct": 0.04
+      "value": 69.03532,
+      "unrealized_pl": 0.10214,
+      "change_today_pct": 0.19
     },
     {
       "symbol": "SPY",
       "qty": "1.894872723",
-      "value": 1379.846317,
-      "unrealized_pl": 11.706499,
-      "change_today_pct": -0.45
+      "value": 1376.246059,
+      "unrealized_pl": 8.106241,
+      "change_today_pct": -0.71
     },
     {
       "symbol": "YUM",
       "qty": "0.2931",
-      "value": 47.750387,
-      "unrealized_pl": -2.403126,
-      "change_today_pct": 0.53
+      "value": 47.795817,
+      "unrealized_pl": -2.357696,
+      "change_today_pct": 0.63
     }
   ],
   "fills_since_baseline": [
