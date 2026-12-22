@@ -278,3 +278,12 @@ Neutral is the default. It is free and uses no model.
   fixes a misreading; it is not a proven edge.
 
 `team.stock_history` now also reads settled rounds. They have no "case", so every stock used to look like "first time".
+
+### Bear-market shorts (paper only)
+
+With `TAYLOR_SHORTS=true`, on days labelled `bear` (`regimes.py`, not `crash`), the scan also marks up to two stocks that
+closed at a new 52-week low on heavy volume (`setups.detect_short`). They go to the council like any other pick. The
+practice rule takes the short whatever the vote says, unless Claude's final call is no. Limits: whole shares, $150 a
+short, 2 a day, 5% stop, sold at the open and bought back before the close. The stop is good-till-canceled, so it stays
+at the broker if the job stops running. The rule is about break-even in 10 years of tests, not a proven edge:
+see `research/bear_shorts_2026-12-21.md` (`examples/bear_short_study.py`).

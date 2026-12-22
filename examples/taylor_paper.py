@@ -21,6 +21,10 @@ class PaperError(RuntimeError):
     pass
 
 
+class ShortUnavailable(PaperError):
+    """The broker won't lend this stock (or the account can't short): skip the trade, nothing is wrong."""
+
+
 class PaperAlpaca:
     def request(self, path, payload=None, *, allow_missing=False, method=None):
         key = os.environ.get("ALPACA_PAPER_KEY_ID")
@@ -50,7 +54,7 @@ def approved(record):
     vote = two yes votes; gap_and_go_rule = a gap-and-go with the setup rules on; patrick_breakout = a breakout
     with Patrick's yes; starter = a small position no bigger than the round's starter_usd; weighted_vote = more than
     half of the voters' weight said yes, with the weights saved in the round; proven_setup = a setup whose saved
-    weight is above 1."""
+    weight is above 1; short_rule = the bear-market short with shorts turned on (plan() checks the rest)."""
     trade, votes, rules = record["trade"], record.get("votes", {}), record.get("rules", {})
     kind = trade.get("approved_by", "vote")
     yes = sum(votes.get(agent, {}).get("vote") == "yes" for agent in ("Patrick", "Matthew", "Clayton"))
@@ -71,6 +75,9 @@ def approved(record):
     elif kind == "proven_setup":
         ok = (rules.get("setup_rules") is True and trade.get("setup") in ("gap_and_go", "breakout")
               and 1 < float((record.get("setup_weights") or {}).get(trade["setup"], 1)) <= 1.5)
+    elif kind == "short_rule":
+        ok = (rules.get("setup_rules") is True and trade.get("setup") == "breakdown_short" and trade["side"] == "SELL"
+              and trade.get("hold_days", 1) == 1)
     elif kind in ("starter", "claude"):
         cap = Decimal(str(rules.get("starter_usd", 0)))
         ok = cap > 0 and Decimal(str(trade["qty"])) * Decimal(str(trade["entry_usd"])) <= cap + Decimal("0.01")
@@ -85,6 +92,24 @@ def approved(record):
     return kind
 
 
+def is_short(record):
+    return record["trade"]["side"] == "SELL"
+
+
+def check_short(record):
+    """A short is only for a bear market, in whole shares, for one session, under the short limit, with a stop."""
+    trade, rules = record["trade"], record.get("rules", {})
+    if rules.get("shorts") is not True or record.get("regime") != "bear":
+        raise PaperError("Shorts are only placed with shorts turned on, in a bear market.")
+    qty, stop = Decimal(str(trade["qty"])), Decimal(str(trade.get("stop_loss_pct", 0)))
+    if trade.get("hold_days", 1) != 1 or qty % 1:
+        raise PaperError("A short must be whole shares held for one session.")
+    if not 0 < stop <= Decimal(str(rules.get("stop_loss_pct", 0))):
+        raise PaperError("A short needs a stop no wider than Taylor's stop rule.")
+    if qty * Decimal(str(trade["entry_usd"])) > Decimal(str(rules.get("short_max_usd", 0))):
+        raise PaperError("The short would exceed Taylor's short limit.")
+
+
 def plan(record):
     if record.get("status") != "pending" or record.get("passed") is not True:
         raise PaperError("Use a pending round with a passed council vote.")
@@ -95,24 +120,31 @@ def plan(record):
         raise PaperError("Taylor must have approved the trade and passed all risk checks.")
     approved(record)
     symbol = trade["symbol"]
-    if trade["side"] != "BUY" or not re.fullmatch(r"[A-Z][A-Z.]{0,9}", symbol):
-        raise PaperError("This pilot supports long equity buys only.")
+    if trade["side"] not in ("BUY", "SELL") or not re.fullmatch(r"[A-Z][A-Z.]{0,9}", symbol):
+        raise PaperError("This pilot supports US stock buys and shorts only.")
+    short = is_short(record)
+    if short:
+        check_short(record)
     quantity = Decimal(str(trade["qty"]))
     # Setup trades were tested entering at the next open, so their limit sits a little above the last close
     # (limit_slack_pct, at most 5%); a limit at the close never fills when the stock gaps up again.
     slack = Decimal(str(trade.get("limit_slack_pct", 0)))
     if not 0 <= slack <= 5:
         raise PaperError("The limit slack must be from 0% to 5%.")
-    limit = (Decimal(str(trade["entry_usd"])) * (1 + slack / 100)).quantize(Decimal("0.01"), rounding=ROUND_DOWN)
+    # A short's limit sits below the last close instead: the lowest price it may be sold at.
+    entry_usd = Decimal(str(trade["entry_usd"]))
+    limit = (entry_usd * (1 + (-slack if short else slack) / 100)).quantize(Decimal("0.01"), rounding=ROUND_DOWN)
     # Hard ceiling set by the workflow (TAYLOR_MAX_POSITION_USD, default $100), never above the round's own rule.
     ceiling = Decimal(os.environ.get("TAYLOR_MAX_POSITION_USD", "").strip() or "100")
     cap = min(ceiling, Decimal(str(record["rules"]["max_position_usd"])))
     if not all(n.is_finite() for n in (quantity, limit, cap)) or min(quantity, limit, cap) <= 0:
         raise PaperError("The approved quantity, limit price, and position cap must be positive.")
-    if quantity * limit > cap:
+    if quantity * max(limit, entry_usd if short else limit) > cap:
         raise PaperError("The limit order would exceed Taylor's position cap.")
     suffix = hashlib.sha256(record["run_id"].encode()).hexdigest()[:24]
-    return {"symbol": symbol, "qty": str(quantity), "limit_price": str(limit), "side": "buy",
+    # "-buy" marks the entry order of every Taylor trade, a short's opening sale included: the stop, exit and daily
+    # checks all find an order's family by that ending.
+    return {"symbol": symbol, "qty": str(quantity), "limit_price": str(limit), "side": "sell" if short else "buy",
             "type": "limit", "time_in_force": "day", "client_order_id": f"taylor-{suffix}-buy"}
 
 
@@ -131,6 +163,8 @@ def execute(api, record, action, *, now=None):
     entry = plan(record)
     symbol = entry["symbol"]
     entry_id = entry["client_order_id"]
+    if action == "exit" and is_short(record):
+        raise PaperError("Shorts are closed by the paper pilot (examples/taylor_auto.py).")
     order_id = entry_id if action == "enter" else entry_id.removesuffix("-buy") + "-exit"
     existing = order_by_id(api, order_id)
     if existing:
@@ -152,6 +186,9 @@ def execute(api, record, action, *, now=None):
         qty = Decimal(entry["qty"])
         if not asset.get("tradable") or (qty % 1 and not asset.get("fractionable")):
             raise PaperError("The asset does not support the approved order size.")
+        if is_short(record) and not (account.get("shorting_enabled") and asset.get("shortable")
+                                     and asset.get("easy_to_borrow")):
+            raise ShortUnavailable("This stock can't be shorted in the paper account right now.")
         if qty * Decimal(entry["limit_price"]) > Decimal(account["buying_power"]):
             raise PaperError("The order exceeds the paper account's buying power.")
         order = entry

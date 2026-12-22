@@ -222,10 +222,13 @@ def decide(args, state, data, provider, emit, cameron_provider=None, log=print, 
     store = store or lessons.empty_store()
     tickers = tickers_arg(args.tickers)
     use_board = team.enabled() and not tickers and getattr(args, "board_size", 0) > args.top
-    cases = alpaca_cases(tickers, mode="live", data=data, news=True, scan=None if tickers else args.scan,
-                         top=args.board_size if use_board else args.top, log=log, setups=True)
-    spy = dict(data.daily_closes([BENCHMARK], days=3).get(BENCHMARK) or [])
     regime_note, regime = regimes.block_for_data(data, BENCHMARK, log=log)
+    rules = RiskRules.from_env()
+    cases = alpaca_cases(tickers, mode="live", data=data, news=True, scan=None if tickers else args.scan,
+                         top=args.board_size if use_board else args.top, log=log, setups=True,
+                         shorts=rules.max_shorts_per_day if rules.shorts and regime == "bear" else 0,
+                         short_max_usd=rules.short_cap_usd())
+    spy = dict(data.daily_closes([BENCHMARK], days=3).get(BENCHMARK) or [])
     if regime_note:
         emit({"type": "note", "agent": "Taylor", "kind": "regime", "text": regime_note[:1400]})
     if use_board:

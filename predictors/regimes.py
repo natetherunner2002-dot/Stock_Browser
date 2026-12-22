@@ -134,7 +134,9 @@ def block_for_data(data, benchmark="SPY", playbook=None, log=print):
 # tested-rule entry and the setup starter); the idea can still pass a normal vote.
 #   gap_and_go: crash -23.1% / -2.6% vs avg stock, high_vol_chop -0.9% / -1.3%
 #   breakout:   crash -2.2% / -2.6%, bear -0.8% / -0.2%
-SETUP_SKIP = {"gap_and_go": {"crash", "high_vol_chop"}, "breakout": {"crash", "bear"}}
+#   breakdown_short: bear only. Shorting lost most in crashes, where the rebounds are the sharpest.
+SETUP_SKIP = {"gap_and_go": {"crash", "high_vol_chop"}, "breakout": {"crash", "bear"},
+              "breakdown_short": set(LABELS) - {"bear"}}
 
 
 def setup_allowed(setup_name, label):
