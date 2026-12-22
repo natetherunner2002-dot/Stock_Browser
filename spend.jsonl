@@ -10,3 +10,6 @@
 {"at": "2026-12-22T13:38:00Z", "cost_usd": 0.085744, "agent": "Quinn", "task": "read_filing", "model": "claude-opus-5-6", "input_tokens": 17941, "output_tokens": 699}
 {"at": "2026-12-22T13:38:21Z", "cost_usd": 0.108316, "agent": "QuinnSmall", "task": "read_filing", "model": "claude-opus-5-6", "input_tokens": 23189, "output_tokens": 778}
 {"at": "2026-12-22T13:38:30Z", "cost_usd": 0.05536, "agent": "QuinnSmall", "task": "read_filing", "model": "claude-opus-5-6", "input_tokens": 10075, "output_tokens": 753}
+{"at": "2026-12-22T23:08:37Z", "cost_usd": 0.053168, "agent": "Patrick", "task": "rate_sheet", "model": "claude-opus-5-5", "input_tokens": 6477, "output_tokens": 1363}
+{"at": "2026-12-22T23:10:09Z", "cost_usd": 0.096792, "agent": "Quinn", "task": "read_filing", "model": "claude-opus-5-6", "input_tokens": 20923, "output_tokens": 655}
+{"at": "2026-12-22T23:10:20Z", "cost_usd": 0.05674, "agent": "Quinn", "task": "read_filing", "model": "claude-opus-5-6", "input_tokens": 9275, "output_tokens": 982}
