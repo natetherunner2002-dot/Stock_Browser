@@ -121,6 +121,25 @@
    "scanned": 514,
    "headlines": 2,
    "big_news": []
+  },
+  {
+   "at": "2026-12-22T17:51:19+00:00",
+   "window": "scan",
+   "triggers": [
+    {
+     "ticker": "CDNS",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.96,
+     "why": "moving -12.5% today, 4.0x its normal daily swing (3.1%)"
+    }
+   ],
+   "woken": [],
+   "spend_usd": 0.0,
+   "scanned": 514,
+   "headlines": 0,
+   "big_news": []
   }
  ],
  "woken": [
@@ -128,5 +147,5 @@
   "NVDA",
   "CDNS"
  ],
- "last_news_check": "2026-12-22T17:12:48+00:00"
+ "last_news_check": "2026-12-22T17:51:19+00:00"
 }
