@@ -15,7 +15,7 @@ on:
     inputs:
       code_ref:
         description: "Branch or commit with the code"
-        default: "d76942b3adccece57be79295172fc38b400dbf94"
+        default: "c1776248ddf7b80ce0e550b39f09456ff8a92113"
       mode:
         type: choice
         options: [claude, mock]
@@ -36,7 +36,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.code_ref || (github.event_name == 'push' && github.sha) || 'd76942b3adccece57be79295172fc38b400dbf94' }}
+          ref: ${{ inputs.code_ref || (github.event_name == 'push' && github.sha) || 'c1776248ddf7b80ce0e550b39f09456ff8a92113' }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
