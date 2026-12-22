@@ -1,0 +1,54 @@
+{
+ "known": [
+  {
+   "ticker": "AIRO",
+   "remembers": false,
+   "what": ""
+  },
+  {
+   "ticker": "BRBR",
+   "remembers": false,
+   "what": ""
+  },
+  {
+   "ticker": "DGII",
+   "remembers": false,
+   "what": ""
+  },
+  {
+   "ticker": "ETD",
+   "remembers": false,
+   "what": ""
+  },
+  {
+   "ticker": "GLIBA",
+   "remembers": false,
+   "what": ""
+  },
+  {
+   "ticker": "III",
+   "remembers": false,
+   "what": ""
+  },
+  {
+   "ticker": "LPTH",
+   "remembers": false,
+   "what": ""
+  },
+  {
+   "ticker": "NPCE",
+   "remembers": false,
+   "what": ""
+  },
+  {
+   "ticker": "PMI",
+   "remembers": false,
+   "what": ""
+  },
+  {
+   "ticker": "RRGB",
+   "remembers": false,
+   "what": ""
+  }
+ ]
+}
