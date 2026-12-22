@@ -2,7 +2,7 @@
 # 1) X watch, before the open and after the close: one capped Grok x_search call over ~20 notable accounts
 #    (Trump, Elon, cabinet, big investors; research/chase_x_accounts.json). Market-moving posts become notes on
 #    Chase's tower and are scored later against what the stocks did. About $0.10-0.30 a run; caps $0.40/run,
-#    $3/week. Repo variable CHASE_X=off pauses it.
+#    $3/week. OFF since 2026-12-22 (no value shown for its cost). Repo variable CHASE_X=on turns it back on.
 # 2) Congress filings, after the close: new "2+ members of Congress bought it" signals
 # (CapitolStockWatch open data) become paper picks held 21 sessions and scored against SPY. Paper only:
 # no orders, no AI calls, free. Picks and the scoreboard are kept on the chase-watch branch, and each new
@@ -29,6 +29,8 @@ permissions:
 concurrency: chase-watch
 jobs:
   watch:
+    # The 7:15 AM run only reads X, so it is skipped while the X watch is off. Congress still runs after the close.
+    if: github.event.schedule != '15 12 * * 1-5' || vars.CHASE_X == 'on'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -65,13 +67,14 @@ jobs:
           fi
           python3 examples/chase_watch.py runs/bars.json.gz --store runs/chase $SEND | tee runs/chase/last_run.log
       - name: X via Agent Reach (free; Grok stays the backup)
+        if: vars.CHASE_X == 'on'
         env:
           X_AUTH_TOKEN: ${{ secrets.X_AUTH_TOKEN }}
           X_CT0: ${{ secrets.X_CT0 }}
           X_SOURCE: ${{ vars.X_SOURCE || 'auto' }}
         run: bash examples/x_reach_setup.sh || true
       - name: Chase (X watch)
-        if: vars.CHASE_X != 'off'
+        if: vars.CHASE_X == 'on'
         run: |
           SEND=""; BARS=""
           if [ "${{ inputs.send_to_towers || github.event_name == 'schedule' }}" = "true" ] && [ -n "$TOWERS_KEY" ]; then
