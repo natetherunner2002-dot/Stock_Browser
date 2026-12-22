@@ -1,0 +1,345 @@
+{
+ "day": "2026-12-22",
+ "ran_at": "2026-12-22T12:57:20+00:00",
+ "settled": [
+  {
+   "ticker": "ORCL",
+   "run_id": "ORCL-2026-12-15-20261216T125842Z",
+   "trade": true,
+   "outcome": {
+    "ticker": "ORCL",
+    "entry_usd": 108.38,
+    "close_usd": 112.42,
+    "return_pct": 3.73,
+    "benchmark_return_pct": 0.774,
+    "excess_return_pct": 2.96,
+    "events_after": [],
+    "alpaca_paper": {
+     "status": "unfilled"
+    },
+    "open_usd": 112.04,
+    "proposed_trade_pnl_usd": 0.28,
+    "trade_return_pct": 0.34,
+    "taylor_pnl_usd": 0.28,
+    "date": "2026-12-16"
+   },
+   "scores": {
+    "Clayton": {
+     "actual_direction": "up",
+     "direction_correct": true,
+     "forecast_error_usd": -4.04,
+     "return_error_pct": -3.48,
+     "brier": 0.25,
+     "vote": "no",
+     "vote_correct": false
+    },
+    "Patrick": {
+     "vote": "yes",
+     "trade_profitable": true,
+     "vote_correct": true,
+     "brier": 0.2209
+    },
+    "Matthew": {
+     "vote": "yes",
+     "trade_profitable": true,
+     "vote_correct": true,
+     "brier": 0.2116
+    }
+   }
+  },
+  {
+   "ticker": "PEP",
+   "run_id": "PEP-2026-12-15-20261216T130218Z",
+   "trade": true,
+   "outcome": {
+    "ticker": "PEP",
+    "entry_usd": 137.4,
+    "close_usd": 136.12,
+    "return_pct": -0.93,
+    "benchmark_return_pct": 0.774,
+    "excess_return_pct": -1.7,
+    "events_after": [],
+    "alpaca_paper": {
+     "status": "closed",
+     "qty": "0.3639",
+     "entry_price": "135.32",
+     "exit_price": "136.224",
+     "pnl_usd": 0.3289656
+    },
+    "open_usd": 134.69,
+    "proposed_trade_pnl_usd": 0.52,
+    "trade_return_pct": 1.06,
+    "taylor_pnl_usd": 0.52,
+    "date": "2026-12-16"
+   },
+   "scores": {
+    "Clayton": {
+     "actual_direction": "down",
+     "direction_correct": false,
+     "forecast_error_usd": 1.28,
+     "return_error_pct": 1.13,
+     "brier": 0.2401,
+     "vote": "yes",
+     "vote_correct": true
+    },
+    "Patrick": {
+     "vote": "no",
+     "trade_profitable": true,
+     "vote_correct": false,
+     "brier": 0.3025
+    },
+    "Matthew": {
+     "vote": "no",
+     "trade_profitable": true,
+     "vote_correct": false,
+     "brier": 0.2601
+    }
+   }
+  },
+  {
+   "ticker": "WFC",
+   "run_id": "WFC-2026-12-15-20261216T130027Z",
+   "trade": false,
+   "outcome": {
+    "ticker": "WFC",
+    "entry_usd": 73.24,
+    "close_usd": 74.23,
+    "return_pct": 1.35,
+    "benchmark_return_pct": 0.774,
+    "excess_return_pct": 0.58,
+    "events_after": [],
+    "open_usd": 73.19,
+    "proposed_trade_pnl_usd": -0.0,
+    "trade_return_pct": -1.42,
+    "date": "2026-12-16"
+   },
+   "scores": {
+    "Clayton": {
+     "actual_direction": "up",
+     "direction_correct": true,
+     "forecast_error_usd": -0.99,
+     "return_error_pct": -1.16,
+     "brier": 0.2704,
+     "vote": "no",
+     "vote_correct": true
+    },
+    "Patrick": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.1936
+    },
+    "Matthew": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.1764
+    }
+   }
+  }
+ ],
+ "decided": [
+  {
+   "ticker": "COIN",
+   "run_id": "COIN-2026-12-21-20261222T130203Z",
+   "as_of": "2026-12-21",
+   "proposal": {
+    "symbol": "COIN",
+    "side": "SELL",
+    "qty": 0,
+    "entry_usd": 96.82,
+    "horizon": "next session close",
+    "why": "research leans negative (-1 net signals)",
+    "stop_loss_pct": 5.0,
+    "hold_days": 1,
+    "size_usd": 50.0,
+    "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 46% on average)"
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (35% confident): Evidence is a mild downgrade (target above price) offset by positive headlines; stats are a coin flip and the stop sits inside daily noise. No real edge for a short."
+    },
+    "Matthew": {
+     "worth_voting": false,
+     "reason": "Pass (30% confident): Unconfirmed headlines, no tested setup and no reliable estimate of short execution costs make the edge too uncertain for a vote."
+    },
+    "Clayton": {
+     "worth_voting": false,
+     "reason": "Sitting out: COIN leans +0.09% (up, p=0.49), target $96.82 (no change), 50% range $93.72 to $100.08; vol 4.87%/day; abstain (0.018 vols, needs 0.05)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "no",
+     "reason": "Matthew's case is stronger. The KBW downgrade is real but mild: the $104 target sits above $96.82, and positive headlines (Kakao Pay won stablecoin, spin-out) offset it. Clayton leans slightly up (p=0.49) and abstains. Shorting isn't a tested setup, and the 5% stop is about one daily sigma at 4.87% vol. My odds are 46% with negative expected return. I value the learning target, but a below-50% bet isn't a fair borderline case, and a starter only shrinks a bad bet. Pass."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "Assuming SELL opens a short, the unconfirmed downgrade may already be priced in, and its $104 target exceeds the sale price. Clayton abstains and no tested short setup establishes an edge. The 5% stop is close to daily volatility, with gap and execution costs adding risk. A starter reduces exposure, not uncertainty. My roughly 45% profit probability is a judgment, not a validated estimate."
+    },
+    "Clayton": {
+     "vote": "no",
+     "reason": "Stats point up (+0.09%), not down."
+    }
+   },
+   "trade_open": false,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.09,
+    "probability": 0.49
+   }
+  },
+  {
+   "ticker": "JBL",
+   "run_id": "JBL-2026-12-21-20261222T130357Z",
+   "as_of": "2026-12-21",
+   "proposal": {
+    "symbol": "JBL",
+    "side": "BUY",
+    "qty": 0.1605,
+    "entry_usd": 311.52,
+    "horizon": "next session close",
+    "why": "research leans positive (+1 net signals)",
+    "stop_loss_pct": 5.0,
+    "hold_days": 1,
+    "size_usd": 50.0,
+    "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 46% on average)"
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (40% confident): below the confidence bar"
+    },
+    "Matthew": {
+     "worth_voting": false,
+     "reason": "Pass (35% confident): Unconfirmed headlines, no tested setup and an inconsistent forecast leave too little reliable evidence for a vote."
+    },
+    "Clayton": {
+     "worth_voting": false,
+     "reason": "Sitting out: JBL leans +0.17% (up, p=0.49), target $311.52 (no change), 50% range $302.45 to $321.63; vol 4.57%/day; abstain (0.037 vols, needs 0.05)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "no",
+     "reason": "My honest odds are 48%, below a coin flip. Clayton's +0.17% lean is noise against 4.6% daily volatility, and his model abstains. Dillon confirmed only the insider sale, not the analyst upgrade. JBL is +23% above its 20-day average in a bear market, so a pullback is as likely as continuation. The bear-market momentum stats don't cover JBL, since it isn't a tested setup. After costs, the edge is zero or negative. My low yes rate doesn't justify backing a sub-50% trade. Matthew's case is stronger."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "The bullish momentum and prior JBL gain support possible continuation, but the upgrade details remain unverified and JBL is not identified as a tested momentum setup. The model abstains, and its small forecast gain could be erased by costs; the unchanged target also needs clarification. A 5% stop cannot prevent a larger gap loss. I estimate a 42% chance of profit, with low confidence."
+    },
+    "Clayton": {
+     "vote": "no",
+     "reason": "Stats lean up (+0.17%) but too weakly to make a call."
+    }
+   },
+   "trade_open": false,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.17,
+    "probability": 0.49
+   }
+  },
+  {
+   "ticker": "TROW",
+   "run_id": "TROW-2026-12-21-20261222T130558Z",
+   "as_of": "2026-12-21",
+   "proposal": {
+    "symbol": "TROW",
+    "side": "SELL",
+    "qty": 0,
+    "entry_usd": 94.05,
+    "horizon": "next session close",
+    "why": "research leans negative (-1 net signals)",
+    "stop_loss_pct": 5.0,
+    "hold_days": 1,
+    "size_usd": 50.0,
+    "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 46% on average)"
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (30% confident): No edge: the headlines are immaterial and unconfirmed, the stats lean slightly up and abstain, and no tested setup applies. Shorting an oversold name in a regime where dips bounce is a coin flip minus costs."
+    },
+    "Matthew": {
+     "worth_voting": false,
+     "reason": "Pass (40% confident): The headlines are unconfirmed, no relevant setup is tested, and it is unclear whether SELL means a short or an exit from an existing long."
+    },
+    "Clayton": {
+     "worth_voting": false,
+     "reason": "Sitting out: TROW leans +0.06% (up, p=0.46), target $94.05 (no change), 50% range $93 to $95.21; vol 1.74%/day; abstain (0.033 vols, needs 0.05)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "no",
+     "reason": "I vote no. The short has no edge. The bear regime and TROW's 20-day weakness are real but don't give a one-session edge. Clayton leans slightly up (+0.06%, p=0.46) and abstains. Both headlines are unverified and look immaterial. The dip setup has won 57% in bear markets, and +0.5% over 5 days hints at a bounce. Costs and borrow make it worse. At about 45% this is a coin flip minus costs, which loses money over many trades, so it isn't a fair borderline practice trade either. Taylor should also clarify whether SELL means opening a short or exiting a long."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "No tested one-session short edge or confirmed material catalyst; Clayton's tiny upward forecast abstains, and costs further weaken the case. Recent weakness could reverse, and the stop does not guarantee execution. Skip even a starter; clarify whether SELL means a new short or an exit from an existing holding."
+    },
+    "Clayton": {
+     "vote": "no",
+     "reason": "Stats point up (+0.06%), not down."
+    }
+   },
+   "trade_open": false,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.06,
+    "probability": 0.46
+   }
+  }
+ ],
+ "report_card": {
+  "Patrick": "B",
+  "Matthew": "I",
+  "Clayton": "D",
+  "Cameron": "F",
+  "Dillon": "D",
+  "Taylor": "B"
+ },
+ "lessons": {
+  "version": 3,
+  "active": {
+   "Cameron": [
+    "In 5 recent rounds where most of what you found was speculation or unvetted accounts, the side it pointed to lost. Say plainly when the conversation is mostly hype, and keep the finding neutral unless a trusted source confirms it."
+   ]
+  },
+  "clayton_z_call": 0.05,
+  "changes": [
+   "setting Clayton:z_call: threshold 0.1 -> 0.05: older 30 rounds 24% -> 32%, confirmed on the newest 16 unseen rounds 40% -> 43% (14 calls)"
+  ]
+ },
+ "stopped": null,
+ "costs_usd": {
+  "Cameron": 0.0,
+  "Patrick": 0.3603,
+  "Claude_final_calls": 0.157,
+  "Patrick_reviews_part": 0.1064
+ },
+ "claude_total_spent_usd": 3.2687,
+ "matthew_openai": {
+  "completed_calls": 16,
+  "reserved_usd": 0.365602,
+  "total_reserved_usd": 0.869773
+ },
+ "paper_learning": {
+  "Patrick": {
+   "opportunities": 3,
+   "ballots": 3,
+   "backed": 0,
+   "settled_ballots": 3,
+   "correct": 2
+  },
+  "Matthew": {
+   "opportunities": 3,
+   "ballots": 3,
+   "backed": 0,
+   "settled_ballots": 3,
+   "correct": 2
+  }
+ }
+}

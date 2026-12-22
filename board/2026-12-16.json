@@ -834,5 +834,26 @@
    }
   }
  ],
- "as_of": "2026-12-15"
+ "as_of": "2026-12-15",
+ "scorecard": {
+  "session": "2026-12-16",
+  "chosen_avg_pct": 0.94,
+  "skipped_avg_pct": 0.12,
+  "chosen": {
+   "ORCL": 0.34,
+   "PEP": 1.06,
+   "WFC": 1.42
+  },
+  "skipped": {
+   "AMZN": 0.11,
+   "CL": 1.0,
+   "HSY": -1.85,
+   "JPM": 0.35,
+   "KO": 1.04,
+   "MAR": 0.14,
+   "MDLZ": -0.26,
+   "MSFT": -0.35,
+   "WM": 0.94
+  }
+ }
 }

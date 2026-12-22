@@ -1,0 +1,762 @@
+{
+ "day": "2026-12-22",
+ "tasks": [
+  {
+   "id": "triage-COIN-1",
+   "kind": "triage",
+   "ticker": "COIN",
+   "priority": 12,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:40Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Dillon.json",
+    "summary": "3 headline(s), real news (downgrades): Keefe, Bruyette & Woods Downgrades Coinbase Global to Market Perform. Analyst firm Keefe, Bruyette & Woods downgraded Coi"
+   }
+  },
+  {
+   "id": "triage-COIN-2",
+   "kind": "triage",
+   "ticker": "COIN",
+   "priority": 12,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:40Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Clayton.json",
+    "summary": "$96.82: +2.3% over 5 days, -5.1% over 20, -2.7% vs its 20-day average, moves about 4.6% a day"
+   }
+  },
+  {
+   "id": "triage-COIN-3",
+   "kind": "triage",
+   "ticker": "COIN",
+   "priority": 12,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:41Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-META-4",
+   "kind": "triage",
+   "ticker": "META",
+   "priority": 11,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:41Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Dillon.json",
+    "summary": "4 headline(s), nothing that usually moves a stock: KeyBanc Adjusts Meta Platforms Price Target to $880. KeyBanc Capital Markets maintained its 'Buy' rating on M"
+   }
+  },
+  {
+   "id": "triage-META-5",
+   "kind": "triage",
+   "ticker": "META",
+   "priority": 11,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:41Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Clayton.json",
+    "summary": "$722.38: +9.6% over 5 days, +28.8% over 20, +10.9% vs its 20-day average, moves about 2.4% a day"
+   }
+  },
+  {
+   "id": "triage-META-6",
+   "kind": "triage",
+   "ticker": "META",
+   "priority": 11,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:41Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-JBL-7",
+   "kind": "triage",
+   "ticker": "JBL",
+   "priority": 10,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:41Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Dillon.json",
+    "summary": "2 headline(s), real news (earnings, revenue, upgrade): Jabil Insider Executes Stock Sale. A Jabil Inc. insider has sold shares of the company, as disclosed in a"
+   }
+  },
+  {
+   "id": "triage-JBL-8",
+   "kind": "triage",
+   "ticker": "JBL",
+   "priority": 10,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:41Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Clayton.json",
+    "summary": "$311.52: +33.4% over 5 days, +38.0% over 20, +23.0% vs its 20-day average, moves about 3.8% a day"
+   }
+  },
+  {
+   "id": "triage-JBL-9",
+   "kind": "triage",
+   "ticker": "JBL",
+   "priority": 10,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:41Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-TROW-10",
+   "kind": "triage",
+   "ticker": "TROW",
+   "priority": 9,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:41Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Dillon.json",
+    "summary": "2 headline(s), real news (lawsuit, outlook): T. Rowe Price Portfolio Manager Comments on Bond Market Outlook. Adam Marden, a Portfolio Manager at T. Rowe Price,"
+   }
+  },
+  {
+   "id": "triage-TROW-11",
+   "kind": "triage",
+   "ticker": "TROW",
+   "priority": 9,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:41Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Clayton.json",
+    "summary": "$94.05: +0.5% over 5 days, -5.6% over 20, -4.9% vs its 20-day average, moves about 1.3% a day"
+   }
+  },
+  {
+   "id": "triage-TROW-12",
+   "kind": "triage",
+   "ticker": "TROW",
+   "priority": 9,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:41Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-NVDA-13",
+   "kind": "triage",
+   "ticker": "NVDA",
+   "priority": 8,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:41Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Dillon.json",
+    "summary": "3 headline(s), real news (ceo): US Congress Passes New Export Restrictions on Advanced Semiconductors. The US Congress has passed legislation imposing strict ex"
+   }
+  },
+  {
+   "id": "triage-NVDA-14",
+   "kind": "triage",
+   "ticker": "NVDA",
+   "priority": 8,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:41Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Clayton.json",
+    "summary": "$141.45: +14.5% over 5 days, +12.8% over 20, +1.0% vs its 20-day average, moves about 4.9% a day"
+   }
+  },
+  {
+   "id": "triage-NVDA-15",
+   "kind": "triage",
+   "ticker": "NVDA",
+   "priority": 8,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:41Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-RDDT-16",
+   "kind": "triage",
+   "ticker": "RDDT",
+   "priority": 7,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:41Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Dillon.json",
+    "summary": "2 headline(s), real news (ceo, downgrades): President Capital Management Downgrades Reddit to Neutral. President Capital Management has downgraded Reddit, Inc. "
+   }
+  },
+  {
+   "id": "triage-RDDT-17",
+   "kind": "triage",
+   "ticker": "RDDT",
+   "priority": 7,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:41Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Clayton.json",
+    "summary": "$113.45: +20.6% over 5 days, +33.0% over 20, +17.0% vs its 20-day average, moves about 2.1% a day"
+   }
+  },
+  {
+   "id": "triage-RDDT-18",
+   "kind": "triage",
+   "ticker": "RDDT",
+   "priority": 7,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:41Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-MRVL-19",
+   "kind": "triage",
+   "ticker": "MRVL",
+   "priority": 6,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:41Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Dillon.json",
+    "summary": "3 headline(s), nothing that usually moves a stock: US House Passes New Export Restrictions on Advanced Semiconductors. The US House of Representatives has unani"
+   }
+  },
+  {
+   "id": "triage-MRVL-20",
+   "kind": "triage",
+   "ticker": "MRVL",
+   "priority": 6,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:41Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Clayton.json",
+    "summary": "$174.89: +18.6% over 5 days, +43.0% over 20, +15.1% vs its 20-day average, moves about 4.6% a day"
+   }
+  },
+  {
+   "id": "triage-MRVL-21",
+   "kind": "triage",
+   "ticker": "MRVL",
+   "priority": 6,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:41Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-CRWD-22",
+   "kind": "triage",
+   "ticker": "CRWD",
+   "priority": 5,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:41Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Dillon.json",
+    "summary": "3 headline(s), real news (ceo): CrowdStrike Director Denis Oleary Sells Shares Worth Approximately $7 Million. CrowdStrike Holdings director Denis Oleary sold 2"
+   }
+  },
+  {
+   "id": "triage-CRWD-23",
+   "kind": "triage",
+   "ticker": "CRWD",
+   "priority": 5,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:41Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Clayton.json",
+    "summary": "$256.14: +12.6% over 5 days, +11.6% over 20, +7.8% vs its 20-day average, moves about 3.9% a day"
+   }
+  },
+  {
+   "id": "triage-CRWD-24",
+   "kind": "triage",
+   "ticker": "CRWD",
+   "priority": 5,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:41Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-MS-25",
+   "kind": "triage",
+   "ticker": "MS",
+   "priority": 4,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:41Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Dillon.json",
+    "summary": "3 headline(s), real news (forecast): Morgan Stanley Recommends Buying Meta Platforms Bonds. Morgan Stanley analysts have issued a recommendation to purchase Met"
+   }
+  },
+  {
+   "id": "triage-MS-26",
+   "kind": "triage",
+   "ticker": "MS",
+   "priority": 4,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:41Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Clayton.json",
+    "summary": "$168.4: +5.0% over 5 days, +1.6% over 20, +0.3% vs its 20-day average, moves about 1.4% a day"
+   }
+  },
+  {
+   "id": "triage-MS-27",
+   "kind": "triage",
+   "ticker": "MS",
+   "priority": 4,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:41Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-AAPL-28",
+   "kind": "triage",
+   "ticker": "AAPL",
+   "priority": 3,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:41Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Dillon.json",
+    "summary": "3 headline(s), real news (settlement): Apple Releases Security Updates for watchOS, visionOS, and tvOS. Apple has rolled out security-focused software updates f"
+   }
+  },
+  {
+   "id": "triage-AAPL-29",
+   "kind": "triage",
+   "ticker": "AAPL",
+   "priority": 3,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:41Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Clayton.json",
+    "summary": "$341.92: +2.8% over 5 days, -0.4% over 20, -0.8% vs its 20-day average, moves about 1.2% a day"
+   }
+  },
+  {
+   "id": "triage-AAPL-30",
+   "kind": "triage",
+   "ticker": "AAPL",
+   "priority": 3,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:41Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-BLK-31",
+   "kind": "triage",
+   "ticker": "BLK",
+   "priority": 2,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:41Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Dillon.json",
+    "summary": "3 headline(s), nothing that usually moves a stock: BlackRock, Inc. Discloses Change in Voting Rights in LEG Immobilien SE. BlackRock, Inc. filed a regulatory no"
+   }
+  },
+  {
+   "id": "triage-BLK-32",
+   "kind": "triage",
+   "ticker": "BLK",
+   "priority": 2,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:41Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Clayton.json",
+    "summary": "$1117.6: +4.2% over 5 days, +1.9% over 20, -0.5% vs its 20-day average, moves about 1.2% a day"
+   }
+  },
+  {
+   "id": "triage-BLK-33",
+   "kind": "triage",
+   "ticker": "BLK",
+   "priority": 2,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:41Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-NKE-34",
+   "kind": "triage",
+   "ticker": "NKE",
+   "priority": 1,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:41Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Dillon.json",
+    "summary": "3 headline(s), real news (dividend, partnership): Nike Terminates Lifetime Partnership with Kevin Durant. NIKE, Inc. has abruptly ended its lifetime endorsement"
+   }
+  },
+  {
+   "id": "triage-NKE-35",
+   "kind": "triage",
+   "ticker": "NKE",
+   "priority": 1,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:41Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Clayton.json",
+    "summary": "$32.4: -6.1% over 5 days, -0.5% over 20, -6.3% vs its 20-day average, moves about 2.2% a day"
+   }
+  },
+  {
+   "id": "triage-NKE-36",
+   "kind": "triage",
+   "ticker": "NKE",
+   "priority": 1,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-22T13:01:41Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-22T13:01:41Z",
+   "done_at": "2026-12-22T13:01:41Z",
+   "result": {
+    "file": "2026-12-22-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "council-COIN-37",
+   "kind": "council",
+   "ticker": "COIN",
+   "priority": 10,
+   "run": "morning",
+   "status": "done",
+   "owner": "Council",
+   "blocked_by": [
+    "triage-COIN-1",
+    "triage-COIN-2",
+    "triage-COIN-3"
+   ],
+   "created_at": "2026-12-22T13:02:01Z",
+   "notes": [],
+   "lane": "news",
+   "why": "real news: downgrades",
+   "done_at": "2026-12-22T13:03:57Z",
+   "result": {
+    "run_id": "COIN-2026-12-21-20261222T130203Z",
+    "voted": true,
+    "trade": false
+   }
+  },
+  {
+   "id": "council-JBL-38",
+   "kind": "council",
+   "ticker": "JBL",
+   "priority": 10,
+   "run": "morning",
+   "status": "done",
+   "owner": "Council",
+   "blocked_by": [
+    "triage-JBL-7",
+    "triage-JBL-8",
+    "triage-JBL-9"
+   ],
+   "created_at": "2026-12-22T13:02:01Z",
+   "notes": [],
+   "lane": "news",
+   "why": "real news: earnings, revenue, upgrade",
+   "done_at": "2026-12-22T13:05:58Z",
+   "result": {
+    "run_id": "JBL-2026-12-21-20261222T130357Z",
+    "voted": true,
+    "trade": false
+   }
+  },
+  {
+   "id": "council-TROW-39",
+   "kind": "council",
+   "ticker": "TROW",
+   "priority": 10,
+   "run": "morning",
+   "status": "done",
+   "owner": "Council",
+   "blocked_by": [
+    "triage-TROW-10",
+    "triage-TROW-11",
+    "triage-TROW-12"
+   ],
+   "created_at": "2026-12-22T13:02:01Z",
+   "notes": [],
+   "lane": "news",
+   "why": "real news: lawsuit, outlook",
+   "done_at": "2026-12-22T13:07:50Z",
+   "result": {
+    "run_id": "TROW-2026-12-21-20261222T130558Z",
+    "voted": true,
+    "trade": false
+   }
+  }
+ ],
+ "as_of": "2026-12-21"
+}

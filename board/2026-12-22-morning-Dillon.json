@@ -1,0 +1,97 @@
+{
+ "COIN": {
+  "news": true,
+  "headlines": 3,
+  "words": [
+   "downgrades"
+  ],
+  "text": "3 headline(s), real news (downgrades): Keefe, Bruyette & Woods Downgrades Coinbase Global to Market Perform. Analyst firm Keefe, Bruyette & Woods downgraded Coinbase Global, Inc. from Outperform to M"
+ },
+ "META": {
+  "news": false,
+  "headlines": 4,
+  "words": [],
+  "text": "4 headline(s), nothing that usually moves a stock: KeyBanc Adjusts Meta Platforms Price Target to $880. KeyBanc Capital Markets maintained its 'Buy' rating on Meta Platfor"
+ },
+ "JBL": {
+  "news": true,
+  "headlines": 2,
+  "words": [
+   "earnings",
+   "revenue",
+   "upgrade"
+  ],
+  "text": "2 headline(s), real news (earnings, revenue, upgrade): Jabil Insider Executes Stock Sale. A Jabil Inc. insider has sold shares of the company, as disclosed in a recent filing with the U.S. Securities and Exchange Co"
+ },
+ "TROW": {
+  "news": true,
+  "headlines": 2,
+  "words": [
+   "lawsuit",
+   "outlook"
+  ],
+  "text": "2 headline(s), real news (lawsuit, outlook): T. Rowe Price Portfolio Manager Comments on Bond Market Outlook. Adam Marden, a Portfolio Manager at T. Rowe Price, discussed the impact of AI-related bond issu"
+ },
+ "NVDA": {
+  "news": true,
+  "headlines": 3,
+  "words": [
+   "ceo"
+  ],
+  "text": "3 headline(s), real news (ceo): US Congress Passes New Export Restrictions on Advanced Semiconductors. The US Congress has passed legislation imposing strict export controls on advanced microc"
+ },
+ "RDDT": {
+  "news": true,
+  "headlines": 2,
+  "words": [
+   "ceo",
+   "downgrades"
+  ],
+  "text": "2 headline(s), real news (ceo, downgrades): President Capital Management Downgrades Reddit to Neutral. President Capital Management has downgraded Reddit, Inc. (RDDT) from Buy to Neutral, setting a price "
+ },
+ "MRVL": {
+  "news": false,
+  "headlines": 3,
+  "words": [],
+  "text": "3 headline(s), nothing that usually moves a stock: US House Passes New Export Restrictions on Advanced Semiconductors. The US House of Representatives has unanimously pass"
+ },
+ "CRWD": {
+  "news": true,
+  "headlines": 3,
+  "words": [
+   "ceo"
+  ],
+  "text": "3 headline(s), real news (ceo): CrowdStrike Director Denis Oleary Sells Shares Worth Approximately $7 Million. CrowdStrike Holdings director Denis Oleary sold 27,334 shares of company stock on"
+ },
+ "MS": {
+  "news": true,
+  "headlines": 3,
+  "words": [
+   "forecast"
+  ],
+  "text": "3 headline(s), real news (forecast): Morgan Stanley Recommends Buying Meta Platforms Bonds. Morgan Stanley analysts have issued a recommendation to purchase Meta Platforms' 10-year and long-term bo"
+ },
+ "AAPL": {
+  "news": true,
+  "headlines": 3,
+  "words": [
+   "settlement"
+  ],
+  "text": "3 headline(s), real news (settlement): Apple Releases Security Updates for watchOS, visionOS, and tvOS. Apple has rolled out security-focused software updates for watchOS, visionOS, and tvOS devices."
+ },
+ "BLK": {
+  "news": false,
+  "headlines": 3,
+  "words": [],
+  "text": "3 headline(s), nothing that usually moves a stock: BlackRock, Inc. Discloses Change in Voting Rights in LEG Immobilien SE. BlackRock, Inc. filed a regulatory notification "
+ },
+ "NKE": {
+  "news": true,
+  "headlines": 3,
+  "words": [
+   "dividend",
+   "partnership"
+  ],
+  "text": "3 headline(s), real news (dividend, partnership): Nike Terminates Lifetime Partnership with Kevin Durant. NIKE, Inc. has abruptly ended its lifetime endorsement contract with NBA star Kevin Durant, effective im"
+ }
+}

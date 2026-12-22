@@ -1,0 +1,1253 @@
+{
+ "status": "pending",
+ "run_id": "COIN-2026-12-21-20261222T130203Z",
+ "case": {
+  "case_id": "COIN-2026-12-21",
+  "ticker": "COIN",
+  "source": "Alpaca market data (real)",
+  "as_of": "2026-12-21",
+  "horizon": "next session close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.05,
+  "prior_closes_usd": [
+   92.9,
+   93.67,
+   96.82
+  ],
+  "price_history_usd": [
+   277.31,
+   274.99,
+   269.01,
+   267.55,
+   250.47,
+   252.59,
+   244.25,
+   239.24,
+   245.07,
+   247.91,
+   242.35,
+   239.73,
+   236.97,
+   233.72,
+   231.63,
+   226.13,
+   236.6,
+   254.88,
+   250.56,
+   245.96,
+   245.65,
+   240.78,
+   243.0,
+   252.74,
+   255.84,
+   239.1,
+   241.19,
+   227.84,
+   227.01,
+   223.14,
+   216.88,
+   213.5,
+   210.86,
+   209.48,
+   199.27,
+   194.83,
+   187.84,
+   179.7,
+   168.65,
+   146.06,
+   165.04,
+   167.25,
+   162.49,
+   153.19,
+   141.03,
+   164.38,
+   166.08,
+   164.07,
+   166.03,
+   171.43,
+   160.19,
+   162.05,
+   184.0,
+   181.0,
+   175.93,
+   185.19,
+   182.37,
+   208.77,
+   205.77,
+   197.22,
+   199.77,
+   196.53,
+   198.68,
+   193.28,
+   195.56,
+   203.26,
+   210.25,
+   202.27,
+   202.89,
+   197.6,
+   200.73,
+   181.01,
+   181.05,
+   173.38,
+   161.15,
+   160.82,
+   174.64,
+   172.93,
+   171.39,
+   174.76,
+   175.22,
+   175.11,
+   169.05,
+   167.84,
+   174.56,
+   184.42,
+   195.94,
+   199.87,
+   206.38,
+   211.67,
+   195.82,
+   206.15,
+   198.01,
+   199.71,
+   196.7,
+   194.07,
+   181.81,
+   187.8,
+   191.37,
+   202.96,
+   197.63,
+   197.99,
+   192.9,
+   201.28,
+   216.59,
+   207.73,
+   201.8,
+   211.97,
+   195.5,
+   189.47,
+   193.5,
+   191.31,
+   193.61,
+   184.97,
+   179.98,
+   173.78,
+   182.2,
+   189.01,
+   182.59,
+   173.97,
+   163.23,
+   164.15,
+   152.43,
+   162.18,
+   155.55,
+   153.99,
+   160.49,
+   159.72,
+   169.59,
+   169.28,
+   164.99,
+   163.31,
+   164.86,
+   158.23,
+   150.07,
+   142.52,
+   149.2,
+   151.68,
+   146.27,
+   159.32,
+   165.44,
+   168.85,
+   163.38,
+   159.35,
+   158.4,
+   159.09,
+   157.38,
+   161.61,
+   167.19,
+   160.49,
+   157.09,
+   160.58,
+   175.8,
+   166.07,
+   161.14,
+   158.36,
+   167.52,
+   167.88,
+   160.25,
+   163.49,
+   146.25,
+   146.46,
+   150.72,
+   149.82,
+   145.34,
+   153.61,
+   148.58,
+   148.59,
+   149.03,
+   153.9,
+   148.45,
+   150.58,
+   146.1,
+   160.28,
+   172.24,
+   186.56,
+   179.33,
+   187.22,
+   181.72,
+   190.79,
+   178.53,
+   188.03,
+   176.81,
+   174.88,
+   192.76,
+   184.63,
+   178.96,
+   174.66,
+   172.21,
+   175.31,
+   191.37,
+   172.04,
+   164.46,
+   173.96,
+   194.31,
+   201.03,
+   201.03,
+   197.94,
+   199.26,
+   195.0,
+   191.69,
+   190.03,
+   186.35,
+   189.26,
+   182.95,
+   188.19,
+   185.73,
+   178.45,
+   172.11,
+   179.4,
+   180.43,
+   181.94,
+   172.87,
+   183.87,
+   173.18,
+   168.22,
+   170.77,
+   177.02,
+   169.17,
+   164.44,
+   159.59,
+   161.04,
+   162.43,
+   160.77,
+   143.28,
+   137.76,
+   145.38,
+   151.5,
+   136.65,
+   134.7,
+   136.06,
+   132.08,
+   136.25,
+   130.64,
+   127.59,
+   119.8,
+   115.06,
+   110.55,
+   108.88,
+   102.0,
+   108.82,
+   102.31,
+   103.71,
+   106.93,
+   103.93,
+   109.6,
+   108.05,
+   97.41,
+   91.32,
+   98.5,
+   98.6,
+   107.41,
+   100.58,
+   97.54,
+   94.66,
+   90.25,
+   86.54,
+   92.9,
+   93.67,
+   96.82
+  ],
+  "benchmark_history_usd": [
+   695.13,
+   686.28,
+   693.85,
+   716.73,
+   727.31,
+   731.55
+  ],
+  "research": [
+   {
+    "agent": "Dillon",
+    "ticker": "COIN",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-22T12:33:45Z",
+    "finding": "Keefe, Bruyette & Woods Downgrades Coinbase Global to Market Perform. Analyst firm Keefe, Bruyette & Woods downgraded Coinbase Global, Inc. from Outperform to Market Perform, setting a price target of $104.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Keefe, Bruyette & Woods Downgrades Coinbase Global to Market Perform",
+    "about": "company",
+    "lean": -1,
+    "links": [
+     "https://www.marketscreener.com/news/keefe-bruyette-woods-downgrades-coinbase-global-to-market-perform-from-outperform-price-target-i-ce7850d3de80f422"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "COIN",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-21T23:02:00Z",
+    "finding": "Coinbase to Reorganize Exchange Business into Standalone Unit. Coinbase Global, Inc. is restructuring its exchange operations into a separate, standalone entity to be led by former Deribit CEO Luuk Strijers.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Coinbase to Reorganize Exchange Business into Standalone Unit",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://www.marketscreener.com/news/coinbase-global-exchange-reorganization-seen-as-constructive-wedbush-says-ce7850d3da8ef323"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "COIN",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-21T23:02:00Z",
+    "finding": "Coinbase and Kakao Pay Explore Won-Pegged Stablecoin. Coinbase and South Korean mobile payment provider Kakao Pay are collaborating to explore the development of a South Korean Won-pegged stablecoin.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Coinbase and Kakao Pay Explore Won-Pegged Stablecoin",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://www.futunn.com/stock/COIN-US/news"
+    ]
+   }
+  ],
+  "team": {
+   "lane": "news",
+   "why": "real news: downgrades",
+   "findings": {
+    "Dillon": {
+     "news": true,
+     "headlines": 3,
+     "words": [
+      "downgrades"
+     ],
+     "text": "3 headline(s), real news (downgrades): Keefe, Bruyette & Woods Downgrades Coinbase Global to Market Perform. Analyst firm Keefe, Bruyette & Woods downgraded Coinbase Global, Inc. from Outperform to M"
+    },
+    "Clayton": {
+     "r5": 2.28,
+     "r20": -5.08,
+     "avg_move": 4.62,
+     "vs_sma20": -2.67,
+     "text": "$96.82: +2.3% over 5 days, -5.1% over 20, -2.7% vs its 20-day average, moves about 4.6% a day"
+    },
+    "Setups": {
+     "setup": null,
+     "text": "no tested setup"
+    }
+   },
+   "regime_line": "Market regime today: bear."
+  }
+ },
+ "pub": {
+  "case_id": "COIN-2026-12-21",
+  "ticker": "COIN",
+  "source": "Alpaca market data (real)",
+  "as_of": "2026-12-21",
+  "horizon": "next session close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.05,
+  "prior_closes_usd": [
+   92.9,
+   93.67,
+   96.82
+  ],
+  "price_history_usd": [
+   277.31,
+   274.99,
+   269.01,
+   267.55,
+   250.47,
+   252.59,
+   244.25,
+   239.24,
+   245.07,
+   247.91,
+   242.35,
+   239.73,
+   236.97,
+   233.72,
+   231.63,
+   226.13,
+   236.6,
+   254.88,
+   250.56,
+   245.96,
+   245.65,
+   240.78,
+   243.0,
+   252.74,
+   255.84,
+   239.1,
+   241.19,
+   227.84,
+   227.01,
+   223.14,
+   216.88,
+   213.5,
+   210.86,
+   209.48,
+   199.27,
+   194.83,
+   187.84,
+   179.7,
+   168.65,
+   146.06,
+   165.04,
+   167.25,
+   162.49,
+   153.19,
+   141.03,
+   164.38,
+   166.08,
+   164.07,
+   166.03,
+   171.43,
+   160.19,
+   162.05,
+   184.0,
+   181.0,
+   175.93,
+   185.19,
+   182.37,
+   208.77,
+   205.77,
+   197.22,
+   199.77,
+   196.53,
+   198.68,
+   193.28,
+   195.56,
+   203.26,
+   210.25,
+   202.27,
+   202.89,
+   197.6,
+   200.73,
+   181.01,
+   181.05,
+   173.38,
+   161.15,
+   160.82,
+   174.64,
+   172.93,
+   171.39,
+   174.76,
+   175.22,
+   175.11,
+   169.05,
+   167.84,
+   174.56,
+   184.42,
+   195.94,
+   199.87,
+   206.38,
+   211.67,
+   195.82,
+   206.15,
+   198.01,
+   199.71,
+   196.7,
+   194.07,
+   181.81,
+   187.8,
+   191.37,
+   202.96,
+   197.63,
+   197.99,
+   192.9,
+   201.28,
+   216.59,
+   207.73,
+   201.8,
+   211.97,
+   195.5,
+   189.47,
+   193.5,
+   191.31,
+   193.61,
+   184.97,
+   179.98,
+   173.78,
+   182.2,
+   189.01,
+   182.59,
+   173.97,
+   163.23,
+   164.15,
+   152.43,
+   162.18,
+   155.55,
+   153.99,
+   160.49,
+   159.72,
+   169.59,
+   169.28,
+   164.99,
+   163.31,
+   164.86,
+   158.23,
+   150.07,
+   142.52,
+   149.2,
+   151.68,
+   146.27,
+   159.32,
+   165.44,
+   168.85,
+   163.38,
+   159.35,
+   158.4,
+   159.09,
+   157.38,
+   161.61,
+   167.19,
+   160.49,
+   157.09,
+   160.58,
+   175.8,
+   166.07,
+   161.14,
+   158.36,
+   167.52,
+   167.88,
+   160.25,
+   163.49,
+   146.25,
+   146.46,
+   150.72,
+   149.82,
+   145.34,
+   153.61,
+   148.58,
+   148.59,
+   149.03,
+   153.9,
+   148.45,
+   150.58,
+   146.1,
+   160.28,
+   172.24,
+   186.56,
+   179.33,
+   187.22,
+   181.72,
+   190.79,
+   178.53,
+   188.03,
+   176.81,
+   174.88,
+   192.76,
+   184.63,
+   178.96,
+   174.66,
+   172.21,
+   175.31,
+   191.37,
+   172.04,
+   164.46,
+   173.96,
+   194.31,
+   201.03,
+   201.03,
+   197.94,
+   199.26,
+   195.0,
+   191.69,
+   190.03,
+   186.35,
+   189.26,
+   182.95,
+   188.19,
+   185.73,
+   178.45,
+   172.11,
+   179.4,
+   180.43,
+   181.94,
+   172.87,
+   183.87,
+   173.18,
+   168.22,
+   170.77,
+   177.02,
+   169.17,
+   164.44,
+   159.59,
+   161.04,
+   162.43,
+   160.77,
+   143.28,
+   137.76,
+   145.38,
+   151.5,
+   136.65,
+   134.7,
+   136.06,
+   132.08,
+   136.25,
+   130.64,
+   127.59,
+   119.8,
+   115.06,
+   110.55,
+   108.88,
+   102.0,
+   108.82,
+   102.31,
+   103.71,
+   106.93,
+   103.93,
+   109.6,
+   108.05,
+   97.41,
+   91.32,
+   98.5,
+   98.6,
+   107.41,
+   100.58,
+   97.54,
+   94.66,
+   90.25,
+   86.54,
+   92.9,
+   93.67,
+   96.82
+  ],
+  "benchmark_history_usd": [
+   695.13,
+   686.28,
+   693.85,
+   716.73,
+   727.31,
+   731.55
+  ],
+  "research": [
+   {
+    "agent": "Dillon",
+    "ticker": "COIN",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-22T12:33:45Z",
+    "finding": "Keefe, Bruyette & Woods Downgrades Coinbase Global to Market Perform. Analyst firm Keefe, Bruyette & Woods downgraded Coinbase Global, Inc. from Outperform to Market Perform, setting a price target of $104.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Keefe, Bruyette & Woods Downgrades Coinbase Global to Market Perform",
+    "about": "company",
+    "lean": -1,
+    "links": [
+     "https://www.marketscreener.com/news/keefe-bruyette-woods-downgrades-coinbase-global-to-market-perform-from-outperform-price-target-i-ce7850d3de80f422"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "COIN",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-21T23:02:00Z",
+    "finding": "Coinbase to Reorganize Exchange Business into Standalone Unit. Coinbase Global, Inc. is restructuring its exchange operations into a separate, standalone entity to be led by former Deribit CEO Luuk Strijers.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Coinbase to Reorganize Exchange Business into Standalone Unit",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://www.marketscreener.com/news/coinbase-global-exchange-reorganization-seen-as-constructive-wedbush-says-ce7850d3da8ef323"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "COIN",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-21T23:02:00Z",
+    "finding": "Coinbase and Kakao Pay Explore Won-Pegged Stablecoin. Coinbase and South Korean mobile payment provider Kakao Pay are collaborating to explore the development of a South Korean Won-pegged stablecoin.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Coinbase and Kakao Pay Explore Won-Pegged Stablecoin",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://www.futunn.com/stock/COIN-US/news"
+    ]
+   }
+  ],
+  "team": {
+   "lane": "news",
+   "why": "real news: downgrades",
+   "findings": {
+    "Dillon": {
+     "news": true,
+     "headlines": 3,
+     "words": [
+      "downgrades"
+     ],
+     "text": "3 headline(s), real news (downgrades): Keefe, Bruyette & Woods Downgrades Coinbase Global to Market Perform. Analyst firm Keefe, Bruyette & Woods downgraded Coinbase Global, Inc. from Outperform to M"
+    },
+    "Clayton": {
+     "r5": 2.28,
+     "r20": -5.08,
+     "avg_move": 4.62,
+     "vs_sma20": -2.67,
+     "text": "$96.82: +2.3% over 5 days, -5.1% over 20, -2.7% vs its 20-day average, moves about 4.6% a day"
+    },
+    "Setups": {
+     "setup": null,
+     "text": "no tested setup"
+    }
+   },
+   "regime_line": "Market regime today: bear."
+  }
+ },
+ "stats": {
+  "ticker": "COIN",
+  "horizon": "next session close",
+  "direction": "up",
+  "forecast_usd": 96.82,
+  "expected_return_pct": 0.09,
+  "probability": 0.49,
+  "expected_excess_return_pct": 0.04,
+  "supporting_evidence": [
+   "Long-run market drift adds +0.21%.",
+   "20-day trend line adds +0.07%.",
+   "60-day average move adds +0.03%.",
+   "5-day average move adds +0.01%.",
+   "Likely range for the next close: 50% $93.72 to $100.08, 80% $90.86 to $102.95.",
+   "Method tested on a later year it never saw (26139 stock-days): average miss 1.71% vs 1.71% for no change; its buy/sell calls were right 55% of the time.",
+   "Price -2.67% vs its 20-day average; -5.08% over 20 days, +2.28% over 5, -60.95% over a year."
+  ],
+  "contradicting_evidence": [
+   "S&p 500 last 5 days adds -0.09%.",
+   "1-year average move adds -0.09%.",
+   "Yesterday's move adds -0.05%.",
+   "S&p 500 yesterday adds -0.01%.",
+   "Expected move is 0.018 volatilities, under the 0.05 needed to call a side, so Clayton abstains.",
+   "Daily volatility is 4.87%, so a one-day move of that size is ordinary noise."
+  ],
+  "assumptions": [
+   "Tomorrow's return comes from the same distribution as recent daily returns.",
+   "News and research are not used; only prices."
+  ],
+  "invalidation_conditions": [
+   "A close outside $90.86 to $102.95 (the 80% range) would show the volatility estimate is too low.",
+   "The trend line breaks: price closes back through its 20-day average."
+  ],
+  "action": "abstain",
+  "summary": "COIN leans +0.09% (up, p=0.49), target $96.82 (no change), 50% range $93.72 to $100.08; vol 4.87%/day; abstain (0.018 vols, needs 0.05).",
+  "made_at": "2026-12-22T13:02:11Z"
+ },
+ "proposal": {
+  "symbol": "COIN",
+  "side": "SELL",
+  "qty": 0,
+  "entry_usd": 96.82,
+  "horizon": "next session close",
+  "why": "research leans negative (-1 net signals)",
+  "stop_loss_pct": 5.0,
+  "hold_days": 1,
+  "size_usd": 50.0,
+  "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 46% on average)"
+ },
+ "arguments": {
+  "Patrick": {
+   "stance": "for",
+   "points": [
+    "KBW downgrade to Market Perform is a real, specific negative catalyst; downgrades in a bear regime can weigh on the stock for a session or two, especially after a +2.3% 5-day bounce into the news.",
+    "Regime is bear (S&P below a falling 200-day), and COIN is -61% over a year and -5% over 20 days, so the short is aligned with the broader trend rather than fighting it.",
+    "Price is still below its 20-day average; the recent bounce from $92.9 to $96.82 looks like a relief rally that a downgrade could fade."
+   ],
+   "risks": [
+    "Clayton's model leans slightly up (+0.09%, p=0.49), essentially a coin flip, so there is no statistical edge for the short.",
+    "Same-day positive headlines (exchange spin-out seen as constructive by Wedbush, the Kakao Pay won stablecoin) offset the downgrade; net -1 signal is thin.",
+    "KBW's $104 target sits above the current price, so the downgrade is mild, and the market may already have priced it before the open.",
+    "COIN moves about 4.6-4.9% a day, so the -5% stop is roughly one daily sigma and can be hit on noise; crypto beta can produce sharp short squeezes, and the last council trade on COIN saw +7.86% the next session.",
+    "Shorting is not one of our tested setups (gap_and_go/breakout); the backtest on stats-only calls lost money."
+   ],
+   "assumptions": [
+    "The KBW downgrade headline is accurate and not yet fully priced.",
+    "Bear regime and crypto weakness persist through the next session.",
+    "Headlines are unverified beyond a single aggregator."
+   ],
+   "probability": 0.47,
+   "expected_return_pct": -0.1,
+   "confidence": 0.35,
+   "worth_voting": false,
+   "pass_reason": "Evidence is a mild downgrade (target above price) offset by positive headlines; stats are a coin flip and the stop sits inside daily noise. No real edge for a short.",
+   "summary": "Weak bull case for the short: a real downgrade in a bear regime, but the $104 target, offsetting positive news, and a flat model leave no edge. Odds just under 50%; I'd pass.",
+   "made_at": "2026-12-22T13:02:24Z"
+  },
+  "Matthew": {
+   "stance": "against",
+   "points": [
+    "The downgrade is unconfirmed beyond a headline, and its $104 target is above the proposed $96.82 sale price.",
+    "The news may already be priced in. The other headlines describe a reorganization and a potential stablecoin initiative, neither clearly negative for the next session.",
+    "Clayton's forecast is essentially flat and explicitly abstains; its aggregate directional record does not establish an edge for this trade.",
+    "No tested setup supports this short. The bear-market setup statistics describe other strategies, not this one."
+   ],
+   "risks": [
+    "A bear market and the downgrade could pressure COIN, making the short profitable.",
+    "Daily volatility near 4.9% makes a 5% stop vulnerable to ordinary fluctuations; a gap could cause a worse exit.",
+    "Borrow costs, trading costs and execution slippage could further erode returns."
+   ],
+   "assumptions": [
+    "SELL means initiating a short; if it instead closes an existing long, the return and risk assessment differ.",
+    "Probability and expected return are rough judgments for a next-session exit, not estimates from a validated COIN short strategy.",
+    "Ask Dillon to verify the downgrade and its timing, and Clayton to check comparable short trades and stop execution."
+   ],
+   "probability": 0.45,
+   "expected_return_pct": -0.2,
+   "confidence": 0.3,
+   "worth_voting": false,
+   "pass_reason": "Unconfirmed headlines, no tested setup and no reliable estimate of short execution costs make the edge too uncertain for a vote.",
+   "summary": "Pass: the downgrade alone does not establish a next-session short edge, while volatility and execution risks are substantial.",
+   "made_at": "2026-12-22T13:02:39Z"
+  }
+ },
+ "gate": {
+  "Patrick": {
+   "worth_voting": false,
+   "reason": "Pass (35% confident): Evidence is a mild downgrade (target above price) offset by positive headlines; stats are a coin flip and the stop sits inside daily noise. No real edge for a short."
+  },
+  "Matthew": {
+   "worth_voting": false,
+   "reason": "Pass (30% confident): Unconfirmed headlines, no tested setup and no reliable estimate of short execution costs make the edge too uncertain for a vote."
+  },
+  "Clayton": {
+   "worth_voting": false,
+   "reason": "Sitting out: COIN leans +0.09% (up, p=0.49), target $96.82 (no change), 50% range $93.72 to $100.08; vol 4.87%/day; abstain (0.018 vols, needs 0.05)."
+  }
+ },
+ "votes": {
+  "Patrick": {
+   "vote": "no",
+   "reason": "Matthew's case is stronger. The KBW downgrade is real but mild: the $104 target sits above $96.82, and positive headlines (Kakao Pay won stablecoin, spin-out) offset it. Clayton leans slightly up (p=0.49) and abstains. Shorting isn't a tested setup, and the 5% stop is about one daily sigma at 4.87% vol. My odds are 46% with negative expected return. I value the learning target, but a below-50% bet isn't a fair borderline case, and a starter only shrinks a bad bet. Pass."
+  },
+  "Matthew": {
+   "vote": "no",
+   "reason": "Assuming SELL opens a short, the unconfirmed downgrade may already be priced in, and its $104 target exceeds the sale price. Clayton abstains and no tested short setup establishes an edge. The 5% stop is close to daily volatility, with gap and execution costs adding risk. A starter reduces exposure, not uncertainty. My roughly 45% profit probability is a judgment, not a validated estimate."
+  },
+  "Clayton": {
+   "vote": "no",
+   "reason": "Stats point up (+0.09%), not down."
+  }
+ },
+ "passed": false,
+ "risk_checks": [],
+ "trade": null,
+ "rules": {
+  "budget_usd": 1500.0,
+  "max_position_usd": 500.0,
+  "max_trades_per_day": 5,
+  "min_price_usd": 1.0,
+  "stop_loss_pct": 5.0,
+  "min_yes_votes": 2,
+  "min_confident": 2,
+  "min_confidence": 0.5,
+  "fractional_buys": true,
+  "risk_sizing": true,
+  "min_position_usd": 50.0,
+  "setup_rules": true,
+  "setup_stop_pct": 15.0,
+  "setup_limit_slack_pct": 3.0,
+  "setup_same_risk": true,
+  "starter_usd": 50.0,
+  "starter_min_odds": 0.4,
+  "max_starters_per_day": 4,
+  "setup_starters": true
+ },
+ "vote_weights": {},
+ "setup_weights": {},
+ "ruling": {
+  "ruling": "no_go",
+  "probability": 0.46,
+  "reason": "No short edge shown. The KBW downgrade is a real negative but mild: its $104 target sits above the $96.82 sale price, and the Kakao Pay and spin-out headlines offset it. Clayton's model is flat (+0.09%, p=0.49) and abstains. The -5% stop is about one day's normal move (4.87%), so noise alone could trigger it. The bear regime and recent bounce favor a short, but no tested setup supports one. A $50 starter only shrinks a bet with below-even odds. Evidence is thin both ways, and my 46% is a judgment, not a tested figure.",
+  "advice": {
+   "Patrick": "",
+   "Matthew": "",
+   "Clayton": "Rule for Nate to consider: when the lean is under the 0.05-vol threshold, report \"no call\" with no up/down direction, and vote \"abstain\" rather than \"no\". Here a 0.018-vol lean was cited as a reason against the trade. Check whether such calls are hurting the grade.",
+   "Taylor": ""
+  },
+  "ticker": "COIN",
+  "team_approved_by": "starter",
+  "failing": {
+   "Clayton": "my weekly grade is D"
+  },
+  "made_at": "2026-12-22T13:03:51Z"
+ },
+ "debate": [
+  {
+   "turn": 1,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "rebuttal",
+   "reply": "Patrick is right that a downgrade in a bear market could pressure COIN after its bounce. But Dillon repeated the same headline rather than independently confirming it, and the $104 target is above the proposed sale price. The news may already be priced in; the other headlines could offset it. Clayton abstains on an essentially flat forecast, not a validated short edge. Daily volatility near 4.9% makes the 5% stop vulnerable to ordinary moves, with gaps and costs adding risk. I would pass, including on a starter. This assumes SELL opens a short rather than closes a long.",
+   "answers_point": "Downgrade and bear-market trend could fade the recent bounce",
+   "probability": 0.45,
+   "changed_mind": false,
+   "made_at": "2026-12-22T13:03:06Z"
+  },
+  {
+   "turn": 2,
+   "speaker": "Patrick",
+   "to": "Matthew",
+   "kind": "answer",
+   "reply": "Matthew, I concede most of this. Dillon only repeated the headline, so the downgrade is unverified. The $104 target sits above $96.82, which makes this a mild downgrade. Clayton's +0.09% lean at p=0.49 gives no statistical edge. A 5% stop is about one daily sigma at 4.87% vol, so noise could trigger it. The best case for the short is still the bear regime, COIN's -61% year and the fade risk after a +2.3% bounce into a downgrade. That is a reason it could work, not evidence that it will. Taylor's starter-on-fail plan doesn't fix a missing edge, and a smaller size only shrinks the loss on a bad bet. I'd pass on the starter too. I'm trimming my odds slightly.",
+   "answers_point": "Unconfirmed downgrade with a target above price, a flat model and a stop inside daily noise mean no edge; pass even on a starter.",
+   "probability": 0.46,
+   "changed_mind": false,
+   "made_at": "2026-12-22T13:03:13Z"
+  },
+  {
+   "turn": 3,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "final word",
+   "reply": "Patrick, agreed: the bear regime and recent bounce could make a downgrade-driven short profitable, but they do not establish an edge. The downgrade remains unconfirmed beyond one headline and may already be priced in; the $104 target is above the sale price. Clayton abstains, and the 5% stop is close to daily volatility, with gaps and costs adding risk. A starter reduces exposure, not the uncertainty about the edge. I would pass, assuming SELL opens a short rather than closes a long. My 45% estimate is a rough judgment, not a validated strategy estimate.",
+   "answers_point": "Whether the bear regime and bounce justify a short or a starter despite the missing edge",
+   "probability": 0.45,
+   "changed_mind": false,
+   "made_at": "2026-12-22T13:03:22Z"
+  }
+ ],
+ "chat": [
+  {
+   "seq": 1,
+   "agent": "Taylor",
+   "to": [
+    "Dillon"
+   ],
+   "kind": "open",
+   "text": "New round on COIN (last close $96.82). Our goal is $1,000,000, one sound trade at a time. Dillon, what have you got?",
+   "at": "2026-12-22T13:02:03Z"
+  },
+  {
+   "seq": 2,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Keefe, Bruyette & Woods Downgrades Coinbase Global to Market Perform. Analyst firm Keefe, Bruyette & Woods downgraded Coinbase Global, Inc. from Outperform to Market Perform, setting a price target of $104. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-22T13:02:05Z"
+  },
+  {
+   "seq": 3,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Coinbase to Reorganize Exchange Business into Standalone Unit. Coinbase Global, Inc. is restructuring its exchange operations into a separate, standalone entity to be led by former Deribit CEO Luuk Strijers. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-22T13:02:07Z"
+  },
+  {
+   "seq": 4,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Coinbase and Kakao Pay Explore Won-Pegged Stablecoin. Coinbase and South Korean mobile payment provider Kakao Pay are collaborating to explore the development of a South Korean Won-pegged stablecoin. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-22T13:02:10Z"
+  },
+  {
+   "seq": 5,
+   "agent": "Clayton",
+   "to": [],
+   "kind": "stats",
+   "text": "My numbers: COIN up +0.1% to $96.82 (next session close), abstain. COIN leans +0.09% (up, p=0.49), target $96.82 (no change), 50% range $93.72 to $100.08; vol 4.87%/day; abstain (0.018 vols, needs 0.05).",
+   "at": "2026-12-22T13:02:12Z"
+  },
+  {
+   "seq": 6,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "proposal",
+   "text": "I propose SELL 5 COIN at about $96.82, stop -5%. Why: research leans negative (-1 net signals). Patrick, make the case for it; Matthew, against it; Clayton, check the numbers.",
+   "at": "2026-12-22T13:02:14Z"
+  },
+  {
+   "seq": 7,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case for the trade: Weak bull case for the short: a real downgrade in a bear regime, but the $104 target, offsetting positive news, and a flat model leave no edge. Odds just under 50%; I'd pass. Main point: KBW downgrade to Market Perform is a real, specific negative catalyst; downgrades in a bear regime can weigh on the stock for a session or two, especially after a +2.3% 5-day bounce into the news. I put the odds it makes money at 47%.",
+   "at": "2026-12-22T13:02:40Z"
+  },
+  {
+   "seq": 8,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case against the trade: Pass: the downgrade alone does not establish a next-session short edge, while volatility and execution risks are substantial. Main point: The downgrade is unconfirmed beyond a headline, and its $104 target is above the proposed $96.82 sale price. I put the odds it makes money at 45%.",
+   "at": "2026-12-22T13:02:41Z"
+  },
+  {
+   "seq": 9,
+   "agent": "Matthew",
+   "to": [
+    "Dillon"
+   ],
+   "kind": "ask",
+   "text": "Dillon, can you check this? My main worry: A bear market and the downgrade could pressure COIN, making the short profitable.",
+   "at": "2026-12-22T13:02:43Z"
+  },
+  {
+   "seq": 10,
+   "agent": "Dillon",
+   "to": [
+    "Matthew"
+   ],
+   "kind": "answer",
+   "text": "3 headline(s), real news (downgrades): keefe, bruyette & woods downgrades coinbase global to market perform. analyst firm keefe, bruyette & woods downgraded coinbase global, inc. from outperform to m.",
+   "at": "2026-12-22T13:02:44Z"
+  },
+  {
+   "seq": 11,
+   "agent": "Patrick",
+   "to": [
+    "Dillon"
+   ],
+   "kind": "ask",
+   "text": "Dillon, can you check this? My main point: KBW downgrade to Market Perform is a real, specific negative catalyst; downgrades in a bear regime can weigh on the stock for a session or two, especially after a +2.3% 5-day bounce into the news.",
+   "at": "2026-12-22T13:02:45Z"
+  },
+  {
+   "seq": 12,
+   "agent": "Dillon",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "answer",
+   "text": "3 headline(s), real news (downgrades): keefe, bruyette & woods downgrades coinbase global to market perform. analyst firm keefe, bruyette & woods downgraded coinbase global, inc. from outperform to m.",
+   "at": "2026-12-22T13:02:46Z"
+  },
+  {
+   "seq": 13,
+   "agent": "Clayton",
+   "to": [
+    "Dillon",
+    "Claude"
+   ],
+   "kind": "help",
+   "text": "I need help: my weekly grade is D. My numbers say up (+0.09%). Is there news that says otherwise?",
+   "at": "2026-12-22T13:02:47Z"
+  },
+  {
+   "seq": 14,
+   "agent": "Dillon",
+   "to": [
+    "Clayton"
+   ],
+   "kind": "answer",
+   "text": "3 headline(s), real news (downgrades): keefe, bruyette & woods downgrades coinbase global to market perform. analyst firm keefe, bruyette & woods downgraded coinbase global, inc. from outperform to m.",
+   "at": "2026-12-22T13:02:48Z"
+  },
+  {
+   "seq": 15,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "pass",
+   "text": "Worth a vote? No. Pass (35% confident): Evidence is a mild downgrade (target above price) offset by positive headlines; stats are a coin flip and the stop sits inside daily noise. No real edge for a short.",
+   "at": "2026-12-22T13:02:50Z"
+  },
+  {
+   "seq": 16,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "pass",
+   "text": "Worth a vote? No. Pass (30% confident): Unconfirmed headlines, no tested setup and no reliable estimate of short execution costs make the edge too uncertain for a vote.",
+   "at": "2026-12-22T13:02:52Z"
+  },
+  {
+   "seq": 17,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "pass",
+   "text": "Worth a vote? No. Sitting out: COIN leans +0.09% (up, p=0.49), target $96.82 (no change), 50% range $93.72 to $100.08; vol 4.87%/day; abstain (0.018 vols, needs 0.05).",
+   "at": "2026-12-22T13:02:55Z"
+  },
+  {
+   "seq": 18,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "gate",
+   "text": "Not enough confidence for a normal vote, but the odds are close to a coin flip (46%), so we vote; if it fails I'll take a small starter.",
+   "at": "2026-12-22T13:02:57Z"
+  },
+  {
+   "seq": 19,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "Referee check: stats lean up, against the trade (+0.09%, p=49%, no call). Patrick puts the trade's odds at 47%, Matthew at 45%; the numbers back Matthew's side.",
+   "at": "2026-12-22T13:02:59Z"
+  },
+  {
+   "seq": 20,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "Patrick is right that a downgrade in a bear market could pressure COIN after its bounce. But Dillon repeated the same headline rather than independently confirming it, and the $104 target is above the proposed sale price. The news may already be priced in; the other headlines could offset it. Clayton abstains on an essentially flat forecast, not a validated short edge. Daily volatility near 4.9% makes the 5% stop vulnerable to ordinary moves, with gaps and costs adding risk. I would pass, including on a starter. This assumes SELL opens a short rather than closes a long. (Now 45% the trade makes money.)",
+   "at": "2026-12-22T13:03:07Z"
+  },
+  {
+   "seq": 21,
+   "agent": "Patrick",
+   "to": [
+    "Matthew"
+   ],
+   "kind": "debate",
+   "text": "Matthew, I concede most of this. Dillon only repeated the headline, so the downgrade is unverified. The $104 target sits above $96.82, which makes this a mild downgrade. Clayton's +0.09% lean at p=0.49 gives no statistical edge. A 5% stop is about one daily sigma at 4.87% vol, so noise could trigger it. The best case for the short is still the bear regime, COIN's -61% year and the fade risk after a +2.3% bounce into a downgrade. That is a reason it could work, not evidence that it will. Taylor's starter-on-fail plan doesn't fix a missing edge, and a smaller size only shrinks the loss on a bad bet. I'd pass on the starter too. I'm trimming my odds slightly. (Now 46% the trade makes money.)",
+   "at": "2026-12-22T13:03:14Z"
+  },
+  {
+   "seq": 22,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "Patrick, agreed: the bear regime and recent bounce could make a downgrade-driven short profitable, but they do not establish an edge. The downgrade remains unconfirmed beyond one headline and may already be priced in; the $104 target is above the sale price. Clayton abstains, and the 5% stop is close to daily volatility, with gaps and costs adding risk. A starter reduces exposure, not the uncertainty about the edge. I would pass, assuming SELL opens a short rather than closes a long. My 45% estimate is a rough judgment, not a validated strategy estimate. (Now 45% the trade makes money.)",
+   "at": "2026-12-22T13:03:23Z"
+  },
+  {
+   "seq": 23,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "After the debate: stats lean up, against the trade (+0.09%, p=49%, no call). Patrick puts the trade's odds at 46%, Matthew at 45%; the numbers back Matthew's side.",
+   "at": "2026-12-22T13:03:25Z"
+  },
+  {
+   "seq": 24,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "call",
+   "text": "Time to vote: yes to place it, no to skip it.",
+   "at": "2026-12-22T13:03:26Z"
+  },
+  {
+   "seq": 25,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. Matthew's case is stronger. The KBW downgrade is real but mild: the $104 target sits above $96.82, and positive headlines (Kakao Pay won stablecoin, spin-out) offset it. Clayton leans slightly up (p=0.49) and abstains. Shorting isn't a tested setup, and the 5% stop is about one daily sigma at 4.87% vol. My odds are 46% with negative expected return. I value the learning target, but a below-50% bet isn't a fair borderline case, and a starter only shrinks a bad bet. Pass.",
+   "at": "2026-12-22T13:03:37Z"
+  },
+  {
+   "seq": 26,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. Assuming SELL opens a short, the unconfirmed downgrade may already be priced in, and its $104 target exceeds the sale price. Clayton abstains and no tested short setup establishes an edge. The 5% stop is close to daily volatility, with gap and execution costs adding risk. A starter reduces exposure, not uncertainty. My roughly 45% profit probability is a judgment, not a validated estimate.",
+   "at": "2026-12-22T13:03:39Z"
+  },
+  {
+   "seq": 27,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. Stats point up (+0.09%), not down.",
+   "at": "2026-12-22T13:03:41Z"
+  },
+  {
+   "seq": 28,
+   "agent": "Claude",
+   "to": [
+    "Taylor",
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "ruling",
+   "text": "Final call: no go. No short edge shown. The KBW downgrade is a real negative but mild: its $104 target sits above the $96.82 sale price, and the Kakao Pay and spin-out headlines offset it. Clayton's model is flat (+0.09%, p=0.49) and abstains. The -5% stop is about one day's normal move (4.87%), so noise alone could trigger it. The bear regime and recent bounce favor a short, but no tested setup supports one. A $50 starter only shrinks a bet with below-even odds. Evidence is thin both ways, and my 46% is a judgment, not a tested figure.",
+   "at": "2026-12-22T13:03:52Z"
+  },
+  {
+   "seq": 29,
+   "agent": "Claude",
+   "to": [
+    "Clayton"
+   ],
+   "kind": "advice",
+   "text": "Rule for Nate to consider: when the lean is under the 0.05-vol threshold, report \"no call\" with no up/down direction, and vote \"abstain\" rather than \"no\". Here a 0.018-vol lean was cited as a reason against the trade. Check whether such calls are hurting the grade.",
+   "at": "2026-12-22T13:03:53Z"
+  },
+  {
+   "seq": 30,
+   "agent": "Taylor",
+   "to": [],
+   "kind": "decision",
+   "text": "No trade: Claude said no (Vote 0-3 Patrick no, Matthew no, Clayton no. Close to a coin flip (46%): $50 starter. Claude's final call: no go).",
+   "at": "2026-12-22T13:03:55Z"
+  }
+ ],
+ "chat_title": "Pre-market round: COIN",
+ "benchmark_close_usd": 731.55,
+ "regime": "bear",
+ "team": {
+  "lane": "news",
+  "why": "real news: downgrades",
+  "regime_line": "Market regime today: bear."
+ },
+ "decided_at": "2026-12-22T13:03:57+00:00",
+ "modes": {
+  "Patrick": "claude",
+  "Cameron": "grok",
+  "Matthew": "openai"
+ },
+ "lessons_version": 3
+}

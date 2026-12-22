@@ -1,2 +1,3 @@
 {"at": "2026-12-10", "change": "new", "lesson": "Cameron:hype", "version": 1, "why": "2 case(s) on 1 day(s), weight 1.903"}
 {"at": "2026-12-11", "change": "activated", "lesson": "Cameron:hype", "version": 2, "why": "3 cases on 2 days, weight 2.763 >= 2.0"}
+{"at": "2026-12-22", "change": "setting", "lesson": "Clayton:z_call", "value": 0.05, "version": 3, "why": "threshold 0.1 -> 0.05: older 30 rounds 24% -> 32%, confirmed on the newest 16 unseen rounds 40% -> 43% (14 calls)"}
