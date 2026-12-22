@@ -132,7 +132,8 @@ class TeamBoard:
 
 def _dillon_check(case):
     heads = [r for r in case.get("research", []) if r.get("agent") == "Dillon"]
-    big = sorted({w for r in heads for w in big_news_words(r["finding"].split(". ")[0])})
+    big = sorted({w for r in heads if r.get("about", "company") == "company"
+                  for w in big_news_words(r.get("headline") or r["finding"].split(". ")[0])})
     if big:
         return {"news": True, "headlines": len(heads), "words": big,
                 "text": f"{len(heads)} headline(s), real news ({', '.join(big[:4])}): {heads[0]['finding'][:160]}"}
@@ -278,9 +279,11 @@ def stock_history(root, ticker, limit=3):
             rec = json.loads(f.read_text())
         except (OSError, ValueError):
             continue
+        # A pending round carries its whole case; a settled one only the ticker and "<ticker>-<decision close>".
         case = rec.get("case") or {}
-        if case.get("ticker") != ticker:
+        if (rec.get("ticker") or case.get("ticker")) != ticker:
             continue
+        as_of = case.get("as_of") or (re.search(r"\d{4}-\d\d-\d\d", rec.get("case_id") or "") or [""])[0]
         votes = rec.get("votes") or {}
         out = rec.get("outcome") or {}
         tally = ", ".join(f"{n} {v.get('vote')}" for n, v in votes.items()) or "no vote"
@@ -288,7 +291,7 @@ def stock_history(root, ticker, limit=3):
                   else "not settled yet")
         if isinstance(out.get("trade_return_pct"), (int, float)):
             result += f", the proposed trade {out['trade_return_pct']:+.2f}%"
-        rows.append((case.get("as_of", ""), f"{case.get('as_of', '?')}: {tally}; "
+        rows.append((as_of, f"{as_of or '?'}: {tally}; "
                      f"{'traded' if rec.get('trade') else 'no trade'}; {result}"))
     return [r for _, r in sorted(rows, reverse=True)[:limit]]
 
@@ -307,6 +310,8 @@ def team_brief(case, name, history=None):
         lines.append(f"{who} found: {f.get('text', '')[:200]}")
     if t.get("regime_line"):
         lines.append(t["regime_line"])
+    lines.append("If you are unsure or have been losing, say so and ask a teammate or Claude, who runs the team, for help. "
+                 "When someone is failing, Claude makes the final call after the vote.")
     lines.append("This stock's recent council history: " + ("; ".join(history) if history else "none, first time."))
     return "\n".join(lines)
 

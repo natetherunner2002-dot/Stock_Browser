@@ -20,6 +20,7 @@ import math
 import re
 from datetime import datetime, timedelta, timezone
 
+from .headlines import subject
 from .market_data import BENCH_DAYS, HISTORY_DAYS, _ny_offset
 
 # ------------------------------------------------------------------ settings (plain numbers, easy to change)
@@ -121,6 +122,8 @@ def news_hits(articles, universe):
         if not words:
             continue
         for s in syms:
+            if subject(a.get("headline", ""), s) != "company":
+                continue  # the bank rating somebody else, or a different firm tagged with this ticker
             out.setdefault(s, []).append({**a, "_words": words})
     return out
 

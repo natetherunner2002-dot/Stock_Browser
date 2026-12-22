@@ -34,7 +34,8 @@ from .agents import COMMON, PredictionAgent
 from .chat import GroupChat
 from .ledger import utc_now
 from .clayton_stats import forecast as clayton_forecast
-from .providers import _sentiment, mock_review, parse_json
+from .headlines import research_lean
+from .providers import mock_review, parse_json
 from .setups import BREAKOUT, GAP_AND_GO
 from .round import TAYLOR, call_text, evidence_lines, public_view, score
 from .schema import FAILURE_CATEGORIES, PREDICTION_SCHEMA, REVIEW_SCHEMA, validate
@@ -187,7 +188,7 @@ class Taylor:
 
         Returns None when neither gives a direction. Size fills the position limit: fractional
         shares for buys when fractional_buys is on, whole shares for short sells."""
-        signal = sum(_sentiment(r["finding"]) for r in case["research"])
+        signal = sum(research_lean(r) for r in case["research"])
         setup = case.get("setup") if self.rules.setup_rules else None
         if setup:  # a tested setup is a long idea held for its tested period
             side, why = "BUY", setup["why"]
@@ -314,7 +315,7 @@ class Taylor:
         ] + ([(f"setup trade ${cost:g} <= ${self.setup_cap_usd():.2f} (same risk at a -{r.setup_stop_pct:g}% stop)",
                cost <= round(self.setup_cap_usd(), 2) + 0.01)] if proposal.get("setup") else []) \
           + ([(f"starter ${cost:g} <= ${r.starter_usd:g}", cost <= r.starter_usd + 0.01)]
-             if proposal.get("approved_by") == "starter" else [])
+             if proposal.get("approved_by") in ("starter", "claude") else [])
 
     def pnl(self, proposal, close):
         """Simulated P&L with the stop-loss applied."""
@@ -325,6 +326,12 @@ class Taylor:
 
 # ------------------------------------------------------------------ the three voters
 
+def _for_reading(research):
+    """Research as the debaters see it: without Taylor's bookkeeping (his copy of the headline and its lean), so
+    they judge the news themselves."""
+    return [{k: v for k, v in r.items() if k not in ("headline", "about", "lean")} for r in research]
+
+
 class DebateAgent(PredictionAgent):
     """Patrick (bull) or Matthew (bear): a model argues one side, then votes honestly."""
 
@@ -332,6 +339,7 @@ class DebateAgent(PredictionAgent):
         role, stance, persona = ROLES[name]
         super().__init__(name, provider, persona=persona, retries=retries)
         self.role, self.stance = role, stance
+        self.help = ""     # coach.help_block(...) when this agent is failing: he then also asks the team a question
         self.lessons = ""  # lessons.prompt_block(...): a few lines from this agent's own past calls, or ""
 
     @property
@@ -347,7 +355,7 @@ class DebateAgent(PredictionAgent):
             f"Benchmark ({case.get('benchmark', 'market')}) expected return: "
             f"{case.get('benchmark_expected_return_pct', 0.0)}%\n"
             f"Clayton's statistics forecast:\n{json.dumps(_stats_brief(stats), indent=2)}\n"
-            f"Research reports:\n{json.dumps(case['research'], indent=2)}\n\n"
+            f"Research reports:\n{json.dumps(_for_reading(case['research']), indent=2)}\n\n"
             f"Argue {self.stance.upper()} this trade. Set stance to \"{self.stance}\". Give your main points, the "
             f"risks or counterpoints you see, your assumptions, the probability (0-1) that the trade makes money, "
             f"the expected % return of the trade itself (positive means the trade profits), and a short summary.\n"
@@ -358,13 +366,18 @@ class DebateAgent(PredictionAgent):
         )
         if self.lessons:
             prompt += f"\n\n{self.lessons}"
+        schema = ARGUMENT_SCHEMA
+        if self.help:
+            prompt += f"\n\n{self.help}"
+            schema = {**schema, "required": [*schema["required"], "help_question"], "properties": {
+                **schema["properties"], "help_question": {"type": "string", "minLength": 1, "maxLength": 300}}}
 
         def check(a):
             if a["stance"] != self.stance:
                 raise ValueError(f"stance must be \"{self.stance}\"")
 
-        ctx = {"role": self.role, "case": case, "proposal": proposal, "stats": stats}
-        return self._ask("argue", prompt, ARGUMENT_SCHEMA, ctx, check)
+        ctx = {"role": self.role, "case": case, "proposal": proposal, "stats": stats, "needs_help": bool(self.help)}
+        return self._ask("argue", prompt, schema, ctx, check)
 
     def debate(self, kind, own, other_name, other, transcript, referee, proposal, stats, chat=None):
         """One debate turn: reply to the other side. transcript = earlier turns, oldest first.
@@ -559,12 +572,14 @@ def council_agents(provider, stats_forecast=None):
 
 def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=None, taylor=None,
                       stats_forecast=None, agents=None, defer_outcome=False, debate_turns=0, group_chat=True,
-                      chat_title=None, matthew_rebuttal=False, ask=None):
+                      chat_title=None, matthew_rebuttal=False, ask=None, coach=None):
     """One council round. debate_turns (0-3) adds a short debate between the gate and the vote. group_chat posts
     every step to the round's shared chat (free) and lets Patrick and Matthew read it before they debate and vote. matthew_rebuttal (Drew's OpenAI Matthew) has Matthew answer Patrick before the gate and uses that as his ballot; it is skipped when debate_turns > 0, since the debate already has him answer Patrick. A case without an 'outcome' needs defer_outcome=True: the round stops after the
     trade decision and returns a pending record (status 'pending'); settle_council_round finishes it once
     the session has closed. ask(pub, arguments, say) lets Patrick and Matthew message a teammate directly
-    once their cases are locked (predictors/team.py); the answers land in the chat the ballots read."""
+    once their cases are locked (predictors/team.py); the answers land in the chat the ballots read.
+    coach (predictors/coach.py) lets failing agents ask for help and gives Claude the final go or no-go after the
+    vote; it does nothing when nobody is failing."""
     from datetime import datetime, timezone
     if "outcome" not in case and not defer_outcome:
         raise ValueError("case needs an 'outcome' (kept hidden until the trade decision is recorded)")
@@ -635,6 +650,12 @@ def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=No
         qa = ask(pub, arguments, say)
         if qa:
             ledger.append("team_qa", run_id, {"messages": qa}, agent=TAYLOR)
+
+    failing = coach.failing if coach else {}
+    if failing:
+        from .coach import ask_team
+        qa = ask_team(pub, arguments, stats, failing, say)
+        ledger.append("help", run_id, {"failing": failing, "messages": qa}, agent=TAYLOR)
 
     rebuttal = None
     if matthew_rebuttal and not debate_turns:
@@ -729,12 +750,47 @@ def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=No
         ledger.append("sizing", run_id, {"qty": proposal["qty"], "why": proposal["size_why"]}, agent=TAYLOR)
     else:
         approved_by = None
+    # 6b. Someone is failing, so Claude makes the final call. A no stops the trade; a yes on a trade the team turned
+    #     down buys a starter, never more. Without an answer the team's own decision stands.
+    ruling = None
+    if failing:
+        ruling = coach.rule(pub, proposal, stats, arguments, votes, chat.transcript() if chat else None, approved_by,
+                            taylor.rules.starter_usd)
+        if ruling is None:
+            said = "Claude could not make the final call this time, so the team's own decision stands."
+            ledger.append("ruling", run_id, {"missing": coach.problem}, agent=coach.name)
+            emit({"type": "note", "agent": TAYLOR, "kind": "ruling", "symbol": ticker, "ref": trade_id, "text": said})
+            say(TAYLOR, said, to=list(VOTERS), kind="ruling")
+        else:
+            go = ruling["ruling"] == "go"
+            ruling = {**ruling, "ticker": ticker, "team_approved_by": approved_by, "failing": failing,
+                      "made_at": utc_now()}
+            ledger.append("ruling", run_id, ruling, agent=coach.name)
+            said = f"Final call: {'go' if go else 'no go'}. {ruling['reason']}"
+            tally_text += f". Claude's final call: {'go' if go else 'no go'}"
+            emit({"type": "note", "agent": TAYLOR, "kind": "ruling", "symbol": ticker, "ref": trade_id,
+                  "text": f"Claude's {said[0].lower()}{said[1:]}"})
+            say(coach.name, said, to=[TAYLOR, *VOTERS], kind="ruling")
+            for name, tip in ruling["advice"].items():
+                if tip.strip():
+                    say(coach.name, tip, to=[name], kind="advice")
+            if not go:
+                approved_by = None
+            elif approved_by is None:
+                if taylor.rules.starter_usd > 0 and taylor.starters_today < taylor.rules.max_starters_per_day:
+                    approved_by = "claude"
+                    proposal = taylor.resize(proposal, taylor.rules.starter_usd,
+                                             f"${taylor.rules.starter_usd:g} starter: the vote failed, Claude's final "
+                                             f"call was go")
+                    ledger.append("sizing", run_id, {"qty": proposal["qty"], "why": proposal["size_why"]}, agent=TAYLOR)
+                else:
+                    tally_text += ", but today's starters are used up"
     passed = approved_by is not None
     if passed:
         proposal = {**proposal, "approved_by": approved_by}
 
     # 7. Taylor's risk checks, then the simulated trade.
-    if passed and approved_by != "starter":
+    if passed and approved_by not in ("starter", "claude"):
         sure = [arguments[n]["confidence"] for n in (BULL, BEAR) if n in yes] + \
                ([stats["probability"]] if STATS in yes else [])
         sized = taylor.size_by_risk(proposal, pub, sure, len(yes))
@@ -751,7 +807,7 @@ def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=No
     if passed and all(ok for _, ok in checks):
         trade = {"id": trade_id, "agent": TAYLOR, **proposal, "mode": "simulated paper", "votes": votes}
         taylor.trades_today += 1
-        taylor.starters_today += approved_by == "starter"
+        taylor.starters_today += approved_by in ("starter", "claude")
         taylor.cash_usd -= round(proposal["qty"] * proposal["entry_usd"], 2)  # the budget carries across the day
         ledger.append("trade", run_id, trade, agent=TAYLOR)
         emit({"agent": TAYLOR, "id": trade_id, "status": "open", "symbol": ticker, "side": proposal["side"],
@@ -768,27 +824,29 @@ def run_council_round(case, provider, ledger, emit=lambda event: None, run_id=No
         say(TAYLOR, f"{tally_text}. Risk checks passed, placing {proposal['side']} {proposal['qty']} {ticker} "
                     f"(simulated paper).", kind="decision")
     else:
-        why = (f"vote failed ({tally_text})" if not passed else
+        why = (f"{'Claude said no' if ruling and ruling['ruling'] == 'no_go' else 'vote failed'} ({tally_text})"
+               if not passed else
                "risk check failed: " + "; ".join(name for name, ok in checks if not ok))
         ledger.append("trade", run_id, {"agent": TAYLOR, "skipped": why, "proposal": proposal}, agent=TAYLOR)
         emit({"type": "note", "agent": TAYLOR, "kind": "skip", "symbol": ticker, "ref": trade_id,
               "text": f"No trade: {why}."})
         say(TAYLOR, f"No trade: {why}.", kind="decision")
     return _end(run_id, case, pub, stats, proposal, arguments, votes, trade, checks, passed, ledger,
-                clayton, (bull, bear), emit, taylor, gate, debate, chat=chat)
+                clayton, (bull, bear), emit, taylor, gate, debate, chat=chat, ruling=ruling)
 
 
 def _end(run_id, case, pub, stats, proposal, arguments, votes, trade, checks, passed, ledger, clayton,
-         debaters, emit, taylor, gate, debate=None, chat=None):
+         debaters, emit, taylor, gate, debate=None, chat=None, ruling=None):
     """Finish now if the outcome is known; otherwise hand back everything settle_council_round needs."""
     if "outcome" in case:
         return _finish(run_id, case, pub, stats, proposal, arguments, votes, trade, checks, passed, ledger,
-                       clayton, debaters, emit, taylor, gate, debate, chat=chat)
+                       clayton, debaters, emit, taylor, gate, debate, chat=chat, ruling=ruling)
     ledger.append("pending", run_id, {"waiting_for": "the next session close"}, agent=TAYLOR)
     return {"status": "pending", "run_id": run_id, "case": case, "pub": pub, "stats": stats, "proposal": proposal,
             "arguments": arguments, "gate": gate, "votes": votes, "passed": passed,
             "risk_checks": [list(c) for c in checks], "trade": trade, "rules": asdict(taylor.rules),
             "vote_weights": taylor.vote_weights, "setup_weights": taylor.setup_weights,
+            "ruling": ruling,
             "debate": debate or [], "chat": chat.messages if chat else [], "chat_title": chat.title if chat else None}
 
 
@@ -806,11 +864,12 @@ def settle_council_round(pending, outcome, provider, ledger, emit=lambda event: 
                    [tuple(c) for c in pending["risk_checks"]], pending["passed"], ledger, clayton, debaters,
                    emit, taylor, pending["gate"], pending.get("debate") or [],
                    chat=GroupChat(pending["run_id"], pending["pub"]["ticker"], emit, pending.get("chat"),
-                                  pending.get("chat_title")) if group_chat else None)
+                                  pending.get("chat_title")) if group_chat else None,
+                   ruling=pending.get("ruling"))
 
 
 def _finish(run_id, case, pub, stats, proposal, arguments, votes, trade, checks, passed, ledger, clayton,
-            debaters, emit, taylor, gate, debate=None, chat=None):
+            debaters, emit, taylor, gate, debate=None, chat=None, ruling=None):
     ticker, entry = pub["ticker"], pub["prior_closes_usd"][-1]
     say = chat.post if chat else (lambda *a, **k: None)
     trade_id = f"{run_id}-trade"
@@ -878,6 +937,15 @@ def _finish(run_id, case, pub, stats, proposal, arguments, votes, trade, checks,
         say(name, f"{head}. {r['category'].replace('_', ' ').capitalize()}. Next time: {r['improvement_hypothesis']}",
             to=[TAYLOR], kind="review")
 
+    if ruling:  # Claude's final call is scored like a vote, next to what the team would have done alone
+        profitable = outcome["proposed_trade_pnl_usd"] > 0
+        ruling = {**ruling, "right": (ruling["ruling"] == "go") == profitable,
+                  "team_right": bool(ruling["team_approved_by"]) == profitable}
+        ledger.append("ruling_score", run_id, {"right": ruling["right"], "team_right": ruling["team_right"]},
+                      agent="Claude")
+        say("Claude", f"My final call was {'go' if ruling['ruling'] == 'go' else 'no go'}, and it was "
+                      f"{'right' if ruling['right'] else 'wrong'}.", to=[TAYLOR], kind="review")
+
     if trade:
         filled_at = f"Filled at the open ${outcome['open_usd']:g}. " if "open_usd" in outcome else ""
         feedback = (f"{ticker} closed ${close:g} ({actual_pct:+.2f}%). {filled_at}Taylor {'+' if pnl >= 0 else '-'}"
@@ -889,5 +957,5 @@ def _finish(run_id, case, pub, stats, proposal, arguments, votes, trade, checks,
 
     return {"run_id": run_id, "case_id": case["case_id"], "ticker": ticker, "stats": stats, "proposal": proposal,
             "arguments": arguments, "gate": gate, "votes": votes, "passed": passed, "risk_checks": checks, "trade": trade,
-            "outcome": outcome, "scores": scores, "reviews": reviews, "rules": asdict(taylor.rules),
+            "outcome": outcome, "scores": scores, "reviews": reviews, "rules": asdict(taylor.rules), "ruling": ruling,
             "debate": debate or [], "chat": chat.messages if chat else []}

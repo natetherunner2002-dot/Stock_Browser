@@ -71,11 +71,14 @@ def approved(record):
     elif kind == "proven_setup":
         ok = (rules.get("setup_rules") is True and trade.get("setup") in ("gap_and_go", "breakout")
               and 1 < float((record.get("setup_weights") or {}).get(trade["setup"], 1)) <= 1.5)
-    elif kind == "starter":
+    elif kind in ("starter", "claude"):
         cap = Decimal(str(rules.get("starter_usd", 0)))
         ok = cap > 0 and Decimal(str(trade["qty"])) * Decimal(str(trade["entry_usd"])) <= cap + Decimal("0.01")
     else:
         ok = False
+    # Claude's final call (predictors/coach.py): nothing trades over a no_go, and kind "claude" needs a saved go.
+    final = (record.get("ruling") or {}).get("ruling")
+    ok = ok and final != "no_go" and (kind != "claude" or final == "go")
     if not ok:
         raise PaperError("The trade needs at least two yes votes." if kind == "vote" else
                          f"The trade's approval ({kind}) does not match the round's record.")

@@ -8,12 +8,16 @@ Only news published before the decision is used: for a replay case, between the 
 session's close and the decision close; for a live case, since the last close.
 """
 
+from .headlines import read
+
 MAX_PER_TICKER = 5          # newest headlines kept per stock
 MAX_SYMBOLS_PER_ARTICLE = 3  # skip market wraps that list many tickers
 
 
-def reports_from_articles(articles, ticker):
-    """Turn Alpaca news articles into Dillon's research reports for one ticker."""
+def reports_from_articles(articles, ticker, everything=False):
+    """Turn Alpaca news articles into Dillon's research reports for one ticker. Each carries its reading
+    (predictors/headlines.py): what it is about and which way it leans. Headlines where the company only rates
+    somebody else ("Goldman Sachs Downgrades Target") are left out unless everything=True."""
     out = []
     for a in articles:
         syms = a.get("symbols") or []
@@ -22,6 +26,9 @@ def reports_from_articles(articles, ticker):
         headline = (a.get("headline") or "").strip()
         if not headline:
             continue
+        reading = read(headline, ticker)
+        if reading["about"] == "other" and not everything:
+            continue
         summary = (a.get("summary") or "").strip()
         finding = headline if not summary or summary in headline else f"{headline}. {summary}"
         out.append({
@@ -29,7 +36,10 @@ def reports_from_articles(articles, ticker):
             "source": f"{(a.get('source') or 'news').title()} via Alpaca",
             "timestamp": a.get("created_at", ""),
             "finding": finding[:400],
-            "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+            "uncertainty": ("Headline only; Dillon has not checked it against other sources."
+                            + (f" It doesn't name {ticker}'s company, so it may be about a brand it owns or a "
+                               f"different firm." if reading["about"] == "unclear" else "")),
+            "headline": headline[:300], "about": reading["about"], "lean": reading["lean"],
             "links": [a["url"]] if a.get("url") else [],
         })
         if len(out) >= MAX_PER_TICKER:

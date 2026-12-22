@@ -11,6 +11,7 @@ New calls each run (whichever apply):
                      its own record and its own --small-week-cap, predictors/smallcaps.py)
   Clayton:sheet      every stock where his statistics lean one way (free)
   Dillon:headlines   every stock whose headlines since the last close lean one way (free)
+  Dillon:reading     the same headlines, read by predictors/headlines.py (free)
   Setups:<name>      every gap-and-go and breakout, over its tested 10-day hold (free)
   Patrick/Matthew:council   their votes in the morning rounds, scored open to close (read from the records)
 
@@ -123,6 +124,12 @@ def free_calls(bars, news, now, z_call=None):
         if s := detect(b):
             setups[t] = s
             out.append(cb.make_call("Setups", s["name"], t, 0.5 + LEAN, now, horizon=s["hold_days"], why=s["why"]))
+        # Two readings of the same headlines, scored side by side: the old word list, and the reader the council
+        # uses since 2026-12-22 (predictors/headlines.py). Only new days can say which one is worth more.
+        lean = sum(r["lean"] for r in news.get(t, []))
+        if lean:
+            out.append(cb.make_call("Dillon", "reading", t, 0.5 + math.copysign(LEAN, lean), now,
+                                    why=f"{lean:+d} over {len(news[t])} headline(s)"))
         lean = sum(_sentiment(r["finding"]) for r in news.get(t, []))
         if lean:
             out.append(cb.make_call("Dillon", "headlines", t, 0.5 + math.copysign(LEAN, lean), now,
@@ -315,7 +322,7 @@ def run(args, data, edgar, provider, emit, now, log=print):
     else:
         names = [t for t in bars if t != BENCHMARK]
         articles = data.news(names, close_time_utc(raw[BENCHMARK][-2][0]), now, max_pages=40)
-        news = {t: r for t in names if (r := reports_from_articles(articles, t))}
+        news = {t: r for t in names if (r := reports_from_articles(articles, t, everything=True))}
         z_call = lessons.load(Path(args.rounds))["settings"]["Clayton"]["z_call"] if args.rounds else None
         free, setups = free_calls(bars, news, now, z_call)
         new += book.add(free)

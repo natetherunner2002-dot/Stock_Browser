@@ -19,6 +19,8 @@ import re
 import urllib.request
 from dataclasses import dataclass, field
 
+from .headlines import research_lean
+
 
 @dataclass(frozen=True)
 class ModelRequest:
@@ -197,7 +199,7 @@ def mock_argue(ctx):
     """Bull or bear case for Taylor's proposal, from the research and Clayton's stats."""
     case, prop, stats = ctx["case"], ctx["proposal"], ctx["stats"]
     sign = 1 if prop["side"] == "BUY" else -1
-    scored = [(r, _sentiment(r["finding"]) * sign) for r in case["research"]]
+    scored = [(r, research_lean(r) * sign) for r in case["research"]]
     aligned = sum(s for _, s in scored)
     doubts = [f"{r['agent']}: {r['uncertainty']}" for r in case["research"] if r.get("uncertainty")]
     stats_agree = (stats["direction"] == ("up" if sign > 0 else "down"))
@@ -224,6 +226,7 @@ def mock_argue(ctx):
     return {"stance": side, "confidence": confidence, "worth_voting": worth,
             "pass_reason": "" if worth else "Too little confirmed information to judge this trade.", "points": points[:6], "risks": risks[:6], "assumptions": assumptions,
             "probability": p, "expected_return_pct": exp,
+            **({"help_question": f"What do the numbers say about {prop['symbol']}?"} if ctx.get("needs_help") else {}),
             "summary": f"{ctx['role'].capitalize()} case {side} {prop['side']} {prop['symbol']}: "
                        f"{p:.0%} chance it profits, {len(points)} point(s), {len(risks)} risk(s) admitted."}
 

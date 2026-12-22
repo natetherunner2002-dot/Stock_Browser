@@ -33,7 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import daily_round  # noqa: E402
 from daily_round import State, run_cases  # noqa: E402
-from predictors import callbook, intraday, lessons  # noqa: E402
+from predictors import callbook, coach, intraday, lessons  # noqa: E402
 from predictors.claude_provider import ClaudeError, ClaudeProvider, RoutedProvider, SpendCap, SpendCapError  # noqa: E402
 from predictors.council import BULL, STATS, RiskRules, Taylor  # noqa: E402
 from predictors.dillon_news import reports_from_articles  # noqa: E402
@@ -132,6 +132,8 @@ def wake(args, state, data, emit, now, picks, ctx, log=print):
     budget = intraday.DayBudget(args.daily_cap, spent_today, args.month_cap, spent_month)
     paid_grok, paid_claude = args.cameron == "grok", args.patrick == "claude"
     worst = (args.grok_per_stock if paid_grok else 0.0) + (args.claude_per_round if paid_claude else 0.0)
+    if paid_claude and coach.enabled():
+        worst += args.coach_per_round
     log(f"Daily cap ${args.daily_cap:.2f}: ${spent_today:.4f} spent today, ${budget.left():.4f} left; "
         f"a round's worst case is ${worst:.2f}.")
     # The live account size from TAYLOR_BUDGET_USD etc., same as the morning round. Taylor() alone used the
@@ -167,6 +169,7 @@ def wake(args, state, data, emit, now, picks, ctx, log=print):
                                                  total_limit=args.claude_total,
                                                  log_path=str(state.root / "intraday_claude_spend.jsonl")))
             provider = RoutedProvider({BULL: claude}, default=provider)
+        helper = daily_round.make_coach_provider(args, state, "intraday_claude_spend.jsonl", args.coach_per_round)
         cam = None
         if args.cameron != "off":
             def cam(ticker):
@@ -185,7 +188,8 @@ def wake(args, state, data, emit, now, picks, ctx, log=print):
                 args._regime = regimes.block_for_data(data, "SPY", log=log)  # once per run, free
             rounds, costs, stopped = run_cases(args, state, [case], provider, emit, cam, log=log, store=store,
                                                taylor=taylor, benchmark=lambda case: spy_price,
-                                               regime_note=args._regime[0], regime=args._regime[1])
+                                               regime_note=args._regime[0], regime=args._regime[1],
+                                               coach_provider=helper)
         except (SpendCapError, ClaudeError, MarketDataError) as e:
             rounds, costs, stopped = [], {"Cameron": 0.0}, str(e)
         for rec in rounds:
@@ -195,6 +199,7 @@ def wake(args, state, data, emit, now, picks, ctx, log=print):
                 rec["status"] = "pending_simulated"
                 state.save_pending(rec)
         costs["Patrick"] = claude.cap.run_spent if claude else 0.0
+        costs["Claude"] = helper.cap.run_spent if helper else 0.0
         state.add_costs(today, costs)
         spent = sum(costs.values())
         budget.add(spent)
@@ -265,6 +270,8 @@ def main(argv=None, data=None, now=None):
     ap.add_argument("--max-per-run", type=int, default=1, help="paid rounds per 15-minute run")
     ap.add_argument("--grok-per-stock", type=float, default=0.15)
     ap.add_argument("--claude-per-round", type=float, default=0.30)
+    ap.add_argument("--coach-per-round", type=float, default=0.15,
+                    help="USD cap on Claude's final call per round (only asked when agents are failing)")
     ap.add_argument("--grok-total", type=float, default=20.0, help="USD cap on all-day Grok spend, all time")
     ap.add_argument("--claude-total", type=float, default=20.0, help="USD cap on all-day Claude spend, all time")
     ap.add_argument("--move-sigma", type=float, default=intraday.MOVE_SIGMA)

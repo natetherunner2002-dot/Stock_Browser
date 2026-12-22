@@ -61,6 +61,13 @@ python3 examples/council_round.py --claude Patrick --allow-spend --case ACME   #
    and his probability is at least 55%.
 7. 2 of 3 yes passes. Taylor then runs fixed risk checks (`RiskRules`: $200 budget, $100 per trade, 5 trades a
    day, $1 minimum price, 5% stop-loss) and places a simulated paper trade only if every check passes.
+   **When agents are failing** (`predictors/coach.py`, added 2026-12-21) they ask for help, and Claude makes the final
+   call. Failing means a weekly grade of D or F, 4 of the last 5 calls wrong, or (for the whole team) last 10 closed
+   trades that add up to a loss. The question goes to whoever can check it, in the chat, before the debate and vote.
+   After the vote Claude (Opus 5.6) says go or no go: no go stops any trade, and go on a failed vote buys only the $50
+   starter. Risk checks still apply. About $0.03 a call, at most $1.50 a week; if he can't be reached the vote stands.
+   Each call is scored at settle time next to what the team would have done (`ruling` in the record).
+   `CLAUDE_COACH=off` turns it off.
 8. After the outcome, each voter reviews their own call: Clayton on his forecast, Patrick and Matthew on whether
    their vote (or gate call, when there was no vote) was right, judged on what the trade made or would have made.
 
@@ -255,3 +262,19 @@ refresh with `python3 -m predictors.market_data --refresh-sp500`) and keeps the 
 `scan_score`: a confident Clayton counts most, then the amount and one-sidedness of single-stock news.
 `--news` has Dillon (`dillon_news.py`, Drew's agent) attach real Benzinga headlines from Alpaca's free news
 feed, only those published before the decision close, skipping market wraps that name more than 3 tickers.
+
+## Reading headlines (predictors/headlines.py, 2026-12-21)
+
+Taylor picks a trade's direction from the research. Until now that used the practice word list, which matched letters
+anywhere ("cut" in "Executive") and never asked who the news was about ("Goldman Sachs Downgrades Target" counted against
+Goldman). `read(headline, ticker)` first checks that the headline is about the company, then looks for whole phrases.
+Neutral is the default. It is free and uses no model.
+
+- Dillon leaves out headlines where the company only rates somebody else; the all-day watch no longer wakes on them.
+- Of Cameron's posts, only sourced facts can point a direction. Guesses still reach the debate.
+- Settled rounds keep both readings (`learning.reading`), and the call book scores both (`Dillon:reading` next to
+  `Dillon:headlines`), so new days show whether this helps.
+- On 70,000 headline tags (Apr 29 to Dec 7, 2026) neither reading predicted the next day well enough to trade on. This
+  fixes a misreading; it is not a proven edge.
+
+`team.stock_history` now also reads settled rounds. They have no "case", so every stock used to look like "first time".
