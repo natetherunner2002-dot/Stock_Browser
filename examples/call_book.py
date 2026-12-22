@@ -210,9 +210,10 @@ def quinn_call(t, f, prior, docs, r, now, kind, **extra):
                         lean=1 if r["side"] == "beat" else -1, **extra)
 
 
-def read_small(args, data, edgar, reader, iwm, seen, now, emit, log):
+def read_small(args, data, edgar, reader, iwm, seen, now, emit, log, running=()):
     """Quinn on smaller companies. What gets read is a fixed free rule, because most can't be: in turn, the 10-Q or
-    10-K with the most new wording, then the earnings release of the least-traded company."""
+    10-K with the most new wording, then the earnings release of the least-traded company. One call per company at a
+    time: a release and its 10-Q say much the same, and a second call would only repeat the first."""
     today = _ny_date(now)
     forms, days = smallcaps.recent_filers(edgar, today)
     if not forms:
@@ -250,10 +251,13 @@ def read_small(args, data, edgar, reader, iwm, seen, now, emit, log):
     ranked = [(i, d) for _, i, d in sorted(ranked, key=lambda x: (x[0], x[1][0]))]
     earnings = [(i, None) for i in sorted(earnings, key=lambda x: smallcaps.dollars(bars[x[0]]))]
     queue = [x for pair in itertools.zip_longest(ranked, earnings) for x in pair if x]
-    calls, n_iwm = [], numbers(iwm)
+    calls, n_iwm, running = [], numbers(iwm), set(running)
     for (t, c, f, prior), docs in queue:
         if len(calls) >= args.max_small:
             break
+        if t in running:
+            seen.append(f["acc"])
+            continue
         try:
             docs = {**(docs or filings.compare(edgar, f, prior)), "old_filed": prior["filed"]}
             n, cap = numbers(bars[t]), bars[t][-1][4] * count[c]
@@ -270,6 +274,7 @@ def read_small(args, data, edgar, reader, iwm, seen, now, emit, log):
             log(f"Quinn small stopped at {t}: {e}")
             break
         seen.append(f["acc"])
+        running.add(t)
         made = datetime.now(timezone.utc) if args.now is None else now
         calls.append(quinn_call(t, f, prior, docs, r, made, "small", horizon=smallcaps.HORIZON, bench=smallcaps.INDEX,
                                 cost_pct=smallcaps.cost(bars[t]), cap_usd=round(cap)))
@@ -338,7 +343,7 @@ def run(args, data, edgar, provider, emit, now, log=print):
     if args.max_small:
         try:
             new += book.add(read_small(args, data, edgar, Quinn(provider, SMALL_READER), raw[smallcaps.INDEX], state["seen"],
-                                       now, emit, log))
+                                       now, emit, log, {c["symbol"] for c in book.open_calls() if c["track"] == "Quinn:small"}))
         except (filings.FilingError, MarketDataError) as e:
             log(f"Small companies skipped: {e}")
     state["seen"] = state["seen"][-6000:]

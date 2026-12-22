@@ -222,7 +222,9 @@ class SmallCompanies(unittest.TestCase):
                                        lambda e: None, lambda m: None)
         self.assertEqual([(c["track"], c["symbol"], c["horizon"], c["bench"], c["cost_pct"]) for c in got],
                          [("Quinn:small", "BB", 20, "IWM", 0.4)])
-        self.assertEqual(seen, ["n2"])
+            again = call_book.read_small(args, data, E(), Quinn(call_book.MockProvider(), "QuinnSmall"), flat, ["n2"], EVE,
+                                         lambda e: None, lambda m: None, running={"AA"})
+        self.assertEqual((seen, again), (["n2"], []))   # AA already has a call running
         main = SpendCap(run_limit=1, log_path=None)
         small = call_book.SharedCap(main, 0.9, run_limit=0.5, total_limit=9, log_path=None)
         small.check(0.4)
