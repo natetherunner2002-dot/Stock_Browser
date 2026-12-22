@@ -157,6 +157,36 @@ class WatchRun(unittest.TestCase):
             self.assertNotIn("open_usd", done["outcome"])
             self.assertAlmostEqual(done["outcome"]["entry_usd"], price, places=2)
 
+    def test_reviews_are_free_when_switched_off(self):
+        import os
+        from unittest.mock import patch
+        import daily_round
+        from predictors.claude_provider import ClaudeProvider
+
+        def paid(self, req):
+            raise AssertionError("a paid review was asked for")
+        for morning in (False, True):
+            with self.subTest(morning=morning), tempfile.TemporaryDirectory() as tmp, \
+                    patch.dict(os.environ, {"PATRICK_REVIEWS": "off"}), patch.object(ClaudeProvider, "generate", paid):
+                state = Path(tmp)
+                run(["--state", tmp, "--tickers", "UPCO,DNCO", "--pace", "0"], IntradayData(), MON_1030)
+                f = next(state.glob("pending/*.json"))
+                rec = json.loads(f.read_text())
+                rec["modes"] = {**(rec.get("modes") or {}), "Patrick": "claude"}   # decided on Claude: paid by default
+                f.write_text(json.dumps(rec))
+                args = ["--state", tmp, "--patrick", "claude", "--allow-spend", "--pace", "0"]
+                evening = datetime(2026, 12, 7, 23, 15, tzinfo=timezone.utc)
+                if morning:
+                    with contextlib.redirect_stdout(io.StringIO()) as buf:
+                        code = daily_round.main(args + ["--settle-only"], data=IntradayData(next_day=MON), now=evening)
+                    out = buf.getvalue()
+                else:
+                    code, out = run(args, IntradayData(next_day=MON), evening)
+                self.assertEqual(code, 0, out)
+                self.assertEqual(list(state.glob("pending/*.json")), [], out)
+                done = json.loads(next(state.glob(f"settled/{MON}/*.json")).read_text())
+                self.assertIn("Patrick", done["reviews"])
+
     def test_dry_run_saves_nothing(self):
         with tempfile.TemporaryDirectory() as tmp:
             code, out = run(["--state", tmp, "--tickers", "UPCO,DNCO", "--dry-run", "--pace", "0"],
