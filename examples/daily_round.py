@@ -23,6 +23,7 @@ No orders are placed anywhere: the trades are simulated.
 """
 import argparse
 import json
+import os
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -122,11 +123,16 @@ def make_coach_provider(args, state, log_name, run_limit=coach.RUN_LIMIT):
                           cap=coach.WeekCap(state.root, log_name, run_limit=run_limit))
 
 
+def paid_reviews():
+    """Whether Patrick reviews finished rounds on Claude. PATRICK_REVIEWS=off scores them with the free fixed rules."""
+    return os.environ.get("PATRICK_REVIEWS", "").strip().lower() not in {"0", "false", "no", "off"}
+
+
 def make_review_providers(args, state, emit):
     """Settling has its own Claude budget (low effort) so reviews never eat the morning's decision budget.
     Returns (provider for rounds Patrick decided on Claude, free provider for everything else, claude or None)."""
     free = get_provider("mock")
-    if args.patrick != "claude":
+    if args.patrick != "claude" or not paid_reviews():
         return free, free, None
     claude = ClaudeProvider(effort=args.review_effort, allow_spend=args.allow_spend, emit=emit,
                             max_tokens=min(args.max_tokens, 3000),
