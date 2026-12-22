@@ -1,0 +1,2873 @@
+[
+{
+"morning": "2026-11-20",
+"ticker": "UTI",
+"cik": 1261654,
+"filing": {
+"cik": 1261654,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-18",
+"accepted": "2026-11-18T21:07:00.000Z",
+"acc": "0001261654-26-000021",
+"doc": "uti-20261118.htm",
+"sic": "8200"
+},
+"prior": {
+"cik": 1261654,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-05",
+"accepted": "2026-08-05T20:07:43.000Z",
+"acc": "0001261654-26-000015",
+"doc": "uti-20260805.htm",
+"sic": "8200"
+},
+"reused": null,
+"shares": 55095231.0,
+"cost_pct": 0.25,
+"bars_to": "2026-11-19"
+},
+{
+"morning": "2026-11-20",
+"ticker": "NGVC",
+"cik": 1547459,
+"filing": {
+"cik": 1547459,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-19",
+"accepted": "2026-11-19T21:05:11.000Z",
+"acc": "0001437749-26-037715",
+"doc": "ngvc20261118_8k.htm",
+"sic": "5411"
+},
+"prior": {
+"cik": 1547459,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-06",
+"accepted": "2026-08-06T20:09:40.000Z",
+"acc": "0001437749-26-026263",
+"doc": "ngvc20260805_8k.htm",
+"sic": "5411"
+},
+"reused": null,
+"shares": 23045851.0,
+"cost_pct": 0.75,
+"bars_to": "2026-11-19"
+},
+{
+"morning": "2026-11-06",
+"ticker": "SNDA",
+"cik": 1043000,
+"filing": {
+"cik": 1043000,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-05",
+"accepted": "2026-11-05T12:52:03.000Z",
+"acc": "0001043000-26-000040",
+"doc": "snda-20260930.htm",
+"sic": "8050"
+},
+"prior": {
+"cik": 1043000,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-08-10",
+"accepted": "2026-08-10T12:18:53.000Z",
+"acc": "0001043000-26-000032",
+"doc": "snda-20260630.htm",
+"sic": "8050"
+},
+"reused": 0.726,
+"shares": 48047990.0,
+"cost_pct": 0.4,
+"bars_to": "2026-11-05"
+},
+{
+"morning": "2026-11-03",
+"ticker": "GLRE",
+"cik": 1385613,
+"filing": {
+"cik": 1385613,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-02",
+"accepted": "2026-11-02T21:29:46.000Z",
+"acc": "0001385613-26-000140",
+"doc": "glre-20260930.htm",
+"sic": "6331"
+},
+"prior": {
+"cik": 1385613,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-08-04",
+"accepted": "2026-08-04T20:43:45.000Z",
+"acc": "0001385613-26-000098",
+"doc": "glre-20260630.htm",
+"sic": "6331"
+},
+"reused": 0.745,
+"shares": 32641344.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-02"
+},
+{
+"morning": "2026-11-03",
+"ticker": "MG",
+"cik": 1436126,
+"filing": {
+"cik": 1436126,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-02",
+"accepted": "2026-11-02T22:11:51.000Z",
+"acc": "0001628280-26-068961",
+"doc": "mg-20260930.htm",
+"sic": "8711"
+},
+"prior": {
+"cik": 1436126,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-08-10",
+"accepted": "2026-08-10T21:16:28.000Z",
+"acc": "0001628280-26-055351",
+"doc": "mg-20260630.htm",
+"sic": "8711"
+},
+"reused": 0.724,
+"shares": 31849893.0,
+"cost_pct": 0.75,
+"bars_to": "2026-11-02"
+},
+{
+"morning": "2026-11-23",
+"ticker": "MATW",
+"cik": 63296,
+"filing": {
+"cik": 63296,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-20",
+"accepted": "2026-11-20T13:22:14.000Z",
+"acc": "0000063296-26-000118",
+"doc": "matw-20261119.htm",
+"sic": "3360"
+},
+"prior": {
+"cik": 63296,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-07",
+"accepted": "2026-08-07T12:33:48.000Z",
+"acc": "0000063296-26-000074",
+"doc": "matw-20260806.htm",
+"sic": "3360"
+},
+"reused": null,
+"shares": 31213173.0,
+"cost_pct": 0.4,
+"bars_to": "2026-11-20"
+},
+{
+"morning": "2026-11-09",
+"ticker": "PFIS",
+"cik": 1056943,
+"filing": {
+"cik": 1056943,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-06",
+"accepted": "2026-11-06T21:06:04.000Z",
+"acc": "0001104659-26-123852",
+"doc": "pfis-20260930x10q.htm",
+"sic": "6021"
+},
+"prior": {
+"cik": 1056943,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-08-07",
+"accepted": "2026-08-07T20:06:17.000Z",
+"acc": "0001104659-26-092684",
+"doc": "pfis-20260630x10q.htm",
+"sic": "6021"
+},
+"reused": 0.679,
+"shares": 10010881.0,
+"cost_pct": 0.75,
+"bars_to": "2026-11-06"
+},
+{
+"morning": "2026-11-13",
+"ticker": "AIRO",
+"cik": 1927958,
+"filing": {
+"cik": 1927958,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-12",
+"accepted": "2026-11-12T11:30:25.000Z",
+"acc": "0001493152-26-051150",
+"doc": "form8-k.htm",
+"sic": "3721"
+},
+"prior": {
+"cik": 1927958,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-13",
+"accepted": "2026-08-13T10:30:22.000Z",
+"acc": "0001493152-26-037544",
+"doc": "form8-k.htm",
+"sic": "3721"
+},
+"reused": null,
+"shares": 31555917.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-12"
+},
+{
+"morning": "2026-11-18",
+"ticker": "IIIV",
+"cik": 1728688,
+"filing": {
+"cik": 1728688,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-17",
+"accepted": "2026-11-17T22:19:24.000Z",
+"acc": "0001728688-26-000051",
+"doc": "iiiv-20261117.htm",
+"sic": "7372"
+},
+"prior": {
+"cik": 1728688,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-06",
+"accepted": "2026-08-06T21:21:12.000Z",
+"acc": "0001728688-26-000041",
+"doc": "iiiv-20260806.htm",
+"sic": "7372"
+},
+"reused": null,
+"shares": 19419792.0,
+"cost_pct": 0.75,
+"bars_to": "2026-11-17"
+},
+{
+"morning": "2026-11-04",
+"ticker": "PXED",
+"cik": 1600222,
+"filing": {
+"cik": 1600222,
+"form": "10-K",
+"kind": "report",
+"filed": "2026-11-03",
+"accepted": "2026-11-03T21:05:54.000Z",
+"acc": "0001193125-26-445323",
+"doc": "pxed-20260831.htm",
+"sic": "8200"
+},
+"prior": {
+"cik": 1600222,
+"form": "10-K",
+"kind": "report",
+"filed": "2025-11-20",
+"accepted": "2025-11-20T21:15:05.000Z",
+"acc": "0001193125-25-289786",
+"doc": "pxed_10k_2025.htm",
+"sic": "8200"
+},
+"reused": 0.345,
+"shares": 36047376.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-03"
+},
+{
+"morning": "2026-11-04",
+"ticker": "AMWL",
+"cik": 1393584,
+"filing": {
+"cik": 1393584,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-03",
+"accepted": "2026-11-03T21:12:51.000Z",
+"acc": "0001393584-26-000022",
+"doc": "amwl-20261103.htm",
+"sic": "7389"
+},
+"prior": {
+"cik": 1393584,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-04",
+"accepted": "2026-08-04T20:08:45.000Z",
+"acc": "0001393584-26-000016",
+"doc": "amwl-20260804.htm",
+"sic": "7389"
+},
+"reused": null,
+"shares": 16761044.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-03"
+},
+{
+"morning": "2026-11-04",
+"ticker": "CXDO",
+"cik": 1075736,
+"filing": {
+"cik": 1075736,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-03",
+"accepted": "2026-11-03T21:01:10.000Z",
+"acc": "0001654954-26-009477",
+"doc": "cxdo_8k.htm",
+"sic": "4813"
+},
+"prior": {
+"cik": 1075736,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-04",
+"accepted": "2026-08-04T20:00:43.000Z",
+"acc": "0001654954-26-007262",
+"doc": "cxdo_8k.htm",
+"sic": "4813"
+},
+"reused": null,
+"shares": 33253790.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-03"
+},
+{
+"morning": "2026-11-16",
+"ticker": "SECZ",
+"cik": 2094496,
+"filing": {
+"cik": 2094496,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-13",
+"accepted": "2026-11-13T22:03:56.000Z",
+"acc": "0001628280-26-073910",
+"doc": "secz-20260930.htm",
+"sic": "6199"
+},
+"prior": {
+"cik": 2094496,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-08-13",
+"accepted": "2026-08-13T20:37:00.000Z",
+"acc": "0001628280-26-056788",
+"doc": "secz-20260630.htm",
+"sic": "6199"
+},
+"reused": 0.046,
+"shares": 163265685.0,
+"cost_pct": 0.4,
+"bars_to": "2026-11-13"
+},
+{
+"morning": "2026-11-12",
+"ticker": "RAIL",
+"cik": 1320854,
+"filing": {
+"cik": 1320854,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-09",
+"accepted": "2026-11-09T21:16:34.000Z",
+"acc": "0001193125-26-453633",
+"doc": "rail-20261109.htm",
+"sic": "3743"
+},
+"prior": {
+"cik": 1320854,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-10-19",
+"accepted": "2026-10-19T20:47:35.000Z",
+"acc": "0001193125-26-425341",
+"doc": "rail-20261019.htm",
+"sic": "3743"
+},
+"reused": null,
+"shares": 32791280.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-11"
+},
+{
+"morning": "2026-11-11",
+"ticker": "EVI",
+"cik": 65312,
+"filing": {
+"cik": 65312,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-09",
+"accepted": "2026-11-09T21:05:20.000Z",
+"acc": "0001437749-26-035879",
+"doc": "evi20260930_10q.htm",
+"sic": "7200"
+},
+"prior": {
+"cik": 65312,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-05-11",
+"accepted": "2026-05-11T20:16:11.000Z",
+"acc": "0001437749-26-016124",
+"doc": "evi20260331_10q.htm",
+"sic": "7200"
+},
+"reused": 0.645,
+"shares": 12869113.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-10"
+},
+{
+"morning": "2026-11-16",
+"ticker": "SBC",
+"cik": 1930313,
+"filing": {
+"cik": 1930313,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-13",
+"accepted": "2026-11-13T11:50:13.000Z",
+"acc": "0001193125-26-459242",
+"doc": "sbc-20261113.htm",
+"sic": "8011"
+},
+"prior": {
+"cik": 1930313,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-13",
+"accepted": "2026-08-13T10:50:16.000Z",
+"acc": "0001193125-26-347825",
+"doc": "sbc-20260813.htm",
+"sic": "8011"
+},
+"reused": null,
+"shares": 102846943.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-13"
+},
+{
+"morning": "2026-11-03",
+"ticker": "NSSC",
+"cik": 69633,
+"filing": {
+"cik": 69633,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-02",
+"accepted": "2026-11-02T16:05:49.000Z",
+"acc": "0001104659-26-121109",
+"doc": "nssc-20260930x10q.htm",
+"sic": "3669"
+},
+"prior": {
+"cik": 69633,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-05-05",
+"accepted": "2026-05-05T14:56:15.000Z",
+"acc": "0001104659-26-055383",
+"doc": "nssc-20260331x10q.htm",
+"sic": "3669"
+},
+"reused": 0.54,
+"shares": 35727337.0,
+"cost_pct": 0.4,
+"bars_to": "2026-11-02"
+},
+{
+"morning": "2026-11-04",
+"ticker": "HLMN",
+"cik": 1822492,
+"filing": {
+"cik": 1822492,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-03",
+"accepted": "2026-11-03T13:21:42.000Z",
+"acc": "0001822492-26-000161",
+"doc": "hlm-20260926.htm",
+"sic": "3420"
+},
+"prior": {
+"cik": 1822492,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-08-04",
+"accepted": "2026-08-04T11:38:50.000Z",
+"acc": "0001822492-26-000137",
+"doc": "hlm-20260627.htm",
+"sic": "3420"
+},
+"reused": 0.7,
+"shares": 194544999.0,
+"cost_pct": 0.4,
+"bars_to": "2026-11-03"
+},
+{
+"morning": "2026-11-06",
+"ticker": "LCUT",
+"cik": 874396,
+"filing": {
+"cik": 874396,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-05",
+"accepted": "2026-11-05T13:04:02.000Z",
+"acc": "0000874396-26-000051",
+"doc": "lcut-20261103.htm",
+"sic": "3420"
+},
+"prior": {
+"cik": 874396,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-06",
+"accepted": "2026-08-06T12:05:05.000Z",
+"acc": "0000874396-26-000039",
+"doc": "lcut-20260806.htm",
+"sic": "3420"
+},
+"reused": null,
+"shares": 22988836.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-05"
+},
+{
+"morning": "2026-11-19",
+"ticker": "SPB",
+"cik": 109177,
+"filing": {
+"cik": 109177,
+"form": "10-K",
+"kind": "report",
+"filed": "2026-11-18",
+"accepted": "2026-11-18T21:02:34.000Z",
+"acc": "0000109177-26-000044",
+"doc": "spb-20260930.htm",
+"sic": "3690"
+},
+"prior": {
+"cik": 109177,
+"form": "10-K",
+"kind": "report",
+"filed": "2025-11-18",
+"accepted": "2025-11-18T21:02:05.000Z",
+"acc": "0000109177-25-000043",
+"doc": "spb-20250930.htm",
+"sic": "3690"
+},
+"reused": 0.778,
+"shares": 22995596.0,
+"cost_pct": 0.25,
+"bars_to": "2026-11-18"
+},
+{
+"morning": "2026-11-06",
+"ticker": "PESI",
+"cik": 891532,
+"filing": {
+"cik": 891532,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-05",
+"accepted": "2026-11-05T18:13:27.000Z",
+"acc": "0001493152-26-050165",
+"doc": "form10-q.htm",
+"sic": "4955"
+},
+"prior": {
+"cik": 891532,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-08-12",
+"accepted": "2026-08-12T21:01:01.000Z",
+"acc": "0001493152-26-037410",
+"doc": "form10-q.htm",
+"sic": "4955"
+},
+"reused": 0.707,
+"shares": 21218351.0,
+"cost_pct": 0.75,
+"bars_to": "2026-11-05"
+},
+{
+"morning": "2026-11-09",
+"ticker": "TG",
+"cik": 850429,
+"filing": {
+"cik": 850429,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-06",
+"accepted": "2026-11-06T13:20:42.000Z",
+"acc": "0001628280-26-071347",
+"doc": "tg-20261106.htm",
+"sic": "3350"
+},
+"prior": {
+"cik": 850429,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-07",
+"accepted": "2026-08-07T12:21:12.000Z",
+"acc": "0001628280-26-054595",
+"doc": "tg-20260807.htm",
+"sic": "3350"
+},
+"reused": null,
+"shares": 34944164.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-06"
+},
+{
+"morning": "2026-11-17",
+"ticker": "FIRY",
+"cik": 1801661,
+"filing": {
+"cik": 1801661,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-16",
+"accepted": "2026-11-16T21:19:03.000Z",
+"acc": "0001801661-26-000128",
+"doc": "sklz-20261116.htm",
+"sic": "7374"
+},
+"prior": {
+"cik": 1801661,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-13",
+"accepted": "2026-08-13T20:33:40.000Z",
+"acc": "0001801661-26-000090",
+"doc": "sklz-20260813.htm",
+"sic": "7374"
+},
+"reused": null,
+"shares": 16074260.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-16"
+},
+{
+"morning": "2026-11-04",
+"ticker": "DTIL",
+"cik": 1357874,
+"filing": {
+"cik": 1357874,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-03",
+"accepted": "2026-11-03T13:10:53.000Z",
+"acc": "0001628280-26-069115",
+"doc": "dtil-20261103.htm",
+"sic": "2836"
+},
+"prior": {
+"cik": 1357874,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-06",
+"accepted": "2026-08-06T11:16:15.000Z",
+"acc": "0001628280-26-053836",
+"doc": "dtil-20260806.htm",
+"sic": "2836"
+},
+"reused": null,
+"shares": 27601554.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-03"
+},
+{
+"morning": "2026-11-12",
+"ticker": "LPTH",
+"cik": 889971,
+"filing": {
+"cik": 889971,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-10",
+"accepted": "2026-11-10T21:24:18.000Z",
+"acc": "0001437749-26-036178",
+"doc": "lpth20260922_10q.htm",
+"sic": "3674"
+},
+"prior": {
+"cik": 889971,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-05-07",
+"accepted": "2026-05-07T20:20:12.000Z",
+"acc": "0001437749-26-015594",
+"doc": "lpth20260331_10q.htm",
+"sic": "3674"
+},
+"reused": 0.714,
+"shares": 62789407.0,
+"cost_pct": 0.4,
+"bars_to": "2026-11-11"
+},
+{
+"morning": "2026-11-11",
+"ticker": "ELMD",
+"cik": 1488917,
+"filing": {
+"cik": 1488917,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-10",
+"accepted": "2026-11-10T21:07:59.000Z",
+"acc": "0001437749-26-036160",
+"doc": "elmd20260820_8k.htm",
+"sic": "3845"
+},
+"prior": {
+"cik": 1488917,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-25",
+"accepted": "2026-08-25T20:11:57.000Z",
+"acc": "0001437749-26-028915",
+"doc": "elmd20260518_8k.htm",
+"sic": "3845"
+},
+"reused": null,
+"shares": 8280064.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-10"
+},
+{
+"morning": "2026-11-20",
+"ticker": "LQDT",
+"cik": 1235468,
+"filing": {
+"cik": 1235468,
+"form": "10-K",
+"kind": "report",
+"filed": "2026-11-19",
+"accepted": "2026-11-19T17:59:20.000Z",
+"acc": "0001193125-26-468147",
+"doc": "lqdt-20260930.htm",
+"sic": "7389"
+},
+"prior": {
+"cik": 1235468,
+"form": "10-K",
+"kind": "report",
+"filed": "2025-11-20",
+"accepted": "2025-11-20T16:45:39.000Z",
+"acc": "0001193125-25-289159",
+"doc": "lqdt-20250930.htm",
+"sic": "7389"
+},
+"reused": 0.75,
+"shares": 31331618.0,
+"cost_pct": 0.4,
+"bars_to": "2026-11-19"
+},
+{
+"morning": "2026-11-13",
+"ticker": "SBH",
+"cik": 1368458,
+"filing": {
+"cik": 1368458,
+"form": "10-K",
+"kind": "report",
+"filed": "2026-11-10",
+"accepted": "2026-11-10T21:02:38.000Z",
+"acc": "0001368458-26-000020",
+"doc": "sbh-20260930.htm",
+"sic": "5990"
+},
+"prior": {
+"cik": 1368458,
+"form": "10-K",
+"kind": "report",
+"filed": "2025-11-13",
+"accepted": "2025-11-13T21:05:41.000Z",
+"acc": "0001193125-25-280122",
+"doc": "sbh-20250930.htm",
+"sic": "5990"
+},
+"reused": 0.587,
+"shares": 93622292.0,
+"cost_pct": 0.4,
+"bars_to": "2026-11-12"
+},
+{
+"morning": "2026-11-19",
+"ticker": "RRGB",
+"cik": 1171759,
+"filing": {
+"cik": 1171759,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-18",
+"accepted": "2026-11-18T21:10:32.000Z",
+"acc": "0001628280-26-074799",
+"doc": "rrgb-20261118.htm",
+"sic": "5812"
+},
+"prior": {
+"cik": 1171759,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-02",
+"accepted": "2026-11-02T21:20:25.000Z",
+"acc": "0001628280-26-068893",
+"doc": "rrgb-20261102.htm",
+"sic": "5812"
+},
+"reused": null,
+"shares": 18903752.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-18"
+},
+{
+"morning": "2026-11-19",
+"ticker": "JJSF",
+"cik": 785956,
+"filing": {
+"cik": 785956,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-18",
+"accepted": "2026-11-18T12:02:00.000Z",
+"acc": "0001437749-26-037473",
+"doc": "jjsf20261117_8k.htm",
+"sic": "2052"
+},
+"prior": {
+"cik": 785956,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-05",
+"accepted": "2026-08-05T11:01:30.000Z",
+"acc": "0001437749-26-025782",
+"doc": "jjsf20260804_8k.htm",
+"sic": "2052"
+},
+"reused": null,
+"shares": 18681608.0,
+"cost_pct": 0.4,
+"bars_to": "2026-11-18"
+},
+{
+"morning": "2026-11-13",
+"ticker": "DMRC",
+"cik": 2119322,
+"filing": {
+"cik": 2119322,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-12",
+"accepted": "2026-11-12T21:05:48.000Z",
+"acc": "0001437749-26-036556",
+"doc": "desp20261103d_8k.htm",
+"sic": "7373"
+},
+"prior": {
+"cik": 2119322,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-13",
+"accepted": "2026-08-13T20:05:51.000Z",
+"acc": "0001437749-26-027662",
+"doc": "desp20260604_8k.htm",
+"sic": "7373"
+},
+"reused": null,
+"shares": 22475329.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-12"
+},
+{
+"morning": "2026-11-05",
+"ticker": "PSBD",
+"cik": 1794776,
+"filing": {
+"cik": 1794776,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-04",
+"accepted": "2026-11-04T21:15:15.000Z",
+"acc": "0001193125-26-447291",
+"doc": "psbd-20261104.htm",
+"sic": ""
+},
+"prior": {
+"cik": 1794776,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-05",
+"accepted": "2026-08-05T20:15:16.000Z",
+"acc": "0001193125-26-335145",
+"doc": "psbd-20260805.htm",
+"sic": ""
+},
+"reused": null,
+"shares": 30651221.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-04"
+},
+{
+"morning": "2026-11-11",
+"ticker": "VELO",
+"cik": 1825079,
+"filing": {
+"cik": 1825079,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-10",
+"accepted": "2026-11-10T21:11:00.000Z",
+"acc": "0001193125-26-455458",
+"doc": "velo-20260930.htm",
+"sic": "3559"
+},
+"prior": {
+"cik": 1825079,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-08-11",
+"accepted": "2026-08-11T20:03:56.000Z",
+"acc": "0001193125-26-344560",
+"doc": "velo-20260630.htm",
+"sic": "3559"
+},
+"reused": 0.558,
+"shares": 32149118.0,
+"cost_pct": 0.75,
+"bars_to": "2026-11-10"
+},
+{
+"morning": "2026-11-17",
+"ticker": "PMI",
+"cik": 2030617,
+"filing": {
+"cik": 2030617,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-16",
+"accepted": "2026-11-16T22:30:28.000Z",
+"acc": "0001437749-26-037258",
+"doc": "pmi20260930_10q.htm",
+"sic": "3841"
+},
+"prior": {
+"cik": 2030617,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-08-19",
+"accepted": "2026-08-19T21:23:29.000Z",
+"acc": "0001437749-26-028565",
+"doc": "pmi20260630_10q.htm",
+"sic": "3841"
+},
+"reused": 0.709,
+"shares": 75178535.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-16"
+},
+{
+"morning": "2026-11-10",
+"ticker": "APPS",
+"cik": 317788,
+"filing": {
+"cik": 317788,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-09",
+"accepted": "2026-11-09T21:35:48.000Z",
+"acc": "0001628280-26-072266",
+"doc": "apps-20260930.htm",
+"sic": "6794"
+},
+"prior": {
+"cik": 317788,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-08-05",
+"accepted": "2026-08-05T20:44:35.000Z",
+"acc": "0001628280-26-053446",
+"doc": "apps-20260630.htm",
+"sic": "6794"
+},
+"reused": 0.618,
+"shares": 121016250.0,
+"cost_pct": 0.4,
+"bars_to": "2026-11-09"
+},
+{
+"morning": "2026-11-17",
+"ticker": "OMER",
+"cik": 1285819,
+"filing": {
+"cik": 1285819,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-16",
+"accepted": "2026-11-16T21:11:08.000Z",
+"acc": "0001437749-26-037168",
+"doc": "omer20260930_10q.htm",
+"sic": "2834"
+},
+"prior": {
+"cik": 1285819,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-08-12",
+"accepted": "2026-08-12T20:12:32.000Z",
+"acc": "0001437749-26-027318",
+"doc": "omer20260630_10q.htm",
+"sic": "2834"
+},
+"reused": 0.745,
+"shares": 72388316.0,
+"cost_pct": 0.4,
+"bars_to": "2026-11-16"
+},
+{
+"morning": "2026-11-09",
+"ticker": "GTE",
+"cik": 1273441,
+"filing": {
+"cik": 1273441,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-06",
+"accepted": "2026-11-05T22:33:35.000Z",
+"acc": "0001273441-26-000039",
+"doc": "gte-20260930.htm",
+"sic": "1311"
+},
+"prior": {
+"cik": 1273441,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-08-05",
+"accepted": "2026-08-04T23:25:37.000Z",
+"acc": "0001273441-26-000028",
+"doc": "gte-20260630.htm",
+"sic": "1311"
+},
+"reused": 0.683,
+"shares": 35380429.0,
+"cost_pct": 0.75,
+"bars_to": "2026-11-06"
+},
+{
+"morning": "2026-11-10",
+"ticker": "ALTG",
+"cik": 1759824,
+"filing": {
+"cik": 1759824,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-09",
+"accepted": "2026-11-09T21:15:14.000Z",
+"acc": "0001193125-26-453621",
+"doc": "altg-20261109.htm",
+"sic": "5084"
+},
+"prior": {
+"cik": 1759824,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-06",
+"accepted": "2026-08-06T20:15:47.000Z",
+"acc": "0001193125-26-338061",
+"doc": "altg-20260803.htm",
+"sic": "5084"
+},
+"reused": null,
+"shares": 32666872.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-09"
+},
+{
+"morning": "2026-11-19",
+"ticker": "INFQ",
+"cik": 2007825,
+"filing": {
+"cik": 2007825,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-16",
+"accepted": "2026-11-16T21:12:39.000Z",
+"acc": "0001628280-26-074188",
+"doc": "infq-20260930.htm",
+"sic": "7374"
+},
+"prior": {
+"cik": 2007825,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-08-18",
+"accepted": "2026-08-17T23:34:06.000Z",
+"acc": "0001628280-26-057508",
+"doc": "infq-20260630.htm",
+"sic": "7374"
+},
+"reused": 0.84,
+"shares": 225357052.0,
+"cost_pct": 0.25,
+"bars_to": "2026-11-18"
+},
+{
+"morning": "2026-11-03",
+"ticker": "III",
+"cik": 1371489,
+"filing": {
+"cik": 1371489,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-02",
+"accepted": "2026-11-02T12:00:25.000Z",
+"acc": "0001104659-26-120908",
+"doc": "iii-20261102x8k.htm",
+"sic": "8742"
+},
+"prior": {
+"cik": 1371489,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-05",
+"accepted": "2026-08-05T20:38:52.000Z",
+"acc": "0001104659-26-091178",
+"doc": "iii-20260805x8k.htm",
+"sic": "8742"
+},
+"reused": null,
+"shares": 48413462.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-02"
+},
+{
+"morning": "2026-11-12",
+"ticker": "QUIK",
+"cik": 882508,
+"filing": {
+"cik": 882508,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-10",
+"accepted": "2026-11-10T21:28:49.000Z",
+"acc": "0001437749-26-036186",
+"doc": "quicklo20260910_8k.htm",
+"sic": "3674"
+},
+"prior": {
+"cik": 882508,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-11",
+"accepted": "2026-08-11T20:16:55.000Z",
+"acc": "0001437749-26-027021",
+"doc": "quicklo20260623_8k.htm",
+"sic": "3674"
+},
+"reused": null,
+"shares": 18317741.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-11"
+},
+{
+"morning": "2026-11-05",
+"ticker": "LAW",
+"cik": 1625641,
+"filing": {
+"cik": 1625641,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-04",
+"accepted": "2026-11-04T12:21:28.000Z",
+"acc": "0001625641-26-000191",
+"doc": "law-20261104.htm",
+"sic": "7372"
+},
+"prior": {
+"cik": 1625641,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-05",
+"accepted": "2026-08-05T11:20:27.000Z",
+"acc": "0001625641-26-000160",
+"doc": "law-20260805.htm",
+"sic": "7372"
+},
+"reused": null,
+"shares": 64919765.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-04"
+},
+{
+"morning": "2026-11-13",
+"ticker": "FLO",
+"cik": 1128928,
+"filing": {
+"cik": 1128928,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-12",
+"accepted": "2026-11-12T21:10:49.000Z",
+"acc": "0001193125-26-458381",
+"doc": "flo-20261010.htm",
+"sic": "2000"
+},
+"prior": {
+"cik": 1128928,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-08-20",
+"accepted": "2026-08-20T20:10:54.000Z",
+"acc": "0001193125-26-359192",
+"doc": "flo-20260718.htm",
+"sic": "2000"
+},
+"reused": 0.685,
+"shares": 212057418.0,
+"cost_pct": 0.25,
+"bars_to": "2026-11-12"
+},
+{
+"morning": "2026-11-18",
+"ticker": "OCSL",
+"cik": 1414932,
+"filing": {
+"cik": 1414932,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-17",
+"accepted": "2026-11-17T11:02:30.000Z",
+"acc": "0001193125-26-464682",
+"doc": "d163826d8k.htm",
+"sic": ""
+},
+"prior": {
+"cik": 1414932,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-05",
+"accepted": "2026-08-05T10:10:10.000Z",
+"acc": "0001193125-26-333737",
+"doc": "d158058d8k.htm",
+"sic": ""
+},
+"reused": null,
+"shares": 88085523.0,
+"cost_pct": 0.75,
+"bars_to": "2026-11-17"
+},
+{
+"morning": "2026-11-04",
+"ticker": "LMB",
+"cik": 1606163,
+"filing": {
+"cik": 1606163,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-03",
+"accepted": "2026-11-03T21:35:55.000Z",
+"acc": "0001628280-26-069590",
+"doc": "lmb-20260930.htm",
+"sic": "1700"
+},
+"prior": {
+"cik": 1606163,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-08-04",
+"accepted": "2026-08-04T20:23:52.000Z",
+"acc": "0001628280-26-052622",
+"doc": "lmb-20260630.htm",
+"sic": "1700"
+},
+"reused": 0.663,
+"shares": 11924993.0,
+"cost_pct": 0.75,
+"bars_to": "2026-11-03"
+},
+{
+"morning": "2026-11-06",
+"ticker": "GLIBA",
+"cik": 2057463,
+"filing": {
+"cik": 2057463,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-05",
+"accepted": "2026-11-05T20:33:15.000Z",
+"acc": "0002057463-26-000025",
+"doc": "glbk-20261105x8k.htm",
+"sic": "4841"
+},
+"prior": {
+"cik": 2057463,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-06",
+"accepted": "2026-08-06T20:20:26.000Z",
+"acc": "0002057463-26-000019",
+"doc": "glbk-20260806x8k.htm",
+"sic": "4841"
+},
+"reused": null,
+"shares": 40000000.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-05"
+},
+{
+"morning": "2026-11-13",
+"ticker": "RUM",
+"cik": 1830081,
+"filing": {
+"cik": 1830081,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-12",
+"accepted": "2026-11-12T13:31:04.000Z",
+"acc": "0001213900-26-118479",
+"doc": "ea0311405-10q_rum.htm",
+"sic": "7370"
+},
+"prior": {
+"cik": 1830081,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-08-10",
+"accepted": "2026-08-10T20:49:33.000Z",
+"acc": "0001213900-26-087311",
+"doc": "ea0301267-10q_rumgroup.htm",
+"sic": "7370"
+},
+"reused": 0.686,
+"shares": 283916343.0,
+"cost_pct": 0.4,
+"bars_to": "2026-11-12"
+},
+{
+"morning": "2026-11-05",
+"ticker": "SWIM",
+"cik": 1833197,
+"filing": {
+"cik": 1833197,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-04",
+"accepted": "2026-11-04T12:30:52.000Z",
+"acc": "0001628280-26-069797",
+"doc": "swim-20260926.htm",
+"sic": "3089"
+},
+"prior": {
+"cik": 1833197,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-08-05",
+"accepted": "2026-08-05T11:30:43.000Z",
+"acc": "0001628280-26-052925",
+"doc": "swim-20260627.htm",
+"sic": "3089"
+},
+"reused": 0.671,
+"shares": 117646086.0,
+"cost_pct": 0.75,
+"bars_to": "2026-11-04"
+},
+{
+"morning": "2026-11-09",
+"ticker": "INTT",
+"cik": 1036262,
+"filing": {
+"cik": 1036262,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-06",
+"accepted": "2026-11-06T12:20:14.000Z",
+"acc": "0001036262-26-000061",
+"doc": "intt-20261106.htm",
+"sic": "3825"
+},
+"prior": {
+"cik": 1036262,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-10-05",
+"accepted": "2026-10-05T12:39:21.000Z",
+"acc": "0001036262-26-000057",
+"doc": "intt-20261005.htm",
+"sic": "3825"
+},
+"reused": null,
+"shares": 12564657.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-06"
+},
+{
+"morning": "2026-11-23",
+"ticker": "MAGN",
+"cik": 41719,
+"filing": {
+"cik": 41719,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-20",
+"accepted": "2026-11-19T22:49:07.000Z",
+"acc": "0001140361-26-044950",
+"doc": "ef20086010_8k.htm",
+"sic": "2621"
+},
+"prior": {
+"cik": 41719,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-06",
+"accepted": "2026-08-06T20:47:19.000Z",
+"acc": "0001140361-26-031690",
+"doc": "ef20079553_8k.htm",
+"sic": "2621"
+},
+"reused": null,
+"shares": 35800000.0,
+"cost_pct": 0.75,
+"bars_to": "2026-11-20"
+},
+{
+"morning": "2026-11-12",
+"ticker": "HROW",
+"cik": 1360214,
+"filing": {
+"cik": 1360214,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-09",
+"accepted": "2026-11-09T22:12:17.000Z",
+"acc": "0001628280-26-072325",
+"doc": "hrow-20260930.htm",
+"sic": "2834"
+},
+"prior": {
+"cik": 1360214,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-08-10",
+"accepted": "2026-08-10T20:28:02.000Z",
+"acc": "0001628280-26-055271",
+"doc": "hrow-20260630.htm",
+"sic": "2834"
+},
+"reused": 0.728,
+"shares": 37487850.0,
+"cost_pct": 0.4,
+"bars_to": "2026-11-11"
+},
+{
+"morning": "2026-11-19",
+"ticker": "BRBR",
+"cik": 1772016,
+"filing": {
+"cik": 1772016,
+"form": "10-K",
+"kind": "report",
+"filed": "2026-11-18",
+"accepted": "2026-11-18T18:55:43.000Z",
+"acc": "0001772016-26-000027",
+"doc": "brbr-20260930.htm",
+"sic": "2000"
+},
+"prior": {
+"cik": 1772016,
+"form": "10-K",
+"kind": "report",
+"filed": "2025-11-18",
+"accepted": "2025-11-18T17:16:55.000Z",
+"acc": "0001772016-25-000153",
+"doc": "brbr-20250930.htm",
+"sic": "2000"
+},
+"reused": 0.733,
+"shares": 116278194.0,
+"cost_pct": 0.25,
+"bars_to": "2026-11-18"
+},
+{
+"morning": "2026-11-20",
+"ticker": "FOR",
+"cik": 1406587,
+"filing": {
+"cik": 1406587,
+"form": "10-K",
+"kind": "report",
+"filed": "2026-11-18",
+"accepted": "2026-11-18T17:27:25.000Z",
+"acc": "0001628280-26-074699",
+"doc": "for-20260930.htm",
+"sic": "6500"
+},
+"prior": {
+"cik": 1406587,
+"form": "10-K",
+"kind": "report",
+"filed": "2025-11-19",
+"accepted": "2025-11-19T17:20:34.000Z",
+"acc": "0001628280-25-053125",
+"doc": "for-20250930.htm",
+"sic": "6500"
+},
+"reused": 0.845,
+"shares": 51017627.0,
+"cost_pct": 0.75,
+"bars_to": "2026-11-19"
+},
+{
+"morning": "2026-11-05",
+"ticker": "PRSU",
+"cik": 884219,
+"filing": {
+"cik": 884219,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-04",
+"accepted": "2026-11-04T21:25:43.000Z",
+"acc": "0001628280-26-070191",
+"doc": "prsu-20260930.htm",
+"sic": "7990"
+},
+"prior": {
+"cik": 884219,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-08-05",
+"accepted": "2026-08-05T20:14:05.000Z",
+"acc": "0001193125-26-335133",
+"doc": "prsu-20260630.htm",
+"sic": "7990"
+},
+"reused": 0.673,
+"shares": 27264155.0,
+"cost_pct": 0.4,
+"bars_to": "2026-11-04"
+},
+{
+"morning": "2026-11-19",
+"ticker": "ORIC",
+"cik": 1796280,
+"filing": {
+"cik": 1796280,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-16",
+"accepted": "2026-11-16T21:10:15.000Z",
+"acc": "0001193125-26-463506",
+"doc": "oric-20261116.htm",
+"sic": "2834"
+},
+"prior": {
+"cik": 1796280,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-03",
+"accepted": "2026-08-03T20:10:16.000Z",
+"acc": "0001193125-26-330568",
+"doc": "oric-20260803.htm",
+"sic": "2834"
+},
+"reused": null,
+"shares": 103652656.0,
+"cost_pct": 0.4,
+"bars_to": "2026-11-18"
+},
+{
+"morning": "2026-11-17",
+"ticker": "ENTA",
+"cik": 1177648,
+"filing": {
+"cik": 1177648,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-16",
+"accepted": "2026-11-16T21:10:15.000Z",
+"acc": "0001193125-26-463508",
+"doc": "enta-20261116.htm",
+"sic": "2834"
+},
+"prior": {
+"cik": 1177648,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-10",
+"accepted": "2026-08-10T20:05:18.000Z",
+"acc": "0001193125-26-342336",
+"doc": "enta-20260810.htm",
+"sic": "2834"
+},
+"reused": null,
+"shares": 29125402.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-16"
+},
+{
+"morning": "2026-11-16",
+"ticker": "BNTC",
+"cik": 1808898,
+"filing": {
+"cik": 1808898,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-13",
+"accepted": "2026-11-13T13:02:24.000Z",
+"acc": "0001193125-26-459339",
+"doc": "bntc-20261112.htm",
+"sic": "2834"
+},
+"prior": {
+"cik": 1808898,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-09-14",
+"accepted": "2026-09-14T20:04:48.000Z",
+"acc": "0001193125-26-390539",
+"doc": "bntc-20260914.htm",
+"sic": "2834"
+},
+"reused": null,
+"shares": 34354334.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-13"
+},
+{
+"morning": "2026-11-18",
+"ticker": "GLAD",
+"cik": 1143513,
+"filing": {
+"cik": 1143513,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-17",
+"accepted": "2026-11-17T21:37:21.000Z",
+"acc": "0001193125-26-465633",
+"doc": "d175768d8k.htm",
+"sic": ""
+},
+"prior": {
+"cik": 1143513,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-04",
+"accepted": "2026-08-04T20:15:43.000Z",
+"acc": "0001193125-26-332851",
+"doc": "d115483d8k.htm",
+"sic": ""
+},
+"reused": null,
+"shares": 22593069.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-17"
+},
+{
+"morning": "2026-11-03",
+"ticker": "CSR",
+"cik": 798359,
+"filing": {
+"cik": 798359,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-02",
+"accepted": "2026-11-02T21:15:39.000Z",
+"acc": "0000798359-26-000094",
+"doc": "csr-20260930.htm",
+"sic": "6798"
+},
+"prior": {
+"cik": 798359,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-08-03",
+"accepted": "2026-08-03T20:15:58.000Z",
+"acc": "0000798359-26-000078",
+"doc": "csr-20260630.htm",
+"sic": "6798"
+},
+"reused": 0.658,
+"shares": 16794151.358,
+"cost_pct": 0.4,
+"bars_to": "2026-11-02"
+},
+{
+"morning": "2026-11-03",
+"ticker": "TSBK",
+"cik": 1046050,
+"filing": {
+"cik": 1046050,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-02",
+"accepted": "2026-11-02T17:48:54.000Z",
+"acc": "0000939057-26-000287",
+"doc": "tsbk-20261029.htm",
+"sic": "6036"
+},
+"prior": {
+"cik": 1046050,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-07-29",
+"accepted": "2026-07-29T17:14:46.000Z",
+"acc": "0000939057-26-000145",
+"doc": "timb8k72826.htm",
+"sic": "6036"
+},
+"reused": null,
+"shares": 7775668.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-02"
+},
+{
+"morning": "2026-11-10",
+"ticker": "RLGT",
+"cik": 1171155,
+"filing": {
+"cik": 1171155,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-09",
+"accepted": "2026-11-09T21:05:16.000Z",
+"acc": "0001171155-26-000003",
+"doc": "rlgt-20261109.htm",
+"sic": "4731"
+},
+"prior": {
+"cik": 1171155,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-09-14",
+"accepted": "2026-09-14T21:15:58.000Z",
+"acc": "0001193125-26-390772",
+"doc": "rlgt-20260914.htm",
+"sic": "4731"
+},
+"reused": null,
+"shares": 46831666.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-09"
+},
+{
+"morning": "2026-11-12",
+"ticker": "HNRG",
+"cik": 788965,
+"filing": {
+"cik": 788965,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-09",
+"accepted": "2026-11-09T22:29:32.000Z",
+"acc": "0001628280-26-072347",
+"doc": "hnrg-20260930.htm",
+"sic": "4911"
+},
+"prior": {
+"cik": 788965,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-08-10",
+"accepted": "2026-08-10T21:20:53.000Z",
+"acc": "0001104659-26-093468",
+"doc": "hnrg-20260630x10q.htm",
+"sic": "4911"
+},
+"reused": 0.5,
+"shares": 47143357.0,
+"cost_pct": 0.4,
+"bars_to": "2026-11-11"
+},
+{
+"morning": "2026-11-17",
+"ticker": "PNRG",
+"cik": 56868,
+"filing": {
+"cik": 56868,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-16",
+"accepted": "2026-11-16T21:24:22.000Z",
+"acc": "0001437749-26-037190",
+"doc": "pnrg20260930_10q.htm",
+"sic": "1311"
+},
+"prior": {
+"cik": 56868,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-08-14",
+"accepted": "2026-08-14T19:31:27.000Z",
+"acc": "0001437749-26-027969",
+"doc": "pnrg20260630_10q.htm",
+"sic": "1311"
+},
+"reused": 0.58,
+"shares": 1582600.0,
+"cost_pct": 0.75,
+"bars_to": "2026-11-16"
+},
+{
+"morning": "2026-11-16",
+"ticker": "EGAN",
+"cik": 1066194,
+"filing": {
+"cik": 1066194,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-13",
+"accepted": "2026-11-13T21:29:17.000Z",
+"acc": "0001104659-26-127101",
+"doc": "egan-20260930x10q.htm",
+"sic": "7372"
+},
+"prior": {
+"cik": 1066194,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-05-14",
+"accepted": "2026-05-14T20:15:55.000Z",
+"acc": "0001104659-26-061184",
+"doc": "egan-20260331x10q.htm",
+"sic": "7372"
+},
+"reused": 0.63,
+"shares": 27450081.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-13"
+},
+{
+"morning": "2026-11-06",
+"ticker": "GNE",
+"cik": 1528356,
+"filing": {
+"cik": 1528356,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-05",
+"accepted": "2026-11-05T12:30:10.000Z",
+"acc": "0001437749-26-035086",
+"doc": "gne20260826_8k.htm",
+"sic": "4931"
+},
+"prior": {
+"cik": 1528356,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-06",
+"accepted": "2026-08-06T11:30:25.000Z",
+"acc": "0001437749-26-026047",
+"doc": "gne20260526_8k.htm",
+"sic": "4931"
+},
+"reused": null,
+"shares": 26069000.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-05"
+},
+{
+"morning": "2026-11-13",
+"ticker": "ANAB",
+"cik": 1370053,
+"filing": {
+"cik": 1370053,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-12",
+"accepted": "2026-11-12T21:21:33.000Z",
+"acc": "0001193125-26-458494",
+"doc": "anab-20260930.htm",
+"sic": "2834"
+},
+"prior": {
+"cik": 1370053,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-05-12",
+"accepted": "2026-05-12T20:20:06.000Z",
+"acc": "0001193125-26-219515",
+"doc": "anab-20260331.htm",
+"sic": "2834"
+},
+"reused": 0.689,
+"shares": 29100902.0,
+"cost_pct": 0.4,
+"bars_to": "2026-11-12"
+},
+{
+"morning": "2026-11-03",
+"ticker": "BRCC",
+"cik": 1891101,
+"filing": {
+"cik": 1891101,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-02",
+"accepted": "2026-11-02T21:16:09.000Z",
+"acc": "0001891101-26-000048",
+"doc": "brcc-20261102.htm",
+"sic": "2080"
+},
+"prior": {
+"cik": 1891101,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-03",
+"accepted": "2026-08-03T20:15:51.000Z",
+"acc": "0001891101-26-000037",
+"doc": "brcc-20260803.htm",
+"sic": "2080"
+},
+"reused": null,
+"shares": 117827656.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-02"
+},
+{
+"morning": "2026-11-05",
+"ticker": "ALG",
+"cik": 897077,
+"filing": {
+"cik": 897077,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-04",
+"accepted": "2026-11-04T21:39:11.000Z",
+"acc": "0000897077-26-000110",
+"doc": "alg-20260930.htm",
+"sic": "3523"
+},
+"prior": {
+"cik": 897077,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-08-03",
+"accepted": "2026-08-03T20:34:13.000Z",
+"acc": "0000897077-26-000092",
+"doc": "alg-20260630.htm",
+"sic": "3523"
+},
+"reused": 0.659,
+"shares": 12170965.0,
+"cost_pct": 0.4,
+"bars_to": "2026-11-04"
+},
+{
+"morning": "2026-11-16",
+"ticker": "OPTX",
+"cik": 1866816,
+"filing": {
+"cik": 1866816,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-13",
+"accepted": "2026-11-13T22:28:32.000Z",
+"acc": "0001493152-26-051866",
+"doc": "form10-q.htm",
+"sic": "3827"
+},
+"prior": {
+"cik": 1866816,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-08-10",
+"accepted": "2026-08-10T20:15:45.000Z",
+"acc": "0001493152-26-036869",
+"doc": "form10-q.htm",
+"sic": "3827"
+},
+"reused": 0.643,
+"shares": 40279878.0,
+"cost_pct": 0.75,
+"bars_to": "2026-11-13"
+},
+{
+"morning": "2026-11-18",
+"ticker": "ENR",
+"cik": 1632790,
+"filing": {
+"cik": 1632790,
+"form": "10-K",
+"kind": "report",
+"filed": "2026-11-17",
+"accepted": "2026-11-17T19:39:50.000Z",
+"acc": "0001632790-26-000113",
+"doc": "enr-20260930.htm",
+"sic": "3690"
+},
+"prior": {
+"cik": 1632790,
+"form": "10-K",
+"kind": "report",
+"filed": "2025-11-18",
+"accepted": "2025-11-18T22:12:36.000Z",
+"acc": "0001632790-25-000091",
+"doc": "enr-20250930.htm",
+"sic": "3690"
+},
+"reused": 0.797,
+"shares": 68483637.0,
+"cost_pct": 0.4,
+"bars_to": "2026-11-17"
+},
+{
+"morning": "2026-11-10",
+"ticker": "ESQ",
+"cik": 1531031,
+"filing": {
+"cik": 1531031,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-09",
+"accepted": "2026-11-09T20:45:35.000Z",
+"acc": "0001104659-26-124463",
+"doc": "esq-20260930x10q.htm",
+"sic": "6029"
+},
+"prior": {
+"cik": 1531031,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-08-10",
+"accepted": "2026-08-10T18:54:35.000Z",
+"acc": "0001104659-26-093295",
+"doc": "esq-20260630x10q.htm",
+"sic": "6029"
+},
+"reused": 0.519,
+"shares": 12104583.0,
+"cost_pct": 0.4,
+"bars_to": "2026-11-09"
+},
+{
+"morning": "2026-11-12",
+"ticker": "CCAP",
+"cik": 1633336,
+"filing": {
+"cik": 1633336,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-09",
+"accepted": "2026-11-09T21:10:15.000Z",
+"acc": "0001193125-26-453594",
+"doc": "ccap-20261109.htm",
+"sic": ""
+},
+"prior": {
+"cik": 1633336,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-10",
+"accepted": "2026-08-10T20:15:17.000Z",
+"acc": "0001193125-26-342415",
+"doc": "ccap-20260810.htm",
+"sic": ""
+},
+"reused": null,
+"shares": 36845952.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-11"
+},
+{
+"morning": "2026-11-06",
+"ticker": "GOLD",
+"cik": 1591588,
+"filing": {
+"cik": 1591588,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-05",
+"accepted": "2026-11-05T19:50:11.000Z",
+"acc": "0001193125-26-449473",
+"doc": "gold-20260930.htm",
+"sic": "5094"
+},
+"prior": {
+"cik": 1591588,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-05-11",
+"accepted": "2026-05-09T00:13:16.000Z",
+"acc": "0001193125-26-215252",
+"doc": "gold-20260331.htm",
+"sic": "5094"
+},
+"reused": 0.731,
+"shares": 28474036.0,
+"cost_pct": 0.4,
+"bars_to": "2026-11-05"
+},
+{
+"morning": "2026-11-09",
+"ticker": "SBET",
+"cik": 1981535,
+"filing": {
+"cik": 1981535,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-06",
+"accepted": "2026-11-06T21:30:58.000Z",
+"acc": "0001493152-26-050483",
+"doc": "form10-q.htm",
+"sic": "6199"
+},
+"prior": {
+"cik": 1981535,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-08-07",
+"accepted": "2026-08-07T20:45:55.000Z",
+"acc": "0001493152-26-036620",
+"doc": "form10-q.htm",
+"sic": "6199"
+},
+"reused": 0.583,
+"shares": 217223604.0,
+"cost_pct": 0.25,
+"bars_to": "2026-11-06"
+},
+{
+"morning": "2026-11-13",
+"ticker": "NPCE",
+"cik": 1528287,
+"filing": {
+"cik": 1528287,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-12",
+"accepted": "2026-11-12T21:07:12.000Z",
+"acc": "0001528287-26-000037",
+"doc": "npce-20261112.htm",
+"sic": "3841"
+},
+"prior": {
+"cik": 1528287,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-11",
+"accepted": "2026-08-11T20:07:42.000Z",
+"acc": "0001528287-26-000027",
+"doc": "npce-20260811.htm",
+"sic": "3841"
+},
+"reused": null,
+"shares": 34324274.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-12"
+},
+{
+"morning": "2026-11-09",
+"ticker": "FBLA",
+"cik": 2013639,
+"filing": {
+"cik": 2013639,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-06",
+"accepted": "2026-11-06T21:32:39.000Z",
+"acc": "0001193125-26-451943",
+"doc": "ck0002013639-20261106.htm",
+"sic": "6036"
+},
+"prior": {
+"cik": 2013639,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-07-28",
+"accepted": "2026-07-28T20:20:44.000Z",
+"acc": "0001193125-26-321038",
+"doc": "ck0002013639-20260728.htm",
+"sic": "6036"
+},
+"reused": null,
+"shares": 15948178.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-06"
+},
+{
+"morning": "2026-11-09",
+"ticker": "XRN",
+"cik": 1533615,
+"filing": {
+"cik": 1533615,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-06",
+"accepted": "2026-11-06T21:42:17.000Z",
+"acc": "0001628280-26-071748",
+"doc": "xrn-20260930.htm",
+"sic": "6798"
+},
+"prior": {
+"cik": 1533615,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-08-10",
+"accepted": "2026-08-10T20:06:01.000Z",
+"acc": "0001104659-26-093347",
+"doc": "xrn-20260630x10q.htm",
+"sic": "6798"
+},
+"reused": 0.571,
+"shares": 13237830.0,
+"cost_pct": 0.75,
+"bars_to": "2026-11-06"
+},
+{
+"morning": "2026-11-10",
+"ticker": "ETD",
+"cik": 896156,
+"filing": {
+"cik": 896156,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-09",
+"accepted": "2026-11-09T21:16:03.000Z",
+"acc": "0001437749-26-035894",
+"doc": "eth20260930_10q.htm",
+"sic": "2511"
+},
+"prior": {
+"cik": 896156,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-04-29",
+"accepted": "2026-04-29T20:31:10.000Z",
+"acc": "0001437749-26-013892",
+"doc": "eth20260331_10q.htm",
+"sic": "2511"
+},
+"reused": 0.681,
+"shares": 25446339.0,
+"cost_pct": 0.75,
+"bars_to": "2026-11-09"
+},
+{
+"morning": "2026-11-18",
+"ticker": "ELA",
+"cik": 701719,
+"filing": {
+"cik": 701719,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-16",
+"accepted": "2026-11-16T22:31:11.000Z",
+"acc": "0001104659-26-128592",
+"doc": "ela-20261116x8k.htm",
+"sic": "5944"
+},
+"prior": {
+"cik": 701719,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2022-05-04",
+"accepted": "2022-05-04T20:44:28.000Z",
+"acc": "0001654954-22-005994",
+"doc": "ela_8k.htm",
+"sic": "5944"
+},
+"reused": null,
+"shares": 25963476.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-17"
+},
+{
+"morning": "2026-11-12",
+"ticker": "APEI",
+"cik": 1201792,
+"filing": {
+"cik": 1201792,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-09",
+"accepted": "2026-11-09T21:05:20.000Z",
+"acc": "0001201792-26-000016",
+"doc": "apei-20260930.htm",
+"sic": "8200"
+},
+"prior": {
+"cik": 1201792,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-08-10",
+"accepted": "2026-08-10T20:06:26.000Z",
+"acc": "0001201792-26-000012",
+"doc": "apei-20260630.htm",
+"sic": "8200"
+},
+"reused": 0.742,
+"shares": 18301543.0,
+"cost_pct": 0.4,
+"bars_to": "2026-11-11"
+},
+{
+"morning": "2026-11-16",
+"ticker": "UTMD",
+"cik": 706698,
+"filing": {
+"cik": 706698,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-13",
+"accepted": "2026-11-13T20:47:28.000Z",
+"acc": "0001096906-26-001742",
+"doc": "utmd-20260930_10q.htm",
+"sic": "3841"
+},
+"prior": {
+"cik": 706698,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-08-12",
+"accepted": "2026-08-12T17:57:47.000Z",
+"acc": "0001096906-26-001210",
+"doc": "utmd-20260630_10q.htm",
+"sic": "3841"
+},
+"reused": 0.403,
+"shares": 3183818.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-13"
+},
+{
+"morning": "2026-11-10",
+"ticker": "OPI",
+"cik": 1456772,
+"filing": {
+"cik": 1456772,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-09",
+"accepted": "2026-11-09T21:25:24.000Z",
+"acc": "0001456772-26-000048",
+"doc": "opi-20261109.htm",
+"sic": "6500"
+},
+"prior": {
+"cik": 1456772,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-05",
+"accepted": "2026-08-05T21:21:55.000Z",
+"acc": "0001456772-26-000034",
+"doc": "opi-20260805.htm",
+"sic": "6500"
+},
+"reused": null,
+"shares": 21953577.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-09"
+},
+{
+"morning": "2026-11-11",
+"ticker": "CARL",
+"cik": 1794546,
+"filing": {
+"cik": 1794546,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-10",
+"accepted": "2026-11-10T21:05:17.000Z",
+"acc": "0001794546-26-000025",
+"doc": "carl-20261110.htm",
+"sic": "3841"
+},
+"prior": {
+"cik": 1794546,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-05",
+"accepted": "2026-08-05T20:05:16.000Z",
+"acc": "0001794546-26-000015",
+"doc": "carl-20260805.htm",
+"sic": "3841"
+},
+"reused": null,
+"shares": 27302743.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-10"
+},
+{
+"morning": "2026-11-10",
+"ticker": "INGN",
+"cik": 1294133,
+"filing": {
+"cik": 1294133,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-09",
+"accepted": "2026-11-09T21:06:39.000Z",
+"acc": "0001294133-26-000043",
+"doc": "ingn-20260930.htm",
+"sic": "3842"
+},
+"prior": {
+"cik": 1294133,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-08-07",
+"accepted": "2026-08-07T20:11:32.000Z",
+"acc": "0001294133-26-000034",
+"doc": "ingn-20260630.htm",
+"sic": "3842"
+},
+"reused": 0.612,
+"shares": 26538337.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-09"
+},
+{
+"morning": "2026-11-18",
+"ticker": "CLFD",
+"cik": 796505,
+"filing": {
+"cik": 796505,
+"form": "10-K",
+"kind": "report",
+"filed": "2026-11-17",
+"accepted": "2026-11-17T21:45:40.000Z",
+"acc": "0001171843-26-007524",
+"doc": "clfd20260930_10k.htm",
+"sic": "3661"
+},
+"prior": {
+"cik": 796505,
+"form": "10-K",
+"kind": "report",
+"filed": "2025-11-25",
+"accepted": "2025-11-25T22:10:58.000Z",
+"acc": "0001171843-25-007594",
+"doc": "clfd20250930_10k.htm",
+"sic": "3661"
+},
+"reused": 0.705,
+"shares": 13583955.0,
+"cost_pct": 0.75,
+"bars_to": "2026-11-17"
+},
+{
+"morning": "2026-11-11",
+"ticker": "REFI",
+"cik": 1867949,
+"filing": {
+"cik": 1867949,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-10",
+"accepted": "2026-11-10T12:00:47.000Z",
+"acc": "0001213900-26-117737",
+"doc": "ea0311244-8k425_chicago.htm",
+"sic": "6798"
+},
+"prior": {
+"cik": 1867949,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-11",
+"accepted": "2026-08-11T11:02:17.000Z",
+"acc": "0001213900-26-087484",
+"doc": "ea0301176-8k425_chicago.htm",
+"sic": "6798"
+},
+"reused": null,
+"shares": 25621146.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-10"
+},
+{
+"morning": "2026-11-16",
+"ticker": "BOC",
+"cik": 1494582,
+"filing": {
+"cik": 1494582,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-13",
+"accepted": "2026-11-13T21:29:42.000Z",
+"acc": "0001437749-26-036897",
+"doc": "bomn20261110_8k.htm",
+"sic": "6510"
+},
+"prior": {
+"cik": 1494582,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-13",
+"accepted": "2026-08-13T20:40:22.000Z",
+"acc": "0001437749-26-027715",
+"doc": "bomn20260807_8k.htm",
+"sic": "6510"
+},
+"reused": null,
+"shares": 30422794.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-13"
+},
+{
+"morning": "2026-11-05",
+"ticker": "SRI",
+"cik": 1043337,
+"filing": {
+"cik": 1043337,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-04",
+"accepted": "2026-11-04T22:21:57.000Z",
+"acc": "0001043337-26-000091",
+"doc": "sri-20261104.htm",
+"sic": "3714"
+},
+"prior": {
+"cik": 1043337,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-05",
+"accepted": "2026-08-05T21:03:54.000Z",
+"acc": "0001043337-26-000072",
+"doc": "sri-20260805.htm",
+"sic": "3714"
+},
+"reused": null,
+"shares": 28522874.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-04"
+},
+{
+"morning": "2026-11-18",
+"ticker": "LZB",
+"cik": 57131,
+"filing": {
+"cik": 57131,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-17",
+"accepted": "2026-11-17T21:22:17.000Z",
+"acc": "0000057131-26-000043",
+"doc": "lzb-20261024.htm",
+"sic": "2510"
+},
+"prior": {
+"cik": 57131,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-08-18",
+"accepted": "2026-08-18T20:20:21.000Z",
+"acc": "0000057131-26-000035",
+"doc": "lzb-20260725.htm",
+"sic": "2510"
+},
+"reused": 0.75,
+"shares": 39897378.0,
+"cost_pct": 0.4,
+"bars_to": "2026-11-17"
+},
+{
+"morning": "2026-11-19",
+"ticker": "FUBO",
+"cik": 1484769,
+"filing": {
+"cik": 1484769,
+"form": "10-K",
+"kind": "report",
+"filed": "2026-11-18",
+"accepted": "2026-11-17T22:33:58.000Z",
+"acc": "0001628280-26-074590",
+"doc": "fubo-20260930.htm",
+"sic": "7812"
+},
+"prior": {
+"cik": 1484769,
+"form": "10-K",
+"kind": "report",
+"filed": "2025-03-03",
+"accepted": "2025-03-03T21:10:45.000Z",
+"acc": "0001628280-25-009420",
+"doc": "fubo-20241231.htm",
+"sic": "7812"
+},
+"reused": 0.515,
+"shares": 32758090.0,
+"cost_pct": 0.4,
+"bars_to": "2026-11-18"
+},
+{
+"morning": "2026-11-20",
+"ticker": "CAL",
+"cik": 14707,
+"filing": {
+"cik": 14707,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-19",
+"accepted": "2026-11-19T22:24:08.000Z",
+"acc": "0001104659-26-130237",
+"doc": "cal-20261119x8k.htm",
+"sic": "3140"
+},
+"prior": {
+"cik": 14707,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-09-09",
+"accepted": "2026-09-09T11:49:15.000Z",
+"acc": "0000014707-26-000138",
+"doc": "cal-20260909x8k.htm",
+"sic": "3140"
+},
+"reused": null,
+"shares": 33589744.0,
+"cost_pct": 0.75,
+"bars_to": "2026-11-19"
+},
+{
+"morning": "2026-11-17",
+"ticker": "MPLT",
+"cik": 1770069,
+"filing": {
+"cik": 1770069,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-11-16",
+"accepted": "2026-11-16T12:20:48.000Z",
+"acc": "0001193125-26-462061",
+"doc": "mplt-20261116.htm",
+"sic": "2834"
+},
+"prior": {
+"cik": 1770069,
+"form": "8-K",
+"kind": "earnings",
+"filed": "2026-08-13",
+"accepted": "2026-08-13T20:51:37.000Z",
+"acc": "0001193125-26-349490",
+"doc": "d48818d8k.htm",
+"sic": "2834"
+},
+"reused": null,
+"shares": 42436326.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-16"
+},
+{
+"morning": "2026-11-11",
+"ticker": "GDLC",
+"cik": 1729997,
+"filing": {
+"cik": 1729997,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-10",
+"accepted": "2026-11-10T21:03:26.000Z",
+"acc": "0001729997-26-000004",
+"doc": "gdlc-20260930.htm",
+"sic": "6221"
+},
+"prior": {
+"cik": 1729997,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-05-05",
+"accepted": "2026-05-05T20:05:04.000Z",
+"acc": "0001193125-26-206337",
+"doc": "gdlc-20260331.htm",
+"sic": "6221"
+},
+"reused": 0.643,
+"shares": 12257400.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-10"
+},
+{
+"morning": "2026-11-23",
+"ticker": "DGII",
+"cik": 854775,
+"filing": {
+"cik": 854775,
+"form": "10-K",
+"kind": "report",
+"filed": "2026-11-20",
+"accepted": "2026-11-20T19:17:45.000Z",
+"acc": "0000854775-26-000031",
+"doc": "dgii-20260930.htm",
+"sic": "3576"
+},
+"prior": {
+"cik": 854775,
+"form": "10-K",
+"kind": "report",
+"filed": "2025-11-21",
+"accepted": "2025-11-21T18:08:53.000Z",
+"acc": "0000854775-25-000026",
+"doc": "dgii-20250930.htm",
+"sic": "3576"
+},
+"reused": 0.732,
+"shares": 37948123.0,
+"cost_pct": 0.25,
+"bars_to": "2026-11-20"
+},
+{
+"morning": "2026-11-05",
+"ticker": "STAA",
+"cik": 718937,
+"filing": {
+"cik": 718937,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-04",
+"accepted": "2026-11-04T21:07:39.000Z",
+"acc": "0000718937-26-000041",
+"doc": "staa-20261002.htm",
+"sic": "3851"
+},
+"prior": {
+"cik": 718937,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-08-12",
+"accepted": "2026-08-12T20:05:50.000Z",
+"acc": "0000718937-26-000037",
+"doc": "staa-20260703.htm",
+"sic": "3851"
+},
+"reused": 0.711,
+"shares": 50143984.0,
+"cost_pct": 0.4,
+"bars_to": "2026-11-04"
+},
+{
+"morning": "2026-11-04",
+"ticker": "DFH",
+"cik": 1825088,
+"filing": {
+"cik": 1825088,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-03",
+"accepted": "2026-11-03T20:19:45.000Z",
+"acc": "0001628280-26-069387",
+"doc": "dfh-20260930.htm",
+"sic": "1531"
+},
+"prior": {
+"cik": 1825088,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-07-30",
+"accepted": "2026-07-30T18:13:40.000Z",
+"acc": "0001628280-26-050969",
+"doc": "dfh-20260630.htm",
+"sic": "1531"
+},
+"reused": 0.677,
+"shares": 91299188.0,
+"cost_pct": 0.4,
+"bars_to": "2026-11-03"
+},
+{
+"morning": "2026-11-17",
+"ticker": "IDR",
+"cik": 1030192,
+"filing": {
+"cik": 1030192,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-16",
+"accepted": "2026-11-16T13:12:35.000Z",
+"acc": "0001654954-26-009817",
+"doc": "idr_10q.htm",
+"sic": "1040"
+},
+"prior": {
+"cik": 1030192,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-08-13",
+"accepted": "2026-08-13T10:37:25.000Z",
+"acc": "0001654954-26-007547",
+"doc": "idr_10q.htm",
+"sic": "1040"
+},
+"reused": 0.814,
+"shares": 15826170.0,
+"cost_pct": 0.75,
+"bars_to": "2026-11-16"
+},
+{
+"morning": "2026-11-11",
+"ticker": "MCFT",
+"cik": 1638290,
+"filing": {
+"cik": 1638290,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-10",
+"accepted": "2026-11-10T17:17:40.000Z",
+"acc": "0001193125-26-454931",
+"doc": "mcft-20261004.htm",
+"sic": "3730"
+},
+"prior": {
+"cik": 1638290,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-05-07",
+"accepted": "2026-05-07T16:53:48.000Z",
+"acc": "0001193125-26-211213",
+"doc": "mcft-20260329.htm",
+"sic": "3730"
+},
+"reused": 0.612,
+"shares": 16279890.0,
+"cost_pct": 0.75,
+"bars_to": "2026-11-10"
+},
+{
+"morning": "2026-11-06",
+"ticker": "TWIN",
+"cik": 100378,
+"filing": {
+"cik": 100378,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-11-04",
+"accepted": "2026-11-04T13:30:49.000Z",
+"acc": "0001437749-26-034771",
+"doc": "twin20260925_10q.htm",
+"sic": "3560"
+},
+"prior": {
+"cik": 100378,
+"form": "10-Q",
+"kind": "report",
+"filed": "2026-05-06",
+"accepted": "2026-05-06T12:31:41.000Z",
+"acc": "0001437749-26-015032",
+"doc": "twin20260327_10q.htm",
+"sic": "3560"
+},
+"reused": 0.616,
+"shares": 14538916.0,
+"cost_pct": 1.55,
+"bars_to": "2026-11-05"
+}
+]
