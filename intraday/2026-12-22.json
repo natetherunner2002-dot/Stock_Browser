@@ -91,11 +91,42 @@
     "CMCSA",
     "NVDA"
    ]
+  },
+  {
+   "at": "2026-12-22T17:12:48+00:00",
+   "window": "scan",
+   "triggers": [
+    {
+     "ticker": "CDNS",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.88,
+     "why": "moving -12.2% today, 3.9x its normal daily swing (3.1%)"
+    }
+   ],
+   "woken": [
+    {
+     "ticker": "CDNS",
+     "kinds": [
+      "stats"
+     ],
+     "cost_usd": 0.0955,
+     "run_id": "CDNS-2026-12-22-intraday-20261222T171303Z",
+     "trade_open": false,
+     "stopped": null
+    }
+   ],
+   "spend_usd": 0.095504,
+   "scanned": 514,
+   "headlines": 2,
+   "big_news": []
   }
  ],
  "woken": [
   "PAYX",
-  "NVDA"
+  "NVDA",
+  "CDNS"
  ],
- "last_news_check": "2026-12-22T16:17:11+00:00"
+ "last_news_check": "2026-12-22T17:12:48+00:00"
 }
