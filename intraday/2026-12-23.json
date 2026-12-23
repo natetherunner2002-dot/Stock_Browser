@@ -37,10 +37,20 @@
     "TDG",
     "WDAY"
    ]
+  },
+  {
+   "at": "2026-12-23T15:27:13+00:00",
+   "window": "scan",
+   "triggers": [],
+   "woken": [],
+   "spend_usd": 0.0,
+   "scanned": 514,
+   "headlines": 0,
+   "big_news": []
   }
  ],
  "woken": [
   "WDAY"
  ],
- "last_news_check": "2026-12-23T15:19:56+00:00"
+ "last_news_check": "2026-12-23T15:27:13+00:00"
 }
