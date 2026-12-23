@@ -1,41 +1,34 @@
 {
-  "open_orders": [
-    {
-      "symbol": "YUM",
-      "side": "sell",
-      "type": "stop",
-      "qty": "0.2931",
-      "stop_price": "145.44",
-      "tif": "day",
-      "status": "new",
-      "id": "taylor-d42019037830f57520634d1c-stop-20261223",
-      "created_at": "2026-12-23T14:32:03.357091426Z"
-    },
-    {
-      "symbol": "LH",
-      "side": "sell",
-      "type": "stop",
-      "qty": "0.1811",
-      "stop_price": "323.54",
-      "tif": "day",
-      "status": "new",
-      "id": "taylor-ab6df68e6169819dfe10d79b-stop-20261223",
-      "created_at": "2026-12-23T14:32:00.772099Z"
-    }
-  ],
+  "open_orders": [],
   "recent_orders": [
     {
+      "symbol": "SPY",
+      "type": "market",
+      "status": "filled",
+      "tif": "day",
+      "id": "taylor-core-202612231545-buy",
+      "created_at": "2026-12-23T20:46:02.010833Z"
+    },
+    {
+      "symbol": "LH",
+      "type": "market",
+      "status": "filled",
+      "tif": "day",
+      "id": "taylor-ab6df68e6169819dfe10d79b-exit",
+      "created_at": "2026-12-23T20:43:59.058963Z"
+    },
+    {
       "symbol": "YUM",
       "type": "stop",
-      "status": "new",
+      "status": "expired",
       "tif": "day",
       "id": "taylor-d42019037830f57520634d1c-stop-20261223",
-      "created_at": "2026-12-23T14:32:03.357091426Z"
+      "created_at": "2026-12-23T14:32:03.357091Z"
     },
     {
       "symbol": "LH",
       "type": "stop",
-      "status": "new",
+      "status": "canceled",
       "tif": "day",
       "id": "taylor-ab6df68e6169819dfe10d79b-stop-20261223",
       "created_at": "2026-12-23T14:32:00.772099Z"
@@ -167,31 +160,15 @@
       "tif": "day",
       "id": "taylor-ab6df68e6169819dfe10d79b-stop-20261216",
       "created_at": "2026-12-16T14:31:55.724044Z"
-    },
-    {
-      "symbol": "SPY",
-      "type": "market",
-      "status": "filled",
-      "tif": "day",
-      "id": "taylor-core-202612151542-buy",
-      "created_at": "2026-12-15T20:42:28.895862Z"
-    },
-    {
-      "symbol": "RJF",
-      "type": "market",
-      "status": "filled",
-      "tif": "day",
-      "id": "taylor-c6993677f9b6b8e5a2b3ac5c-exit",
-      "created_at": "2026-12-15T20:40:24.130667Z"
     }
   ],
-  "generated_at": "2026-12-23T15:15:46-05:00",
+  "generated_at": "2026-12-23T16:15:13-05:00",
   "baseline": "2026-12-09",
   "baseline_equity": 99995.14,
   "budget_usd": 1500.0,
   "spy_feed": "sip",
-  "account_equity": 100012.7,
-  "today_priced_at": "live",
+  "account_equity": 100015.83,
+  "today_priced_at": "close",
   "days": [
     {
       "date": "2026-12-09",
@@ -285,35 +262,28 @@
     },
     {
       "date": "2026-12-23",
-      "equity": 100012.7,
-      "book_pnl_usd": 17.56,
-      "book_pct": 1.171,
-      "spy_close": 733.18,
-      "spy_pct": 1.492,
-      "edge_pct": -0.322
+      "equity": 100015.19,
+      "book_pnl_usd": 20.05,
+      "book_pct": 1.337,
+      "spy_close": 734.44,
+      "spy_pct": 1.667,
+      "edge_pct": -0.33
     }
   ],
   "positions": [
     {
-      "symbol": "LH",
-      "qty": "0.1811",
-      "value": 68.707076,
-      "unrealized_pl": -0.226104,
-      "change_today_pct": 0.11
-    },
-    {
       "symbol": "SPY",
-      "qty": "1.894872723",
-      "value": 1389.282783,
-      "unrealized_pl": 21.572055,
-      "change_today_pct": 0.61
+      "qty": "1.977151773",
+      "value": 1452.732037,
+      "unrealized_pl": 24.68131,
+      "change_today_pct": 0.83
     },
     {
       "symbol": "YUM",
       "qty": "0.2931",
-      "value": 48.57986,
-      "unrealized_pl": -1.573653,
-      "change_today_pct": 0.89
+      "value": 48.575463,
+      "unrealized_pl": -1.57805,
+      "change_today_pct": 0.88
     }
   ],
   "fills_since_baseline": [
@@ -468,6 +438,22 @@
       "price": "728.278",
       "at": "2026-12-22T14:31:57.903665Z",
       "id": "taylor-core-202612220931-sell"
+    },
+    {
+      "symbol": "LH",
+      "side": "sell",
+      "qty": "0.1811",
+      "price": "379.528",
+      "at": "2026-12-23T20:43:59.062488Z",
+      "id": "taylor-ab6df68e6169819dfe10d79b-exit"
+    },
+    {
+      "symbol": "SPY",
+      "side": "buy",
+      "qty": "0.08227905",
+      "price": "733.358",
+      "at": "2026-12-23T20:46:02.01503Z",
+      "id": "taylor-core-202612231545-buy"
     }
   ]
 }
