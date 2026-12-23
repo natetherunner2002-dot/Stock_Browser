@@ -102,10 +102,48 @@
    "scanned": 514,
    "headlines": 0,
    "big_news": []
+  },
+  {
+   "at": "2026-12-23T19:19:56+00:00",
+   "window": "scan",
+   "triggers": [
+    {
+     "ticker": "SYY",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.97,
+     "why": "breaking news (acquisition): Woolco Foods Positions as Regional Alternative Following Sysco's Acquisition of Jetro Restaurant Depot; stock +1.6%"
+    }
+   ],
+   "woken": [
+    {
+     "ticker": "SYY",
+     "kinds": [
+      "news"
+     ],
+     "cost_usd": 0.1265,
+     "run_id": "SYY-2026-12-23-intraday-20261223T191958Z",
+     "trade_open": false,
+     "stopped": null
+    }
+   ],
+   "spend_usd": 0.126516,
+   "scanned": 514,
+   "headlines": 31,
+   "big_news": [
+    "COF",
+    "GS",
+    "LDOS",
+    "PANW",
+    "SYY",
+    "VST"
+   ]
   }
  ],
  "woken": [
-  "WDAY"
+  "WDAY",
+  "SYY"
  ],
- "last_news_check": "2026-12-23T18:22:41+00:00"
+ "last_news_check": "2026-12-23T19:19:56+00:00"
 }
