@@ -149,11 +149,23 @@
    "scanned": 514,
    "headlines": 0,
    "big_news": []
+  },
+  {
+   "at": "2026-12-23T20:03:40+00:00",
+   "window": "late",
+   "triggers": [],
+   "woken": [],
+   "spend_usd": 0.0,
+   "scanned": 514,
+   "headlines": 2,
+   "big_news": [
+    "MSFT"
+   ]
   }
  ],
  "woken": [
   "WDAY",
   "SYY"
  ],
- "last_news_check": "2026-12-23T19:22:12+00:00"
+ "last_news_check": "2026-12-23T20:03:40+00:00"
 }
