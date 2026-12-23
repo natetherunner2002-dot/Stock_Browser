@@ -1,0 +1,46 @@
+{
+ "day": "2026-12-23",
+ "runs": [
+  {
+   "at": "2026-12-23T15:19:56+00:00",
+   "window": "scan",
+   "triggers": [
+    {
+     "ticker": "WDAY",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.89,
+     "why": "breaking news (partnership): Achievers Expands Partnership with Workday to Launch Workday Recognition; stock -1.7%"
+    }
+   ],
+   "woken": [
+    {
+     "ticker": "WDAY",
+     "kinds": [
+      "news"
+     ],
+     "cost_usd": 0.1056,
+     "run_id": "WDAY-2026-12-23-intraday-20261223T151959Z",
+     "trade_open": false,
+     "stopped": null
+    }
+   ],
+   "spend_usd": 0.105552,
+   "scanned": 514,
+   "headlines": 19,
+   "big_news": [
+    "MCK",
+    "MO",
+    "PANW",
+    "SYY",
+    "TDG",
+    "WDAY"
+   ]
+  }
+ ],
+ "woken": [
+  "WDAY"
+ ],
+ "last_news_check": "2026-12-23T15:19:56+00:00"
+}
