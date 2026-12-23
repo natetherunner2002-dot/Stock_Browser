@@ -13,3 +13,4 @@
 {"at": "2026-12-22T23:08:37Z", "cost_usd": 0.053168, "agent": "Patrick", "task": "rate_sheet", "model": "claude-opus-5-5", "input_tokens": 6477, "output_tokens": 1363}
 {"at": "2026-12-22T23:10:09Z", "cost_usd": 0.096792, "agent": "Quinn", "task": "read_filing", "model": "claude-opus-5-6", "input_tokens": 20923, "output_tokens": 655}
 {"at": "2026-12-22T23:10:20Z", "cost_usd": 0.05674, "agent": "Quinn", "task": "read_filing", "model": "claude-opus-5-6", "input_tokens": 9275, "output_tokens": 982}
+{"at": "2026-12-23T13:37:25Z", "cost_usd": 0.1087, "agent": "QuinnSmall", "task": "read_filing", "model": "claude-opus-5-6", "input_tokens": 23305, "output_tokens": 774}
