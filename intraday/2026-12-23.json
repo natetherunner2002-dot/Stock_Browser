@@ -70,10 +70,22 @@
    "scanned": 514,
    "headlines": 1,
    "big_news": []
+  },
+  {
+   "at": "2026-12-23T17:39:04+00:00",
+   "window": "scan",
+   "triggers": [],
+   "woken": [],
+   "spend_usd": 0.0,
+   "scanned": 514,
+   "headlines": 2,
+   "big_news": [
+    "EQT"
+   ]
   }
  ],
  "woken": [
   "WDAY"
  ],
- "last_news_check": "2026-12-23T16:59:41+00:00"
+ "last_news_check": "2026-12-23T17:39:04+00:00"
 }
