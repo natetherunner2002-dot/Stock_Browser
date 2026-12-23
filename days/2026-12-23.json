@@ -1,0 +1,331 @@
+{
+ "day": "2026-12-23",
+ "ran_at": "2026-12-23T12:57:51+00:00",
+ "settled": [
+  {
+   "ticker": "COIN",
+   "run_id": "COIN-2026-12-21-20261222T130203Z",
+   "trade": false,
+   "outcome": {
+    "ticker": "COIN",
+    "entry_usd": 96.82,
+    "close_usd": 97.12,
+    "return_pct": 0.31,
+    "benchmark_return_pct": -0.401,
+    "excess_return_pct": 0.71,
+    "events_after": [],
+    "open_usd": 96.33,
+    "proposed_trade_pnl_usd": -0.0,
+    "trade_return_pct": -0.82,
+    "date": "2026-12-22"
+   },
+   "scores": {
+    "Clayton": {
+     "actual_direction": "up",
+     "direction_correct": true,
+     "forecast_error_usd": -0.3,
+     "return_error_pct": -0.22,
+     "brier": 0.2601,
+     "vote": "no",
+     "vote_correct": true
+    },
+    "Patrick": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.2209
+    },
+    "Matthew": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.2025
+    }
+   }
+  },
+  {
+   "ticker": "JBL",
+   "run_id": "JBL-2026-12-21-20261222T130357Z",
+   "trade": false,
+   "outcome": {
+    "ticker": "JBL",
+    "entry_usd": 311.52,
+    "close_usd": 298.66,
+    "return_pct": -4.13,
+    "benchmark_return_pct": -0.401,
+    "excess_return_pct": -3.73,
+    "events_after": [],
+    "open_usd": 303.67,
+    "proposed_trade_pnl_usd": -0.8,
+    "trade_return_pct": -1.65,
+    "date": "2026-12-22"
+   },
+   "scores": {
+    "Clayton": {
+     "actual_direction": "down",
+     "direction_correct": false,
+     "forecast_error_usd": 12.86,
+     "return_error_pct": 4.3,
+     "brier": 0.2401,
+     "vote": "no",
+     "vote_correct": true
+    },
+    "Patrick": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.25
+    },
+    "Matthew": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.1764
+    }
+   }
+  },
+  {
+   "ticker": "TROW",
+   "run_id": "TROW-2026-12-21-20261222T130558Z",
+   "trade": false,
+   "outcome": {
+    "ticker": "TROW",
+    "entry_usd": 94.05,
+    "close_usd": 93.95,
+    "return_pct": -0.11,
+    "benchmark_return_pct": -0.401,
+    "excess_return_pct": 0.29,
+    "events_after": [],
+    "open_usd": 94.12,
+    "proposed_trade_pnl_usd": 0.0,
+    "trade_return_pct": 0.18,
+    "date": "2026-12-22"
+   },
+   "scores": {
+    "Clayton": {
+     "actual_direction": "flat",
+     "direction_correct": false,
+     "forecast_error_usd": 0.1,
+     "return_error_pct": 0.17,
+     "brier": 0.2116,
+     "vote": "no",
+     "vote_correct": true
+    },
+    "Patrick": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.2025
+    },
+    "Matthew": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.2304
+    }
+   }
+  }
+ ],
+ "decided": [
+  {
+   "ticker": "NVDA",
+   "run_id": "NVDA-2026-12-22-20261223T130109Z",
+   "as_of": "2026-12-22",
+   "proposal": {
+    "symbol": "NVDA",
+    "side": "BUY",
+    "qty": 0.3706,
+    "entry_usd": 134.91,
+    "horizon": "next session close",
+    "why": "research is neutral, so following Clayton's stats (up)",
+    "stop_loss_pct": 5.0,
+    "hold_days": 1,
+    "size_usd": 50.0,
+    "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 48% on average)"
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (35% confident): Only a coin-flip stats call (historically money-losing alone), unconfirmed headlines, bear regime, no tested setup. No real edge."
+    },
+    "Matthew": {
+     "worth_voting": false,
+     "reason": "Pass (35% confident): Unverified headlines, no matching tested setup, and an inconsistent forecast leave insufficient evidence for a meaningful vote."
+    },
+    "Clayton": {
+     "worth_voting": true,
+     "reason": "Stats make a call: buy (up, p=51%)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "no",
+     "reason": "The case is a coin flip at best. Clayton's +0.33% at p=0.51 is only 0.068 vols, and his forecast-only calls lost money in backtest (-0.15%/trade, 47% wins). The target equals the entry, no tested setup applies, and the regime is bear. The headlines are unverified and partly negative (Warren/DOJ, smuggling, prudent 2027 spending). Daily vol of 3.6-4.8% makes the -5% stop reachable in one session. My honest odds are ~47% with slightly negative EV. Even counting my low yes rate, a borderline idea still needs a positive edge, and this one doesn't have it. Revisit if Dillon confirms SpaceX."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "No tested setup establishes an edge, and the reported forecast-only backtest lost money. The +0.33% forecast conflicts with the unchanged target; headlines are unverified and may be priced in. A rebound is possible, but the 5% stop can trigger before recovery or fill worse after a gap. Verify the news and reconcile the forecast before entering, including a starter."
+    },
+    "Clayton": {
+     "vote": "yes",
+     "reason": "Stats call it: buy (up +0.33%, p=51%)."
+    }
+   },
+   "trade_open": false,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.33,
+    "probability": 0.51
+   }
+  },
+  {
+   "ticker": "BA",
+   "run_id": "BA-2026-12-22-20261223T130255Z",
+   "as_of": "2026-12-22",
+   "proposal": {
+    "symbol": "BA",
+    "side": "BUY",
+    "qty": 0.3105,
+    "entry_usd": 161.01,
+    "horizon": "next session close",
+    "why": "research leans positive (+1 net signals)",
+    "stop_loss_pct": 5.0,
+    "hold_days": 1,
+    "size_usd": 50.0,
+    "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 44% on average)"
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (30% confident): No tested setup, the stats model abstains near a coin flip, and the catalysts are unconfirmed headlines likely already priced in after a +7% week. There is no edge to vote on."
+    },
+    "Matthew": {
+     "worth_voting": false,
+     "reason": "Pass (34% confident): The headlines are unverified, no tested setup applies, and the estimated edge is negligible relative to costs and forecast uncertainty."
+    },
+    "Clayton": {
+     "worth_voting": false,
+     "reason": "Sitting out: BA leans +0.06% (up, p=0.47), target $161.01 (no change), 50% range $158.69 to $163.51; vol 2.22%/day; abstain (0.026 vols, needs 0.05)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "no",
+     "reason": "I hold about 45% that this makes money, which is below breakeven after costs. The EVA and SOCOM deals are only repeated headlines, not verified or dated, and the +7.2% week likely already prices them in. Clayton abstains (0.026 vols vs 0.05 needed, p=0.47), there's no tested setup, and it's a bear regime. My low yes rate isn't a reason to back a sub-50% trade; borderline practice trades should at least lean positive. I'd also skip the small starter: a smaller size loses less but doesn't create an edge."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "The model abstains with only a 0.06% expected gain before costs, and no tested setup establishes an edge. The reported catalysts remain unverified and may already be priced in after BA's 7.2% weekly rise. Verified, fresh news could drive gains, but a 5% stop can slip on a gap. My estimated 42% chance of profit after costs is uncertain; even a small starter lacks a demonstrated advantage."
+    },
+    "Clayton": {
+     "vote": "no",
+     "reason": "Stats lean up (+0.06%) but too weakly to make a call."
+    }
+   },
+   "trade_open": false,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.06,
+    "probability": 0.47
+   }
+  },
+  {
+   "ticker": "AWK",
+   "run_id": "AWK-2026-12-22-20261223T130442Z",
+   "as_of": "2026-12-22",
+   "proposal": {
+    "symbol": "AWK",
+    "side": "BUY",
+    "qty": 0.3263,
+    "entry_usd": 153.22,
+    "horizon": "next session close",
+    "why": "research leans positive (+1 net signals)",
+    "stop_loss_pct": 5.0,
+    "hold_days": 1,
+    "size_usd": 50.0,
+    "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 47% on average)"
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (35% confident): Catalyst is immaterial (~0.2% of revenue), routine and likely priced in. Stats are flat and abstain, with no tested setup. There is no real edge for a one-day hold."
+    },
+    "Matthew": {
+     "worth_voting": false,
+     "reason": "Pass (39% confident): The catalyst is unconfirmed, its incremental value and timing are unclear, and no tested setup supports the trade. Ask Dillon to verify the announcement and Clayton to reconcile the forecast."
+    },
+    "Clayton": {
+     "worth_voting": false,
+     "reason": "Sitting out: AWK leans -0.05% (down, p=0.44), target $153.22 (no change), 50% range $151.78 to $154.51; vol 1.32%/day; abstain (0.036 vols, needs 0.05)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "no",
+     "reason": "I argued for it, but Matthew's case is stronger. The $8M approval is about 0.2% of revenue, is unverified beyond the headline, and is likely priced in. Clayton leans slightly down (p=0.44) and abstains, and there is no tested setup. The defensive and dip tailwinds are mild, not an edge. I put the odds at 46%, with a near-zero expected move that costs turn negative. My low yes rate is noted, but this is not a borderline idea worth practicing on. A small starter doesn't fix a sub-50% trade. I'd revisit if the approval is verified as new and better than expected."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "The approval headline is unverified and its surprise value is unknown; the reported $8 million increase is small relative to company revenue. Clayton\u2019s slight negative forecast is too weak for a call, and no tested AWK-specific setup establishes an edge after costs. Defensive positioning could help, but a 5% stop does not guarantee execution at that price. Estimated chance of profit: 47%."
+    },
+    "Clayton": {
+     "vote": "no",
+     "reason": "Stats point down (-0.05%), not up."
+    }
+   },
+   "trade_open": false,
+   "clayton": {
+    "direction": "down",
+    "expected_return_pct": -0.05,
+    "probability": 0.44
+   }
+  }
+ ],
+ "report_card": {
+  "Patrick": "B",
+  "Matthew": "I",
+  "Clayton": "D",
+  "Cameron": "F",
+  "Dillon": "D",
+  "Taylor": "B"
+ },
+ "lessons": {
+  "version": 3,
+  "active": {
+   "Cameron": [
+    "In 5 recent rounds where most of what you found was speculation or unvetted accounts, the side it pointed to lost. Say plainly when the conversation is mostly hype, and keep the finding neutral unless a trusted source confirms it."
+   ]
+  },
+  "clayton_z_call": 0.05,
+  "changes": []
+ },
+ "stopped": null,
+ "costs_usd": {
+  "Cameron": 0.0,
+  "Patrick": 0.2573,
+  "Claude_final_calls": 0.1301,
+  "Patrick_reviews_part": 0.0
+ },
+ "claude_total_spent_usd": 3.6561,
+ "matthew_openai": {
+  "completed_calls": 15,
+  "reserved_usd": 0.343222,
+  "total_reserved_usd": 1.212995
+ },
+ "paper_learning": {
+  "Patrick": {
+   "opportunities": 3,
+   "ballots": 3,
+   "backed": 0,
+   "settled_ballots": 3,
+   "correct": 3
+  },
+  "Matthew": {
+   "opportunities": 3,
+   "ballots": 3,
+   "backed": 0,
+   "settled_ballots": 3,
+   "correct": 3
+  }
+ }
+}

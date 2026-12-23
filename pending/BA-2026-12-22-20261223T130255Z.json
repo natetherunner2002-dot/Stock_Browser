@@ -1,0 +1,1212 @@
+{
+ "status": "pending",
+ "run_id": "BA-2026-12-22-20261223T130255Z",
+ "case": {
+  "case_id": "BA-2026-12-22",
+  "ticker": "BA",
+  "source": "Alpaca market data (real)",
+  "as_of": "2026-12-22",
+  "horizon": "next session close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.05,
+  "prior_closes_usd": [
+   156.35,
+   161.18,
+   161.01
+  ],
+  "price_history_usd": [
+   198.73,
+   200.76,
+   204.39,
+   205.54,
+   206.73,
+   206.36,
+   208.28,
+   214.09,
+   216.87,
+   216.91,
+   218.32,
+   216.44,
+   217.34,
+   218.49,
+   217.1,
+   227.72,
+   228.12,
+   229.78,
+   228.07,
+   227.33,
+   234.42,
+   239.78,
+   244.63,
+   242.47,
+   247.64,
+   247.67,
+   248.93,
+   250.02,
+   251.4,
+   252.11,
+   248.55,
+   244.55,
+   241.65,
+   234.07,
+   233.84,
+   233.0,
+   233.03,
+   235.88,
+   236.94,
+   243.06,
+   244.73,
+   242.61,
+   236.4,
+   239.31,
+   242.97,
+   244.09,
+   238.84,
+   233.73,
+   231.91,
+   230.48,
+   233.36,
+   230.36,
+   229.3,
+   227.51,
+   229.55,
+   224.01,
+   227.3,
+   222.09,
+   231.06,
+   225.03,
+   217.73,
+   214.1,
+   204.83,
+   209.9,
+   213.48,
+   210.87,
+   205.99,
+   201.13,
+   195.15,
+   198.46,
+   196.43,
+   199.59,
+   194.45,
+   190.56,
+   189.16,
+   199.09,
+   207.31,
+   208.31,
+   212.34,
+   210.06,
+   217.8,
+   220.04,
+   217.62,
+   222.13,
+   223.75,
+   224.04,
+   218.88,
+   223.38,
+   225.11,
+   219.17,
+   231.27,
+   234.18,
+   232.49,
+   231.36,
+   230.7,
+   224.08,
+   228.94,
+   227.4,
+   221.3,
+   224.35,
+   229.87,
+   230.88,
+   237.4,
+   238.23,
+   236.91,
+   240.57,
+   229.3,
+   220.53,
+   220.63,
+   215.09,
+   222.04,
+   219.59,
+   219.03,
+   218.9,
+   224.44,
+   228.74,
+   231.2,
+   224.33,
+   217.69,
+   210.64,
+   217.35,
+   215.43,
+   215.92,
+   214.56,
+   209.05,
+   221.57,
+   219.12,
+   229.02,
+   227.34,
+   225.58,
+   222.74,
+   220.88,
+   216.75,
+   220.2,
+   218.19,
+   217.34,
+   214.6,
+   216.48,
+   218.61,
+   226.37,
+   234.45,
+   231.61,
+   224.9,
+   223.13,
+   222.22,
+   215.49,
+   217.24,
+   218.05,
+   214.34,
+   214.12,
+   209.52,
+   204.77,
+   208.71,
+   209.2,
+   209.49,
+   211.46,
+   221.51,
+   214.03,
+   220.92,
+   216.2,
+   233.41,
+   237.12,
+   240.22,
+   232.15,
+   234.52,
+   232.8,
+   233.13,
+   231.24,
+   230.39,
+   231.7,
+   226.04,
+   222.94,
+   222.26,
+   215.08,
+   214.2,
+   210.48,
+   211.09,
+   212.06,
+   209.85,
+   209.74,
+   207.75,
+   205.57,
+   208.82,
+   210.53,
+   212.19,
+   210.74,
+   206.49,
+   204.95,
+   210.48,
+   210.29,
+   209.62,
+   202.0,
+   197.03,
+   198.27,
+   201.1,
+   197.78,
+   199.86,
+   196.86,
+   198.09,
+   184.26,
+   187.75,
+   186.07,
+   192.42,
+   193.56,
+   192.73,
+   189.85,
+   188.3,
+   187.74,
+   190.45,
+   189.5,
+   186.54,
+   184.58,
+   188.74,
+   190.07,
+   191.37,
+   190.32,
+   192.27,
+   187.53,
+   188.28,
+   188.14,
+   168.06,
+   166.98,
+   172.69,
+   171.57,
+   175.45,
+   173.28,
+   176.98,
+   172.47,
+   173.4,
+   172.41,
+   173.37,
+   174.55,
+   171.53,
+   171.52,
+   165.21,
+   163.94,
+   162.9,
+   160.55,
+   155.94,
+   162.36,
+   163.54,
+   164.51,
+   167.21,
+   171.0,
+   173.57,
+   172.9,
+   173.54,
+   169.46,
+   165.01,
+   163.92,
+   162.38,
+   158.06,
+   159.87,
+   151.2,
+   150.17,
+   150.49,
+   152.25,
+   156.35,
+   161.18,
+   161.01
+  ],
+  "benchmark_history_usd": [
+   686.28,
+   693.85,
+   716.73,
+   727.31,
+   731.55,
+   728.62
+  ],
+  "research": [
+   {
+    "agent": "Dillon",
+    "ticker": "BA",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-23T11:31:52Z",
+    "finding": "EVA Airways Signs $6.76 Billion Deal for 16 Boeing 787-9 Aircraft. Taiwanese carrier EVA Airways has entered into a $6.76 billion agreement to purchase 16 Boeing 787-9 jetliners.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "EVA Airways Signs $6.76 Billion Deal for 16 Boeing 787-9 Aircraft",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://www.marketscreener.com/news/taiwan-s-eva-airways-signs-6-76-billion-boeing-jet-deal-ce7959dadd81f520"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "BA",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-23T01:02:52Z",
+    "finding": "Boeing Unit Awarded $913 Million US Special Operations Command Contract. A Boeing business unit has secured a $913 million contract from the U.S. Special Operations Command.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Boeing Unit Awarded $913 Million US Special Operations Command Contract",
+    "about": "company",
+    "lean": 1,
+    "links": [
+     "https://www.marketscreener.com/news/boeing-unit-wins-913-million-us-special-operations-command-contract-ce7959dadb89f121"
+    ]
+   }
+  ],
+  "team": {
+   "lane": "news",
+   "why": "real news: contract, deal",
+   "findings": {
+    "Clayton": {
+     "r5": 7.22,
+     "r20": -0.83,
+     "avg_move": 1.56,
+     "vs_sma20": -0.84,
+     "text": "$161.01: +7.2% over 5 days, -0.8% over 20, -0.8% vs its 20-day average, moves about 1.6% a day"
+    },
+    "Dillon": {
+     "news": true,
+     "headlines": 2,
+     "words": [
+      "contract",
+      "deal"
+     ],
+     "text": "2 headline(s), real news (contract, deal): EVA Airways Signs $6.76 Billion Deal for 16 Boeing 787-9 Aircraft. Taiwanese carrier EVA Airways has entered into a $6.76 billion agreement to purchase 16 Boein"
+    },
+    "Setups": {
+     "setup": null,
+     "text": "no tested setup"
+    }
+   },
+   "regime_line": "Market regime today: bear."
+  }
+ },
+ "pub": {
+  "case_id": "BA-2026-12-22",
+  "ticker": "BA",
+  "source": "Alpaca market data (real)",
+  "as_of": "2026-12-22",
+  "horizon": "next session close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.05,
+  "prior_closes_usd": [
+   156.35,
+   161.18,
+   161.01
+  ],
+  "price_history_usd": [
+   198.73,
+   200.76,
+   204.39,
+   205.54,
+   206.73,
+   206.36,
+   208.28,
+   214.09,
+   216.87,
+   216.91,
+   218.32,
+   216.44,
+   217.34,
+   218.49,
+   217.1,
+   227.72,
+   228.12,
+   229.78,
+   228.07,
+   227.33,
+   234.42,
+   239.78,
+   244.63,
+   242.47,
+   247.64,
+   247.67,
+   248.93,
+   250.02,
+   251.4,
+   252.11,
+   248.55,
+   244.55,
+   241.65,
+   234.07,
+   233.84,
+   233.0,
+   233.03,
+   235.88,
+   236.94,
+   243.06,
+   244.73,
+   242.61,
+   236.4,
+   239.31,
+   242.97,
+   244.09,
+   238.84,
+   233.73,
+   231.91,
+   230.48,
+   233.36,
+   230.36,
+   229.3,
+   227.51,
+   229.55,
+   224.01,
+   227.3,
+   222.09,
+   231.06,
+   225.03,
+   217.73,
+   214.1,
+   204.83,
+   209.9,
+   213.48,
+   210.87,
+   205.99,
+   201.13,
+   195.15,
+   198.46,
+   196.43,
+   199.59,
+   194.45,
+   190.56,
+   189.16,
+   199.09,
+   207.31,
+   208.31,
+   212.34,
+   210.06,
+   217.8,
+   220.04,
+   217.62,
+   222.13,
+   223.75,
+   224.04,
+   218.88,
+   223.38,
+   225.11,
+   219.17,
+   231.27,
+   234.18,
+   232.49,
+   231.36,
+   230.7,
+   224.08,
+   228.94,
+   227.4,
+   221.3,
+   224.35,
+   229.87,
+   230.88,
+   237.4,
+   238.23,
+   236.91,
+   240.57,
+   229.3,
+   220.53,
+   220.63,
+   215.09,
+   222.04,
+   219.59,
+   219.03,
+   218.9,
+   224.44,
+   228.74,
+   231.2,
+   224.33,
+   217.69,
+   210.64,
+   217.35,
+   215.43,
+   215.92,
+   214.56,
+   209.05,
+   221.57,
+   219.12,
+   229.02,
+   227.34,
+   225.58,
+   222.74,
+   220.88,
+   216.75,
+   220.2,
+   218.19,
+   217.34,
+   214.6,
+   216.48,
+   218.61,
+   226.37,
+   234.45,
+   231.61,
+   224.9,
+   223.13,
+   222.22,
+   215.49,
+   217.24,
+   218.05,
+   214.34,
+   214.12,
+   209.52,
+   204.77,
+   208.71,
+   209.2,
+   209.49,
+   211.46,
+   221.51,
+   214.03,
+   220.92,
+   216.2,
+   233.41,
+   237.12,
+   240.22,
+   232.15,
+   234.52,
+   232.8,
+   233.13,
+   231.24,
+   230.39,
+   231.7,
+   226.04,
+   222.94,
+   222.26,
+   215.08,
+   214.2,
+   210.48,
+   211.09,
+   212.06,
+   209.85,
+   209.74,
+   207.75,
+   205.57,
+   208.82,
+   210.53,
+   212.19,
+   210.74,
+   206.49,
+   204.95,
+   210.48,
+   210.29,
+   209.62,
+   202.0,
+   197.03,
+   198.27,
+   201.1,
+   197.78,
+   199.86,
+   196.86,
+   198.09,
+   184.26,
+   187.75,
+   186.07,
+   192.42,
+   193.56,
+   192.73,
+   189.85,
+   188.3,
+   187.74,
+   190.45,
+   189.5,
+   186.54,
+   184.58,
+   188.74,
+   190.07,
+   191.37,
+   190.32,
+   192.27,
+   187.53,
+   188.28,
+   188.14,
+   168.06,
+   166.98,
+   172.69,
+   171.57,
+   175.45,
+   173.28,
+   176.98,
+   172.47,
+   173.4,
+   172.41,
+   173.37,
+   174.55,
+   171.53,
+   171.52,
+   165.21,
+   163.94,
+   162.9,
+   160.55,
+   155.94,
+   162.36,
+   163.54,
+   164.51,
+   167.21,
+   171.0,
+   173.57,
+   172.9,
+   173.54,
+   169.46,
+   165.01,
+   163.92,
+   162.38,
+   158.06,
+   159.87,
+   151.2,
+   150.17,
+   150.49,
+   152.25,
+   156.35,
+   161.18,
+   161.01
+  ],
+  "benchmark_history_usd": [
+   686.28,
+   693.85,
+   716.73,
+   727.31,
+   731.55,
+   728.62
+  ],
+  "research": [
+   {
+    "agent": "Dillon",
+    "ticker": "BA",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-23T11:31:52Z",
+    "finding": "EVA Airways Signs $6.76 Billion Deal for 16 Boeing 787-9 Aircraft. Taiwanese carrier EVA Airways has entered into a $6.76 billion agreement to purchase 16 Boeing 787-9 jetliners.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "EVA Airways Signs $6.76 Billion Deal for 16 Boeing 787-9 Aircraft",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://www.marketscreener.com/news/taiwan-s-eva-airways-signs-6-76-billion-boeing-jet-deal-ce7959dadd81f520"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "BA",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-23T01:02:52Z",
+    "finding": "Boeing Unit Awarded $913 Million US Special Operations Command Contract. A Boeing business unit has secured a $913 million contract from the U.S. Special Operations Command.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Boeing Unit Awarded $913 Million US Special Operations Command Contract",
+    "about": "company",
+    "lean": 1,
+    "links": [
+     "https://www.marketscreener.com/news/boeing-unit-wins-913-million-us-special-operations-command-contract-ce7959dadb89f121"
+    ]
+   }
+  ],
+  "team": {
+   "lane": "news",
+   "why": "real news: contract, deal",
+   "findings": {
+    "Clayton": {
+     "r5": 7.22,
+     "r20": -0.83,
+     "avg_move": 1.56,
+     "vs_sma20": -0.84,
+     "text": "$161.01: +7.2% over 5 days, -0.8% over 20, -0.8% vs its 20-day average, moves about 1.6% a day"
+    },
+    "Dillon": {
+     "news": true,
+     "headlines": 2,
+     "words": [
+      "contract",
+      "deal"
+     ],
+     "text": "2 headline(s), real news (contract, deal): EVA Airways Signs $6.76 Billion Deal for 16 Boeing 787-9 Aircraft. Taiwanese carrier EVA Airways has entered into a $6.76 billion agreement to purchase 16 Boein"
+    },
+    "Setups": {
+     "setup": null,
+     "text": "no tested setup"
+    }
+   },
+   "regime_line": "Market regime today: bear."
+  }
+ },
+ "stats": {
+  "ticker": "BA",
+  "horizon": "next session close",
+  "direction": "up",
+  "forecast_usd": 161.01,
+  "expected_return_pct": 0.06,
+  "probability": 0.47,
+  "expected_excess_return_pct": 0.01,
+  "supporting_evidence": [
+   "Long-run market drift adds +0.11%.",
+   "20-day trend line adds +0.04%.",
+   "5-day average move adds +0.03%.",
+   "60-day average move adds +0.01%.",
+   "Likely range for the next close: 50% $158.69 to $163.51, 80% $156.52 to $165.69.",
+   "Method tested on a later year it never saw (26139 stock-days): average miss 1.71% vs 1.71% for no change; its buy/sell calls were right 55% of the time.",
+   "Price -0.84% vs its 20-day average; -0.83% over 20 days, +7.22% over 5, -25.77% over a year."
+  ],
+  "contradicting_evidence": [
+   "S&p 500 last 5 days adds -0.11%.",
+   "1-year average move adds -0.03%.",
+   "Expected move is 0.026 volatilities, under the 0.05 needed to call a side, so Clayton abstains.",
+   "Daily volatility is 2.22%, so a one-day move of that size is ordinary noise."
+  ],
+  "assumptions": [
+   "Tomorrow's return comes from the same distribution as recent daily returns.",
+   "News and research are not used; only prices."
+  ],
+  "invalidation_conditions": [
+   "A close outside $156.52 to $165.69 (the 80% range) would show the volatility estimate is too low.",
+   "The trend line breaks: price closes back through its 20-day average."
+  ],
+  "action": "abstain",
+  "summary": "BA leans +0.06% (up, p=0.47), target $161.01 (no change), 50% range $158.69 to $163.51; vol 2.22%/day; abstain (0.026 vols, needs 0.05).",
+  "made_at": "2026-12-23T13:03:00Z"
+ },
+ "proposal": {
+  "symbol": "BA",
+  "side": "BUY",
+  "qty": 0.3105,
+  "entry_usd": 161.01,
+  "horizon": "next session close",
+  "why": "research leans positive (+1 net signals)",
+  "stop_loss_pct": 5.0,
+  "hold_days": 1,
+  "size_usd": 50.0,
+  "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 44% on average)"
+ },
+ "arguments": {
+  "Patrick": {
+   "stance": "for",
+   "points": [
+    "Two concrete positive catalysts: EVA Airways' reported $6.76B order for 16 787-9s and a $913M SOCOM contract. Both support the 787 backlog and defense revenue.",
+    "Short-term momentum is positive: +7.2% over 5 days, and price is only 0.8% below its 20-day average, so there is room to mean-revert upward toward the trend line.",
+    "Clayton's model leans slightly up (+0.06%, just above the S&P's 0.05%). The -5% stop is about 2.3 daily vols away, so a one-day hold limits the damage."
+   ],
+   "risks": [
+    "Both headlines are unverified. Orders of this kind are often pre-announced or expected, and the 5-day +7% run likely already prices them in.",
+    "Clayton abstains (0.026 vols vs the 0.05 needed), puts the odds of a gain at p=0.47, and its standalone calls lost money in backtest (-0.15% per trade).",
+    "There is no tested setup. In a bear regime, BA is -26% over a year, and Taylor's trades won only 4 of 17 this week."
+   ],
+   "assumptions": [
+    "The headlines are accurate and were not fully reflected in the $161.01 close.",
+    "The bear-market drift does not overwhelm a small stock-specific positive skew over one session."
+   ],
+   "probability": 0.46,
+   "expected_return_pct": 0.0,
+   "confidence": 0.3,
+   "worth_voting": false,
+   "pass_reason": "No tested setup, the stats model abstains near a coin flip, and the catalysts are unconfirmed headlines likely already priced in after a +7% week. There is no edge to vote on.",
+   "summary": "Real but unverified order and contract news gives a mild bull case. It is probably priced in after a +7% week, with no setup, an abstaining model and a bear regime. Odds are about 46%, roughly breakeven: pass.",
+   "made_at": "2026-12-23T13:03:16Z"
+  },
+  "Matthew": {
+   "stance": "against",
+   "points": [
+    "The forecast's 0.06% expected gain barely exceeds the benchmark's 0.05%, before trading costs, and the model itself recommends abstaining.",
+    "Both positive headlines are unconfirmed. Their economic value, timing and whether they were already priced in are unclear; contract values are not equivalent to Boeing profit.",
+    "BA has risen 7.22% over five days, so some optimism may already be reflected in the price. The bear-market setup statistics do not establish an edge here because no tested setup was identified.",
+    "The model's out-of-sample average forecast error matched a no-change forecast, despite 55% directional accuracy across stock-days. That aggregate record does not establish an edge for this trade."
+   ],
+   "risks": [
+    "The news could be verified and drive further gains, so passing could forgo a profitable trade.",
+    "A 5% stop does not guarantee a 5% maximum loss if the stock gaps or execution slips."
+   ],
+   "assumptions": [
+    "Probability refers to a profitable trade after execution costs; the 0.42 estimate is uncertain and reflects both the 0.47 model probability and a small, unfavorable recent team sample.",
+    "The 0.03% expected return is a rough estimate after modest costs, not a measured forecast; actual costs and stop execution are unknown.",
+    "Dillon should verify the headlines and their timing; Clayton should check whether the forecast incorporates them and the stop."
+   ],
+   "probability": 0.42,
+   "expected_return_pct": 0.03,
+   "confidence": 0.34,
+   "worth_voting": false,
+   "pass_reason": "The headlines are unverified, no tested setup applies, and the estimated edge is negligible relative to costs and forecast uncertainty.",
+   "summary": "Pass: possible good news does not yet establish a worthwhile next-session edge, especially in a bear market.",
+   "made_at": "2026-12-23T13:03:29Z"
+  }
+ },
+ "gate": {
+  "Patrick": {
+   "worth_voting": false,
+   "reason": "Pass (30% confident): No tested setup, the stats model abstains near a coin flip, and the catalysts are unconfirmed headlines likely already priced in after a +7% week. There is no edge to vote on."
+  },
+  "Matthew": {
+   "worth_voting": false,
+   "reason": "Pass (34% confident): The headlines are unverified, no tested setup applies, and the estimated edge is negligible relative to costs and forecast uncertainty."
+  },
+  "Clayton": {
+   "worth_voting": false,
+   "reason": "Sitting out: BA leans +0.06% (up, p=0.47), target $161.01 (no change), 50% range $158.69 to $163.51; vol 2.22%/day; abstain (0.026 vols, needs 0.05)."
+  }
+ },
+ "votes": {
+  "Patrick": {
+   "vote": "no",
+   "reason": "I hold about 45% that this makes money, which is below breakeven after costs. The EVA and SOCOM deals are only repeated headlines, not verified or dated, and the +7.2% week likely already prices them in. Clayton abstains (0.026 vols vs 0.05 needed, p=0.47), there's no tested setup, and it's a bear regime. My low yes rate isn't a reason to back a sub-50% trade; borderline practice trades should at least lean positive. I'd also skip the small starter: a smaller size loses less but doesn't create an edge."
+  },
+  "Matthew": {
+   "vote": "no",
+   "reason": "The model abstains with only a 0.06% expected gain before costs, and no tested setup establishes an edge. The reported catalysts remain unverified and may already be priced in after BA's 7.2% weekly rise. Verified, fresh news could drive gains, but a 5% stop can slip on a gap. My estimated 42% chance of profit after costs is uncertain; even a small starter lacks a demonstrated advantage."
+  },
+  "Clayton": {
+   "vote": "no",
+   "reason": "Stats lean up (+0.06%) but too weakly to make a call."
+  }
+ },
+ "passed": false,
+ "risk_checks": [],
+ "trade": null,
+ "rules": {
+  "budget_usd": 1500.0,
+  "max_position_usd": 500.0,
+  "max_trades_per_day": 5,
+  "min_price_usd": 1.0,
+  "stop_loss_pct": 5.0,
+  "min_yes_votes": 2,
+  "min_confident": 2,
+  "min_confidence": 0.5,
+  "fractional_buys": true,
+  "risk_sizing": true,
+  "min_position_usd": 50.0,
+  "setup_rules": true,
+  "setup_stop_pct": 15.0,
+  "setup_limit_slack_pct": 3.0,
+  "setup_same_risk": true,
+  "starter_usd": 50.0,
+  "starter_min_odds": 0.4,
+  "max_starters_per_day": 4,
+  "setup_starters": true,
+  "shorts": true,
+  "short_max_usd": 150.0,
+  "max_shorts_per_day": 2
+ },
+ "vote_weights": {},
+ "setup_weights": {},
+ "ruling": {
+  "ruling": "no_go",
+  "probability": 0.45,
+  "reason": "No demonstrated edge. The forecast is +0.06%, about the S&P's 0.05% before costs, and the model abstains (0.026 vols vs 0.05 needed) with p=0.47. The EVA and SOCOM headlines are plausible catalysts, but they are undated and unverified here, and the +7.2% week may already price them in. There is no tested setup, the regime is bearish, and Taylor's trades won 4 of 17 this week. A small starter only shrinks the loss; it does not create an edge. Evidence is thin both ways, so missing a gain is possible.",
+  "advice": {
+   "Patrick": "",
+   "Matthew": "",
+   "Clayton": "Rule for Nate to consider: when the lean is under 0.05 vols, or its sign conflicts with p (here +0.06% but p=0.47), output \"no call\" with no direction, and leave it out of the weekly grade. Backtest this first.",
+   "Taylor": ""
+  },
+  "ticker": "BA",
+  "team_approved_by": "starter",
+  "failing": {
+   "Clayton": "my weekly grade is D"
+  },
+  "made_at": "2026-12-23T13:04:37Z"
+ },
+ "debate": [
+  {
+   "turn": 1,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "rebuttal",
+   "reply": "Patrick\u2019s strongest point is the two reported deals: if confirmed and not already priced in, they could lift BA. But Dillon\u2019s follow-up repeats the headlines rather than independently verifying them or establishing timing. Contract value is not profit, and the 7.2% weekly rise may already reflect optimism. The model forecasts only a 0.06% gain, abstains, and puts the chance of an increase at 47%; no tested setup establishes an edge. A 5% stop also cannot prevent larger gap or slippage losses. Passing risks missing a gain, but even a small starter lacks a demonstrated advantage after costs.",
+   "answers_point": "The reported EVA Airways order and SOCOM contract as positive catalysts",
+   "probability": 0.42,
+   "changed_mind": false,
+   "made_at": "2026-12-23T13:03:55Z"
+  },
+  {
+   "turn": 2,
+   "speaker": "Patrick",
+   "to": "Matthew",
+   "kind": "answer",
+   "reply": "Matthew is right on the substance. Dillon's follow-up only repeated the headlines; nothing was independently verified or timed. Contract value isn't profit. The +7.2% week plausibly already reflects the news. The best bull case I can honestly make is narrow: two real-sounding catalysts, Clayton's slight upward lean (+0.06%), and price just 0.8% under its 20-day average. That isn't an edge. Clayton abstains at 0.026 vols against the 0.05 needed and puts the odds of a gain at 47%. There's no tested setup, it's a bear regime, and recent trades won 4 of 17. I also concede the gap risk: a -5% stop can slip. A small starter doesn't fix a missing edge; it just loses less. I hold 46%, below breakeven after costs. My recommendation is to pass rather than start small.",
+   "answers_point": "Unverified headlines, likely priced in after +7.2%, model abstains at p=0.47, no tested setup, and even a small starter lacks a demonstrated edge after costs.",
+   "probability": 0.45,
+   "changed_mind": false,
+   "made_at": "2026-12-23T13:04:02Z"
+  },
+  {
+   "turn": 3,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "final word",
+   "reply": "Patrick, I agree: pass rather than take a small starter. The reported deals could lift BA if verified and not already priced in, so passing could miss a gain. But the follow-up did not verify or date them, and the 7.2% weekly rise may already reflect optimism. The model\u2019s +0.06% forecast is slight, it abstains, and no tested setup establishes an edge. A 5% stop can slip on a gap. My 42% probability of profit after costs is uncertain; it is not a precise model output.",
+   "answers_point": "Patrick\u2019s case for passing rather than taking a small starter",
+   "probability": 0.42,
+   "changed_mind": false,
+   "made_at": "2026-12-23T13:04:09Z"
+  }
+ ],
+ "chat": [
+  {
+   "seq": 1,
+   "agent": "Taylor",
+   "to": [
+    "Dillon"
+   ],
+   "kind": "open",
+   "text": "New round on BA (last close $161.01). Our goal is $1,000,000, one sound trade at a time. Dillon, what have you got?",
+   "at": "2026-12-23T13:02:55Z"
+  },
+  {
+   "seq": 2,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: EVA Airways Signs $6.76 Billion Deal for 16 Boeing 787-9 Aircraft. Taiwanese carrier EVA Airways has entered into a $6.76 billion agreement to purchase 16 Boeing 787-9 jetliners. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-23T13:02:57Z"
+  },
+  {
+   "seq": 3,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Boeing Unit Awarded $913 Million US Special Operations Command Contract. A Boeing business unit has secured a $913 million contract from the U.S. Special Operations Command. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-23T13:02:59Z"
+  },
+  {
+   "seq": 4,
+   "agent": "Clayton",
+   "to": [],
+   "kind": "stats",
+   "text": "My numbers: BA up +0.1% to $161.01 (next session close), abstain. BA leans +0.06% (up, p=0.47), target $161.01 (no change), 50% range $158.69 to $163.51; vol 2.22%/day; abstain (0.026 vols, needs 0.05).",
+   "at": "2026-12-23T13:03:01Z"
+  },
+  {
+   "seq": 5,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "proposal",
+   "text": "I propose BUY 3.1053 BA at about $161.01, stop -5%. Why: research leans positive (+1 net signals). Patrick, make the case for it; Matthew, against it; Clayton, check the numbers.",
+   "at": "2026-12-23T13:03:03Z"
+  },
+  {
+   "seq": 6,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case for the trade: Real but unverified order and contract news gives a mild bull case. It is probably priced in after a +7% week, with no setup, an abstaining model and a bear regime. Odds are about 46%, roughly breakeven: pass. Main point: Two concrete positive catalysts: EVA Airways' reported $6.76B order for 16 787-9s and a $913M SOCOM contract. Both support the 787 backlog and defense revenue. I put the odds it makes money at 46%.",
+   "at": "2026-12-23T13:03:30Z"
+  },
+  {
+   "seq": 7,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case against the trade: Pass: possible good news does not yet establish a worthwhile next-session edge, especially in a bear market. Main point: The forecast's 0.06% expected gain barely exceeds the benchmark's 0.05%, before trading costs, and the model itself recommends abstaining. I put the odds it makes money at 42%.",
+   "at": "2026-12-23T13:03:31Z"
+  },
+  {
+   "seq": 8,
+   "agent": "Matthew",
+   "to": [
+    "Dillon"
+   ],
+   "kind": "ask",
+   "text": "Dillon, can you check this? My main worry: The news could be verified and drive further gains, so passing could forgo a profitable trade.",
+   "at": "2026-12-23T13:03:32Z"
+  },
+  {
+   "seq": 9,
+   "agent": "Dillon",
+   "to": [
+    "Matthew"
+   ],
+   "kind": "answer",
+   "text": "2 headline(s), real news (contract, deal): eva airways signs $6.76 billion deal for 16 boeing 787-9 aircraft. taiwanese carrier eva airways has entered into a $6.76 billion agreement to purchase 16 boein.",
+   "at": "2026-12-23T13:03:33Z"
+  },
+  {
+   "seq": 10,
+   "agent": "Patrick",
+   "to": [
+    "Dillon"
+   ],
+   "kind": "ask",
+   "text": "Dillon, can you check this? My main point: Two concrete positive catalysts: EVA Airways' reported $6.76B order for 16 787-9s and a $913M SOCOM contract. Both support the 787 backlog and defense revenue.",
+   "at": "2026-12-23T13:03:34Z"
+  },
+  {
+   "seq": 11,
+   "agent": "Dillon",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "answer",
+   "text": "2 headline(s), real news (contract, deal): eva airways signs $6.76 billion deal for 16 boeing 787-9 aircraft. taiwanese carrier eva airways has entered into a $6.76 billion agreement to purchase 16 boein.",
+   "at": "2026-12-23T13:03:35Z"
+  },
+  {
+   "seq": 12,
+   "agent": "Clayton",
+   "to": [
+    "Dillon",
+    "Claude"
+   ],
+   "kind": "help",
+   "text": "I need help: my weekly grade is D. My numbers say up (+0.06%). Is there news that says otherwise?",
+   "at": "2026-12-23T13:03:37Z"
+  },
+  {
+   "seq": 13,
+   "agent": "Dillon",
+   "to": [
+    "Clayton"
+   ],
+   "kind": "answer",
+   "text": "2 headline(s), real news (contract, deal): eva airways signs $6.76 billion deal for 16 boeing 787-9 aircraft. taiwanese carrier eva airways has entered into a $6.76 billion agreement to purchase 16 boein.",
+   "at": "2026-12-23T13:03:38Z"
+  },
+  {
+   "seq": 14,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "pass",
+   "text": "Worth a vote? No. Pass (30% confident): No tested setup, the stats model abstains near a coin flip, and the catalysts are unconfirmed headlines likely already priced in after a +7% week. There is no edge to vote on.",
+   "at": "2026-12-23T13:03:40Z"
+  },
+  {
+   "seq": 15,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "pass",
+   "text": "Worth a vote? No. Pass (34% confident): The headlines are unverified, no tested setup applies, and the estimated edge is negligible relative to costs and forecast uncertainty.",
+   "at": "2026-12-23T13:03:42Z"
+  },
+  {
+   "seq": 16,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "pass",
+   "text": "Worth a vote? No. Sitting out: BA leans +0.06% (up, p=0.47), target $161.01 (no change), 50% range $158.69 to $163.51; vol 2.22%/day; abstain (0.026 vols, needs 0.05).",
+   "at": "2026-12-23T13:03:44Z"
+  },
+  {
+   "seq": 17,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "gate",
+   "text": "Not enough confidence for a normal vote, but the odds are close to a coin flip (44%), so we vote; if it fails I'll take a small starter.",
+   "at": "2026-12-23T13:03:46Z"
+  },
+  {
+   "seq": 18,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "Referee check: stats lean up, the trade's way (+0.06%, p=47%, no call). Patrick puts the trade's odds at 46%, Matthew at 42%; the numbers are too weak to settle it, so it comes down to the research.",
+   "at": "2026-12-23T13:03:49Z"
+  },
+  {
+   "seq": 19,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "Patrick\u2019s strongest point is the two reported deals: if confirmed and not already priced in, they could lift BA. But Dillon\u2019s follow-up repeats the headlines rather than independently verifying them or establishing timing. Contract value is not profit, and the 7.2% weekly rise may already reflect optimism. The model forecasts only a 0.06% gain, abstains, and puts the chance of an increase at 47%; no tested setup establishes an edge. A 5% stop also cannot prevent larger gap or slippage losses. Passing risks missing a gain, but even a small starter lacks a demonstrated advantage after costs. (Now 42% the trade makes money.)",
+   "at": "2026-12-23T13:03:56Z"
+  },
+  {
+   "seq": 20,
+   "agent": "Patrick",
+   "to": [
+    "Matthew"
+   ],
+   "kind": "debate",
+   "text": "Matthew is right on the substance. Dillon's follow-up only repeated the headlines; nothing was independently verified or timed. Contract value isn't profit. The +7.2% week plausibly already reflects the news. The best bull case I can honestly make is narrow: two real-sounding catalysts, Clayton's slight upward lean (+0.06%), and price just 0.8% under its 20-day average. That isn't an edge. Clayton abstains at 0.026 vols against the 0.05 needed and puts the odds of a gain at 47%. There's no tested setup, it's a bear regime, and recent trades won 4 of 17. I also concede the gap risk: a -5% stop can slip. A small starter doesn't fix a missing edge; it just loses less. I hold 46%, below breakeven after costs. My recommendation is to pass rather than start small. (Now 45% the trade makes money.)",
+   "at": "2026-12-23T13:04:03Z"
+  },
+  {
+   "seq": 21,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "Patrick, I agree: pass rather than take a small starter. The reported deals could lift BA if verified and not already priced in, so passing could miss a gain. But the follow-up did not verify or date them, and the 7.2% weekly rise may already reflect optimism. The model\u2019s +0.06% forecast is slight, it abstains, and no tested setup establishes an edge. A 5% stop can slip on a gap. My 42% probability of profit after costs is uncertain; it is not a precise model output. (Now 42% the trade makes money.)",
+   "at": "2026-12-23T13:04:10Z"
+  },
+  {
+   "seq": 22,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "After the debate: stats lean up, the trade's way (+0.06%, p=47%, no call). Patrick puts the trade's odds at 45%, Matthew at 42%; the numbers are too weak to settle it, so it comes down to the research.",
+   "at": "2026-12-23T13:04:12Z"
+  },
+  {
+   "seq": 23,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "call",
+   "text": "Time to vote: yes to place it, no to skip it.",
+   "at": "2026-12-23T13:04:13Z"
+  },
+  {
+   "seq": 24,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. I hold about 45% that this makes money, which is below breakeven after costs. The EVA and SOCOM deals are only repeated headlines, not verified or dated, and the +7.2% week likely already prices them in. Clayton abstains (0.026 vols vs 0.05 needed, p=0.47), there's no tested setup, and it's a bear regime. My low yes rate isn't a reason to back a sub-50% trade; borderline practice trades should at least lean positive. I'd also skip the small starter: a smaller size loses less but doesn't create an edge.",
+   "at": "2026-12-23T13:04:24Z"
+  },
+  {
+   "seq": 25,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. The model abstains with only a 0.06% expected gain before costs, and no tested setup establishes an edge. The reported catalysts remain unverified and may already be priced in after BA's 7.2% weekly rise. Verified, fresh news could drive gains, but a 5% stop can slip on a gap. My estimated 42% chance of profit after costs is uncertain; even a small starter lacks a demonstrated advantage.",
+   "at": "2026-12-23T13:04:26Z"
+  },
+  {
+   "seq": 26,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. Stats lean up (+0.06%) but too weakly to make a call.",
+   "at": "2026-12-23T13:04:28Z"
+  },
+  {
+   "seq": 27,
+   "agent": "Claude",
+   "to": [
+    "Taylor",
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "ruling",
+   "text": "Final call: no go. No demonstrated edge. The forecast is +0.06%, about the S&P's 0.05% before costs, and the model abstains (0.026 vols vs 0.05 needed) with p=0.47. The EVA and SOCOM headlines are plausible catalysts, but they are undated and unverified here, and the +7.2% week may already price them in. There is no tested setup, the regime is bearish, and Taylor's trades won 4 of 17 this week. A small starter only shrinks the loss; it does not create an edge. Evidence is thin both ways, so missing a gain is possible.",
+   "at": "2026-12-23T13:04:38Z"
+  },
+  {
+   "seq": 28,
+   "agent": "Claude",
+   "to": [
+    "Clayton"
+   ],
+   "kind": "advice",
+   "text": "Rule for Nate to consider: when the lean is under 0.05 vols, or its sign conflicts with p (here +0.06% but p=0.47), output \"no call\" with no direction, and leave it out of the weekly grade. Backtest this first.",
+   "at": "2026-12-23T13:04:39Z"
+  },
+  {
+   "seq": 29,
+   "agent": "Taylor",
+   "to": [],
+   "kind": "decision",
+   "text": "No trade: Claude said no (Vote 0-3 Patrick no, Matthew no, Clayton no. Close to a coin flip (44%): $50 starter. Claude's final call: no go).",
+   "at": "2026-12-23T13:04:41Z"
+  }
+ ],
+ "chat_title": "Pre-market round: BA",
+ "benchmark_close_usd": 728.62,
+ "regime": "bear",
+ "team": {
+  "lane": "news",
+  "why": "real news: contract, deal",
+  "regime_line": "Market regime today: bear."
+ },
+ "decided_at": "2026-12-23T13:04:42+00:00",
+ "modes": {
+  "Patrick": "claude",
+  "Cameron": "off",
+  "Matthew": "openai"
+ },
+ "lessons_version": 3
+}

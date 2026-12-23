@@ -1,0 +1,1293 @@
+{
+ "status": "pending",
+ "run_id": "NVDA-2026-12-22-20261223T130109Z",
+ "case": {
+  "case_id": "NVDA-2026-12-22",
+  "ticker": "NVDA",
+  "source": "Alpaca market data (real)",
+  "as_of": "2026-12-22",
+  "horizon": "next session close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.05,
+  "prior_closes_usd": [
+   141.34,
+   141.45,
+   134.91
+  ],
+  "price_history_usd": [
+   183.03,
+   180.28,
+   174.38,
+   175.41,
+   176.82,
+   170.31,
+   173.3,
+   180.29,
+   182.95,
+   188.46,
+   187.88,
+   189.68,
+   187.49,
+   186.78,
+   185.79,
+   188.08,
+   187.39,
+   186.52,
+   188.43,
+   184.36,
+   184.09,
+   184.15,
+   185.06,
+   182.58,
+   186.42,
+   185.39,
+   177.45,
+   182.58,
+   184.11,
+   186.9,
+   185.68,
+   187.82,
+   190.77,
+   191.73,
+   190.38,
+   184.93,
+   179.57,
+   173.51,
+   171.15,
+   184.48,
+   189.17,
+   187.68,
+   189.23,
+   186.17,
+   182.06,
+   184.38,
+   187.15,
+   187.15,
+   189.01,
+   190.83,
+   192.11,
+   195.06,
+   184.13,
+   176.51,
+   181.68,
+   179.32,
+   182.25,
+   182.59,
+   177.0,
+   181.93,
+   184.04,
+   185.29,
+   182.4,
+   179.51,
+   182.46,
+   181.26,
+   179.68,
+   177.81,
+   172.24,
+   174.92,
+   174.62,
+   177.96,
+   170.56,
+   166.78,
+   164.54,
+   173.73,
+   175.13,
+   176.62,
+   176.9,
+   177.42,
+   181.41,
+   183.17,
+   187.88,
+   188.51,
+   195.74,
+   198.08,
+   197.49,
+   200.89,
+   201.34,
+   199.05,
+   201.64,
+   198.91,
+   207.37,
+   215.7,
+   212.32,
+   208.54,
+   198.77,
+   197.62,
+   197.79,
+   195.74,
+   206.87,
+   210.74,
+   214.38,
+   218.6,
+   220.02,
+   225.04,
+   234.87,
+   224.43,
+   221.49,
+   219.79,
+   222.61,
+   218.62,
+   214.51,
+   213.95,
+   211.75,
+   213.44,
+   210.34,
+   223.55,
+   221.96,
+   214.03,
+   218.05,
+   204.61,
+   208.09,
+   207.64,
+   199.87,
+   204.3,
+   204.61,
+   211.88,
+   206.81,
+   204.14,
+   209.81,
+   208.02,
+   199.53,
+   198.4,
+   195.36,
+   191.45,
+   194.39,
+   199.39,
+   197.0,
+   193.98,
+   195.06,
+   196.44,
+   203.52,
+   202.15,
+   210.42,
+   202.93,
+   211.22,
+   211.92,
+   206.9,
+   202.25,
+   202.78,
+   206.68,
+   211.49,
+   208.19,
+   206.51,
+   196.02,
+   196.52,
+   189.58,
+   194.51,
+   200.2,
+   206.16,
+   211.39,
+   218.57,
+   218.2,
+   223.32,
+   216.9,
+   216.86,
+   223.5,
+   224.75,
+   224.55,
+   224.49,
+   219.13,
+   216.99,
+   216.3,
+   214.16,
+   207.9,
+   212.38,
+   209.2,
+   227.55,
+   216.96,
+   220.26,
+   216.9,
+   223.83,
+   227.92,
+   229.57,
+   225.21,
+   223.16,
+   218.02,
+   217.82,
+   210.66,
+   211.83,
+   213.6,
+   219.05,
+   221.69,
+   226.94,
+   228.48,
+   225.26,
+   224.22,
+   224.68,
+   228.52,
+   226.87,
+   227.93,
+   230.67,
+   233.63,
+   238.6,
+   238.79,
+   237.02,
+   230.2,
+   228.98,
+   226.1,
+   228.14,
+   221.14,
+   216.98,
+   213.78,
+   216.74,
+   216.06,
+   221.55,
+   211.93,
+   210.68,
+   215.67,
+   217.52,
+   215.0,
+   213.36,
+   204.43,
+   201.88,
+   206.24,
+   199.85,
+   181.3,
+   186.4,
+   178.35,
+   168.52,
+   173.57,
+   165.81,
+   162.58,
+   155.9,
+   155.24,
+   150.62,
+   145.75,
+   125.45,
+   164.92,
+   155.23,
+   149.08,
+   150.36,
+   152.15,
+   156.5,
+   151.83,
+   150.5,
+   138.66,
+   130.77,
+   129.77,
+   132.89,
+   125.44,
+   127.39,
+   123.54,
+   119.22,
+   123.06,
+   137.78,
+   141.34,
+   141.45,
+   134.91
+  ],
+  "benchmark_history_usd": [
+   686.28,
+   693.85,
+   716.73,
+   727.31,
+   731.55,
+   728.62
+  ],
+  "research": [
+   {
+    "agent": "Dillon",
+    "ticker": "NVDA",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-23T12:31:28Z",
+    "finding": "NVIDIA Reports $70 Billion in 2026 AI Investments. NVIDIA disclosed that it invested at least $70 billion in the AI sector during 2026, though management signals a more prudent capital allocation strategy for 2027.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "NVIDIA Reports $70 Billion in 2026 AI Investments",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://www.moomoo.com/news/post/1008399244/nvidia-invests-at-least-70-billion-in-ai-sector-this"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "NVDA",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-23T11:31:45Z",
+    "finding": "SpaceX to Acquire $250 Billion in NVIDIA Chips in 2027. Reports indicate that SpaceX is expected to purchase approximately $250 billion worth of NVIDIA chips in 2027.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "SpaceX to Acquire $250 Billion in NVIDIA Chips in 2027",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://www.marketscreener.com/news/spacex-slated-to-acquire-roughly-250-billion-of-nvidia-chips-in-2027-ce7959dadc89f225"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "NVDA",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-23T11:31:45Z",
+    "finding": "NVIDIA-Linked Chip Smuggling Scandal Highlights Export Control Challenges. A report has emerged regarding a chip smuggling scandal involving NVIDIA products, highlighting delays in U.S. firm blacklisting.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "NVIDIA-Linked Chip Smuggling Scandal Highlights Export Control Challenges",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://www.marketscreener.com/news/nvidia-linked-chip-smuggling-scandal-exposes-us-delays-in-blacklisting-firms-ce7959dadd8ef424"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "NVDA",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-23T03:01:28Z",
+    "finding": "Senator Elizabeth Warren Calls for DOJ Scrutiny of NVIDIA's Hugging Face Acquisition. Senator Elizabeth Warren has urged the U.S. Department of Justice to closely examine NVIDIA's proposed $12.93 billion acquisition of Hugging Face, citing concerns over market dominance.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Senator Elizabeth Warren Calls for DOJ Scrutiny of NVIDIA's Hugging Face Acquisition",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://www.manilatimes.net/2026/12/23/business/foreign-business/nvidias-13b-hugging-face-acquisition-under-fire/2496223"
+    ]
+   }
+  ],
+  "team": {
+   "lane": "news",
+   "why": "real news: acquire, acquisition",
+   "findings": {
+    "Clayton": {
+     "r5": 13.16,
+     "r20": -18.2,
+     "avg_move": 3.57,
+     "vs_sma20": -2.66,
+     "text": "$134.91: +13.2% over 5 days, -18.2% over 20, -2.7% vs its 20-day average, moves about 3.6% a day"
+    },
+    "Dillon": {
+     "news": true,
+     "headlines": 4,
+     "words": [
+      "acquire",
+      "acquisition"
+     ],
+     "text": "4 headline(s), real news (acquire, acquisition): NVIDIA Reports $70 Billion in 2026 AI Investments. NVIDIA disclosed that it invested at least $70 billion in the AI sector during 2026, though management signal"
+    },
+    "Setups": {
+     "setup": null,
+     "text": "no tested setup"
+    }
+   },
+   "regime_line": "Market regime today: bear."
+  }
+ },
+ "pub": {
+  "case_id": "NVDA-2026-12-22",
+  "ticker": "NVDA",
+  "source": "Alpaca market data (real)",
+  "as_of": "2026-12-22",
+  "horizon": "next session close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.05,
+  "prior_closes_usd": [
+   141.34,
+   141.45,
+   134.91
+  ],
+  "price_history_usd": [
+   183.03,
+   180.28,
+   174.38,
+   175.41,
+   176.82,
+   170.31,
+   173.3,
+   180.29,
+   182.95,
+   188.46,
+   187.88,
+   189.68,
+   187.49,
+   186.78,
+   185.79,
+   188.08,
+   187.39,
+   186.52,
+   188.43,
+   184.36,
+   184.09,
+   184.15,
+   185.06,
+   182.58,
+   186.42,
+   185.39,
+   177.45,
+   182.58,
+   184.11,
+   186.9,
+   185.68,
+   187.82,
+   190.77,
+   191.73,
+   190.38,
+   184.93,
+   179.57,
+   173.51,
+   171.15,
+   184.48,
+   189.17,
+   187.68,
+   189.23,
+   186.17,
+   182.06,
+   184.38,
+   187.15,
+   187.15,
+   189.01,
+   190.83,
+   192.11,
+   195.06,
+   184.13,
+   176.51,
+   181.68,
+   179.32,
+   182.25,
+   182.59,
+   177.0,
+   181.93,
+   184.04,
+   185.29,
+   182.4,
+   179.51,
+   182.46,
+   181.26,
+   179.68,
+   177.81,
+   172.24,
+   174.92,
+   174.62,
+   177.96,
+   170.56,
+   166.78,
+   164.54,
+   173.73,
+   175.13,
+   176.62,
+   176.9,
+   177.42,
+   181.41,
+   183.17,
+   187.88,
+   188.51,
+   195.74,
+   198.08,
+   197.49,
+   200.89,
+   201.34,
+   199.05,
+   201.64,
+   198.91,
+   207.37,
+   215.7,
+   212.32,
+   208.54,
+   198.77,
+   197.62,
+   197.79,
+   195.74,
+   206.87,
+   210.74,
+   214.38,
+   218.6,
+   220.02,
+   225.04,
+   234.87,
+   224.43,
+   221.49,
+   219.79,
+   222.61,
+   218.62,
+   214.51,
+   213.95,
+   211.75,
+   213.44,
+   210.34,
+   223.55,
+   221.96,
+   214.03,
+   218.05,
+   204.61,
+   208.09,
+   207.64,
+   199.87,
+   204.3,
+   204.61,
+   211.88,
+   206.81,
+   204.14,
+   209.81,
+   208.02,
+   199.53,
+   198.4,
+   195.36,
+   191.45,
+   194.39,
+   199.39,
+   197.0,
+   193.98,
+   195.06,
+   196.44,
+   203.52,
+   202.15,
+   210.42,
+   202.93,
+   211.22,
+   211.92,
+   206.9,
+   202.25,
+   202.78,
+   206.68,
+   211.49,
+   208.19,
+   206.51,
+   196.02,
+   196.52,
+   189.58,
+   194.51,
+   200.2,
+   206.16,
+   211.39,
+   218.57,
+   218.2,
+   223.32,
+   216.9,
+   216.86,
+   223.5,
+   224.75,
+   224.55,
+   224.49,
+   219.13,
+   216.99,
+   216.3,
+   214.16,
+   207.9,
+   212.38,
+   209.2,
+   227.55,
+   216.96,
+   220.26,
+   216.9,
+   223.83,
+   227.92,
+   229.57,
+   225.21,
+   223.16,
+   218.02,
+   217.82,
+   210.66,
+   211.83,
+   213.6,
+   219.05,
+   221.69,
+   226.94,
+   228.48,
+   225.26,
+   224.22,
+   224.68,
+   228.52,
+   226.87,
+   227.93,
+   230.67,
+   233.63,
+   238.6,
+   238.79,
+   237.02,
+   230.2,
+   228.98,
+   226.1,
+   228.14,
+   221.14,
+   216.98,
+   213.78,
+   216.74,
+   216.06,
+   221.55,
+   211.93,
+   210.68,
+   215.67,
+   217.52,
+   215.0,
+   213.36,
+   204.43,
+   201.88,
+   206.24,
+   199.85,
+   181.3,
+   186.4,
+   178.35,
+   168.52,
+   173.57,
+   165.81,
+   162.58,
+   155.9,
+   155.24,
+   150.62,
+   145.75,
+   125.45,
+   164.92,
+   155.23,
+   149.08,
+   150.36,
+   152.15,
+   156.5,
+   151.83,
+   150.5,
+   138.66,
+   130.77,
+   129.77,
+   132.89,
+   125.44,
+   127.39,
+   123.54,
+   119.22,
+   123.06,
+   137.78,
+   141.34,
+   141.45,
+   134.91
+  ],
+  "benchmark_history_usd": [
+   686.28,
+   693.85,
+   716.73,
+   727.31,
+   731.55,
+   728.62
+  ],
+  "research": [
+   {
+    "agent": "Dillon",
+    "ticker": "NVDA",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-23T12:31:28Z",
+    "finding": "NVIDIA Reports $70 Billion in 2026 AI Investments. NVIDIA disclosed that it invested at least $70 billion in the AI sector during 2026, though management signals a more prudent capital allocation strategy for 2027.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "NVIDIA Reports $70 Billion in 2026 AI Investments",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://www.moomoo.com/news/post/1008399244/nvidia-invests-at-least-70-billion-in-ai-sector-this"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "NVDA",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-23T11:31:45Z",
+    "finding": "SpaceX to Acquire $250 Billion in NVIDIA Chips in 2027. Reports indicate that SpaceX is expected to purchase approximately $250 billion worth of NVIDIA chips in 2027.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "SpaceX to Acquire $250 Billion in NVIDIA Chips in 2027",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://www.marketscreener.com/news/spacex-slated-to-acquire-roughly-250-billion-of-nvidia-chips-in-2027-ce7959dadc89f225"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "NVDA",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-23T11:31:45Z",
+    "finding": "NVIDIA-Linked Chip Smuggling Scandal Highlights Export Control Challenges. A report has emerged regarding a chip smuggling scandal involving NVIDIA products, highlighting delays in U.S. firm blacklisting.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "NVIDIA-Linked Chip Smuggling Scandal Highlights Export Control Challenges",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://www.marketscreener.com/news/nvidia-linked-chip-smuggling-scandal-exposes-us-delays-in-blacklisting-firms-ce7959dadd8ef424"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "NVDA",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-23T03:01:28Z",
+    "finding": "Senator Elizabeth Warren Calls for DOJ Scrutiny of NVIDIA's Hugging Face Acquisition. Senator Elizabeth Warren has urged the U.S. Department of Justice to closely examine NVIDIA's proposed $12.93 billion acquisition of Hugging Face, citing concerns over market dominance.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Senator Elizabeth Warren Calls for DOJ Scrutiny of NVIDIA's Hugging Face Acquisition",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://www.manilatimes.net/2026/12/23/business/foreign-business/nvidias-13b-hugging-face-acquisition-under-fire/2496223"
+    ]
+   }
+  ],
+  "team": {
+   "lane": "news",
+   "why": "real news: acquire, acquisition",
+   "findings": {
+    "Clayton": {
+     "r5": 13.16,
+     "r20": -18.2,
+     "avg_move": 3.57,
+     "vs_sma20": -2.66,
+     "text": "$134.91: +13.2% over 5 days, -18.2% over 20, -2.7% vs its 20-day average, moves about 3.6% a day"
+    },
+    "Dillon": {
+     "news": true,
+     "headlines": 4,
+     "words": [
+      "acquire",
+      "acquisition"
+     ],
+     "text": "4 headline(s), real news (acquire, acquisition): NVIDIA Reports $70 Billion in 2026 AI Investments. NVIDIA disclosed that it invested at least $70 billion in the AI sector during 2026, though management signal"
+    },
+    "Setups": {
+     "setup": null,
+     "text": "no tested setup"
+    }
+   },
+   "regime_line": "Market regime today: bear."
+  }
+ },
+ "stats": {
+  "ticker": "NVDA",
+  "horizon": "next session close",
+  "direction": "up",
+  "forecast_usd": 134.91,
+  "expected_return_pct": 0.33,
+  "probability": 0.51,
+  "expected_excess_return_pct": 0.28,
+  "supporting_evidence": [
+   "Long-run market drift adds +0.25%.",
+   "20-day trend line adds +0.07%.",
+   "Yesterday's move adds +0.07%.",
+   "5-day average move adds +0.04%.",
+   "60-day average move adds +0.02%.",
+   "20-day average move adds +0.01%.",
+   "Likely range for the next close: 50% $130.98 to $139.72, 80% $127.04 to $143.66.",
+   "Method tested on a later year it never saw (26139 stock-days): average miss 1.71% vs 1.71% for no change; its buy/sell calls were right 55% of the time."
+  ],
+  "contradicting_evidence": [
+   "S&p 500 last 5 days adds -0.11%.",
+   "1-year average move adds -0.03%.",
+   "Daily volatility is 4.80%, so a one-day move of that size is ordinary noise."
+  ],
+  "assumptions": [
+   "Tomorrow's return comes from the same distribution as recent daily returns.",
+   "News and research are not used; only prices."
+  ],
+  "invalidation_conditions": [
+   "A close outside $127.04 to $143.66 (the 80% range) would show the volatility estimate is too low.",
+   "The trend line breaks: price closes back through its 20-day average."
+  ],
+  "action": "buy",
+  "summary": "NVDA leans +0.33% (up, p=0.51), target $134.91 (no change), 50% range $130.98 to $139.72; vol 4.80%/day; buy (0.068 vols).",
+  "made_at": "2026-12-23T13:01:19Z"
+ },
+ "proposal": {
+  "symbol": "NVDA",
+  "side": "BUY",
+  "qty": 0.3706,
+  "entry_usd": 134.91,
+  "horizon": "next session close",
+  "why": "research is neutral, so following Clayton's stats (up)",
+  "stop_loss_pct": 5.0,
+  "hold_days": 1,
+  "size_usd": 50.0,
+  "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 48% on average)"
+ },
+ "arguments": {
+  "Patrick": {
+   "stance": "for",
+   "points": [
+    "Bull case is thin: Clayton's call is +0.33% at p=0.51, only 0.068 vols, which is effectively a coin flip. The backtest of trading on his calls alone lost money (-0.15%/trade, 47% wins).",
+    "The SpaceX ~$250B 2027 chip-purchase headline would be a major demand catalyst if confirmed, but it is unverified, and the stock already fell to $134.91 on the day it ran.",
+    "The stock is up 13.2% over 5 days but down 18.2% over 20, so this could be read as a dip buy (dips made +0.41% vs the average stock in bear markets). That is not a setup we trade, and no tested setup was flagged."
+   ],
+   "risks": [
+    "Bear market regime, plus regulatory headlines (Warren/DOJ on the Hugging Face deal, the smuggling scandal) could weigh on the stock.",
+    "Volatility of about 3.6-4.8% a day makes the -5% stop reachable in one session, while the expected edge is tiny.",
+    "Management signaling more prudent 2027 spending, plus the drop from $141.45 to $134.91, may show sellers are in control."
+   ],
+   "assumptions": [
+    "The news headlines are unconfirmed and may already be priced in.",
+    "The base rate for Taylor's trades is low (4 of 17 profitable this week)."
+   ],
+   "probability": 0.47,
+   "expected_return_pct": -0.05,
+   "confidence": 0.35,
+   "worth_voting": false,
+   "pass_reason": "Only a coin-flip stats call (historically money-losing alone), unconfirmed headlines, bear regime, no tested setup. No real edge.",
+   "summary": "Weak bull case: p=0.51 stats call with no tested setup and unverified SpaceX headline. Honest odds ~47%; pass.",
+   "made_at": "2026-12-23T13:01:31Z"
+  },
+  "Matthew": {
+   "stance": "against",
+   "points": [
+    "No tested setup applies. Bear-market results for named setups cannot establish an edge for this trade.",
+    "The forecast is internally unclear: it predicts a 0.33% gain but gives an unchanged $134.91 target. Its out-of-sample average error was no better than a no-change forecast.",
+    "A 51% forecast win probability is a thin edge, particularly against 4.8% estimated daily volatility and trading costs.",
+    "The stock fell about 4.6% at the latest close. That decline could reflect information or selling pressure, not necessarily a buying opportunity.",
+    "The acquisition and chip-purchase headlines are unverified, and any valid information may already be priced in. Ask Dillon to verify them and Clayton to reconcile the forecast."
+   ],
+   "risks": [
+    "The stock could rebound sharply after its decline; the model's stated expected return is positive.",
+    "A 5% stop does not guarantee a 5% maximum loss: gaps and slippage can worsen the exit. It can also trigger intraday before a recovery.",
+    "The single prior council outcome and 4-of-17 weekly record are too small to reliably determine this trade's odds."
+   ],
+   "assumptions": [
+    "Entry is near $134.91, with exit at the next session close unless the stop triggers.",
+    "The probability and return estimates are rough judgments, not a validated stop-adjusted backtest; costs are unspecified."
+   ],
+   "probability": 0.49,
+   "expected_return_pct": 0.0,
+   "confidence": 0.35,
+   "worth_voting": false,
+   "pass_reason": "Unverified headlines, no matching tested setup, and an inconsistent forecast leave insufficient evidence for a meaningful vote.",
+   "summary": "Pass: the apparent edge is small and unconfirmed relative to volatility and stop-execution risk. Verify the headlines and reconcile the forecast before treating this as a reliable signal.",
+   "made_at": "2026-12-23T13:01:44Z"
+  }
+ },
+ "gate": {
+  "Patrick": {
+   "worth_voting": false,
+   "reason": "Pass (35% confident): Only a coin-flip stats call (historically money-losing alone), unconfirmed headlines, bear regime, no tested setup. No real edge."
+  },
+  "Matthew": {
+   "worth_voting": false,
+   "reason": "Pass (35% confident): Unverified headlines, no matching tested setup, and an inconsistent forecast leave insufficient evidence for a meaningful vote."
+  },
+  "Clayton": {
+   "worth_voting": true,
+   "reason": "Stats make a call: buy (up, p=51%)."
+  }
+ },
+ "votes": {
+  "Patrick": {
+   "vote": "no",
+   "reason": "The case is a coin flip at best. Clayton's +0.33% at p=0.51 is only 0.068 vols, and his forecast-only calls lost money in backtest (-0.15%/trade, 47% wins). The target equals the entry, no tested setup applies, and the regime is bear. The headlines are unverified and partly negative (Warren/DOJ, smuggling, prudent 2027 spending). Daily vol of 3.6-4.8% makes the -5% stop reachable in one session. My honest odds are ~47% with slightly negative EV. Even counting my low yes rate, a borderline idea still needs a positive edge, and this one doesn't have it. Revisit if Dillon confirms SpaceX."
+  },
+  "Matthew": {
+   "vote": "no",
+   "reason": "No tested setup establishes an edge, and the reported forecast-only backtest lost money. The +0.33% forecast conflicts with the unchanged target; headlines are unverified and may be priced in. A rebound is possible, but the 5% stop can trigger before recovery or fill worse after a gap. Verify the news and reconcile the forecast before entering, including a starter."
+  },
+  "Clayton": {
+   "vote": "yes",
+   "reason": "Stats call it: buy (up +0.33%, p=51%)."
+  }
+ },
+ "passed": false,
+ "risk_checks": [],
+ "trade": null,
+ "rules": {
+  "budget_usd": 1500.0,
+  "max_position_usd": 500.0,
+  "max_trades_per_day": 5,
+  "min_price_usd": 1.0,
+  "stop_loss_pct": 5.0,
+  "min_yes_votes": 2,
+  "min_confident": 2,
+  "min_confidence": 0.5,
+  "fractional_buys": true,
+  "risk_sizing": true,
+  "min_position_usd": 50.0,
+  "setup_rules": true,
+  "setup_stop_pct": 15.0,
+  "setup_limit_slack_pct": 3.0,
+  "setup_same_risk": true,
+  "starter_usd": 50.0,
+  "starter_min_odds": 0.4,
+  "max_starters_per_day": 4,
+  "setup_starters": true,
+  "shorts": true,
+  "short_max_usd": 150.0,
+  "max_shorts_per_day": 2
+ },
+ "vote_weights": {},
+ "setup_weights": {},
+ "ruling": {
+  "ruling": "no_go",
+  "probability": 0.48,
+  "reason": "No real edge. The only case for buying is Clayton's +0.33% at p=0.51, about 0.07 of a day's volatility, and trading on his calls alone lost 0.15% per trade in backtest with 47% wins. No tested setup applies, the regime is bear, and NVDA just fell 4.6%. The SpaceX headline could spark a rebound, but it is unverified and the stock fell the day it ran. With 3.6-4.8% daily moves, the -5% stop is reachable in one session. A starter only shrinks the size, not the poor odds. Evidence is thin both ways, so skip.",
+  "advice": {
+   "Patrick": "",
+   "Matthew": "",
+   "Clayton": "Rule change for Nate: output 'no call' instead of buy when the forecast move is under a minimum share of daily volatility (say 0.25 vols, to be backtested) and no tested setup applies. This +0.33% call at 0.068 vols and p=0.51 would then be an abstention, not a graded buy.",
+   "Taylor": ""
+  },
+  "ticker": "NVDA",
+  "team_approved_by": "starter",
+  "failing": {
+   "Clayton": "my weekly grade is D"
+  },
+  "made_at": "2026-12-23T13:02:49Z"
+ },
+ "debate": [
+  {
+   "turn": 1,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "rebuttal",
+   "reply": "Patrick\u2019s strongest point is that Clayton\u2019s calls reportedly lost 0.15% per trade in backtesting, with 47% wins. That undermines using the forecast alone, though it doesn\u2019t establish this trade\u2019s odds. I concede the model leans up and NVDA could rebound sharply. But its +0.33% forecast conflicts with the unchanged $134.91 target, and no tested setup applies. The headlines remain unverified and may already be priced in; the latest decline could reflect selling pressure rather than opportunity. A 5% stop can also execute worse after a gap or trigger before a rebound. I would pass, including on a starter, until the forecast and headlines are checked.",
+   "answers_point": "Patrick\u2019s reported negative backtest for trading Clayton\u2019s calls alone",
+   "probability": 0.49,
+   "changed_mind": false,
+   "made_at": "2026-12-23T13:02:10Z"
+  },
+  {
+   "turn": 2,
+   "speaker": "Patrick",
+   "to": "Matthew",
+   "kind": "answer",
+   "reply": "Matthew, fair: one backtest doesn't fix this trade's odds, and the bull case does have real pieces. The model leans up, the stock is -2.7% under its 20-day average after a -18.2% month, and if the SpaceX ~$250B headline is confirmed it is a major demand catalyst. But I agree on the substance: the +0.33% call sits inside a 4.8%/day vol (0.068 vols), the target equals the entry, no tested setup applies, the regime is bear, and the headlines are unverified and partly negative (Warren/DOJ, smuggling, more prudent 2027 spending). With a -5% stop reachable in one session, the edge doesn't cover costs. I'm the bull and I still can't honestly argue for it. I'd pass, starter included, until Dillon verifies SpaceX.",
+   "answers_point": "Matthew's view that the forecast alone doesn't set this trade's odds and that we should pass, starter included, until the forecast and headlines are checked.",
+   "probability": 0.47,
+   "changed_mind": false,
+   "made_at": "2026-12-23T13:02:18Z"
+  },
+  {
+   "turn": 3,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "final word",
+   "reply": "Patrick, I agree the model leans up and a confirmed SpaceX headline could support a rebound. But the unchanged target conflicts with the positive forecast, no tested setup applies, and the reported forecast-only backtest lost money. The headlines remain unverified and may already be priced in. A 5% stop can trigger before a rebound or execute worse after a gap. We cannot establish that costs exceed the edge without cost estimates, but neither is there a reliable edge to justify a starter. Pass pending verification and forecast reconciliation.",
+   "answers_point": "Whether the forecast and possible SpaceX catalyst justify a starter despite stop risk and unverified evidence",
+   "probability": 0.49,
+   "changed_mind": false,
+   "made_at": "2026-12-23T13:02:25Z"
+  }
+ ],
+ "chat": [
+  {
+   "seq": 1,
+   "agent": "Taylor",
+   "to": [
+    "Dillon"
+   ],
+   "kind": "open",
+   "text": "New round on NVDA (last close $134.91). Our goal is $1,000,000, one sound trade at a time. Dillon, what have you got?",
+   "at": "2026-12-23T13:01:09Z"
+  },
+  {
+   "seq": 2,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: NVIDIA Reports $70 Billion in 2026 AI Investments. NVIDIA disclosed that it invested at least $70 billion in the AI sector during 2026, though management signals a more prudent capital allocation strategy for 2027. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-23T13:01:12Z"
+  },
+  {
+   "seq": 3,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: SpaceX to Acquire $250 Billion in NVIDIA Chips in 2027. Reports indicate that SpaceX is expected to purchase approximately $250 billion worth of NVIDIA chips in 2027. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-23T13:01:14Z"
+  },
+  {
+   "seq": 4,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: NVIDIA-Linked Chip Smuggling Scandal Highlights Export Control Challenges. A report has emerged regarding a chip smuggling scandal involving NVIDIA products, highlighting delays in U.S. firm blacklisting. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-23T13:01:16Z"
+  },
+  {
+   "seq": 5,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Senator Elizabeth Warren Calls for DOJ Scrutiny of NVIDIA's Hugging Face Acquisition. Senator Elizabeth Warren has urged the U.S. Department of Justice to closely examine NVIDIA's proposed $12.93 billion acquisition of Hugging Face, citing concerns over market dominance. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-23T13:01:18Z"
+  },
+  {
+   "seq": 6,
+   "agent": "Clayton",
+   "to": [],
+   "kind": "stats",
+   "text": "My numbers: NVDA up +0.3% to $134.91 (next session close), buy. NVDA leans +0.33% (up, p=0.51), target $134.91 (no change), 50% range $130.98 to $139.72; vol 4.80%/day; buy (0.068 vols).",
+   "at": "2026-12-23T13:01:21Z"
+  },
+  {
+   "seq": 7,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "proposal",
+   "text": "I propose BUY 3.7061 NVDA at about $134.91, stop -5%. Why: research is neutral, so following Clayton's stats (up). Patrick, make the case for it; Matthew, against it; Clayton, check the numbers.",
+   "at": "2026-12-23T13:01:23Z"
+  },
+  {
+   "seq": 8,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case for the trade: Weak bull case: p=0.51 stats call with no tested setup and unverified SpaceX headline. Honest odds ~47%; pass. Main point: Bull case is thin: Clayton's call is +0.33% at p=0.51, only 0.068 vols, which is effectively a coin flip. The backtest of trading on his calls alone lost money (-0.15%/trade, 47% wins). I put the odds it makes money at 47%.",
+   "at": "2026-12-23T13:01:45Z"
+  },
+  {
+   "seq": 9,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case against the trade: Pass: the apparent edge is small and unconfirmed relative to volatility and stop-execution risk. Verify the headlines and reconcile the forecast before treating this as a reliable signal. Main point: No tested setup applies. Bear-market results for named setups cannot establish an edge for this trade. I put the odds it makes money at 49%.",
+   "at": "2026-12-23T13:01:46Z"
+  },
+  {
+   "seq": 10,
+   "agent": "Matthew",
+   "to": [
+    "Clayton"
+   ],
+   "kind": "ask",
+   "text": "Clayton, can you check this? My main worry: The stock could rebound sharply after its decline; the model's stated expected return is positive.",
+   "at": "2026-12-23T13:01:47Z"
+  },
+  {
+   "seq": 11,
+   "agent": "Clayton",
+   "to": [
+    "Matthew"
+   ],
+   "kind": "answer",
+   "text": "$134.91: +13.2% over 5 days, -18.2% over 20, -2.7% vs its 20-day average, moves about 3.6% a day. Market regime today: bear.",
+   "at": "2026-12-23T13:01:49Z"
+  },
+  {
+   "seq": 12,
+   "agent": "Patrick",
+   "to": [
+    "Clayton"
+   ],
+   "kind": "ask",
+   "text": "Clayton, can you check this? My main point: Bull case is thin: Clayton's call is +0.33% at p=0.51, only 0.068 vols, which is effectively a coin flip. The backtest of trading on his calls alone lost money (-0.15%/trade, 47% wins).",
+   "at": "2026-12-23T13:01:50Z"
+  },
+  {
+   "seq": 13,
+   "agent": "Clayton",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "answer",
+   "text": "$134.91: +13.2% over 5 days, -18.2% over 20, -2.7% vs its 20-day average, moves about 3.6% a day. Market regime today: bear.",
+   "at": "2026-12-23T13:01:51Z"
+  },
+  {
+   "seq": 14,
+   "agent": "Clayton",
+   "to": [
+    "Dillon",
+    "Claude"
+   ],
+   "kind": "help",
+   "text": "I need help: my weekly grade is D. My numbers say up (+0.33%). Is there news that says otherwise?",
+   "at": "2026-12-23T13:01:52Z"
+  },
+  {
+   "seq": 15,
+   "agent": "Dillon",
+   "to": [
+    "Clayton"
+   ],
+   "kind": "answer",
+   "text": "4 headline(s), real news (acquire, acquisition): nvidia reports $70 billion in 2026 ai investments. nvidia disclosed that it invested at least $70 billion in the ai sector during 2026, though management signal.",
+   "at": "2026-12-23T13:01:53Z"
+  },
+  {
+   "seq": 16,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "pass",
+   "text": "Worth a vote? No. Pass (35% confident): Only a coin-flip stats call (historically money-losing alone), unconfirmed headlines, bear regime, no tested setup. No real edge.",
+   "at": "2026-12-23T13:01:55Z"
+  },
+  {
+   "seq": 17,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "pass",
+   "text": "Worth a vote? No. Pass (35% confident): Unverified headlines, no matching tested setup, and an inconsistent forecast leave insufficient evidence for a meaningful vote.",
+   "at": "2026-12-23T13:01:57Z"
+  },
+  {
+   "seq": 18,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "gate",
+   "text": "Worth a vote? Yes. Stats make a call: buy (up, p=51%).",
+   "at": "2026-12-23T13:01:59Z"
+  },
+  {
+   "seq": 19,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "gate",
+   "text": "Not enough confidence for a normal vote, but the odds are close to a coin flip (48%), so we vote; if it fails I'll take a small starter.",
+   "at": "2026-12-23T13:02:02Z"
+  },
+  {
+   "seq": 20,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "Referee check: stats lean up, the trade's way (+0.33%, p=51%, a call). Patrick puts the trade's odds at 47%, Matthew at 49%; the numbers back Patrick's side.",
+   "at": "2026-12-23T13:02:04Z"
+  },
+  {
+   "seq": 21,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "Patrick\u2019s strongest point is that Clayton\u2019s calls reportedly lost 0.15% per trade in backtesting, with 47% wins. That undermines using the forecast alone, though it doesn\u2019t establish this trade\u2019s odds. I concede the model leans up and NVDA could rebound sharply. But its +0.33% forecast conflicts with the unchanged $134.91 target, and no tested setup applies. The headlines remain unverified and may already be priced in; the latest decline could reflect selling pressure rather than opportunity. A 5% stop can also execute worse after a gap or trigger before a rebound. I would pass, including on a starter, until the forecast and headlines are checked. (Now 49% the trade makes money.)",
+   "at": "2026-12-23T13:02:11Z"
+  },
+  {
+   "seq": 22,
+   "agent": "Patrick",
+   "to": [
+    "Matthew"
+   ],
+   "kind": "debate",
+   "text": "Matthew, fair: one backtest doesn't fix this trade's odds, and the bull case does have real pieces. The model leans up, the stock is -2.7% under its 20-day average after a -18.2% month, and if the SpaceX ~$250B headline is confirmed it is a major demand catalyst. But I agree on the substance: the +0.33% call sits inside a 4.8%/day vol (0.068 vols), the target equals the entry, no tested setup applies, the regime is bear, and the headlines are unverified and partly negative (Warren/DOJ, smuggling, more prudent 2027 spending). With a -5% stop reachable in one session, the edge doesn't cover costs. I'm the bull and I still can't honestly argue for it. I'd pass, starter included, until Dillon verifies SpaceX. (Now 47% the trade makes money.)",
+   "at": "2026-12-23T13:02:19Z"
+  },
+  {
+   "seq": 23,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "Patrick, I agree the model leans up and a confirmed SpaceX headline could support a rebound. But the unchanged target conflicts with the positive forecast, no tested setup applies, and the reported forecast-only backtest lost money. The headlines remain unverified and may already be priced in. A 5% stop can trigger before a rebound or execute worse after a gap. We cannot establish that costs exceed the edge without cost estimates, but neither is there a reliable edge to justify a starter. Pass pending verification and forecast reconciliation. (Now 49% the trade makes money.)",
+   "at": "2026-12-23T13:02:26Z"
+  },
+  {
+   "seq": 24,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "After the debate: stats lean up, the trade's way (+0.33%, p=51%, a call). Patrick puts the trade's odds at 47%, Matthew at 49%; the numbers back Patrick's side.",
+   "at": "2026-12-23T13:02:28Z"
+  },
+  {
+   "seq": 25,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "call",
+   "text": "Time to vote: yes to place it, no to skip it.",
+   "at": "2026-12-23T13:02:30Z"
+  },
+  {
+   "seq": 26,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. The case is a coin flip at best. Clayton's +0.33% at p=0.51 is only 0.068 vols, and his forecast-only calls lost money in backtest (-0.15%/trade, 47% wins). The target equals the entry, no tested setup applies, and the regime is bear. The headlines are unverified and partly negative (Warren/DOJ, smuggling, prudent 2027 spending). Daily vol of 3.6-4.8% makes the -5% stop reachable in one session. My honest odds are ~47% with slightly negative EV. Even counting my low yes rate, a borderline idea still needs a positive edge, and this one doesn't have it. Revisit if Dillon confirms SpaceX.",
+   "at": "2026-12-23T13:02:39Z"
+  },
+  {
+   "seq": 27,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. No tested setup establishes an edge, and the reported forecast-only backtest lost money. The +0.33% forecast conflicts with the unchanged target; headlines are unverified and may be priced in. A rebound is possible, but the 5% stop can trigger before recovery or fill worse after a gap. Verify the news and reconcile the forecast before entering, including a starter.",
+   "at": "2026-12-23T13:02:42Z"
+  },
+  {
+   "seq": 28,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote yes. Stats call it: buy (up +0.33%, p=51%).",
+   "at": "2026-12-23T13:02:44Z"
+  },
+  {
+   "seq": 29,
+   "agent": "Claude",
+   "to": [
+    "Taylor",
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "ruling",
+   "text": "Final call: no go. No real edge. The only case for buying is Clayton's +0.33% at p=0.51, about 0.07 of a day's volatility, and trading on his calls alone lost 0.15% per trade in backtest with 47% wins. No tested setup applies, the regime is bear, and NVDA just fell 4.6%. The SpaceX headline could spark a rebound, but it is unverified and the stock fell the day it ran. With 3.6-4.8% daily moves, the -5% stop is reachable in one session. A starter only shrinks the size, not the poor odds. Evidence is thin both ways, so skip.",
+   "at": "2026-12-23T13:02:50Z"
+  },
+  {
+   "seq": 30,
+   "agent": "Claude",
+   "to": [
+    "Clayton"
+   ],
+   "kind": "advice",
+   "text": "Rule change for Nate: output 'no call' instead of buy when the forecast move is under a minimum share of daily volatility (say 0.25 vols, to be backtested) and no tested setup applies. This +0.33% call at 0.068 vols and p=0.51 would then be an abstention, not a graded buy.",
+   "at": "2026-12-23T13:02:51Z"
+  },
+  {
+   "seq": 31,
+   "agent": "Taylor",
+   "to": [],
+   "kind": "decision",
+   "text": "No trade: Claude said no (Vote 1-2 Patrick no, Matthew no, Clayton yes. Close to a coin flip (48%): $50 starter. Claude's final call: no go).",
+   "at": "2026-12-23T13:02:53Z"
+  }
+ ],
+ "chat_title": "Pre-market round: NVDA",
+ "benchmark_close_usd": 728.62,
+ "regime": "bear",
+ "team": {
+  "lane": "news",
+  "why": "real news: acquire, acquisition",
+  "regime_line": "Market regime today: bear."
+ },
+ "decided_at": "2026-12-23T13:02:55+00:00",
+ "modes": {
+  "Patrick": "claude",
+  "Cameron": "off",
+  "Matthew": "openai"
+ },
+ "lessons_version": 3
+}

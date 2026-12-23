@@ -815,5 +815,26 @@
    }
   }
  ],
- "as_of": "2026-12-21"
+ "as_of": "2026-12-21",
+ "scorecard": {
+  "session": "2026-12-22",
+  "chosen_avg_pct": -0.33,
+  "skipped_avg_pct": 0.16,
+  "chosen": {
+   "COIN": 0.83,
+   "JBL": -1.65,
+   "TROW": -0.18
+  },
+  "skipped": {
+   "AAPL": -0.98,
+   "BLK": 0.1,
+   "CRWD": 0.05,
+   "META": 0.28,
+   "MRVL": -1.51,
+   "MS": 0.2,
+   "NKE": 0.74,
+   "NVDA": -0.01,
+   "RDDT": 2.56
+  }
+ }
 }

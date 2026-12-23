@@ -1,0 +1,93 @@
+{
+ "GS": {
+  "news": false,
+  "headlines": 5,
+  "words": [],
+  "text": "5 headline(s), nothing that usually moves a stock: Goldman Sachs Discloses Change in Voting Rights in AIXTRON SE. The Goldman Sachs Group, Inc. reported a change in its vo"
+ },
+ "NVDA": {
+  "news": true,
+  "headlines": 4,
+  "words": [
+   "acquire",
+   "acquisition"
+  ],
+  "text": "4 headline(s), real news (acquire, acquisition): NVIDIA Reports $70 Billion in 2026 AI Investments. NVIDIA disclosed that it invested at least $70 billion in the AI sector during 2026, though management signal"
+ },
+ "GOOG": {
+  "news": false,
+  "headlines": 4,
+  "words": [],
+  "text": "4 headline(s), nothing that usually moves a stock: Waymo Faces Proposed $2.5 Million Fine in California. Alphabet subsidiary Waymo is facing a proposed $2.5 million fine f"
+ },
+ "BA": {
+  "news": true,
+  "headlines": 2,
+  "words": [
+   "contract",
+   "deal"
+  ],
+  "text": "2 headline(s), real news (contract, deal): EVA Airways Signs $6.76 Billion Deal for 16 Boeing 787-9 Aircraft. Taiwanese carrier EVA Airways has entered into a $6.76 billion agreement to purchase 16 Boein"
+ },
+ "DIS": {
+  "news": false,
+  "headlines": 3,
+  "words": [],
+  "text": "3 headline(s), nothing that usually moves a stock: Needham & Co. Maintains Neutral Rating on The Walt Disney Company. Needham & Co. has reiterated its neutral rating on Th"
+ },
+ "PAYX": {
+  "news": false,
+  "headlines": 3,
+  "words": [],
+  "text": "3 headline(s), nothing that usually moves a stock: Baird Adjusts Price Target on Paychex to $121 From $110. Baird has increased its price target for Paychex, Inc. from $11"
+ },
+ "AWK": {
+  "news": true,
+  "headlines": 1,
+  "words": [
+   "approval",
+   "revenue"
+  ],
+  "text": "1 headline(s), real news (approval, revenue): Kentucky American Water Receives Approval for $8 Million Annual Revenue Increase. Kentucky American Water has secured regulatory approval for an annual revenue "
+ },
+ "SYK": {
+  "news": true,
+  "headlines": 1,
+  "words": [
+   "lawsuit"
+  ],
+  "text": "1 headline(s), real news (lawsuit): Securities Class Action Lawsuit Filed Against Stryker Corporation. A securities class action lawsuit has been filed against Stryker Corporation and certain of i"
+ },
+ "VTRS": {
+  "news": true,
+  "headlines": 1,
+  "words": [
+   "approval",
+   "fda"
+  ],
+  "text": "1 headline(s), real news (approval, fda): Viatris Receives FDA Approval for Kladglo. Viatris Inc. has received FDA approval for Kladglo, a non-opioid treatment indicated for adults with moderate-to-seve"
+ },
+ "AVGO": {
+  "news": true,
+  "headlines": 1,
+  "words": [
+   "to buy",
+   "upgrades"
+  ],
+  "text": "1 headline(s), real news (to buy, upgrades): Erste Group Upgrades Broadcom to Buy Rating. Analyst Hans Engel of Erste Group has upgraded Broadcom Inc. (AVGO) to a 'Buy' rating."
+ },
+ "ADBE": {
+  "news": true,
+  "headlines": 1,
+  "words": [
+   "downgrades"
+  ],
+  "text": "1 headline(s), real news (downgrades): DBS Bank Downgrades Adobe Inc. to Neutral. DBS Bank analyst Andy Yu has downgraded Adobe Inc. (ADBE) to Neutral and lowered the price target from $660 to $220."
+ },
+ "BEN": {
+  "news": false,
+  "headlines": 2,
+  "words": [],
+  "text": "2 headline(s), nothing that usually moves a stock: Indian Tribunal Sets Aside Fee Refund Order Against Franklin Templeton. An Indian appellate tribunal has overturned a pr"
+ }
+}

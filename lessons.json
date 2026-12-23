@@ -35,7 +35,7 @@
    "status": "active",
    "text": "In 5 recent rounds where most of what you found was speculation or unvetted accounts, the side it pointed to lost. Say plainly when the conversation is mostly hype, and keep the finding neutral unless a trusted source confirms it.",
    "times_activated": 1,
-   "weight": 2.949
+   "weight": 2.806
   }
  },
  "record": {
@@ -47,6 +47,10 @@
    "2026-W51": {
     "n": 20,
     "right": 10
+   },
+   "2026-W52": {
+    "n": 6,
+    "right": 1
    }
   },
   "Matthew": {
@@ -57,6 +61,10 @@
    "2026-W51": {
     "n": 3,
     "right": 2
+   },
+   "2026-W52": {
+    "n": 3,
+    "right": 3
    }
   },
   "Patrick": {
@@ -67,6 +75,10 @@
    "2026-W51": {
     "n": 20,
     "right": 15
+   },
+   "2026-W52": {
+    "n": 6,
+    "right": 6
    }
   }
  },
@@ -90,12 +102,12 @@
     }
    ],
    "live_record": {
-    "calls": 29,
+    "calls": 31,
     "right": 8
    },
    "z_call": 0.05
   }
  },
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "version": 3
 }
