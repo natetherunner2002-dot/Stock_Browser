@@ -84,10 +84,20 @@
    "scanned": 513,
    "headlines": 0,
    "big_news": []
+  },
+  {
+   "at": "2026-12-24T18:15:21+00:00",
+   "window": "scan",
+   "triggers": [],
+   "woken": [],
+   "spend_usd": 0.0,
+   "scanned": 513,
+   "headlines": 0,
+   "big_news": []
   }
  ],
  "woken": [
   "TPR"
  ],
- "last_news_check": "2026-12-24T17:31:53+00:00"
+ "last_news_check": "2026-12-24T18:15:21+00:00"
 }
