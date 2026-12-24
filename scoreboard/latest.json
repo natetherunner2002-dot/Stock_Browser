@@ -1,6 +1,26 @@
 {
-  "open_orders": [],
+  "open_orders": [
+    {
+      "symbol": "YUM",
+      "side": "sell",
+      "type": "stop",
+      "qty": "0.2931",
+      "stop_price": "145.44",
+      "tif": "day",
+      "status": "new",
+      "id": "taylor-d42019037830f57520634d1c-stop-20261224",
+      "created_at": "2026-12-24T14:31:57.858331665Z"
+    }
+  ],
   "recent_orders": [
+    {
+      "symbol": "YUM",
+      "type": "stop",
+      "status": "new",
+      "tif": "day",
+      "id": "taylor-d42019037830f57520634d1c-stop-20261224",
+      "created_at": "2026-12-24T14:31:57.858331665Z"
+    },
     {
       "symbol": "SPY",
       "type": "market",
@@ -152,23 +172,15 @@
       "tif": "day",
       "id": "taylor-d42019037830f57520634d1c-stop-20261216",
       "created_at": "2026-12-16T14:32:08.704379Z"
-    },
-    {
-      "symbol": "LH",
-      "type": "stop",
-      "status": "expired",
-      "tif": "day",
-      "id": "taylor-ab6df68e6169819dfe10d79b-stop-20261216",
-      "created_at": "2026-12-16T14:31:55.724044Z"
     }
   ],
-  "generated_at": "2026-12-23T17:17:37-05:00",
+  "generated_at": "2026-12-24T10:26:14-05:00",
   "baseline": "2026-12-09",
   "baseline_equity": 99995.14,
   "budget_usd": 1500.0,
   "spy_feed": "sip",
-  "account_equity": 100017.55,
-  "today_priced_at": "close",
+  "account_equity": 100025.86,
+  "today_priced_at": "live",
   "days": [
     {
       "date": "2026-12-09",
@@ -262,28 +274,37 @@
     },
     {
       "date": "2026-12-23",
-      "equity": 100015.19,
-      "book_pnl_usd": 20.05,
-      "book_pct": 1.337,
+      "equity": 100015.17,
+      "book_pnl_usd": 20.03,
+      "book_pct": 1.335,
       "spy_close": 734.44,
       "spy_pct": 1.667,
-      "edge_pct": -0.33
+      "edge_pct": -0.331
+    },
+    {
+      "date": "2026-12-24",
+      "equity": 100025.86,
+      "book_pnl_usd": 30.72,
+      "book_pct": 2.048,
+      "spy_close": 739.57,
+      "spy_pct": 2.377,
+      "edge_pct": -0.329
     }
   ],
   "positions": [
     {
       "symbol": "SPY",
       "qty": "1.977151773",
-      "value": 1454.452159,
-      "unrealized_pl": 26.401432,
-      "change_today_pct": 0.95
+      "value": 1462.301451,
+      "unrealized_pl": 34.250724,
+      "change_today_pct": 0.7
     },
     {
       "symbol": "YUM",
       "qty": "0.2931",
-      "value": 48.575463,
-      "unrealized_pl": -1.57805,
-      "change_today_pct": 0.88
+      "value": 49.079595,
+      "unrealized_pl": -1.073918,
+      "change_today_pct": 1.04
     }
   ],
   "fills_since_baseline": [
