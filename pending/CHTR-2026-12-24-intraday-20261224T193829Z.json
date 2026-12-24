@@ -1,0 +1,1225 @@
+{
+ "status": "pending",
+ "run_id": "CHTR-2026-12-24-intraday-20261224T193829Z",
+ "case": {
+  "case_id": "CHTR-2026-12-24-intraday",
+  "ticker": "CHTR",
+  "source": "Alpaca market data (real, intraday)",
+  "as_of": "2026-12-23",
+  "horizon": "today's close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.02,
+  "prior_closes_usd": [
+   175.68,
+   179.16,
+   184.56
+  ],
+  "price_history_usd": [
+   206.58,
+   209.43,
+   211.23,
+   209.7,
+   206.44,
+   205.0,
+   206.09,
+   205.21,
+   208.44,
+   207.21,
+   209.11,
+   209.57,
+   208.72,
+   209.21,
+   209.96,
+   210.57,
+   206.21,
+   209.76,
+   210.6,
+   206.64,
+   197.93,
+   202.31,
+   194.6,
+   189.76,
+   184.25,
+   187.29,
+   192.6,
+   191.65,
+   193.81,
+   182.95,
+   182.84,
+   191.87,
+   206.26,
+   213.69,
+   212.86,
+   224.07,
+   223.68,
+   231.4,
+   238.2,
+   248.35,
+   241.19,
+   237.95,
+   239.06,
+   236.95,
+   239.17,
+   231.46,
+   230.03,
+   227.53,
+   231.82,
+   225.7,
+   228.4,
+   234.54,
+   232.78,
+   229.33,
+   232.07,
+   229.9,
+   232.05,
+   222.84,
+   219.31,
+   224.35,
+   215.08,
+   218.15,
+   217.72,
+   222.52,
+   209.0,
+   211.66,
+   212.92,
+   216.63,
+   217.56,
+   218.91,
+   218.57,
+   219.16,
+   220.93,
+   215.9,
+   216.15,
+   219.75,
+   220.0,
+   223.84,
+   221.6,
+   223.29,
+   218.84,
+   226.27,
+   215.65,
+   220.25,
+   235.93,
+   236.54,
+   244.65,
+   241.95,
+   242.62,
+   241.86,
+   180.12,
+   174.63,
+   173.09,
+   158.47,
+   165.23,
+   171.93,
+   165.36,
+   158.11,
+   156.43,
+   160.28,
+   154.75,
+   147.9,
+   148.0,
+   143.05,
+   147.96,
+   140.37,
+   141.17,
+   142.51,
+   144.63,
+   148.93,
+   145.08,
+   143.96,
+   147.21,
+   147.24,
+   144.09,
+   142.58,
+   140.29,
+   129.06,
+   129.11,
+   132.01,
+   132.23,
+   135.38,
+   137.77,
+   139.05,
+   145.78,
+   143.69,
+   141.79,
+   131.92,
+   126.19,
+   125.5,
+   131.75,
+   131.48,
+   129.66,
+   133.65,
+   146.16,
+   142.17,
+   139.82,
+   137.21,
+   135.44,
+   137.99,
+   133.53,
+   134.2,
+   130.66,
+   131.43,
+   128.0,
+   131.2,
+   133.31,
+   131.29,
+   129.17,
+   127.78,
+   129.31,
+   126.52,
+   123.33,
+   131.6,
+   139.97,
+   145.25,
+   142.02,
+   144.9,
+   144.13,
+   153.11,
+   153.17,
+   157.49,
+   152.57,
+   153.28,
+   157.65,
+   150.22,
+   156.51,
+   154.27,
+   144.03,
+   148.34,
+   152.61,
+   147.67,
+   150.09,
+   150.27,
+   155.14,
+   153.87,
+   148.33,
+   153.58,
+   152.51,
+   146.19,
+   159.0,
+   151.37,
+   151.98,
+   145.71,
+   133.9,
+   140.53,
+   145.82,
+   143.39,
+   141.19,
+   135.03,
+   133.36,
+   128.13,
+   123.27,
+   117.21,
+   116.62,
+   117.6,
+   112.99,
+   111.42,
+   110.73,
+   110.94,
+   111.31,
+   109.29,
+   107.67,
+   108.64,
+   106.99,
+   109.64,
+   103.32,
+   102.53,
+   106.91,
+   105.13,
+   110.0,
+   110.08,
+   108.43,
+   110.03,
+   107.3,
+   111.74,
+   108.57,
+   102.17,
+   104.92,
+   105.38,
+   108.97,
+   111.46,
+   115.52,
+   113.76,
+   120.26,
+   125.96,
+   118.02,
+   121.2,
+   134.05,
+   136.35,
+   132.7,
+   138.43,
+   138.99,
+   138.56,
+   139.21,
+   133.23,
+   128.81,
+   127.94,
+   135.94,
+   147.2,
+   153.96,
+   150.25,
+   146.89,
+   152.44,
+   150.91,
+   150.1,
+   160.07,
+   178.38,
+   182.03,
+   174.59,
+   175.77,
+   174.67,
+   173.42,
+   172.39,
+   173.17,
+   184.03,
+   174.9,
+   175.68,
+   179.16,
+   184.56
+  ],
+  "benchmark_history_usd": [
+   716.73,
+   727.31,
+   731.55,
+   728.62,
+   734.48,
+   740.08
+  ],
+  "research": [
+   {
+    "agent": "Dillon",
+    "ticker": "CHTR",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-24T19:02:16Z",
+    "finding": "Charter Communications Seeks Court Ruling to End Lakers Broadcasting Deal. Charter Communications has filed a lawsuit against the Los Angeles Lakers, seeking a court ruling to terminate its broadcasting agreement for Spectrum SportsNet.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Charter Communications Seeks Court Ruling to End Lakers Broadcasting Deal",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://www.marketscreener.com/news/charter-communications-seeks-court-ruling-to-end-lakers-broadcasting-deal-wsj-reports-ce7959dbdb8bf326"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "CHTR",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-24T12:31:56Z",
+    "finding": "Charter Communications Customers Face Billing Disruptions Following Cyberattack on Payment Processor. Charter Communications (Spectrum) customers are experiencing difficulties with bill payments and account management services due to a cyberattack on their third-party payment processor, CSG.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Charter Communications Customers Face Billing Disruptions Following Cyberattack on Payment Processor",
+    "about": "company",
+    "lean": -1,
+    "links": [
+     "https://fmcybersecurity.com/fr/ressources/cyberattaques/amerique-du-nord/"
+    ]
+   }
+  ],
+  "intraday": {
+   "day": "2026-12-24",
+   "price_usd": 184.56,
+   "at": "2026-12-24T17:59:44.506987482Z",
+   "move_pct": 3.01,
+   "sigma": 0.71,
+   "trigger": {
+    "kinds": [
+     "news"
+    ],
+    "score": 3.71,
+    "why": "breaking news (deal): Charter Communications Seeks Court Ruling to End Lakers Broadcasting Deal; stock +3.0%",
+    "headlines": [
+     {
+      "headline": "Charter Communications Seeks Court Ruling to End Lakers Broadcasting Deal",
+      "url": "https://www.marketscreener.com/news/charter-communications-seeks-court-ruling-to-end-lakers-broadcasting-deal-wsj-reports-ce7959dbdb8bf326",
+      "created_at": "2026-12-24T19:02:16Z",
+      "words": [
+       "deal"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "pub": {
+  "case_id": "CHTR-2026-12-24-intraday",
+  "ticker": "CHTR",
+  "source": "Alpaca market data (real, intraday)",
+  "as_of": "2026-12-23",
+  "horizon": "today's close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.02,
+  "prior_closes_usd": [
+   175.68,
+   179.16,
+   184.56
+  ],
+  "price_history_usd": [
+   206.58,
+   209.43,
+   211.23,
+   209.7,
+   206.44,
+   205.0,
+   206.09,
+   205.21,
+   208.44,
+   207.21,
+   209.11,
+   209.57,
+   208.72,
+   209.21,
+   209.96,
+   210.57,
+   206.21,
+   209.76,
+   210.6,
+   206.64,
+   197.93,
+   202.31,
+   194.6,
+   189.76,
+   184.25,
+   187.29,
+   192.6,
+   191.65,
+   193.81,
+   182.95,
+   182.84,
+   191.87,
+   206.26,
+   213.69,
+   212.86,
+   224.07,
+   223.68,
+   231.4,
+   238.2,
+   248.35,
+   241.19,
+   237.95,
+   239.06,
+   236.95,
+   239.17,
+   231.46,
+   230.03,
+   227.53,
+   231.82,
+   225.7,
+   228.4,
+   234.54,
+   232.78,
+   229.33,
+   232.07,
+   229.9,
+   232.05,
+   222.84,
+   219.31,
+   224.35,
+   215.08,
+   218.15,
+   217.72,
+   222.52,
+   209.0,
+   211.66,
+   212.92,
+   216.63,
+   217.56,
+   218.91,
+   218.57,
+   219.16,
+   220.93,
+   215.9,
+   216.15,
+   219.75,
+   220.0,
+   223.84,
+   221.6,
+   223.29,
+   218.84,
+   226.27,
+   215.65,
+   220.25,
+   235.93,
+   236.54,
+   244.65,
+   241.95,
+   242.62,
+   241.86,
+   180.12,
+   174.63,
+   173.09,
+   158.47,
+   165.23,
+   171.93,
+   165.36,
+   158.11,
+   156.43,
+   160.28,
+   154.75,
+   147.9,
+   148.0,
+   143.05,
+   147.96,
+   140.37,
+   141.17,
+   142.51,
+   144.63,
+   148.93,
+   145.08,
+   143.96,
+   147.21,
+   147.24,
+   144.09,
+   142.58,
+   140.29,
+   129.06,
+   129.11,
+   132.01,
+   132.23,
+   135.38,
+   137.77,
+   139.05,
+   145.78,
+   143.69,
+   141.79,
+   131.92,
+   126.19,
+   125.5,
+   131.75,
+   131.48,
+   129.66,
+   133.65,
+   146.16,
+   142.17,
+   139.82,
+   137.21,
+   135.44,
+   137.99,
+   133.53,
+   134.2,
+   130.66,
+   131.43,
+   128.0,
+   131.2,
+   133.31,
+   131.29,
+   129.17,
+   127.78,
+   129.31,
+   126.52,
+   123.33,
+   131.6,
+   139.97,
+   145.25,
+   142.02,
+   144.9,
+   144.13,
+   153.11,
+   153.17,
+   157.49,
+   152.57,
+   153.28,
+   157.65,
+   150.22,
+   156.51,
+   154.27,
+   144.03,
+   148.34,
+   152.61,
+   147.67,
+   150.09,
+   150.27,
+   155.14,
+   153.87,
+   148.33,
+   153.58,
+   152.51,
+   146.19,
+   159.0,
+   151.37,
+   151.98,
+   145.71,
+   133.9,
+   140.53,
+   145.82,
+   143.39,
+   141.19,
+   135.03,
+   133.36,
+   128.13,
+   123.27,
+   117.21,
+   116.62,
+   117.6,
+   112.99,
+   111.42,
+   110.73,
+   110.94,
+   111.31,
+   109.29,
+   107.67,
+   108.64,
+   106.99,
+   109.64,
+   103.32,
+   102.53,
+   106.91,
+   105.13,
+   110.0,
+   110.08,
+   108.43,
+   110.03,
+   107.3,
+   111.74,
+   108.57,
+   102.17,
+   104.92,
+   105.38,
+   108.97,
+   111.46,
+   115.52,
+   113.76,
+   120.26,
+   125.96,
+   118.02,
+   121.2,
+   134.05,
+   136.35,
+   132.7,
+   138.43,
+   138.99,
+   138.56,
+   139.21,
+   133.23,
+   128.81,
+   127.94,
+   135.94,
+   147.2,
+   153.96,
+   150.25,
+   146.89,
+   152.44,
+   150.91,
+   150.1,
+   160.07,
+   178.38,
+   182.03,
+   174.59,
+   175.77,
+   174.67,
+   173.42,
+   172.39,
+   173.17,
+   184.03,
+   174.9,
+   175.68,
+   179.16,
+   184.56
+  ],
+  "benchmark_history_usd": [
+   716.73,
+   727.31,
+   731.55,
+   728.62,
+   734.48,
+   740.08
+  ],
+  "research": [
+   {
+    "agent": "Dillon",
+    "ticker": "CHTR",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-24T19:02:16Z",
+    "finding": "Charter Communications Seeks Court Ruling to End Lakers Broadcasting Deal. Charter Communications has filed a lawsuit against the Los Angeles Lakers, seeking a court ruling to terminate its broadcasting agreement for Spectrum SportsNet.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Charter Communications Seeks Court Ruling to End Lakers Broadcasting Deal",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://www.marketscreener.com/news/charter-communications-seeks-court-ruling-to-end-lakers-broadcasting-deal-wsj-reports-ce7959dbdb8bf326"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "CHTR",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-24T12:31:56Z",
+    "finding": "Charter Communications Customers Face Billing Disruptions Following Cyberattack on Payment Processor. Charter Communications (Spectrum) customers are experiencing difficulties with bill payments and account management services due to a cyberattack on their third-party payment processor, CSG.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Charter Communications Customers Face Billing Disruptions Following Cyberattack on Payment Processor",
+    "about": "company",
+    "lean": -1,
+    "links": [
+     "https://fmcybersecurity.com/fr/ressources/cyberattaques/amerique-du-nord/"
+    ]
+   }
+  ],
+  "intraday": {
+   "day": "2026-12-24",
+   "price_usd": 184.56,
+   "at": "2026-12-24T17:59:44.506987482Z",
+   "move_pct": 3.01,
+   "sigma": 0.71,
+   "trigger": {
+    "kinds": [
+     "news"
+    ],
+    "score": 3.71,
+    "why": "breaking news (deal): Charter Communications Seeks Court Ruling to End Lakers Broadcasting Deal; stock +3.0%",
+    "headlines": [
+     {
+      "headline": "Charter Communications Seeks Court Ruling to End Lakers Broadcasting Deal",
+      "url": "https://www.marketscreener.com/news/charter-communications-seeks-court-ruling-to-end-lakers-broadcasting-deal-wsj-reports-ce7959dbdb8bf326",
+      "created_at": "2026-12-24T19:02:16Z",
+      "words": [
+       "deal"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "stats": {
+  "ticker": "CHTR",
+  "horizon": "today's close",
+  "direction": "down",
+  "forecast_usd": 184.56,
+  "expected_return_pct": -0.04,
+  "probability": 0.48,
+  "expected_excess_return_pct": -0.06,
+  "supporting_evidence": [
+   "20-day trend line adds -0.10%.",
+   "S&p 500 last 5 days adds -0.06%.",
+   "Yesterday's move adds -0.04%.",
+   "60-day average move adds -0.02%.",
+   "1-year average move adds -0.01%.",
+   "20-day average move adds -0.01%.",
+   "S&p 500 yesterday adds -0.01%.",
+   "Likely range for the next close: 50% $179.72 to $189.26, 80% $175.42 to $193.56."
+  ],
+  "contradicting_evidence": [
+   "Long-run market drift adds +0.18%.",
+   "5-day average move adds +0.02%.",
+   "Expected move is 0.010 volatilities, under the 0.05 needed to call a side, so Clayton abstains.",
+   "Daily volatility is 3.83%, so a one-day move of that size is ordinary noise."
+  ],
+  "assumptions": [
+   "Tomorrow's return comes from the same distribution as recent daily returns.",
+   "News and research are not used; only prices."
+  ],
+  "invalidation_conditions": [
+   "A close outside $175.42 to $193.56 (the 80% range) would show the volatility estimate is too low.",
+   "The trend line breaks: price closes back through its 20-day average."
+  ],
+  "action": "abstain",
+  "summary": "CHTR leans -0.04% (down, p=0.48), target $184.56 (no change), 50% range $179.72 to $189.26; vol 3.83%/day; abstain (0.010 vols, needs 0.05).",
+  "made_at": "2026-12-24T19:38:31Z"
+ },
+ "proposal": {
+  "symbol": "CHTR",
+  "side": "SELL",
+  "qty": 0,
+  "entry_usd": 184.56,
+  "horizon": "today's close",
+  "why": "research leans negative (-1 net signals)",
+  "stop_loss_pct": 5.0,
+  "hold_days": 1,
+  "size_usd": 50.0,
+  "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 45% on average)"
+ },
+ "arguments": {
+  "Patrick": {
+   "stance": "for",
+   "points": [
+    "CHTR is up about 5% in two sessions ($175.68 to $184.56). In a choppy, trendless regime, short-term overextension tends to mean-revert, which favors a fade into the close.",
+    "Two fresh negative headlines on Dec 24: Charter is suing to exit the Lakers SportsNet deal (litigation and sports-rights costs), and a cyberattack at CSG is disrupting Spectrum billing. Both are possible near-term sentiment drags if they get more coverage.",
+    "Clayton's model leans slightly down (-0.04%), so it does not contradict the short. The proposed size is 0 shares, so the dollar risk is nil."
+   ],
+   "risks": [
+    "Clayton's edge is 0.010 vols against a 0.05 threshold, so the stats say abstain, and stats-only calls lost money in the backtest (-0.15% per trade, 47% wins).",
+    "The headlines are unconfirmed. Exiting the Lakers deal could even be read as cost-cutting, which would be bullish.",
+    "Daily volatility is 3.83%, so a -5% stop is only about 1.3 sigma away. Recent momentum is up, and shorting into strength in this regime has no backtested setup behind it.",
+    "The trade fits neither of the setups we trade (gap_and_go, breakout).",
+    "Christmas-week volume is thin and noisy."
+   ],
+   "assumptions": [
+    "The headlines are accurate and not yet fully priced.",
+    "A two-day rally in a choppy regime partially reverses.",
+    "Costs are small for an intraday short."
+   ],
+   "probability": 0.45,
+   "expected_return_pct": -0.1,
+   "confidence": 0.3,
+   "worth_voting": false,
+   "pass_reason": "Edge is below Clayton's threshold, the news is unconfirmed headlines with ambiguous sign, the trade fits no backtested setup, and the size is 0 shares. Too thin to vote on.",
+   "summary": "The bull case rests on a fade after a +5% two-day run plus two unconfirmed negative headlines. The model edge is negligible and the trade matches no proven setup, so I put the odds at about 45% and recommend passing.",
+   "made_at": "2026-12-24T19:38:42Z"
+  },
+  "Matthew": {
+   "stance": "against",
+   "confidence": 0.5,
+   "worth_voting": true,
+   "pass_reason": "",
+   "points": [
+    "Dillon: Headline only; Dillon has not checked it against other sources.",
+    "Dillon: Headline only; Dillon has not checked it against other sources."
+   ],
+   "risks": [
+    "Dillon: Charter Communications Customers Face Billing Disruptions Following Cyberattack on Payment Processor. Charter Communications (Spectrum) customers are experiencing difficulties with bill payments and account management services due to a cyberattack on their third-party payment processor, CSG.",
+    "Clayton's stats: CHTR leans -0.04% (down, p=0.48), target $184.56 (no change), 50% range $179.72 to $189.26; vol 3.83%/day; abstain (0.010 vols, needs 0.05)."
+   ],
+   "assumptions": [
+    "Much of the good news is already expected by the market."
+   ],
+   "probability": 0.45,
+   "expected_return_pct": -0.3,
+   "summary": "Bear case against SELL CHTR: 45% chance it profits, 2 point(s), 2 risk(s) admitted.",
+   "made_at": "2026-12-24T19:38:42Z"
+  }
+ },
+ "gate": {
+  "Patrick": {
+   "worth_voting": false,
+   "reason": "Pass (30% confident): Edge is below Clayton's threshold, the news is unconfirmed headlines with ambiguous sign, the trade fits no backtested setup, and the size is 0 shares. Too thin to vote on."
+  },
+  "Matthew": {
+   "worth_voting": true,
+   "reason": "Confident enough (50%)."
+  },
+  "Clayton": {
+   "worth_voting": false,
+   "reason": "Sitting out: CHTR leans -0.04% (down, p=0.48), target $184.56 (no change), 50% range $179.72 to $189.26; vol 3.83%/day; abstain (0.010 vols, needs 0.05)."
+  }
+ },
+ "votes": {
+  "Patrick": {
+   "vote": "no",
+   "reason": "Both of us put the odds at 45%, below a coin flip. Clayton's edge is 0.010 vols against a 0.05 threshold, and stats-only calls lost money in the backtest (-0.15% per trade, 47% wins). Shorting strength fits neither setup we trade. Both headlines are unverified and could cut either way. The size is 0 shares, and Taylor's fallback starter would be a sub-50% bet. The stretch (+25% in 20 days) is real but not enough. Skip."
+  },
+  "Matthew": {
+   "vote": "no",
+   "reason": "Both cases together give 45% odds the trade profits, below my 55% bar."
+  },
+  "Clayton": {
+   "vote": "no",
+   "reason": "Stats lean down (-0.04%) but too weakly to make a call."
+  }
+ },
+ "passed": false,
+ "risk_checks": [],
+ "trade": null,
+ "rules": {
+  "budget_usd": 1500.0,
+  "max_position_usd": 500.0,
+  "max_trades_per_day": 5,
+  "min_price_usd": 1.0,
+  "stop_loss_pct": 5.0,
+  "min_yes_votes": 2,
+  "min_confident": 2,
+  "min_confidence": 0.5,
+  "fractional_buys": true,
+  "risk_sizing": true,
+  "min_position_usd": 50.0,
+  "setup_rules": true,
+  "setup_stop_pct": 15.0,
+  "setup_limit_slack_pct": 3.0,
+  "setup_same_risk": true,
+  "starter_usd": 50.0,
+  "starter_min_odds": 0.4,
+  "max_starters_per_day": 4,
+  "setup_starters": true,
+  "shorts": true,
+  "short_max_usd": 150.0,
+  "max_shorts_per_day": 2
+ },
+ "vote_weights": {},
+ "setup_weights": {},
+ "ruling": {
+  "ruling": "no_go",
+  "probability": 0.45,
+  "reason": "No real edge. Clayton's lean is 0.010 vols against the 0.05 needed, and stats-only calls lost 0.15% per trade in the backtest. The short fights strong momentum (+25.4% over 20 days) and fits neither setup we trade. The stretch could fade, but nothing shows when. Both headlines are unchecked, and leaving the Lakers deal could even be bullish. Patrick and Matthew both say 45%, and all three voted no. A starter on a sub-50% idea is still a losing bet, so skip it.",
+  "advice": {
+   "Patrick": "",
+   "Matthew": "",
+   "Clayton": "Rule change for Nate: when the edge is under 0.05 vols, have Clayton report 'no direction' instead of 'leans down', and check whether abstentions count toward the weekly grade. A -0.04% lean is noise. The round doesn't show what caused the D, so check that first.",
+   "Taylor": ""
+  },
+  "ticker": "CHTR",
+  "team_approved_by": "starter",
+  "failing": {
+   "Clayton": "my weekly grade is D"
+  },
+  "made_at": "2026-12-24T19:39:09Z"
+ },
+ "debate": [
+  {
+   "turn": 1,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "rebuttal",
+   "reply": "That point carries less weight than it looks. Dillon: Headline only; Dillon has not checked it against other sources. Until that is settled the trade is a coin flip at best; I'm at 45%.",
+   "answers_point": "CHTR is up about 5% in two sessions ($175.68 to $184.56). In a choppy, trendless regime, short-term overextension tends to mean-revert, which favors a fade into the close.",
+   "probability": 0.45,
+   "changed_mind": false,
+   "made_at": "2026-12-24T19:38:49Z"
+  },
+  {
+   "turn": 2,
+   "speaker": "Patrick",
+   "to": "Matthew",
+   "kind": "answer",
+   "reply": "Matthew, I concede it: both headlines are unverified, and I said so myself. My main point never rested on them, though. It rested on price. Clayton's numbers show CHTR +6.6% over 5 days, +25.4% over 20 and 9.6% above its 20-day average. In a choppy regime that stretch is a real reason to expect some giveback. The honest problem is that the stretch is not enough. Clayton's edge is 0.010 vols against a 0.05 threshold, stats-only calls lost money in the backtest, and shorting strength fits no setup we trade. The size is 0 shares, so this is a vote on a non-trade. We agree on the odds at 45%, below a coin flip. My recommendation stays the same: pass, and do not take a starter position on a sub-50% idea.",
+   "answers_point": "Matthew: headlines are unverified, so the trade is a coin flip at best. Conceded, but my case is price overextension, which is also too weak to beat costs.",
+   "probability": 0.45,
+   "changed_mind": false,
+   "made_at": "2026-12-24T19:38:55Z"
+  },
+  {
+   "turn": 3,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "final word",
+   "reply": "Last word: Patrick's answer is fair, but this still matters more to me: \"Dillon: Headline only; Dillon has not checked it against other sources.\" I'm at 45%.",
+   "answers_point": "Matthew: headlines are unverified, so the trade is a coin flip at best. Conceded, but my case is price overextension, which is also too weak to beat costs.",
+   "probability": 0.45,
+   "changed_mind": false,
+   "made_at": "2026-12-24T19:38:56Z"
+  }
+ ],
+ "chat": [
+  {
+   "seq": 1,
+   "agent": "Taylor",
+   "to": [
+    "Dillon"
+   ],
+   "kind": "open",
+   "text": "New round on CHTR (last close $184.56). Our goal is $1,000,000, one sound trade at a time. Dillon, what have you got?",
+   "at": "2026-12-24T19:38:29Z"
+  },
+  {
+   "seq": 2,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Charter Communications Seeks Court Ruling to End Lakers Broadcasting Deal. Charter Communications has filed a lawsuit against the Los Angeles Lakers, seeking a court ruling to terminate its broadcasting agreement for Spectrum SportsNet. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-24T19:38:30Z"
+  },
+  {
+   "seq": 3,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Charter Communications Customers Face Billing Disruptions Following Cyberattack on Payment Processor. Charter Communications (Spectrum) customers are experiencing difficulties with bill payments and account management services due to a cyberattack on their third-party payment processor, CSG. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-24T19:38:30Z"
+  },
+  {
+   "seq": 4,
+   "agent": "Clayton",
+   "to": [],
+   "kind": "stats",
+   "text": "My numbers: CHTR down -0.0% to $184.56 (today's close), abstain. CHTR leans -0.04% (down, p=0.48), target $184.56 (no change), 50% range $179.72 to $189.26; vol 3.83%/day; abstain (0.010 vols, needs 0.05).",
+   "at": "2026-12-24T19:38:31Z"
+  },
+  {
+   "seq": 5,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "proposal",
+   "text": "I propose SELL 0 CHTR at about $184.56, stop -5%. Why: research leans negative (-1 net signals). Patrick, make the case for it; Matthew, against it; Clayton, check the numbers.",
+   "at": "2026-12-24T19:38:32Z"
+  },
+  {
+   "seq": 6,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case for the trade: The bull case rests on a fade after a +5% two-day run plus two unconfirmed negative headlines. The model edge is negligible and the trade matches no proven setup, so I put the odds at about 45% and recommend passing. Main point: CHTR is up about 5% in two sessions ($175.68 to $184.56). In a choppy, trendless regime, short-term overextension tends to mean-revert, which favors a fade into the close. I put the odds it makes money at 45%.",
+   "at": "2026-12-24T19:38:43Z"
+  },
+  {
+   "seq": 7,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case against the trade: Bear case against SELL CHTR: 45% chance it profits, 2 point(s), 2 risk(s) admitted. Main point: Dillon: Headline only; Dillon has not checked it against other sources. I put the odds it makes money at 45%.",
+   "at": "2026-12-24T19:38:43Z"
+  },
+  {
+   "seq": 8,
+   "agent": "Matthew",
+   "to": [
+    "Clayton"
+   ],
+   "kind": "ask",
+   "text": "Clayton, can you check this? My main worry: Dillon: Charter Communications Customers Face Billing Disruptions Following Cyberattack on Payment Processor. Charter Communications (Spectrum) customers are experiencing difficulties with bill payments and account management services due to a cyberattack on their third-party payment processor, CSG.",
+   "at": "2026-12-24T19:38:44Z"
+  },
+  {
+   "seq": 9,
+   "agent": "Clayton",
+   "to": [
+    "Matthew"
+   ],
+   "kind": "answer",
+   "text": "$184.56: +6.6% over 5 days, +25.4% over 20, +9.6% vs its 20-day average, moves about 2.9% a day.",
+   "at": "2026-12-24T19:38:44Z"
+  },
+  {
+   "seq": 10,
+   "agent": "Patrick",
+   "to": [
+    "Clayton"
+   ],
+   "kind": "ask",
+   "text": "Clayton, can you check this? My main point: CHTR is up about 5% in two sessions ($175.68 to $184.56). In a choppy, trendless regime, short-term overextension tends to mean-revert, which favors a fade into the close.",
+   "at": "2026-12-24T19:38:44Z"
+  },
+  {
+   "seq": 11,
+   "agent": "Clayton",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "answer",
+   "text": "$184.56: +6.6% over 5 days, +25.4% over 20, +9.6% vs its 20-day average, moves about 2.9% a day.",
+   "at": "2026-12-24T19:38:45Z"
+  },
+  {
+   "seq": 12,
+   "agent": "Clayton",
+   "to": [
+    "Dillon",
+    "Claude"
+   ],
+   "kind": "help",
+   "text": "I need help: my weekly grade is D. My numbers say down (-0.04%). Is there news that says otherwise?",
+   "at": "2026-12-24T19:38:45Z"
+  },
+  {
+   "seq": 13,
+   "agent": "Dillon",
+   "to": [
+    "Clayton"
+   ],
+   "kind": "answer",
+   "text": "2 headline(s), real news (deal): charter communications seeks court ruling to end lakers broadcasting deal. charter communications has filed a lawsuit against the los angeles lakers, seeking a .",
+   "at": "2026-12-24T19:38:45Z"
+  },
+  {
+   "seq": 14,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "pass",
+   "text": "Worth a vote? No. Pass (30% confident): Edge is below Clayton's threshold, the news is unconfirmed headlines with ambiguous sign, the trade fits no backtested setup, and the size is 0 shares. Too thin to vote on.",
+   "at": "2026-12-24T19:38:46Z"
+  },
+  {
+   "seq": 15,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "gate",
+   "text": "Worth a vote? Yes. Confident enough (50%).",
+   "at": "2026-12-24T19:38:47Z"
+  },
+  {
+   "seq": 16,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "pass",
+   "text": "Worth a vote? No. Sitting out: CHTR leans -0.04% (down, p=0.48), target $184.56 (no change), 50% range $179.72 to $189.26; vol 3.83%/day; abstain (0.010 vols, needs 0.05).",
+   "at": "2026-12-24T19:38:47Z"
+  },
+  {
+   "seq": 17,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "gate",
+   "text": "Not enough confidence for a normal vote, but the odds are close to a coin flip (45%), so we vote; if it fails I'll take a small starter.",
+   "at": "2026-12-24T19:38:48Z"
+  },
+  {
+   "seq": 18,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "Referee check: stats lean down, the trade's way (-0.04%, p=48%, no call). Patrick puts the trade's odds at 45%, Matthew at 45%; the numbers are too weak to settle it, so it comes down to the research.",
+   "at": "2026-12-24T19:38:49Z"
+  },
+  {
+   "seq": 19,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "That point carries less weight than it looks. Dillon: Headline only; Dillon has not checked it against other sources. Until that is settled the trade is a coin flip at best; I'm at 45%. (Now 45% the trade makes money.)",
+   "at": "2026-12-24T19:38:50Z"
+  },
+  {
+   "seq": 20,
+   "agent": "Patrick",
+   "to": [
+    "Matthew"
+   ],
+   "kind": "debate",
+   "text": "Matthew, I concede it: both headlines are unverified, and I said so myself. My main point never rested on them, though. It rested on price. Clayton's numbers show CHTR +6.6% over 5 days, +25.4% over 20 and 9.6% above its 20-day average. In a choppy regime that stretch is a real reason to expect some giveback. The honest problem is that the stretch is not enough. Clayton's edge is 0.010 vols against a 0.05 threshold, stats-only calls lost money in the backtest, and shorting strength fits no setup we trade. The size is 0 shares, so this is a vote on a non-trade. We agree on the odds at 45%, below a coin flip. My recommendation stays the same: pass, and do not take a starter position on a sub-50% idea. (Now 45% the trade makes money.)",
+   "at": "2026-12-24T19:38:56Z"
+  },
+  {
+   "seq": 21,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "Last word: Patrick's answer is fair, but this still matters more to me: \"Dillon: Headline only; Dillon has not checked it against other sources.\" I'm at 45%. (Now 45% the trade makes money.)",
+   "at": "2026-12-24T19:38:56Z"
+  },
+  {
+   "seq": 22,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "After the debate: stats lean down, the trade's way (-0.04%, p=48%, no call). Patrick puts the trade's odds at 45%, Matthew at 45%; the numbers are too weak to settle it, so it comes down to the research.",
+   "at": "2026-12-24T19:38:57Z"
+  },
+  {
+   "seq": 23,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "call",
+   "text": "Time to vote: yes to place it, no to skip it.",
+   "at": "2026-12-24T19:38:57Z"
+  },
+  {
+   "seq": 24,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. Both of us put the odds at 45%, below a coin flip. Clayton's edge is 0.010 vols against a 0.05 threshold, and stats-only calls lost money in the backtest (-0.15% per trade, 47% wins). Shorting strength fits neither setup we trade. Both headlines are unverified and could cut either way. The size is 0 shares, and Taylor's fallback starter would be a sub-50% bet. The stretch (+25% in 20 days) is real but not enough. Skip.",
+   "at": "2026-12-24T19:39:00Z"
+  },
+  {
+   "seq": 25,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. Both cases together give 45% odds the trade profits, below my 55% bar.",
+   "at": "2026-12-24T19:39:01Z"
+  },
+  {
+   "seq": 26,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. Stats lean down (-0.04%) but too weakly to make a call.",
+   "at": "2026-12-24T19:39:02Z"
+  },
+  {
+   "seq": 27,
+   "agent": "Claude",
+   "to": [
+    "Taylor",
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "ruling",
+   "text": "Final call: no go. No real edge. Clayton's lean is 0.010 vols against the 0.05 needed, and stats-only calls lost 0.15% per trade in the backtest. The short fights strong momentum (+25.4% over 20 days) and fits neither setup we trade. The stretch could fade, but nothing shows when. Both headlines are unchecked, and leaving the Lakers deal could even be bullish. Patrick and Matthew both say 45%, and all three voted no. A starter on a sub-50% idea is still a losing bet, so skip it.",
+   "at": "2026-12-24T19:39:10Z"
+  },
+  {
+   "seq": 28,
+   "agent": "Claude",
+   "to": [
+    "Clayton"
+   ],
+   "kind": "advice",
+   "text": "Rule change for Nate: when the edge is under 0.05 vols, have Clayton report 'no direction' instead of 'leans down', and check whether abstentions count toward the weekly grade. A -0.04% lean is noise. The round doesn't show what caused the D, so check that first.",
+   "at": "2026-12-24T19:39:10Z"
+  },
+  {
+   "seq": 29,
+   "agent": "Taylor",
+   "to": [],
+   "kind": "decision",
+   "text": "No trade: Claude said no (Vote 0-3 Patrick no, Matthew no, Clayton no. Close to a coin flip (45%): $50 starter. Claude's final call: no go).",
+   "at": "2026-12-24T19:39:11Z"
+  }
+ ],
+ "chat_title": "All-day watch: CHTR",
+ "benchmark_close_usd": 740.08,
+ "regime": "high_vol_chop",
+ "intraday": {
+  "day": "2026-12-24",
+  "price_usd": 184.56,
+  "at": "2026-12-24T17:59:44.506987482Z",
+  "move_pct": 3.01,
+  "sigma": 0.71,
+  "trigger": {
+   "kinds": [
+    "news"
+   ],
+   "score": 3.71,
+   "why": "breaking news (deal): Charter Communications Seeks Court Ruling to End Lakers Broadcasting Deal; stock +3.0%",
+   "headlines": [
+    {
+     "headline": "Charter Communications Seeks Court Ruling to End Lakers Broadcasting Deal",
+     "url": "https://www.marketscreener.com/news/charter-communications-seeks-court-ruling-to-end-lakers-broadcasting-deal-wsj-reports-ce7959dbdb8bf326",
+     "created_at": "2026-12-24T19:02:16Z",
+     "words": [
+      "deal"
+     ]
+    }
+   ]
+  }
+ },
+ "decided_at": "2026-12-24T19:39:11+00:00",
+ "modes": {
+  "Patrick": "claude",
+  "Cameron": "off",
+  "Matthew": "mock"
+ },
+ "lessons_version": 3
+}

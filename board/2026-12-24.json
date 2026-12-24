@@ -775,6 +775,25 @@
     "voted": true,
     "trade": false
    }
+  },
+  {
+   "id": "council-CHTR-41",
+   "kind": "council",
+   "ticker": "CHTR",
+   "priority": 0,
+   "run": "watch",
+   "status": "done",
+   "owner": "Council",
+   "blocked_by": [],
+   "created_at": "2026-12-24T19:39:11Z",
+   "notes": [],
+   "lane": "watch",
+   "done_at": "2026-12-24T19:39:11Z",
+   "result": {
+    "run_id": "CHTR-2026-12-24-intraday-20261224T193829Z",
+    "voted": true,
+    "trade": false
+   }
   }
  ],
  "as_of": "2026-12-23"

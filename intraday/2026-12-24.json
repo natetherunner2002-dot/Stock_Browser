@@ -104,10 +104,47 @@
    "scanned": 513,
    "headlines": 0,
    "big_news": []
+  },
+  {
+   "at": "2026-12-24T19:38:13+00:00",
+   "window": "scan",
+   "triggers": [
+    {
+     "ticker": "CHTR",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.71,
+     "why": "breaking news (deal): Charter Communications Seeks Court Ruling to End Lakers Broadcasting Deal; stock +3.0%"
+    }
+   ],
+   "woken": [
+    {
+     "ticker": "CHTR",
+     "kinds": [
+      "news"
+     ],
+     "cost_usd": 0.1293,
+     "run_id": "CHTR-2026-12-24-intraday-20261224T193829Z",
+     "trade_open": false,
+     "stopped": null
+    }
+   ],
+   "spend_usd": 0.129312,
+   "scanned": 513,
+   "headlines": 13,
+   "big_news": [
+    "CHTR",
+    "F",
+    "GM",
+    "MRNA",
+    "MS"
+   ]
   }
  ],
  "woken": [
-  "TPR"
+  "TPR",
+  "CHTR"
  ],
- "last_news_check": "2026-12-24T18:59:17+00:00"
+ "last_news_check": "2026-12-24T19:38:13+00:00"
 }
