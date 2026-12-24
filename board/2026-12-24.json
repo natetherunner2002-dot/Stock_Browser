@@ -756,6 +756,25 @@
     "voted": true,
     "trade": false
    }
+  },
+  {
+   "id": "council-TPR-40",
+   "kind": "council",
+   "ticker": "TPR",
+   "priority": 0,
+   "run": "watch",
+   "status": "done",
+   "owner": "Council",
+   "blocked_by": [],
+   "created_at": "2026-12-24T16:15:18Z",
+   "notes": [],
+   "lane": "watch",
+   "done_at": "2026-12-24T16:15:18Z",
+   "result": {
+    "run_id": "TPR-2026-12-24-intraday-20261224T161434Z",
+    "voted": true,
+    "trade": false
+   }
   }
  ],
  "as_of": "2026-12-23"

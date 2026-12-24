@@ -25,8 +25,40 @@
    "scanned": 512,
    "headlines": 0,
    "big_news": []
+  },
+  {
+   "at": "2026-12-24T16:14:26+00:00",
+   "window": "scan",
+   "triggers": [
+    {
+     "ticker": "TPR",
+     "kinds": [
+      "stats"
+     ],
+     "score": 3.04,
+     "why": "moving +6.0% today, 3.0x its normal daily swing (2.0%)"
+    }
+   ],
+   "woken": [
+    {
+     "ticker": "TPR",
+     "kinds": [
+      "stats"
+     ],
+     "cost_usd": 0.1219,
+     "run_id": "TPR-2026-12-24-intraday-20261224T161434Z",
+     "trade_open": false,
+     "stopped": null
+    }
+   ],
+   "spend_usd": 0.121872,
+   "scanned": 513,
+   "headlines": 6,
+   "big_news": []
   }
  ],
- "woken": [],
- "last_news_check": "2026-12-24T15:27:39+00:00"
+ "woken": [
+  "TPR"
+ ],
+ "last_news_check": "2026-12-24T16:14:26+00:00"
 }
