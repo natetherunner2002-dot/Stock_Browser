@@ -1,0 +1,22 @@
+{
+ "day": "2026-12-24",
+ "runs": [
+  {
+   "at": "2026-12-24T15:19:51+00:00",
+   "window": "scan",
+   "triggers": [],
+   "woken": [],
+   "spend_usd": 0.0,
+   "scanned": 512,
+   "headlines": 13,
+   "big_news": [
+    "ARES",
+    "GEV",
+    "HOOD",
+    "NEE"
+   ]
+  }
+ ],
+ "woken": [],
+ "last_news_check": "2026-12-24T15:19:51+00:00"
+}
