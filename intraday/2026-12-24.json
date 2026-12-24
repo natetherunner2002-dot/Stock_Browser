@@ -140,11 +140,24 @@
     "MRNA",
     "MS"
    ]
+  },
+  {
+   "at": "2026-12-24T20:19:07+00:00",
+   "window": "late",
+   "triggers": [],
+   "woken": [],
+   "spend_usd": 0.0,
+   "scanned": 513,
+   "headlines": 4,
+   "big_news": [
+    "C",
+    "MS"
+   ]
   }
  ],
  "woken": [
   "TPR",
   "CHTR"
  ],
- "last_news_check": "2026-12-24T19:38:13+00:00"
+ "last_news_check": "2026-12-24T20:19:07+00:00"
 }
