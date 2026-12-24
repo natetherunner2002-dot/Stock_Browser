@@ -67,3 +67,14 @@
 {"at": "2026-12-23T13:05:31Z", "cost_usd": 0.022734, "agent": "Matthew", "task": "debate", "model": "gpt-6.1-terra"}
 {"at": "2026-12-23T13:05:45Z", "cost_usd": 0.023542, "agent": "Matthew", "task": "debate", "model": "gpt-6.1-terra"}
 {"at": "2026-12-23T13:05:59Z", "cost_usd": 0.023792, "agent": "Matthew", "task": "ballot", "model": "gpt-6.1-terra"}
+{"at": "2026-12-24T12:57:11Z", "cost_usd": 0.021617, "agent": "Matthew", "task": "review", "model": "gpt-6.1-terra"}
+{"at": "2026-12-24T12:57:27Z", "cost_usd": 0.021654, "agent": "Matthew", "task": "review", "model": "gpt-6.1-terra"}
+{"at": "2026-12-24T12:57:42Z", "cost_usd": 0.021648, "agent": "Matthew", "task": "review", "model": "gpt-6.1-terra"}
+{"at": "2026-12-24T13:01:04Z", "cost_usd": 0.022245, "agent": "Matthew", "task": "argue", "model": "gpt-6.1-terra"}
+{"at": "2026-12-24T13:01:34Z", "cost_usd": 0.022863, "agent": "Matthew", "task": "debate", "model": "gpt-6.1-terra"}
+{"at": "2026-12-24T13:01:51Z", "cost_usd": 0.023668, "agent": "Matthew", "task": "debate", "model": "gpt-6.1-terra"}
+{"at": "2026-12-24T13:02:07Z", "cost_usd": 0.023978, "agent": "Matthew", "task": "ballot", "model": "gpt-6.1-terra"}
+{"at": "2026-12-24T13:02:45Z", "cost_usd": 0.022256, "agent": "Matthew", "task": "argue", "model": "gpt-6.1-terra"}
+{"at": "2026-12-24T13:03:15Z", "cost_usd": 0.02259, "agent": "Matthew", "task": "debate", "model": "gpt-6.1-terra"}
+{"at": "2026-12-24T13:03:29Z", "cost_usd": 0.023292, "agent": "Matthew", "task": "debate", "model": "gpt-6.1-terra"}
+{"at": "2026-12-24T13:03:41Z", "cost_usd": 0.023639, "agent": "Matthew", "task": "ballot", "model": "gpt-6.1-terra"}

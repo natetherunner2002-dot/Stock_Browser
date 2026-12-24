@@ -796,5 +796,26 @@
    }
   }
  ],
- "as_of": "2026-12-22"
+ "as_of": "2026-12-22",
+ "scorecard": {
+  "session": "2026-12-23",
+  "chosen_avg_pct": 1.28,
+  "skipped_avg_pct": 0.52,
+  "chosen": {
+   "AWK": -0.79,
+   "BA": -0.47,
+   "NVDA": 5.1
+  },
+  "skipped": {
+   "ADBE": -0.26,
+   "AVGO": 3.88,
+   "BEN": 0.14,
+   "DIS": 1.24,
+   "GOOG": -0.08,
+   "GS": -0.04,
+   "PAYX": 0.56,
+   "SYK": 0.78,
+   "VTRS": -1.51
+  }
+ }
 }

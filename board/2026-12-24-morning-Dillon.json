@@ -1,0 +1,86 @@
+{
+ "BLK": {
+  "news": true,
+  "headlines": 3,
+  "words": [
+   "stake"
+  ],
+  "text": "3 headline(s), real news (stake): BlackRock, Inc. Files Voting Rights Notification for MTU Aero Engines AG. BlackRock, Inc. has disclosed a change in its voting rights holdings in MTU Aero Engin"
+ },
+ "DVN": {
+  "news": true,
+  "headlines": 1,
+  "words": [
+   "lawsuit"
+  ],
+  "text": "1 headline(s), real news (lawsuit): Devon Energy Faces $50 Million Verdict in Permian Wastewater Lawsuit. Devon Energy Corporation has been ordered to pay a $50 million verdict in a legal case con"
+ },
+ "CHTR": {
+  "news": false,
+  "headlines": 1,
+  "words": [],
+  "text": "1 headline(s), nothing that usually moves a stock: Charter Communications Customers Face Billing Disruptions Following Cyberattack on Payment Processor. Charter Communicat"
+ },
+ "ELV": {
+  "news": true,
+  "headlines": 1,
+  "words": [
+   "lawsuit"
+  ],
+  "text": "1 headline(s), real news (lawsuit): Elevance Health Faces Class-Action Lawsuit Over Alleged Privacy Violations. Elevance Health is among several insurance companies named in a class-action lawsuit"
+ },
+ "HUM": {
+  "news": true,
+  "headlines": 1,
+  "words": [
+   "lawsuit"
+  ],
+  "text": "1 headline(s), real news (lawsuit): Humana Faces Class-Action Lawsuit Over Data Privacy Allegations. Humana is among several insurance companies named in a class-action lawsuit alleging HIPAA viol"
+ },
+ "CI": {
+  "news": true,
+  "headlines": 1,
+  "words": [
+   "lawsuit"
+  ],
+  "text": "1 headline(s), real news (lawsuit): The Cigna Group Faces Class-Action Lawsuit Over Data Privacy Allegations. The Cigna Group is among several major health insurance companies named in a class-act"
+ },
+ "NVDA": {
+  "news": false,
+  "headlines": 2,
+  "words": [],
+  "text": "2 headline(s), nothing that usually moves a stock: NVIDIA Chips Involved in Singapore Criminal Proceeds Case. NVIDIA hardware has been identified as a central component in"
+ },
+ "MU": {
+  "news": false,
+  "headlines": 2,
+  "words": [],
+  "text": "2 headline(s), nothing that usually moves a stock: Micron Extends Long-Term Memory Supply Agreements to Seven Years. Micron Technology has extended the duration of its lon"
+ },
+ "BA": {
+  "news": false,
+  "headlines": 2,
+  "words": [],
+  "text": "2 headline(s), nothing that usually moves a stock: Qatar Airways Cargo Takes Delivery of New Boeing 777 Freighter. Qatar Airways Cargo has received a new Boeing 777 freigh"
+ },
+ "RCL": {
+  "news": false,
+  "headlines": 2,
+  "words": [],
+  "text": "2 headline(s), nothing that usually moves a stock: TD Cowen Adjusts Price Target on Royal Caribbean Group to $360 From $340. TD Cowen has increased its price target for Ro"
+ },
+ "AMZN": {
+  "news": false,
+  "headlines": 2,
+  "words": [],
+  "text": "2 headline(s), nothing that usually moves a stock: Amazon Declines to Release Film About OpenAI Amid Growing Business Ties. Amazon has decided not to release a $45 million"
+ },
+ "META": {
+  "news": true,
+  "headlines": 2,
+  "words": [
+   "halt"
+  ],
+  "text": "2 headline(s), real news (halt): Meta Ordered to Halt Sales of Smart Glasses in Netherlands Over Privacy Concerns. A Dutch court has issued an order requiring Meta Platforms to stop selling its"
+ }
+}

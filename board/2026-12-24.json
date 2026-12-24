@@ -1,0 +1,762 @@
+{
+ "day": "2026-12-24",
+ "tasks": [
+  {
+   "id": "triage-BLK-1",
+   "kind": "triage",
+   "ticker": "BLK",
+   "priority": 12,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Dillon.json",
+    "summary": "3 headline(s), real news (stake): BlackRock, Inc. Files Voting Rights Notification for MTU Aero Engines AG. BlackRock, Inc. has disclosed a change in its voting"
+   }
+  },
+  {
+   "id": "triage-BLK-2",
+   "kind": "triage",
+   "ticker": "BLK",
+   "priority": 12,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Clayton.json",
+    "summary": "$1129.54: +4.4% over 5 days, -0.9% over 20, +0.7% vs its 20-day average, moves about 1.0% a day"
+   }
+  },
+  {
+   "id": "triage-BLK-3",
+   "kind": "triage",
+   "ticker": "BLK",
+   "priority": 12,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-DVN-4",
+   "kind": "triage",
+   "ticker": "DVN",
+   "priority": 11,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Dillon.json",
+    "summary": "1 headline(s), real news (lawsuit): Devon Energy Faces $50 Million Verdict in Permian Wastewater Lawsuit. Devon Energy Corporation has been ordered to pay a $50"
+   }
+  },
+  {
+   "id": "triage-DVN-5",
+   "kind": "triage",
+   "ticker": "DVN",
+   "priority": 11,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Clayton.json",
+    "summary": "$42.84: +8.6% over 5 days, +4.4% over 20, +1.6% vs its 20-day average, moves about 1.5% a day"
+   }
+  },
+  {
+   "id": "triage-DVN-6",
+   "kind": "triage",
+   "ticker": "DVN",
+   "priority": 11,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-CHTR-7",
+   "kind": "triage",
+   "ticker": "CHTR",
+   "priority": 10,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Dillon.json",
+    "summary": "1 headline(s), nothing that usually moves a stock: Charter Communications Customers Face Billing Disruptions Following Cyberattack on Payment Processor. Charter"
+   }
+  },
+  {
+   "id": "triage-CHTR-8",
+   "kind": "triage",
+   "ticker": "CHTR",
+   "priority": 10,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Clayton.json",
+    "summary": "$179.16: +3.9% over 5 days, +31.8% over 20, +7.6% vs its 20-day average, moves about 3.2% a day"
+   }
+  },
+  {
+   "id": "triage-CHTR-9",
+   "kind": "triage",
+   "ticker": "CHTR",
+   "priority": 10,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-ELV-10",
+   "kind": "triage",
+   "ticker": "ELV",
+   "priority": 9,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Dillon.json",
+    "summary": "1 headline(s), real news (lawsuit): Elevance Health Faces Class-Action Lawsuit Over Alleged Privacy Violations. Elevance Health is among several insurance compa"
+   }
+  },
+  {
+   "id": "triage-ELV-11",
+   "kind": "triage",
+   "ticker": "ELV",
+   "priority": 9,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Clayton.json",
+    "summary": "$383.48: +7.2% over 5 days, -1.5% over 20, +1.4% vs its 20-day average, moves about 1.4% a day"
+   }
+  },
+  {
+   "id": "triage-ELV-12",
+   "kind": "triage",
+   "ticker": "ELV",
+   "priority": 9,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-HUM-13",
+   "kind": "triage",
+   "ticker": "HUM",
+   "priority": 8,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Dillon.json",
+    "summary": "1 headline(s), real news (lawsuit): Humana Faces Class-Action Lawsuit Over Data Privacy Allegations. Humana is among several insurance companies named in a clas"
+   }
+  },
+  {
+   "id": "triage-HUM-14",
+   "kind": "triage",
+   "ticker": "HUM",
+   "priority": 8,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Clayton.json",
+    "summary": "$433.61: +2.0% over 5 days, +7.9% over 20, +2.8% vs its 20-day average, moves about 1.5% a day"
+   }
+  },
+  {
+   "id": "triage-HUM-15",
+   "kind": "triage",
+   "ticker": "HUM",
+   "priority": 8,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-CI-16",
+   "kind": "triage",
+   "ticker": "CI",
+   "priority": 7,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Dillon.json",
+    "summary": "1 headline(s), real news (lawsuit): The Cigna Group Faces Class-Action Lawsuit Over Data Privacy Allegations. The Cigna Group is among several major health insu"
+   }
+  },
+  {
+   "id": "triage-CI-17",
+   "kind": "triage",
+   "ticker": "CI",
+   "priority": 7,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Clayton.json",
+    "summary": "$262.67: +6.2% over 5 days, -3.9% over 20, -0.2% vs its 20-day average, moves about 1.1% a day"
+   }
+  },
+  {
+   "id": "triage-CI-18",
+   "kind": "triage",
+   "ticker": "CI",
+   "priority": 7,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-NVDA-19",
+   "kind": "triage",
+   "ticker": "NVDA",
+   "priority": 6,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Dillon.json",
+    "summary": "2 headline(s), nothing that usually moves a stock: NVIDIA Chips Involved in Singapore Criminal Proceeds Case. NVIDIA hardware has been identified as a central c"
+   }
+  },
+  {
+   "id": "triage-NVDA-20",
+   "kind": "triage",
+   "ticker": "NVDA",
+   "priority": 6,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Clayton.json",
+    "summary": "$140.74: +14.4% over 5 days, -9.3% over 20, +2.1% vs its 20-day average, moves about 3.5% a day"
+   }
+  },
+  {
+   "id": "triage-NVDA-21",
+   "kind": "triage",
+   "ticker": "NVDA",
+   "priority": 6,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-MU-22",
+   "kind": "triage",
+   "ticker": "MU",
+   "priority": 5,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Dillon.json",
+    "summary": "2 headline(s), nothing that usually moves a stock: Micron Extends Long-Term Memory Supply Agreements to Seven Years. Micron Technology has extended the duration"
+   }
+  },
+  {
+   "id": "triage-MU-23",
+   "kind": "triage",
+   "ticker": "MU",
+   "priority": 5,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Clayton.json",
+    "summary": "$770.44: -3.8% over 5 days, +22.3% over 20, +4.7% vs its 20-day average, moves about 4.8% a day"
+   }
+  },
+  {
+   "id": "triage-MU-24",
+   "kind": "triage",
+   "ticker": "MU",
+   "priority": 5,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-BA-25",
+   "kind": "triage",
+   "ticker": "BA",
+   "priority": 4,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Dillon.json",
+    "summary": "2 headline(s), nothing that usually moves a stock: Qatar Airways Cargo Takes Delivery of New Boeing 777 Freighter. Qatar Airways Cargo has received a new Boeing"
+   }
+  },
+  {
+   "id": "triage-BA-26",
+   "kind": "triage",
+   "ticker": "BA",
+   "priority": 4,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Clayton.json",
+    "summary": "$161.18: +7.1% over 5 days, -1.4% over 20, -0.7% vs its 20-day average, moves about 1.5% a day"
+   }
+  },
+  {
+   "id": "triage-BA-27",
+   "kind": "triage",
+   "ticker": "BA",
+   "priority": 4,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-RCL-28",
+   "kind": "triage",
+   "ticker": "RCL",
+   "priority": 3,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Dillon.json",
+    "summary": "2 headline(s), nothing that usually moves a stock: TD Cowen Adjusts Price Target on Royal Caribbean Group to $360 From $340. TD Cowen has increased its price ta"
+   }
+  },
+  {
+   "id": "triage-RCL-29",
+   "kind": "triage",
+   "ticker": "RCL",
+   "priority": 3,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Clayton.json",
+    "summary": "$308.23: +1.2% over 5 days, -2.7% over 20, -3.6% vs its 20-day average, moves about 1.8% a day"
+   }
+  },
+  {
+   "id": "triage-RCL-30",
+   "kind": "triage",
+   "ticker": "RCL",
+   "priority": 3,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-AMZN-31",
+   "kind": "triage",
+   "ticker": "AMZN",
+   "priority": 2,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Dillon.json",
+    "summary": "2 headline(s), nothing that usually moves a stock: Amazon Declines to Release Film About OpenAI Amid Growing Business Ties. Amazon has decided not to release a "
+   }
+  },
+  {
+   "id": "triage-AMZN-32",
+   "kind": "triage",
+   "ticker": "AMZN",
+   "priority": 2,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Clayton.json",
+    "summary": "$273.15: +9.2% over 5 days, +8.3% over 20, +5.8% vs its 20-day average, moves about 1.5% a day"
+   }
+  },
+  {
+   "id": "triage-AMZN-33",
+   "kind": "triage",
+   "ticker": "AMZN",
+   "priority": 2,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-META-34",
+   "kind": "triage",
+   "ticker": "META",
+   "priority": 1,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Dillon.json",
+    "summary": "2 headline(s), real news (halt): Meta Ordered to Halt Sales of Smart Glasses in Netherlands Over Privacy Concerns. A Dutch court has issued an order requiring M"
+   }
+  },
+  {
+   "id": "triage-META-35",
+   "kind": "triage",
+   "ticker": "META",
+   "priority": 1,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Clayton.json",
+    "summary": "$730.28: +7.8% over 5 days, +23.9% over 20, +9.7% vs its 20-day average, moves about 2.1% a day"
+   }
+  },
+  {
+   "id": "triage-META-36",
+   "kind": "triage",
+   "ticker": "META",
+   "priority": 1,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-24T13:00:14Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-24T13:00:14Z",
+   "done_at": "2026-12-24T13:00:14Z",
+   "result": {
+    "file": "2026-12-24-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "council-BLK-37",
+   "kind": "council",
+   "ticker": "BLK",
+   "priority": 10,
+   "run": "morning",
+   "status": "done",
+   "owner": "Council",
+   "blocked_by": [
+    "triage-BLK-1",
+    "triage-BLK-2",
+    "triage-BLK-3"
+   ],
+   "created_at": "2026-12-24T13:00:27Z",
+   "notes": [],
+   "lane": "news",
+   "why": "real news: stake",
+   "done_at": "2026-12-24T13:00:41Z",
+   "result": {
+    "run_id": "BLK-2026-12-23-20261224T130029Z",
+    "voted": false,
+    "trade": false
+   }
+  },
+  {
+   "id": "council-DVN-38",
+   "kind": "council",
+   "ticker": "DVN",
+   "priority": 10,
+   "run": "morning",
+   "status": "done",
+   "owner": "Council",
+   "blocked_by": [
+    "triage-DVN-4",
+    "triage-DVN-5",
+    "triage-DVN-6"
+   ],
+   "created_at": "2026-12-24T13:00:27Z",
+   "notes": [],
+   "lane": "news",
+   "why": "real news: lawsuit",
+   "done_at": "2026-12-24T13:02:29Z",
+   "result": {
+    "run_id": "DVN-2026-12-23-20261224T130041Z",
+    "voted": true,
+    "trade": false
+   }
+  },
+  {
+   "id": "council-ELV-39",
+   "kind": "council",
+   "ticker": "ELV",
+   "priority": 10,
+   "run": "morning",
+   "status": "done",
+   "owner": "Council",
+   "blocked_by": [
+    "triage-ELV-10",
+    "triage-ELV-11",
+    "triage-ELV-12"
+   ],
+   "created_at": "2026-12-24T13:00:27Z",
+   "notes": [],
+   "lane": "news",
+   "why": "real news: lawsuit",
+   "done_at": "2026-12-24T13:04:08Z",
+   "result": {
+    "run_id": "ELV-2026-12-23-20261224T130229Z",
+    "voted": true,
+    "trade": false
+   }
+  }
+ ],
+ "as_of": "2026-12-23"
+}

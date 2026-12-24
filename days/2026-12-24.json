@@ -1,0 +1,292 @@
+{
+ "day": "2026-12-24",
+ "ran_at": "2026-12-24T12:57:06+00:00",
+ "settled": [
+  {
+   "ticker": "AWK",
+   "run_id": "AWK-2026-12-22-20261223T130442Z",
+   "trade": false,
+   "outcome": {
+    "ticker": "AWK",
+    "entry_usd": 153.22,
+    "close_usd": 152.3,
+    "return_pct": -0.6,
+    "benchmark_return_pct": 0.804,
+    "excess_return_pct": -1.4,
+    "events_after": [],
+    "open_usd": 153.51,
+    "proposed_trade_pnl_usd": -0.39,
+    "trade_return_pct": -0.79,
+    "date": "2026-12-23"
+   },
+   "scores": {
+    "Clayton": {
+     "actual_direction": "down",
+     "direction_correct": true,
+     "forecast_error_usd": 0.92,
+     "return_error_pct": 0.55,
+     "brier": 0.3136,
+     "vote": "no",
+     "vote_correct": true
+    },
+    "Patrick": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.2209
+    },
+    "Matthew": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.2209
+    }
+   }
+  },
+  {
+   "ticker": "BA",
+   "run_id": "BA-2026-12-22-20261223T130255Z",
+   "trade": false,
+   "outcome": {
+    "ticker": "BA",
+    "entry_usd": 161.01,
+    "close_usd": 161.18,
+    "return_pct": 0.11,
+    "benchmark_return_pct": 0.804,
+    "excess_return_pct": -0.69,
+    "events_after": [],
+    "open_usd": 161.94,
+    "proposed_trade_pnl_usd": -0.24,
+    "trade_return_pct": -0.47,
+    "date": "2026-12-23"
+   },
+   "scores": {
+    "Clayton": {
+     "actual_direction": "flat",
+     "direction_correct": false,
+     "forecast_error_usd": -0.17,
+     "return_error_pct": -0.05,
+     "brier": 0.2209,
+     "vote": "no",
+     "vote_correct": true
+    },
+    "Patrick": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.2116
+    },
+    "Matthew": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.1764
+    }
+   }
+  },
+  {
+   "ticker": "NVDA",
+   "run_id": "NVDA-2026-12-22-20261223T130109Z",
+   "trade": false,
+   "outcome": {
+    "ticker": "NVDA",
+    "entry_usd": 134.91,
+    "close_usd": 140.74,
+    "return_pct": 4.32,
+    "benchmark_return_pct": 0.804,
+    "excess_return_pct": 3.52,
+    "events_after": [],
+    "open_usd": 133.91,
+    "proposed_trade_pnl_usd": 2.53,
+    "trade_return_pct": 5.1,
+    "date": "2026-12-23"
+   },
+   "scores": {
+    "Clayton": {
+     "actual_direction": "up",
+     "direction_correct": true,
+     "forecast_error_usd": -5.83,
+     "return_error_pct": -3.99,
+     "brier": 0.2401,
+     "vote": "yes",
+     "vote_correct": true
+    },
+    "Patrick": {
+     "vote": "no",
+     "trade_profitable": true,
+     "vote_correct": false,
+     "brier": 0.2809
+    },
+    "Matthew": {
+     "vote": "no",
+     "trade_profitable": true,
+     "vote_correct": false,
+     "brier": 0.2601
+    }
+   }
+  }
+ ],
+ "decided": [
+  {
+   "ticker": "BLK",
+   "run_id": "BLK-2026-12-23-20261224T130029Z",
+   "as_of": "2026-12-23",
+   "proposal": null,
+   "gate": {},
+   "votes": {},
+   "trade_open": false,
+   "clayton": {
+    "direction": "flat",
+    "expected_return_pct": 0.0,
+    "probability": 0.12
+   }
+  },
+  {
+   "ticker": "DVN",
+   "run_id": "DVN-2026-12-23-20261224T130041Z",
+   "as_of": "2026-12-23",
+   "proposal": {
+    "symbol": "DVN",
+    "side": "SELL",
+    "qty": 1,
+    "entry_usd": 42.84,
+    "horizon": "next session close",
+    "why": "research leans negative (-1 net signals)",
+    "stop_loss_pct": 5.0,
+    "hold_days": 1,
+    "size_usd": 50.0,
+    "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 46% on average)"
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (30% confident): The only catalyst is an unconfirmed headline, and a $50M verdict is likely immaterial to DVN. The stats are flat or lean up and there is no tested setup, so there is no real edge for a short."
+    },
+    "Matthew": {
+     "worth_voting": false,
+     "reason": "Pass (35% confident): The headline is unconfirmed and its market impact is unknown; no tested setup or meaningful forecast edge supports a reliable vote."
+    },
+    "Clayton": {
+     "worth_voting": false,
+     "reason": "Sitting out: DVN leans +0.07% (up, p=0.47), target $42.84 (no change), 50% range $42.23 to $43.51; vol 2.23%/day; abstain (0.031 vols, needs 0.05)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "no",
+     "reason": "I vote no. The short has no edge. The only catalyst is a single unverified headline about a $50M verdict, which is likely immaterial to Devon. Clayton leans slightly up (+0.07%, p=0.47) and abstains. Momentum is positive over 5 days, 20 days and a year, and there is no tested short setup. Costs push expected return negative. My odds are 44%, below a coin flip. My low yes rate is a reason to back borderline trades with a real case, but backing a sub-50% trade just to generate practice data would lose money, not teach us anything."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "The verdict is unverified and may already be priced in; recent gains alone do not establish a reversal edge. Clayton abstains, with a slight rise forecast before costs. A stop can gap or slip. I estimate roughly 49% odds of profit, with low confidence; skip even a starter pending verification and a tested setup."
+    },
+    "Clayton": {
+     "vote": "no",
+     "reason": "Stats point up (+0.07%), not down."
+    }
+   },
+   "trade_open": false,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.07,
+    "probability": 0.47
+   }
+  },
+  {
+   "ticker": "ELV",
+   "run_id": "ELV-2026-12-23-20261224T130229Z",
+   "as_of": "2026-12-23",
+   "proposal": {
+    "symbol": "ELV",
+    "side": "SELL",
+    "qty": 0,
+    "entry_usd": 383.48,
+    "horizon": "next session close",
+    "why": "research leans negative (-1 net signals)",
+    "stop_loss_pct": 5.0,
+    "hold_days": 1
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (30% confident): Edge is thin: one unconfirmed, sector-wide lawsuit headline, a flat stats forecast with Clayton abstaining, no tested short setup, and a 0-share size."
+    },
+    "Matthew": {
+     "worth_voting": false,
+     "reason": "Pass (95% confident): Zero shares cannot produce a trade, and the headline alone does not establish a reliable short edge. Ask Dillon to verify the lawsuit and Taylor to clarify the quantity."
+    },
+    "Clayton": {
+     "worth_voting": false,
+     "reason": "Sitting out: ELV leans +0.04% (up, p=0.46), target $383.48 (no change), 50% range $377.97 to $389.29; vol 2.19%/day; abstain (0.018 vols, needs 0.05)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "no",
+     "reason": "SELL 0 creates no exposure, so as written it cannot make money. A sized short would also be weak. The only catalyst is one unconfirmed lawsuit headline that names several insurers. Clayton abstains with a slight up lean (+0.04%, p=0.46), there is no tested short setup, and in high-vol chop mean reversion after a +7.2% run is unreliable. I put the odds near 5% as specified and below 50% even if sized. My low yes rate doesn't make this borderline. Skip: verify the headline and clarify the quantity first."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "SELL 0 creates no exposure and cannot generate a trading profit. For a hypothetical sized short, the lawsuit headline is unconfirmed, its materiality and pricing are unclear, Clayton abstains, and no tested short setup establishes an edge. Verify the headline and clarify the quantity."
+    },
+    "Clayton": {
+     "vote": "no",
+     "reason": "Stats point up (+0.04%), not down."
+    }
+   },
+   "trade_open": false,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.04,
+    "probability": 0.46
+   }
+  }
+ ],
+ "report_card": {
+  "Patrick": "B",
+  "Matthew": "I",
+  "Clayton": "D",
+  "Cameron": "F",
+  "Dillon": "D",
+  "Taylor": "B"
+ },
+ "lessons": {
+  "version": 3,
+  "active": {
+   "Cameron": [
+    "In 5 recent rounds where most of what you found was speculation or unvetted accounts, the side it pointed to lost. Say plainly when the conversation is mostly hype, and keep the finding neutral unless a trusted source confirms it."
+   ]
+  },
+  "clayton_z_call": 0.05,
+  "changes": []
+ },
+ "stopped": null,
+ "costs_usd": {
+  "Cameron": 0.0,
+  "Patrick": 0.1615,
+  "Claude_final_calls": 0.1108,
+  "Patrick_reviews_part": 0.0
+ },
+ "claude_total_spent_usd": 3.9284,
+ "matthew_openai": {
+  "completed_calls": 11,
+  "reserved_usd": 0.24945,
+  "total_reserved_usd": 1.462445
+ },
+ "paper_learning": {
+  "Patrick": {
+   "opportunities": 2,
+   "ballots": 2,
+   "backed": 0,
+   "settled_ballots": 3,
+   "correct": 2
+  },
+  "Matthew": {
+   "opportunities": 2,
+   "ballots": 2,
+   "backed": 0,
+   "settled_ballots": 3,
+   "correct": 2
+  }
+ }
+}
