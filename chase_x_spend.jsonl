@@ -1,0 +1,8 @@
+{"at": "2026-12-13T21:54:12Z", "cost_usd": 0.113419, "agent": "Chase", "model": "grok-4.3", "window": {"from": "2026-12-12", "to": "2026-12-14"}, "posts": 20, "profiles": 0}
+{"at": "2026-12-14T14:06:50Z", "cost_usd": 0.078213, "agent": "Chase", "model": "grok-4.3", "window": {"from": "2026-12-13", "to": "2026-12-15"}, "posts": 13, "profiles": 0}
+{"at": "2026-12-14T23:38:08Z", "cost_usd": 0.400398, "agent": "Chase", "model": "grok-4.3", "window": {"from": "2026-12-13", "to": "2026-12-15"}, "posts": 73, "profiles": 0}
+{"at": "2026-12-15T13:56:34Z", "cost_usd": 0.265111, "agent": "Chase", "model": "grok-4.3", "window": {"from": "2026-12-14", "to": "2026-12-16"}, "posts": 48, "profiles": 0}
+{"at": "2026-12-15T23:34:11Z", "cost_usd": 0.203655, "agent": "Chase", "model": "grok-4.3", "window": {"from": "2026-12-14", "to": "2026-12-16"}, "posts": 37, "profiles": 0}
+{"at": "2026-12-16T13:10:11Z", "cost_usd": 0.065333, "agent": "Chase", "model": "grok-4.3", "window": {"from": "2026-12-15", "to": "2026-12-17"}, "posts": 10, "profiles": 0}
+{"at": "2026-12-16T22:48:58Z", "cost_usd": 0.087728, "agent": "Chase", "model": "grok-4.3", "window": {"from": "2026-12-15", "to": "2026-12-17"}, "posts": 15, "profiles": 0}
+{"at": "2026-12-21T22:53:31Z", "cost_usd": 0.063462, "agent": "Chase", "model": "grok-4.3", "window": {"from": "2026-12-20", "to": "2026-12-22"}, "posts": 10, "profiles": 0}
