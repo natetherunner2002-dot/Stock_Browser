@@ -1,0 +1,84 @@
+{
+ "BLK": {
+  "news": true,
+  "headlines": 4,
+  "words": [
+   "stake"
+  ],
+  "text": "4 headline(s), real news (stake): BlackRock Increases Stake in J Sainsbury. BlackRock, Inc. filed a major holdings notification disclosing an increase in its total position in J Sainsbury to 10."
+ },
+ "ABNB": {
+  "news": true,
+  "headlines": 1,
+  "words": [
+   "sues"
+  ],
+  "text": "1 headline(s), real news (sues): Landlord Sues Airbnb for $22.5 Million Following Fatal Old Montreal Fire. The owner of an Old Montreal building where a fatal fire occurred has filed a $22.5 mi"
+ },
+ "NVDA": {
+  "news": false,
+  "headlines": 2,
+  "words": [],
+  "text": "2 headline(s), nothing that usually moves a stock: US President Signs Legislation Restricting AI Chip Exports to China. The US President has signed a new law package that "
+ },
+ "DAL": {
+  "news": false,
+  "headlines": 2,
+  "words": [],
+  "text": "2 headline(s), nothing that usually moves a stock: Datalogic Announces New Intelligent Retail Solutions for NRF 2027. Datalogic has unveiled a new ecosystem of intelligent"
+ },
+ "JPM": {
+  "news": true,
+  "headlines": 2,
+  "words": [
+   "stake"
+  ],
+  "text": "2 headline(s), real news (stake): JPMorgan Chase & Co. Increases Stake in Burberry Group PLC. JPMorgan Chase & Co. disclosed that it crossed a major holding threshold in Burberry Group PLC, incr"
+ },
+ "AMZN": {
+  "news": false,
+  "headlines": 2,
+  "words": [],
+  "text": "2 headline(s), nothing that usually moves a stock: Amazon Air Implements Volan Technology for Asset Tracking. Amazon Air has begun utilizing Volan Technology's positioning"
+ },
+ "SHOP": {
+  "news": false,
+  "headlines": 2,
+  "words": [],
+  "text": "2 headline(s), nothing that usually moves a stock: Shopify Reports AI Commerce Growth and Announces CES 2027 Consulting Initiative. Shopify disclosed that AI-driven traffi"
+ },
+ "META": {
+  "news": false,
+  "headlines": 2,
+  "words": [],
+  "text": "2 headline(s), nothing that usually moves a stock: Amazon in Negotiations with Meta Platforms Regarding AI Agent Integration. Amazon is reportedly in talks with Meta Platf"
+ },
+ "CVX": {
+  "news": false,
+  "headlines": 1,
+  "words": [],
+  "text": "1 headline(s), nothing that usually moves a stock: Chevron Invited to Bid for Novatek's Zeebrugge Terminal Operations. Chevron has been contacted by U.S. officials to cons"
+ },
+ "AIZ": {
+  "news": false,
+  "headlines": 1,
+  "words": [],
+  "text": "1 headline(s), nothing that usually moves a stock: Assurant, Inc. Files Trademark Application for 'POSSIBILITIES BEYOND PROTECTION'. Assurant, Inc. has filed a trademark a"
+ },
+ "MSTR": {
+  "news": true,
+  "headlines": 1,
+  "words": [
+   "dividend"
+  ],
+  "text": "1 headline(s), real news (dividend): Strategy Inc. Announces Ex-Dividend Date for Preferred Stock. Strategy Inc. has scheduled an ex-dividend date of December 24, 2026, for its Series A Perpetual S"
+ },
+ "MAR": {
+  "news": true,
+  "headlines": 1,
+  "words": [
+   "partnership"
+  ],
+  "text": "1 headline(s), real news (partnership): Marriott Bonvoy and Ethiopian Airlines Announce Loyalty Partnership. Marriott Bonvoy and Ethiopian Airlines have launched a partnership allowing members to earn"
+ }
+}

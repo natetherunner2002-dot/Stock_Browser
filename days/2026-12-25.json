@@ -1,0 +1,312 @@
+{
+ "day": "2026-12-25",
+ "ran_at": "2026-12-25T12:53:28+00:00",
+ "settled": [
+  {
+   "ticker": "BLK",
+   "run_id": "BLK-2026-12-23-20261224T130029Z",
+   "trade": false,
+   "outcome": {
+    "ticker": "BLK",
+    "entry_usd": 1129.54,
+    "close_usd": 1142.15,
+    "return_pct": 1.12,
+    "benchmark_return_pct": 0.762,
+    "excess_return_pct": 0.36,
+    "events_after": [],
+    "date": "2026-12-24"
+   },
+   "scores": {
+    "Clayton": {
+     "actual_direction": "up",
+     "direction_correct": false,
+     "forecast_error_usd": -12.61,
+     "return_error_pct": -1.12,
+     "brier": 0.0144
+    }
+   }
+  },
+  {
+   "ticker": "DVN",
+   "run_id": "DVN-2026-12-23-20261224T130041Z",
+   "trade": false,
+   "outcome": {
+    "ticker": "DVN",
+    "entry_usd": 42.84,
+    "close_usd": 43.6,
+    "return_pct": 1.77,
+    "benchmark_return_pct": 0.762,
+    "excess_return_pct": 1.01,
+    "events_after": [],
+    "open_usd": 42.74,
+    "proposed_trade_pnl_usd": -0.86,
+    "trade_return_pct": -2.01,
+    "date": "2026-12-24"
+   },
+   "scores": {
+    "Clayton": {
+     "actual_direction": "up",
+     "direction_correct": true,
+     "forecast_error_usd": -0.76,
+     "return_error_pct": -1.7,
+     "brier": 0.2809,
+     "vote": "no",
+     "vote_correct": true
+    },
+    "Patrick": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.1936
+    },
+    "Matthew": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.2401
+    }
+   }
+  },
+  {
+   "ticker": "ELV",
+   "run_id": "ELV-2026-12-23-20261224T130229Z",
+   "trade": false,
+   "outcome": {
+    "ticker": "ELV",
+    "entry_usd": 383.48,
+    "close_usd": 387.53,
+    "return_pct": 1.06,
+    "benchmark_return_pct": 0.762,
+    "excess_return_pct": 0.3,
+    "events_after": [],
+    "open_usd": 385.67,
+    "proposed_trade_pnl_usd": -0.0,
+    "trade_return_pct": -0.48,
+    "date": "2026-12-24"
+   },
+   "scores": {
+    "Clayton": {
+     "actual_direction": "up",
+     "direction_correct": true,
+     "forecast_error_usd": -4.05,
+     "return_error_pct": -1.02,
+     "brier": 0.2916,
+     "vote": "no",
+     "vote_correct": true
+    },
+    "Patrick": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.2209
+    },
+    "Matthew": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.0
+    }
+   }
+  }
+ ],
+ "decided": [
+  {
+   "ticker": "BLK",
+   "run_id": "BLK-2026-12-24-20261225T125634Z",
+   "as_of": "2026-12-24",
+   "proposal": {
+    "symbol": "BLK",
+    "side": "BUY",
+    "qty": 0.0437,
+    "entry_usd": 1142.15,
+    "horizon": "next session close",
+    "why": "research is neutral, so following Clayton's stats (up)",
+    "stop_loss_pct": 5.0,
+    "hold_days": 1,
+    "size_usd": 50.0,
+    "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 47% on average)"
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (30% confident): No independent edge. Clayton abstains (p=0.45, below threshold), the news is routine stake filings with no BLK catalyst, and stats-only trades lost money in the backtest."
+    },
+    "Matthew": {
+     "worth_voting": false,
+     "reason": "Pass (55% confident): No tested setup or confirmed material catalyst supports a vote, and the forecast's probability and unchanged target need clarification."
+    },
+    "Clayton": {
+     "worth_voting": false,
+     "reason": "Sitting out: BLK leans +0.04% (up, p=0.45), target $1142.15 (no change), 50% range $1129.45 to $1155.78; vol 1.71%/day; abstain (0.024 vols, needs 0.05)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "no",
+     "reason": "I put the odds at 46%, with a slight negative expected return after costs. Clayton abstains (0.024 vols vs 0.05 needed, p=0.45), and trades on his call alone averaged -0.15% with a 47% win rate. The stake filings are routine and no BLK catalyst. The momentum stats aren't shown to match this setup. My low yes rate is a reason to weigh borderline trades fairly, not to back one with a negative edge. Matthew's case is stronger. Skip. If Taylor takes a starter anyway, keep it tiny and hold one day."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "Clayton abstains: the +0.04% forecast is negligible and below the +0.05% benchmark. The reported stats-only backtest lost 0.15% per trade after costs, and the momentum evidence is not tied to this setup. The stake news has not established a material catalyst. BLK could rise, but a 5% stop cannot cap gap losses. Estimated chance of profit: an uncertain 48%."
+    },
+    "Clayton": {
+     "vote": "no",
+     "reason": "Stats lean up (+0.04%) but too weakly to make a call."
+    }
+   },
+   "trade_open": false,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.04,
+    "probability": 0.45
+   }
+  },
+  {
+   "ticker": "ABNB",
+   "run_id": "ABNB-2026-12-24-20261225T125820Z",
+   "as_of": "2026-12-24",
+   "proposal": {
+    "symbol": "ABNB",
+    "side": "SELL",
+    "qty": 0,
+    "entry_usd": 184.54,
+    "horizon": "next session close",
+    "why": "research leans negative (-1 net signals)",
+    "stop_loss_pct": 5.0,
+    "hold_days": 1
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (30% confident): Single unconfirmed headline, immaterial $22.5M lawsuit, no tested setup, flat stats; 0-share size. Too thin for an edge."
+    },
+    "Matthew": {
+     "worth_voting": false,
+     "reason": "Pass (35% confident): Zero shares cannot be traded, and the hypothetical short rests on an unconfirmed headline without a tested setup. Ask Dillon to verify the report and Clayton to check the short's historical edge."
+    },
+    "Clayton": {
+     "worth_voting": false,
+     "reason": "Sitting out: ABNB leans +0.07% (up, p=0.47), target $184.54 (no change), 50% range $181.81 to $187.52; vol 2.30%/day; abstain (0.030 vols, needs 0.05)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "no",
+     "reason": "Zero-share order cannot make money, so there's nothing to back. Even as a hypothetical nonzero short the case is thin: one unverified headline, a $22.5M suit that is immaterial for Airbnb and likely priced in since Dec 24, Clayton abstaining with a slight up lean (p=0.47), no tested setup, high-vol chop, and short costs. Odds about 45%, slightly negative EV. My low yes rate isn't a reason to back a non-trade. Revisit only with a real size, a confirmed story and a tested short edge."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "Zero shares cannot generate a profit. For a nonzero short, the lawsuit headline is unverified and may already be priced in; no tested setup establishes an edge, and Clayton abstains. A stop may not cap losses during a gap."
+    },
+    "Clayton": {
+     "vote": "no",
+     "reason": "Stats point up (+0.07%), not down."
+    }
+   },
+   "trade_open": false,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.07,
+    "probability": 0.47
+   }
+  },
+  {
+   "ticker": "JPM",
+   "run_id": "JPM-2026-12-24-20261225T125954Z",
+   "as_of": "2026-12-24",
+   "proposal": {
+    "symbol": "JPM",
+    "side": "BUY",
+    "qty": 0.1605,
+    "entry_usd": 311.52,
+    "horizon": "next session close",
+    "why": "research is neutral, so following Clayton's stats (up)",
+    "stop_loss_pct": 5.0,
+    "hold_days": 1,
+    "size_usd": 50.0,
+    "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 43% on average)"
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (30% confident): Only a stats call that Clayton himself abstains on (p=0.44). The news is immaterial filings, there is no tested setup in a choppy regime, and the backtest says stats-only trades lose after costs."
+    },
+    "Matthew": {
+     "worth_voting": false,
+     "reason": "Pass (49% confident): No tested setup or confirmed material catalyst supports a signal that the forecasting model itself says is too weak to trade."
+    },
+    "Clayton": {
+     "worth_voting": false,
+     "reason": "Sitting out: JPM leans +0.04% (up, p=0.44), target $311.52 (no change), 50% range $308.53 to $314.73; vol 1.48%/day; abstain (0.025 vols, needs 0.05)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "no",
+     "reason": "Even as the bull, I put the odds at 44%, below even. Clayton abstains (0.025 vols vs 0.05 needed) on a +0.04% lean that costs likely erase. The backtest for stats-only trades shows -0.15%/trade after costs with a 47% win rate, and this trade is exactly that. The market is in high-vol chop with no tested setup, and the stake filings are immaterial. The 5% stop caps the downside but creates no edge. My low yes rate doesn't change the numbers; this isn't a borderline idea worth practicing on, it's a negative-EV call. Skip it, starter included."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "The model abstains on a tiny +0.04% forecast that costs could erase. No tested setup or confirmed material catalyst supports the trade; the reported negative after-cost result for stats-only trades is concerning, though its applicability is uncertain. A small position limits dollar exposure but does not create an edge, and a 5% stop does not guarantee execution at that level."
+    },
+    "Clayton": {
+     "vote": "no",
+     "reason": "Stats lean up (+0.04%) but too weakly to make a call."
+    }
+   },
+   "trade_open": false,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.04,
+    "probability": 0.44
+   }
+  }
+ ],
+ "report_card": {
+  "Patrick": "B",
+  "Matthew": "I",
+  "Clayton": "D",
+  "Cameron": "F",
+  "Dillon": "D",
+  "Taylor": "B"
+ },
+ "lessons": {
+  "version": 3,
+  "active": {
+   "Cameron": [
+    "In 5 recent rounds where most of what you found was speculation or unvetted accounts, the side it pointed to lost. Say plainly when the conversation is mostly hype, and keep the finding neutral unless a trusted source confirms it."
+   ]
+  },
+  "clayton_z_call": 0.05,
+  "changes": []
+ },
+ "stopped": null,
+ "costs_usd": {
+  "Cameron": 0.0,
+  "Patrick": 0.2515,
+  "Claude_final_calls": 0.1607,
+  "Patrick_reviews_part": 0.0
+ },
+ "claude_total_spent_usd": 4.3407,
+ "matthew_openai": {
+  "completed_calls": 14,
+  "reserved_usd": 0.322075,
+  "total_reserved_usd": 1.78452
+ },
+ "paper_learning": {
+  "Patrick": {
+   "opportunities": 3,
+   "ballots": 3,
+   "backed": 0,
+   "settled_ballots": 2,
+   "correct": 2
+  },
+  "Matthew": {
+   "opportunities": 3,
+   "ballots": 3,
+   "backed": 0,
+   "settled_ballots": 2,
+   "correct": 2
+  }
+ }
+}
