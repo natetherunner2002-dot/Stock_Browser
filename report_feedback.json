@@ -1,125 +1,105 @@
 {
  "rubric": "v2",
- "week_ending": "2026-12-19",
+ "week_ending": "2026-12-26",
  "agents": {
   "Patrick": {
-   "grade": "B",
-   "score": 80.3,
+   "grade": "I",
+   "score": 78.1,
    "weakest": [
     {
-     "metric": "cost",
-     "value": "$2.10 total, $0.0913/call",
-     "score": 60.0
+     "metric": "pass_discipline",
+     "value": "-20% (voted 3, passed 15)",
+     "score": 50.0
     },
     {
-     "metric": "calibration",
-     "value": "Brier 0.227",
-     "score": 63.7
+     "metric": "cost",
+     "value": "$1.56 total, $0.0867/call",
+     "score": 60.0
     }
    ],
    "advice": [
-    "$2.10 total, $0.0913/call. Keep answers short and spend effort where the decision is close.",
-    "Brier 0.227: your stated chances didn't match how often you were right. With no clear edge, keep the chance near the base rate (Taylor's proposed trades profited 4 of 17 times this week) and move away from it only for specific, confirmed evidence."
+    "-20% (voted 3, passed 15): you weren't more right when you voted than when you passed. Save your votes for cases that are clearer than usual; pass when the information is thin or unconfirmed.",
+    "$1.56 total, $0.0867/call. Keep answers short and spend effort where the decision is close."
    ]
   },
   "Matthew": {
    "grade": "I",
-   "score": 88.4,
+   "score": 87.3,
    "weakest": [
     {
      "metric": "calibration",
-     "value": "Brier 0.193",
-     "score": 69.1
+     "value": "Brier 0.196",
+     "score": 68.7
     },
     {
      "metric": "pass_discipline",
-     "value": "+12% (voted 14, passed 6)",
-     "score": 81.9
+     "value": "+0% (voted 6, passed 12)",
+     "score": 70.0
     }
    ],
    "advice": [
-    "Brier 0.193: your stated chances didn't match how often you were right. With no clear edge, keep the chance near the base rate (Taylor's proposed trades profited 4 of 17 times this week) and move away from it only for specific, confirmed evidence.",
-    "+12% (voted 14, passed 6): you weren't more right when you voted than when you passed. Save your votes for cases that are clearer than usual; pass when the information is thin or unconfirmed."
+    "Brier 0.196: your stated chances didn't match how often you were right. With no clear edge, keep the chance near the base rate (Taylor's proposed trades profited 2 of 15 times this week) and move away from it only for specific, confirmed evidence.",
+    "+0% (voted 6, passed 12): you weren't more right when you voted than when you passed. Save your votes for cases that are clearer than usual; pass when the information is thin or unconfirmed."
    ]
   },
   "Clayton": {
-   "grade": "D",
-   "score": 69.1,
+   "grade": "I",
+   "score": 74.5,
    "weakest": [
     {
      "metric": "pass_discipline",
-     "value": "-18% (voted 13, passed 7)",
-     "score": 52.4
+     "value": "-42% (voted 6, passed 12)",
+     "score": 28.3
     },
     {
      "metric": "calibration",
-     "value": "Brier 0.257",
-     "score": 58.9
+     "value": "Brier 0.274",
+     "score": 56.2
     }
    ],
    "advice": [
-    "-18% (voted 13, passed 7): you weren't more right when you voted than when you passed. Save your votes for cases that are clearer than usual; pass when the information is thin or unconfirmed.",
-    "Brier 0.257: your stated chances didn't match how often you were right. With no clear edge, keep the chance near the base rate (Taylor's proposed trades profited 4 of 17 times this week) and move away from it only for specific, confirmed evidence."
-   ]
-  },
-  "Cameron": {
-   "grade": "F",
-   "score": 59.4,
-   "weakest": [
-    {
-     "metric": "lean_accuracy",
-     "value": "research lean right 1/4 rounds",
-     "score": 22.5
-    },
-    {
-     "metric": "coverage",
-     "value": "8/24 rounds",
-     "score": 33.3
-    }
-   ],
-   "advice": [
-    "research lean right 1/4 rounds. Keep the overall finding neutral unless a trusted source confirms a direction; hype from small accounts has pointed the wrong way.",
-    "8/24 rounds. When you find nothing, say so plainly instead of staying silent."
+    "-42% (voted 6, passed 12): you weren't more right when you voted than when you passed. Save your votes for cases that are clearer than usual; pass when the information is thin or unconfirmed.",
+    "Brier 0.274: your stated chances didn't match how often you were right. With no clear edge, keep the chance near the base rate (Taylor's proposed trades profited 2 of 15 times this week) and move away from it only for specific, confirmed evidence."
    ]
   },
   "Dillon": {
    "grade": "D",
-   "score": 68.6,
+   "score": 62.4,
    "weakest": [
     {
      "metric": "lean_accuracy",
-     "value": "research lean right 2/10 rounds",
-     "score": 15.0
+     "value": "research lean right 1/10 rounds",
+     "score": 0.0
     },
     {
      "metric": "coverage",
-     "value": "20/24 rounds",
-     "score": 83.3
+     "value": "17/23 rounds",
+     "score": 73.9
     }
    ],
    "advice": [
-    "research lean right 2/10 rounds. Keep the overall finding neutral unless a trusted source confirms a direction; hype from small accounts has pointed the wrong way.",
-    "20/24 rounds. When you find nothing, say so plainly instead of staying silent."
+    "research lean right 1/10 rounds. Keep the overall finding neutral unless a trusted source confirms a direction; hype from small accounts has pointed the wrong way.",
+    "17/23 rounds. When you find nothing, say so plainly instead of staying silent."
    ]
   },
   "Taylor": {
-   "grade": "B",
-   "score": 84.9,
+   "grade": "I",
+   "score": 85.8,
    "weakest": [
     {
-     "metric": "win_rate",
-     "value": "6/11 trades won",
-     "score": 66.8
+     "metric": "pnl",
+     "value": "$+0.60 on $0.00 put in (+0.00%)",
+     "score": 70.0
     },
     {
-     "metric": "pnl",
-     "value": "$+4.98 on $469.98 put in (+1.06%)",
-     "score": 80.6
+     "metric": "win_rate",
+     "value": "2/3 trades won",
+     "score": 85.0
     }
    ],
    "advice": [
-    "6/11 trades won. Win rate needs more closed trades before it means much; stick to tested setups and the risk rules.",
-    "$+4.98 on $469.98 put in (+1.06%). Keep losers small with the stop and let tested setups run their tested holding period."
+    "$+0.60 on $0.00 put in (+0.00%). Keep losers small with the stop and let tested setups run their tested holding period.",
+    "2/3 trades won. Win rate needs more closed trades before it means much; stick to tested setups and the risk rules."
    ]
   }
  }
