@@ -1,0 +1,51 @@
+{
+ "day": "2026-12-26",
+ "ran_at": "2026-12-26T12:49:34+00:00",
+ "settled": [],
+ "decided": [],
+ "report_card": {
+  "Patrick": "I",
+  "Matthew": "I",
+  "Clayton": "I",
+  "Dillon": "D",
+  "Taylor": "I"
+ },
+ "lessons": {
+  "version": 3,
+  "active": {
+   "Cameron": [
+    "In 5 recent rounds where most of what you found was speculation or unvetted accounts, the side it pointed to lost. Say plainly when the conversation is mostly hype, and keep the finding neutral unless a trusted source confirms it."
+   ]
+  },
+  "clayton_z_call": 0.05,
+  "changes": []
+ },
+ "costs_usd": {
+  "Cameron": 0.0,
+  "Patrick": 0.0,
+  "Claude_final_calls": 0.0,
+  "Patrick_reviews_part": 0.0
+ },
+ "claude_total_spent_usd": 4.3407,
+ "matthew_openai": {
+  "completed_calls": 0,
+  "reserved_usd": 0.0,
+  "total_reserved_usd": 1.78452
+ },
+ "paper_learning": {
+  "Patrick": {
+   "opportunities": 0,
+   "ballots": 0,
+   "backed": 0,
+   "settled_ballots": 0,
+   "correct": 0
+  },
+  "Matthew": {
+   "opportunities": 0,
+   "ballots": 0,
+   "backed": 0,
+   "settled_ballots": 0,
+   "correct": 0
+  }
+ }
+}
