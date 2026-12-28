@@ -1,0 +1,23 @@
+{
+ "day": "2026-12-28",
+ "runs": [
+  {
+   "at": "2026-12-28T15:20:03+00:00",
+   "window": "scan",
+   "triggers": [],
+   "woken": [],
+   "spend_usd": 0.0,
+   "scanned": 510,
+   "headlines": 16,
+   "big_news": [
+    "AIG",
+    "ARES",
+    "DHR",
+    "GDDY",
+    "JNJ"
+   ]
+  }
+ ],
+ "woken": [],
+ "last_news_check": "2026-12-28T15:20:03+00:00"
+}
