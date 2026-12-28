@@ -127,6 +127,9 @@ class RiskRules:
     setup_rules: bool = True            # gap-and-go goes ahead on the tested rule; Patrick's yes alone passes a breakout
     setup_stop_pct: float = 15.0        # stop for the 10-day setup trades (a 5% stop sells volatile gappers on noise)
     setup_limit_slack_pct: float = 3.0  # setup buys: limit 3% over the last close, so a gap-up open still fills
+    # Coin-flip starter buys: limit 1% over the decision price. At 0% half of them never filled (PNW, TRMB, ORCL,
+    # HPQ unfilled vs JPM, RJF, PEP, JBL filled, Dec 15-28), so the starters weren't collecting the trades they exist for.
+    starter_limit_slack_pct: float = 1.0
     setup_same_risk: bool = True        # shrink setup trades so a stop-out loses no more than a 5%-stop trade would
     starter_usd: float = 50.0           # near coin-flip vote that failed: a small starter instead of a skip (0 = off)
     # Nate 2026-12-14 ("loosen the vote ... yes let's do it all"): more small paper trades so 50+ come sooner.
@@ -287,8 +290,11 @@ class Taylor:
         if r.starter_usd <= 0 or self.starters_today >= r.max_starters_per_day or odds is None \
                 or odds < r.starter_min_odds:
             return None
-        return self.resize(proposal, r.starter_usd, f"${r.starter_usd:g} starter: the vote was close to a coin flip "
-                                                    f"(Patrick and Matthew put the odds at {odds:.0%} on average)")
+        out = self.resize(proposal, r.starter_usd, f"${r.starter_usd:g} starter: the vote was close to a coin flip "
+                                                   f"(Patrick and Matthew put the odds at {odds:.0%} on average)")
+        if out.get("side") == "BUY" and not out.get("limit_slack_pct") and r.starter_limit_slack_pct > 0:
+            out["limit_slack_pct"] = r.starter_limit_slack_pct
+        return out
 
     def size_by_risk(self, proposal, case, confidences, yes_votes):
         """Risk-based size (rules.risk_sizing): from min_position_usd for an iffy trade up to max_position_usd for a

@@ -430,6 +430,7 @@ class UnfreezeTests(unittest.TestCase):
         self.assertLessEqual(r["trade"]["qty"] * r["trade"]["entry_usd"], 50)
         self.assertEqual(r["trade"]["hold_days"], 1)
         self.assertTrue(all(ok for _, ok in r["risk_checks"]))
+        self.assertEqual(r["trade"]["limit_slack_pct"], 1.0)  # a limit at the decision price often never fills
         self.assertTrue(ledger.records("gate_override"))
 
     def test_no_starter_when_the_odds_are_poor(self):
