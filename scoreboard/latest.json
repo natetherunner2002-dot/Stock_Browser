@@ -1,17 +1,5 @@
 {
-  "open_orders": [
-    {
-      "symbol": "YUM",
-      "side": "sell",
-      "type": "stop",
-      "qty": "0.2931",
-      "stop_price": "145.44",
-      "tif": "day",
-      "status": "new",
-      "id": "taylor-d42019037830f57520634d1c-stop-20261228",
-      "created_at": "2026-12-28T14:31:51.530908952Z"
-    }
-  ],
+  "open_orders": [],
   "recent_orders": [
     {
       "symbol": "HPQ",
@@ -24,7 +12,7 @@
     {
       "symbol": "YUM",
       "type": "stop",
-      "status": "new",
+      "status": "expired",
       "tif": "day",
       "id": "taylor-d42019037830f57520634d1c-stop-20261228",
       "created_at": "2026-12-28T14:31:51.530909Z"
@@ -174,13 +162,13 @@
       "created_at": "2026-12-16T14:32:27.41039Z"
     }
   ],
-  "generated_at": "2026-12-28T15:16:05-05:00",
+  "generated_at": "2026-12-28T16:15:35-05:00",
   "baseline": "2026-12-09",
   "baseline_equity": 99995.14,
   "budget_usd": 1500.0,
   "spy_feed": "sip",
-  "account_equity": 100024.19,
-  "today_priced_at": "live",
+  "account_equity": 100023.91,
+  "today_priced_at": "close",
   "days": [
     {
       "date": "2026-12-09",
@@ -292,28 +280,28 @@
     },
     {
       "date": "2026-12-28",
-      "equity": 100024.19,
-      "book_pnl_usd": 29.05,
-      "book_pct": 1.937,
-      "spy_close": 738.82,
-      "spy_pct": 2.273,
-      "edge_pct": -0.336
+      "equity": 100023.36,
+      "book_pnl_usd": 28.22,
+      "book_pct": 1.881,
+      "spy_close": 738.58,
+      "spy_pct": 2.24,
+      "edge_pct": -0.359
     }
   ],
   "positions": [
     {
       "symbol": "SPY",
       "qty": "1.977151773",
-      "value": 1460.779044,
-      "unrealized_pl": 32.728317,
-      "change_today_pct": -0.19
+      "value": 1460.83658,
+      "unrealized_pl": 32.785853,
+      "change_today_pct": -0.18
     },
     {
       "symbol": "YUM",
       "qty": "0.2931",
-      "value": 48.906666,
-      "unrealized_pl": -1.246847,
-      "change_today_pct": -0.61
+      "value": 48.572532,
+      "unrealized_pl": -1.580981,
+      "change_today_pct": -1.29
     }
   ],
   "fills_since_baseline": [
