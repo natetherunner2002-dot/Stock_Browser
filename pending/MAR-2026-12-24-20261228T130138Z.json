@@ -1,0 +1,1231 @@
+{
+ "status": "pending",
+ "run_id": "MAR-2026-12-24-20261228T130138Z",
+ "case": {
+  "case_id": "MAR-2026-12-24",
+  "ticker": "MAR",
+  "source": "Alpaca market data (real)",
+  "as_of": "2026-12-24",
+  "horizon": "next session close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.05,
+  "prior_closes_usd": [
+   400.32,
+   399.0,
+   403.3
+  ],
+  "price_history_usd": [
+   296.43,
+   306.23,
+   303.55,
+   307.67,
+   304.41,
+   307.59,
+   311.42,
+   311.71,
+   312.86,
+   313.23,
+   312.08,
+   311.58,
+   308.03,
+   311.03,
+   308.64,
+   319.39,
+   316.72,
+   322.41,
+   325.6,
+   321.03,
+   320.45,
+   317.26,
+   323.43,
+   323.34,
+   311.37,
+   318.38,
+   319.19,
+   317.22,
+   314.3,
+   311.58,
+   309.78,
+   317.31,
+   312.99,
+   316.83,
+   316.08,
+   322.08,
+   323.95,
+   330.81,
+   328.87,
+   356.76,
+   355.91,
+   352.26,
+   351.24,
+   357.15,
+   353.25,
+   347.12,
+   345.21,
+   340.02,
+   340.56,
+   344.77,
+   348.46,
+   339.86,
+   328.55,
+   334.03,
+   333.96,
+   331.56,
+   322.03,
+   326.96,
+   324.21,
+   324.49,
+   314.49,
+   312.01,
+   320.03,
+   325.46,
+   320.69,
+   323.1,
+   318.09,
+   324.75,
+   322.48,
+   324.94,
+   323.94,
+   315.89,
+   317.57,
+   325.15,
+   331.59,
+   330.07,
+   336.03,
+   329.02,
+   346.41,
+   350.82,
+   352.08,
+   357.57,
+   364.54,
+   361.66,
+   360.22,
+   375.74,
+   376.64,
+   373.43,
+   365.1,
+   366.24,
+   365.03,
+   358.57,
+   356.15,
+   351.91,
+   359.71,
+   352.88,
+   345.27,
+   352.71,
+   356.9,
+   349.94,
+   350.98,
+   351.33,
+   348.23,
+   348.22,
+   351.34,
+   351.28,
+   357.11,
+   356.65,
+   367.64,
+   368.55,
+   367.76,
+   372.35,
+   384.48,
+   384.37,
+   374.23,
+   375.64,
+   372.3,
+   375.43,
+   383.92,
+   391.02,
+   390.04,
+   392.26,
+   384.75,
+   395.34,
+   400.96,
+   399.09,
+   397.51,
+   393.22,
+   394.62,
+   382.83,
+   385.44,
+   382.12,
+   377.25,
+   375.65,
+   373.39,
+   369.1,
+   367.0,
+   371.55,
+   378.39,
+   379.31,
+   369.76,
+   371.01,
+   374.6,
+   361.5,
+   361.69,
+   367.65,
+   369.84,
+   364.88,
+   365.66,
+   366.41,
+   368.43,
+   363.17,
+   373.03,
+   381.6,
+   381.98,
+   379.74,
+   374.13,
+   371.49,
+   345.53,
+   343.84,
+   360.17,
+   358.32,
+   352.55,
+   347.2,
+   348.29,
+   353.36,
+   351.19,
+   355.36,
+   355.12,
+   356.1,
+   358.6,
+   356.02,
+   355.84,
+   359.66,
+   357.09,
+   358.0,
+   353.25,
+   350.52,
+   341.41,
+   333.85,
+   332.58,
+   335.51,
+   335.92,
+   328.36,
+   331.01,
+   328.56,
+   334.22,
+   339.98,
+   336.7,
+   334.86,
+   333.24,
+   338.37,
+   342.08,
+   347.44,
+   351.05,
+   350.96,
+   351.43,
+   357.85,
+   361.06,
+   355.18,
+   354.11,
+   358.34,
+   355.38,
+   360.64,
+   356.0,
+   360.49,
+   365.37,
+   368.7,
+   370.87,
+   371.31,
+   385.06,
+   387.46,
+   390.06,
+   396.57,
+   403.27,
+   396.25,
+   390.01,
+   394.04,
+   389.67,
+   393.69,
+   399.07,
+   398.94,
+   415.73,
+   415.61,
+   424.25,
+   416.67,
+   415.76,
+   416.5,
+   427.62,
+   428.35,
+   423.82,
+   422.46,
+   425.07,
+   422.0,
+   425.16,
+   414.15,
+   406.64,
+   415.69,
+   416.18,
+   415.99,
+   420.96,
+   420.94,
+   427.56,
+   427.17,
+   423.97,
+   422.97,
+   425.78,
+   432.13,
+   426.45,
+   421.37,
+   417.67,
+   409.36,
+   397.96,
+   395.51,
+   398.15,
+   402.92,
+   401.18,
+   400.32,
+   399.0,
+   403.3
+  ],
+  "benchmark_history_usd": [
+   716.73,
+   727.31,
+   731.55,
+   728.62,
+   734.48,
+   740.08
+  ],
+  "research": [
+   {
+    "agent": "Dillon",
+    "ticker": "MAR",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-26T00:01:55Z",
+    "finding": "Marriott International Sued Over Alleged Loss of $100,000 in Jewelry. Marriott International, Inc. and Strategic Hotels and Resorts LLC have been named as defendants in a lawsuit regarding the alleged loss of $100,000 in jewelry at the JW Marriott Essex House in Manhattan.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Marriott International Sued Over Alleged Loss of $100,000 in Jewelry",
+    "about": "company",
+    "lean": -1,
+    "links": [
+     "https://www.independent.co.uk/news/fifa-new-york-florida-massachusetts-b3108480.html"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "MAR",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-25T22:32:00Z",
+    "finding": "Marriott International Reports Strong 2025 Growth in EMEA Region. Marriott International announced significant expansion in the Europe, Middle East, and Africa (EMEA) region for 2025, including over 230 organic signings and 170 new property openings.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Marriott International Reports Strong 2025 Growth in EMEA Region",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://africa.com/apo/marriott-international-announces-robust-growth-momentum-across-europe-middle-east-africa-in-2025"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "MAR",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-25T00:01:44Z",
+    "finding": "Marriott Bonvoy and Ethiopian Airlines Announce Loyalty Partnership. Marriott Bonvoy and Ethiopian Airlines have launched a partnership allowing members to earn and redeem points and miles across both hotel stays and flights.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Marriott Bonvoy and Ethiopian Airlines Announce Loyalty Partnership",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://africa.com/apo/marriott-bonvoy-partners-with-ethiopian-airlines-taking-member-travel-benefits-to-new-heights"
+    ]
+   }
+  ],
+  "team": {
+   "lane": "news",
+   "why": "real news: partnership, sued",
+   "findings": {
+    "Clayton": {
+     "r5": 1.29,
+     "r20": -3.05,
+     "avg_move": 0.93,
+     "vs_sma20": -2.52,
+     "text": "$403.3: +1.3% over 5 days, -3.1% over 20, -2.5% vs its 20-day average, moves about 0.9% a day"
+    },
+    "Dillon": {
+     "news": true,
+     "headlines": 3,
+     "words": [
+      "partnership",
+      "sued"
+     ],
+     "text": "3 headline(s), real news (partnership, sued): Marriott International Sued Over Alleged Loss of $100,000 in Jewelry. Marriott International, Inc. and Strategic Hotels and Resorts LLC have been named as defen"
+    },
+    "Setups": {
+     "setup": null,
+     "text": "no tested setup"
+    }
+   },
+   "regime_line": "Market regime today: high_vol_chop."
+  }
+ },
+ "pub": {
+  "case_id": "MAR-2026-12-24",
+  "ticker": "MAR",
+  "source": "Alpaca market data (real)",
+  "as_of": "2026-12-24",
+  "horizon": "next session close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.05,
+  "prior_closes_usd": [
+   400.32,
+   399.0,
+   403.3
+  ],
+  "price_history_usd": [
+   296.43,
+   306.23,
+   303.55,
+   307.67,
+   304.41,
+   307.59,
+   311.42,
+   311.71,
+   312.86,
+   313.23,
+   312.08,
+   311.58,
+   308.03,
+   311.03,
+   308.64,
+   319.39,
+   316.72,
+   322.41,
+   325.6,
+   321.03,
+   320.45,
+   317.26,
+   323.43,
+   323.34,
+   311.37,
+   318.38,
+   319.19,
+   317.22,
+   314.3,
+   311.58,
+   309.78,
+   317.31,
+   312.99,
+   316.83,
+   316.08,
+   322.08,
+   323.95,
+   330.81,
+   328.87,
+   356.76,
+   355.91,
+   352.26,
+   351.24,
+   357.15,
+   353.25,
+   347.12,
+   345.21,
+   340.02,
+   340.56,
+   344.77,
+   348.46,
+   339.86,
+   328.55,
+   334.03,
+   333.96,
+   331.56,
+   322.03,
+   326.96,
+   324.21,
+   324.49,
+   314.49,
+   312.01,
+   320.03,
+   325.46,
+   320.69,
+   323.1,
+   318.09,
+   324.75,
+   322.48,
+   324.94,
+   323.94,
+   315.89,
+   317.57,
+   325.15,
+   331.59,
+   330.07,
+   336.03,
+   329.02,
+   346.41,
+   350.82,
+   352.08,
+   357.57,
+   364.54,
+   361.66,
+   360.22,
+   375.74,
+   376.64,
+   373.43,
+   365.1,
+   366.24,
+   365.03,
+   358.57,
+   356.15,
+   351.91,
+   359.71,
+   352.88,
+   345.27,
+   352.71,
+   356.9,
+   349.94,
+   350.98,
+   351.33,
+   348.23,
+   348.22,
+   351.34,
+   351.28,
+   357.11,
+   356.65,
+   367.64,
+   368.55,
+   367.76,
+   372.35,
+   384.48,
+   384.37,
+   374.23,
+   375.64,
+   372.3,
+   375.43,
+   383.92,
+   391.02,
+   390.04,
+   392.26,
+   384.75,
+   395.34,
+   400.96,
+   399.09,
+   397.51,
+   393.22,
+   394.62,
+   382.83,
+   385.44,
+   382.12,
+   377.25,
+   375.65,
+   373.39,
+   369.1,
+   367.0,
+   371.55,
+   378.39,
+   379.31,
+   369.76,
+   371.01,
+   374.6,
+   361.5,
+   361.69,
+   367.65,
+   369.84,
+   364.88,
+   365.66,
+   366.41,
+   368.43,
+   363.17,
+   373.03,
+   381.6,
+   381.98,
+   379.74,
+   374.13,
+   371.49,
+   345.53,
+   343.84,
+   360.17,
+   358.32,
+   352.55,
+   347.2,
+   348.29,
+   353.36,
+   351.19,
+   355.36,
+   355.12,
+   356.1,
+   358.6,
+   356.02,
+   355.84,
+   359.66,
+   357.09,
+   358.0,
+   353.25,
+   350.52,
+   341.41,
+   333.85,
+   332.58,
+   335.51,
+   335.92,
+   328.36,
+   331.01,
+   328.56,
+   334.22,
+   339.98,
+   336.7,
+   334.86,
+   333.24,
+   338.37,
+   342.08,
+   347.44,
+   351.05,
+   350.96,
+   351.43,
+   357.85,
+   361.06,
+   355.18,
+   354.11,
+   358.34,
+   355.38,
+   360.64,
+   356.0,
+   360.49,
+   365.37,
+   368.7,
+   370.87,
+   371.31,
+   385.06,
+   387.46,
+   390.06,
+   396.57,
+   403.27,
+   396.25,
+   390.01,
+   394.04,
+   389.67,
+   393.69,
+   399.07,
+   398.94,
+   415.73,
+   415.61,
+   424.25,
+   416.67,
+   415.76,
+   416.5,
+   427.62,
+   428.35,
+   423.82,
+   422.46,
+   425.07,
+   422.0,
+   425.16,
+   414.15,
+   406.64,
+   415.69,
+   416.18,
+   415.99,
+   420.96,
+   420.94,
+   427.56,
+   427.17,
+   423.97,
+   422.97,
+   425.78,
+   432.13,
+   426.45,
+   421.37,
+   417.67,
+   409.36,
+   397.96,
+   395.51,
+   398.15,
+   402.92,
+   401.18,
+   400.32,
+   399.0,
+   403.3
+  ],
+  "benchmark_history_usd": [
+   716.73,
+   727.31,
+   731.55,
+   728.62,
+   734.48,
+   740.08
+  ],
+  "research": [
+   {
+    "agent": "Dillon",
+    "ticker": "MAR",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-26T00:01:55Z",
+    "finding": "Marriott International Sued Over Alleged Loss of $100,000 in Jewelry. Marriott International, Inc. and Strategic Hotels and Resorts LLC have been named as defendants in a lawsuit regarding the alleged loss of $100,000 in jewelry at the JW Marriott Essex House in Manhattan.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Marriott International Sued Over Alleged Loss of $100,000 in Jewelry",
+    "about": "company",
+    "lean": -1,
+    "links": [
+     "https://www.independent.co.uk/news/fifa-new-york-florida-massachusetts-b3108480.html"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "MAR",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-25T22:32:00Z",
+    "finding": "Marriott International Reports Strong 2025 Growth in EMEA Region. Marriott International announced significant expansion in the Europe, Middle East, and Africa (EMEA) region for 2025, including over 230 organic signings and 170 new property openings.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Marriott International Reports Strong 2025 Growth in EMEA Region",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://africa.com/apo/marriott-international-announces-robust-growth-momentum-across-europe-middle-east-africa-in-2025"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "MAR",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-25T00:01:44Z",
+    "finding": "Marriott Bonvoy and Ethiopian Airlines Announce Loyalty Partnership. Marriott Bonvoy and Ethiopian Airlines have launched a partnership allowing members to earn and redeem points and miles across both hotel stays and flights.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Marriott Bonvoy and Ethiopian Airlines Announce Loyalty Partnership",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://africa.com/apo/marriott-bonvoy-partners-with-ethiopian-airlines-taking-member-travel-benefits-to-new-heights"
+    ]
+   }
+  ],
+  "team": {
+   "lane": "news",
+   "why": "real news: partnership, sued",
+   "findings": {
+    "Clayton": {
+     "r5": 1.29,
+     "r20": -3.05,
+     "avg_move": 0.93,
+     "vs_sma20": -2.52,
+     "text": "$403.3: +1.3% over 5 days, -3.1% over 20, -2.5% vs its 20-day average, moves about 0.9% a day"
+    },
+    "Dillon": {
+     "news": true,
+     "headlines": 3,
+     "words": [
+      "partnership",
+      "sued"
+     ],
+     "text": "3 headline(s), real news (partnership, sued): Marriott International Sued Over Alleged Loss of $100,000 in Jewelry. Marriott International, Inc. and Strategic Hotels and Resorts LLC have been named as defen"
+    },
+    "Setups": {
+     "setup": null,
+     "text": "no tested setup"
+    }
+   },
+   "regime_line": "Market regime today: high_vol_chop."
+  }
+ },
+ "stats": {
+  "ticker": "MAR",
+  "horizon": "next session close",
+  "direction": "up",
+  "forecast_usd": 403.3,
+  "expected_return_pct": 0.05,
+  "probability": 0.45,
+  "expected_excess_return_pct": 0.0,
+  "supporting_evidence": [
+   "Long-run market drift adds +0.07%.",
+   "20-day trend line adds +0.04%.",
+   "1-year average move adds +0.02%.",
+   "5-day average move adds +0.01%.",
+   "Likely range for the next close: 50% $399.5 to $407.5, 80% $395.9 to $411.1.",
+   "Method tested on a later year it never saw (26139 stock-days): average miss 1.71% vs 1.71% for no change; its buy/sell calls were right 55% of the time.",
+   "Price -2.52% vs its 20-day average; -3.05% over 20 days, +1.29% over 5, +28.76% over a year."
+  ],
+  "contradicting_evidence": [
+   "S&p 500 last 5 days adds -0.06%.",
+   "Yesterday's move adds -0.01%.",
+   "S&p 500 yesterday adds -0.01%.",
+   "60-day average move adds -0.01%.",
+   "Expected move is 0.034 volatilities, under the 0.05 needed to call a side, so Clayton abstains.",
+   "Daily volatility is 1.47%, so a one-day move of that size is ordinary noise."
+  ],
+  "assumptions": [
+   "Tomorrow's return comes from the same distribution as recent daily returns.",
+   "News and research are not used; only prices."
+  ],
+  "invalidation_conditions": [
+   "A close outside $395.9 to $411.1 (the 80% range) would show the volatility estimate is too low.",
+   "The trend line breaks: price closes back through its 20-day average."
+  ],
+  "action": "abstain",
+  "summary": "MAR leans +0.05% (up, p=0.45), target $403.3 (no change), 50% range $399.5 to $407.5; vol 1.47%/day; abstain (0.034 vols, needs 0.05).",
+  "made_at": "2026-12-28T13:01:46Z"
+ },
+ "proposal": {
+  "symbol": "MAR",
+  "side": "SELL",
+  "qty": 0,
+  "entry_usd": 403.3,
+  "horizon": "next session close",
+  "why": "research leans negative (-1 net signals)",
+  "stop_loss_pct": 5.0,
+  "hold_days": 1,
+  "size_usd": 50.0,
+  "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 48% on average)",
+  "approved_by": "starter"
+ },
+ "arguments": {
+  "Patrick": {
+   "stance": "for",
+   "points": [
+    "Research nets slightly negative: a $100K jewelry lawsuit is new and unconfirmed headline risk, though immaterial for a ~$110B company.",
+    "The last close jumped +1.08% (399.0 to 403.3) while the price sits -2.5% below its 20-day average and is down 3.1% over 20 days. A short could catch a fade back toward the downtrend in a choppy, high-vol regime where bounces often reverse.",
+    "Clayton's own probability of up is only 0.45, so the stats model mildly favors down. Its expected return of +0.05% is noise and it abstains."
+   ],
+   "risks": [
+    "The lawsuit is trivial relative to MAR's size. The EMEA growth and Ethiopian Airlines partnership headlines are positive, so the 'negative' lean is really a wash.",
+    "No tested setup applies. Shorting is not one of our traded setups (gap_and_go, breakout), and stats-only calls lost in the backtest (-0.15%/trade, 47% wins).",
+    "There is positive long-run drift and a +28.8% one-year trend. Holiday-week thin trading makes direction close to a coin flip, and costs eat the tiny edge."
+   ],
+   "assumptions": [
+    "The headlines are accurate but unverified.",
+    "A one-session hold means the outcome is dominated by roughly 1-1.5% daily noise.",
+    "The -5% stop is rarely hit in one session."
+   ],
+   "probability": 0.48,
+   "expected_return_pct": -0.05,
+   "confidence": 0.25,
+   "worth_voting": false,
+   "pass_reason": "Evidence is thin: one immaterial lawsuit offset by positive news, no tested setup, and the stats are at coin-flip and abstain. There is no confirmed edge for a short.",
+   "summary": "Weak short case: the only negative is a trivial $100K lawsuit, offset by positive partnership and growth news. Stats are near 50/50. A possible fade of yesterday's bounce is speculative. Pass.",
+   "made_at": "2026-12-28T13:02:00Z"
+  },
+  "Matthew": {
+   "stance": "against",
+   "points": [
+    "The proposed quantity is zero shares, so as written there is no trade or profit opportunity.",
+    "The negative news signal rests partly on an unconfirmed headline about an alleged $100,000 jewelry loss; its materiality to Marriott is unclear.",
+    "Clayton's forecast slightly favors a price rise and explicitly abstains. Its out-of-sample average error was no better than a no-change forecast.",
+    "The positive partnership and growth headlines are also unconfirmed, and it is unknown how much of any news is already priced in.",
+    "No tested setup is identified. The historical regime statistics do not establish an edge for this particular short."
+   ],
+   "risks": [
+    "A price rise hurts the short; a 5% stop may execute worse than intended if the price gaps or liquidity is poor.",
+    "Trading costs and any short-selling costs further weaken an already uncertain edge.",
+    "A verified negative development could still send the stock lower, so passing could forgo a profitable short."
+   ],
+   "assumptions": [
+    "Probability and expected return are rough estimates for a hypothetical nonzero short held to the next session close, not the zero-share order.",
+    "The estimated return is before costs and uses the model's +0.05% price forecast as a weak baseline; stop execution and intraday path are unknown.",
+    "The 2-of-15 weekly record is a small, potentially noncomparable sample, not a reliable standalone base rate."
+   ],
+   "probability": 0.48,
+   "expected_return_pct": -0.05,
+   "confidence": 0.35,
+   "worth_voting": false,
+   "pass_reason": "Zero shares would not create a trade, and the hypothetical short lacks a tested setup or confirmed material catalyst. Ask Dillon to verify the lawsuit and Clayton to check a comparable short setup.",
+   "summary": "Pass: the order is for zero shares, and the evidence for a profitable short is too thin and unconfirmed.",
+   "made_at": "2026-12-28T13:02:12Z"
+  }
+ },
+ "gate": {
+  "Patrick": {
+   "worth_voting": false,
+   "reason": "Pass (25% confident): Evidence is thin: one immaterial lawsuit offset by positive news, no tested setup, and the stats are at coin-flip and abstain. There is no confirmed edge for a short."
+  },
+  "Matthew": {
+   "worth_voting": false,
+   "reason": "Pass (35% confident): Zero shares would not create a trade, and the hypothetical short lacks a tested setup or confirmed material catalyst. Ask Dillon to verify the lawsuit and Clayton to check a comparable short setup."
+  },
+  "Clayton": {
+   "worth_voting": false,
+   "reason": "Sitting out: MAR leans +0.05% (up, p=0.45), target $403.3 (no change), 50% range $399.5 to $407.5; vol 1.47%/day; abstain (0.034 vols, needs 0.05)."
+  }
+ },
+ "votes": {
+  "Patrick": {
+   "vote": "no",
+   "reason": "Vote no. SELL 0 shares cannot make money as written. A nonzero short is about 47-48% at best. No tested setup covers shorts, and stats-only calls lost in our backtest (-0.15%/trade, 47% wins). Clayton abstains and leans slightly up (+0.05%). The only negative headline is an immaterial $100K lawsuit, offset by positive EMEA and partnership news. Costs erase any sliver of edge. My low yes rate doesn't justify backing a sub-50% idea; a starter only loses less. Matthew's case is stronger."
+  },
+  "Matthew": {
+   "vote": "no",
+   "reason": "SELL 0 cannot generate a profit. A nonzero short also lacks a tested setup or confirmed material catalyst; Clayton abstains and costs weaken the uncertain edge. A smaller starter would not create one, though passing could miss a profitable move."
+  },
+  "Clayton": {
+   "vote": "no",
+   "reason": "Stats point up (+0.05%), not down."
+  }
+ },
+ "passed": true,
+ "risk_checks": [
+  [
+   "at least 1 share fits the position limit",
+   false
+  ],
+  [
+   "position $0 <= $500 limit",
+   true
+  ],
+  [
+   "position $0 <= $1500 cash",
+   true
+  ],
+  [
+   "price $403.3 >= $1",
+   true
+  ],
+  [
+   "trades today 0 < 5",
+   true
+  ],
+  [
+   "short $0 <= $150 short limit",
+   true
+  ],
+  [
+   "shorts today 0 < 2",
+   true
+  ],
+  [
+   "starter $0 <= $50",
+   true
+  ]
+ ],
+ "trade": null,
+ "rules": {
+  "budget_usd": 1500.0,
+  "max_position_usd": 500.0,
+  "max_trades_per_day": 5,
+  "min_price_usd": 1.0,
+  "stop_loss_pct": 5.0,
+  "min_yes_votes": 2,
+  "min_confident": 2,
+  "min_confidence": 0.5,
+  "fractional_buys": true,
+  "risk_sizing": true,
+  "min_position_usd": 50.0,
+  "setup_rules": true,
+  "setup_stop_pct": 15.0,
+  "setup_limit_slack_pct": 3.0,
+  "setup_same_risk": true,
+  "starter_usd": 50.0,
+  "starter_min_odds": 0.4,
+  "max_starters_per_day": 4,
+  "setup_starters": true,
+  "shorts": true,
+  "short_max_usd": 150.0,
+  "max_shorts_per_day": 2
+ },
+ "vote_weights": {},
+ "setup_weights": {},
+ "ruling": null,
+ "debate": [
+  {
+   "turn": 1,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "rebuttal",
+   "reply": "Patrick's bounce-fade point is plausible: MAR rose 1.08% at the last close while remaining below its 20-day average. But no tested setup establishes that this bounce will reverse. The lawsuit headline is reported, but the alleged loss is small relative to Marriott and its materiality is unclear. Clayton's 45% probability of an up move mildly favors a down move, yet its expected return is +0.05% and it abstains; those statistics do not establish a short edge after costs. A 5% stop can also execute worse in a gap. As written, SELL 0 cannot make money. My 48% estimate applies only to a hypothetical nonzero short held to the next close. Pass, including on a starter.",
+   "answers_point": "Patrick's proposed fade of the recent bounce in a choppy market",
+   "probability": 0.48,
+   "changed_mind": false,
+   "made_at": "2026-12-28T13:02:38Z"
+  },
+  {
+   "turn": 2,
+   "speaker": "Patrick",
+   "to": "Matthew",
+   "kind": "answer",
+   "reply": "Matthew is right on the core points, and I concede them. SELL 0 cannot make money as written. No tested setup covers shorts. Stats-only calls lost in our backtest (-0.15%/trade, 47% wins). Clayton abstains at +0.05%, which is noise. The bounce-fade is the only bull argument I have, and it is speculative: in high_vol_chop, yesterday's +1.08% could just as easily extend. Costs would also eat any sliver of edge, and the lawsuit is immaterial next to the positive EMEA and partnership headlines. I also agree a starter isn't justified: a small size doesn't create an edge, it just loses less. Blocking this gives up nothing we can show we'd earn. My honest odds stay at 48%. Pass.",
+   "answers_point": "No tested setup or stats-backed short edge after costs, and SELL 0 can't profit, so pass including on a starter.",
+   "probability": 0.47,
+   "changed_mind": false,
+   "made_at": "2026-12-28T13:02:45Z"
+  },
+  {
+   "turn": 3,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "final word",
+   "reply": "Patrick, I agree: pass, including on a starter. The bounce could fade, but no tested short setup establishes an edge, and a smaller position does not create one. The lawsuit headline remains unverified, its materiality is unclear, and the positive headlines are also unconfirmed. Clayton abstains; costs further weaken the case. Passing could forgo a profitable short. My probability below is for the actual zero-share order, which cannot make money; I still estimate 48% for a hypothetical nonzero short held to the next close.",
+   "answers_point": "Patrick's concession that SELL 0 cannot profit and that a starter lacks a demonstrated edge",
+   "probability": 0,
+   "changed_mind": false,
+   "made_at": "2026-12-28T13:02:53Z"
+  }
+ ],
+ "chat": [
+  {
+   "seq": 1,
+   "agent": "Taylor",
+   "to": [
+    "Dillon"
+   ],
+   "kind": "open",
+   "text": "New round on MAR (last close $403.3). Our goal is $1,000,000, one sound trade at a time. Dillon, what have you got?",
+   "at": "2026-12-28T13:01:38Z"
+  },
+  {
+   "seq": 2,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Marriott International Sued Over Alleged Loss of $100,000 in Jewelry. Marriott International, Inc. and Strategic Hotels and Resorts LLC have been named as defendants in a lawsuit regarding the alleged loss of $100,000 in jewelry at the JW Marriott Essex House in Manhattan. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-28T13:01:41Z"
+  },
+  {
+   "seq": 3,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Marriott International Reports Strong 2025 Growth in EMEA Region. Marriott International announced significant expansion in the Europe, Middle East, and Africa (EMEA) region for 2025, including over 230 organic signings and 170 new property openings. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-28T13:01:43Z"
+  },
+  {
+   "seq": 4,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Marriott Bonvoy and Ethiopian Airlines Announce Loyalty Partnership. Marriott Bonvoy and Ethiopian Airlines have launched a partnership allowing members to earn and redeem points and miles across both hotel stays and flights. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-28T13:01:45Z"
+  },
+  {
+   "seq": 5,
+   "agent": "Clayton",
+   "to": [],
+   "kind": "stats",
+   "text": "My numbers: MAR up +0.1% to $403.3 (next session close), abstain. MAR leans +0.05% (up, p=0.45), target $403.3 (no change), 50% range $399.5 to $407.5; vol 1.47%/day; abstain (0.034 vols, needs 0.05).",
+   "at": "2026-12-28T13:01:47Z"
+  },
+  {
+   "seq": 6,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "proposal",
+   "text": "I propose SELL 0 MAR at about $403.3, stop -5%. Why: research leans negative (-1 net signals). Patrick, make the case for it; Matthew, against it; Clayton, check the numbers.",
+   "at": "2026-12-28T13:01:49Z"
+  },
+  {
+   "seq": 7,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case for the trade: Weak short case: the only negative is a trivial $100K lawsuit, offset by positive partnership and growth news. Stats are near 50/50. A possible fade of yesterday's bounce is speculative. Pass. Main point: Research nets slightly negative: a $100K jewelry lawsuit is new and unconfirmed headline risk, though immaterial for a ~$110B company. I put the odds it makes money at 48%.",
+   "at": "2026-12-28T13:02:13Z"
+  },
+  {
+   "seq": 8,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case against the trade: Pass: the order is for zero shares, and the evidence for a profitable short is too thin and unconfirmed. Main point: The proposed quantity is zero shares, so as written there is no trade or profit opportunity. I put the odds it makes money at 48%.",
+   "at": "2026-12-28T13:02:14Z"
+  },
+  {
+   "seq": 9,
+   "agent": "Matthew",
+   "to": [
+    "Clayton"
+   ],
+   "kind": "ask",
+   "text": "Clayton, can you check this? My main worry: A price rise hurts the short; a 5% stop may execute worse than intended if the price gaps or liquidity is poor.",
+   "at": "2026-12-28T13:02:15Z"
+  },
+  {
+   "seq": 10,
+   "agent": "Clayton",
+   "to": [
+    "Matthew"
+   ],
+   "kind": "answer",
+   "text": "$403.3: +1.3% over 5 days, -3.1% over 20, -2.5% vs its 20-day average, moves about 0.9% a day. Market regime today: high_vol_chop.",
+   "at": "2026-12-28T13:02:16Z"
+  },
+  {
+   "seq": 11,
+   "agent": "Patrick",
+   "to": [
+    "Dillon"
+   ],
+   "kind": "ask",
+   "text": "Dillon, can you check this? My main point: Research nets slightly negative: a $100K jewelry lawsuit is new and unconfirmed headline risk, though immaterial for a ~$110B company.",
+   "at": "2026-12-28T13:02:18Z"
+  },
+  {
+   "seq": 12,
+   "agent": "Dillon",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "answer",
+   "text": "3 headline(s), real news (partnership, sued): marriott international sued over alleged loss of $100,000 in jewelry. marriott international, inc. and strategic hotels and resorts llc have been named as defen.",
+   "at": "2026-12-28T13:02:19Z"
+  },
+  {
+   "seq": 13,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "pass",
+   "text": "Worth a vote? No. Pass (25% confident): Evidence is thin: one immaterial lawsuit offset by positive news, no tested setup, and the stats are at coin-flip and abstain. There is no confirmed edge for a short.",
+   "at": "2026-12-28T13:02:21Z"
+  },
+  {
+   "seq": 14,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "pass",
+   "text": "Worth a vote? No. Pass (35% confident): Zero shares would not create a trade, and the hypothetical short lacks a tested setup or confirmed material catalyst. Ask Dillon to verify the lawsuit and Clayton to check a comparable short setup.",
+   "at": "2026-12-28T13:02:23Z"
+  },
+  {
+   "seq": 15,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "pass",
+   "text": "Worth a vote? No. Sitting out: MAR leans +0.05% (up, p=0.45), target $403.3 (no change), 50% range $399.5 to $407.5; vol 1.47%/day; abstain (0.034 vols, needs 0.05).",
+   "at": "2026-12-28T13:02:25Z"
+  },
+  {
+   "seq": 16,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "gate",
+   "text": "Not enough confidence for a normal vote, but the odds are close to a coin flip (48%), so we vote; if it fails I'll take a small starter.",
+   "at": "2026-12-28T13:02:27Z"
+  },
+  {
+   "seq": 17,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "Referee check: stats lean up, against the trade (+0.05%, p=45%, no call). Patrick puts the trade's odds at 48%, Matthew at 48%; the numbers back Matthew's side.",
+   "at": "2026-12-28T13:02:29Z"
+  },
+  {
+   "seq": 18,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "Patrick's bounce-fade point is plausible: MAR rose 1.08% at the last close while remaining below its 20-day average. But no tested setup establishes that this bounce will reverse. The lawsuit headline is reported, but the alleged loss is small relative to Marriott and its materiality is unclear. Clayton's 45% probability of an up move mildly favors a down move, yet its expected return is +0.05% and it abstains; those statistics do not establish a short edge after costs. A 5% stop can also execute worse in a gap. As written, SELL 0 cannot make money. My 48% estimate applies only to a hypothetical nonzero short held to the next close. Pass, including on a starter. (Now 48% the trade makes money.)",
+   "at": "2026-12-28T13:02:39Z"
+  },
+  {
+   "seq": 19,
+   "agent": "Patrick",
+   "to": [
+    "Matthew"
+   ],
+   "kind": "debate",
+   "text": "Matthew is right on the core points, and I concede them. SELL 0 cannot make money as written. No tested setup covers shorts. Stats-only calls lost in our backtest (-0.15%/trade, 47% wins). Clayton abstains at +0.05%, which is noise. The bounce-fade is the only bull argument I have, and it is speculative: in high_vol_chop, yesterday's +1.08% could just as easily extend. Costs would also eat any sliver of edge, and the lawsuit is immaterial next to the positive EMEA and partnership headlines. I also agree a starter isn't justified: a small size doesn't create an edge, it just loses less. Blocking this gives up nothing we can show we'd earn. My honest odds stay at 48%. Pass. (Now 47% the trade makes money.)",
+   "at": "2026-12-28T13:02:46Z"
+  },
+  {
+   "seq": 20,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "Patrick, I agree: pass, including on a starter. The bounce could fade, but no tested short setup establishes an edge, and a smaller position does not create one. The lawsuit headline remains unverified, its materiality is unclear, and the positive headlines are also unconfirmed. Clayton abstains; costs further weaken the case. Passing could forgo a profitable short. My probability below is for the actual zero-share order, which cannot make money; I still estimate 48% for a hypothetical nonzero short held to the next close. (Now 0% the trade makes money.)",
+   "at": "2026-12-28T13:02:54Z"
+  },
+  {
+   "seq": 21,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "After the debate: stats lean up, against the trade (+0.05%, p=45%, no call). Patrick puts the trade's odds at 47%, Matthew at 0%; the numbers back Matthew's side.",
+   "at": "2026-12-28T13:02:56Z"
+  },
+  {
+   "seq": 22,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "call",
+   "text": "Time to vote: yes to place it, no to skip it.",
+   "at": "2026-12-28T13:02:57Z"
+  },
+  {
+   "seq": 23,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. Vote no. SELL 0 shares cannot make money as written. A nonzero short is about 47-48% at best. No tested setup covers shorts, and stats-only calls lost in our backtest (-0.15%/trade, 47% wins). Clayton abstains and leans slightly up (+0.05%). The only negative headline is an immaterial $100K lawsuit, offset by positive EMEA and partnership news. Costs erase any sliver of edge. My low yes rate doesn't justify backing a sub-50% idea; a starter only loses less. Matthew's case is stronger.",
+   "at": "2026-12-28T13:03:07Z"
+  },
+  {
+   "seq": 24,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. SELL 0 cannot generate a profit. A nonzero short also lacks a tested setup or confirmed material catalyst; Clayton abstains and costs weaken the uncertain edge. A smaller starter would not create one, though passing could miss a profitable move.",
+   "at": "2026-12-28T13:03:09Z"
+  },
+  {
+   "seq": 25,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. Stats point up (+0.05%), not down.",
+   "at": "2026-12-28T13:03:12Z"
+  },
+  {
+   "seq": 26,
+   "agent": "Taylor",
+   "to": [],
+   "kind": "decision",
+   "text": "No trade: risk check failed: at least 1 share fits the position limit.",
+   "at": "2026-12-28T13:03:14Z"
+  }
+ ],
+ "chat_title": "Pre-market round: MAR",
+ "benchmark_close_usd": 740.08,
+ "regime": "high_vol_chop",
+ "team": {
+  "lane": "news",
+  "why": "real news: partnership, sued",
+  "regime_line": "Market regime today: high_vol_chop."
+ },
+ "decided_at": "2026-12-28T13:03:15+00:00",
+ "modes": {
+  "Patrick": "claude",
+  "Cameron": "off",
+  "Matthew": "openai"
+ },
+ "lessons_version": 3
+}

@@ -1,0 +1,762 @@
+{
+ "day": "2026-12-28",
+ "tasks": [
+  {
+   "id": "triage-AMZN-1",
+   "kind": "triage",
+   "ticker": "AMZN",
+   "priority": 12,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Dillon.json",
+    "summary": "5 headline(s), nothing that usually moves a stock: Amazon Reports Progress in Combating Fake Reviews. Amazon has provided an update on its ongoing efforts to el"
+   }
+  },
+  {
+   "id": "triage-AMZN-2",
+   "kind": "triage",
+   "ticker": "AMZN",
+   "priority": 12,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Clayton.json",
+    "summary": "$274.28: +5.7% over 5 days, +12.3% over 20, +5.6% vs its 20-day average, moves about 1.4% a day"
+   }
+  },
+  {
+   "id": "triage-AMZN-3",
+   "kind": "triage",
+   "ticker": "AMZN",
+   "priority": 12,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-BLK-4",
+   "kind": "triage",
+   "ticker": "BLK",
+   "priority": 11,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Dillon.json",
+    "summary": "5 headline(s), nothing that usually moves a stock: BlackRock, Inc. Updates Voting Rights Position in Fresenius Medical Care AG. BlackRock, Inc. announced a chan"
+   }
+  },
+  {
+   "id": "triage-BLK-5",
+   "kind": "triage",
+   "ticker": "BLK",
+   "priority": 11,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Clayton.json",
+    "summary": "$1142.15: +4.5% over 5 days, +0.6% over 20, +1.8% vs its 20-day average, moves about 1.1% a day"
+   }
+  },
+  {
+   "id": "triage-BLK-6",
+   "kind": "triage",
+   "ticker": "BLK",
+   "priority": 11,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-MAR-7",
+   "kind": "triage",
+   "ticker": "MAR",
+   "priority": 10,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Dillon.json",
+    "summary": "3 headline(s), real news (partnership, sued): Marriott International Sued Over Alleged Loss of $100,000 in Jewelry. Marriott International, Inc. and Strategic H"
+   }
+  },
+  {
+   "id": "triage-MAR-8",
+   "kind": "triage",
+   "ticker": "MAR",
+   "priority": 10,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Clayton.json",
+    "summary": "$403.3: +1.3% over 5 days, -3.1% over 20, -2.5% vs its 20-day average, moves about 0.9% a day"
+   }
+  },
+  {
+   "id": "triage-MAR-9",
+   "kind": "triage",
+   "ticker": "MAR",
+   "priority": 10,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-NVDA-10",
+   "kind": "triage",
+   "ticker": "NVDA",
+   "priority": 9,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Dillon.json",
+    "summary": "3 headline(s), nothing that usually moves a stock: NVIDIA Reorganizes Engineering Group Focused on AI Chip Testing. NVIDIA has reportedly reorganized its intern"
+   }
+  },
+  {
+   "id": "triage-NVDA-11",
+   "kind": "triage",
+   "ticker": "NVDA",
+   "priority": 9,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Clayton.json",
+    "summary": "$141.85: +3.0% over 5 days, -4.8% over 20, +3.2% vs its 20-day average, moves about 3.3% a day"
+   }
+  },
+  {
+   "id": "triage-NVDA-12",
+   "kind": "triage",
+   "ticker": "NVDA",
+   "priority": 9,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-ELV-13",
+   "kind": "triage",
+   "ticker": "ELV",
+   "priority": 8,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Dillon.json",
+    "summary": "3 headline(s), nothing that usually moves a stock: Elevance Health Subpoenaed by House Judiciary Committee Regarding ACA Subsidies. Elevance Health and several "
+   }
+  },
+  {
+   "id": "triage-ELV-14",
+   "kind": "triage",
+   "ticker": "ELV",
+   "priority": 8,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Clayton.json",
+    "summary": "$387.53: +5.6% over 5 days, -0.1% over 20, +2.5% vs its 20-day average, moves about 1.4% a day"
+   }
+  },
+  {
+   "id": "triage-ELV-15",
+   "kind": "triage",
+   "ticker": "ELV",
+   "priority": 8,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-CNC-16",
+   "kind": "triage",
+   "ticker": "CNC",
+   "priority": 7,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Dillon.json",
+    "summary": "1 headline(s), real news (probe): Centene Corporation Subpoenaed by House Judiciary Committee in ACA Subsidy Probe. Centene Corporation and several other health"
+   }
+  },
+  {
+   "id": "triage-CNC-17",
+   "kind": "triage",
+   "ticker": "CNC",
+   "priority": 7,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Clayton.json",
+    "summary": "$64.44: +3.6% over 5 days, -0.4% over 20, +2.2% vs its 20-day average, moves about 1.9% a day"
+   }
+  },
+  {
+   "id": "triage-CNC-18",
+   "kind": "triage",
+   "ticker": "CNC",
+   "priority": 7,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-HPQ-19",
+   "kind": "triage",
+   "ticker": "HPQ",
+   "priority": 6,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Dillon.json",
+    "summary": "1 headline(s), real news (contract): Bechtle Wins Dataport Framework Contract with HP Inc. as Technology Partner. Bechtle has secured a four-year framework cont"
+   }
+  },
+  {
+   "id": "triage-HPQ-20",
+   "kind": "triage",
+   "ticker": "HPQ",
+   "priority": 6,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Clayton.json",
+    "summary": "$32.95: +13.7% over 5 days, +6.9% over 20, +8.6% vs its 20-day average, moves about 2.3% a day"
+   }
+  },
+  {
+   "id": "triage-HPQ-21",
+   "kind": "triage",
+   "ticker": "HPQ",
+   "priority": 6,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-ABNB-22",
+   "kind": "triage",
+   "ticker": "ABNB",
+   "priority": 5,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Dillon.json",
+    "summary": "1 headline(s), real news (sues): Landlord Sues Airbnb for $22.5 Million Following Fatal Old Montreal Fire. The owner of an Old Montreal building where a fatal f"
+   }
+  },
+  {
+   "id": "triage-ABNB-23",
+   "kind": "triage",
+   "ticker": "ABNB",
+   "priority": 5,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Clayton.json",
+    "summary": "$184.54: +1.1% over 5 days, +7.3% over 20, +0.4% vs its 20-day average, moves about 1.5% a day"
+   }
+  },
+  {
+   "id": "triage-ABNB-24",
+   "kind": "triage",
+   "ticker": "ABNB",
+   "priority": 5,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-REGN-25",
+   "kind": "triage",
+   "ticker": "REGN",
+   "priority": 4,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Dillon.json",
+    "summary": "1 headline(s), real news (fda, recall): FDA Recall Notice for Regeneron's Libtayo. Regeneron Pharmaceuticals, Inc. is listed in an FDA database entry regarding "
+   }
+  },
+  {
+   "id": "triage-REGN-26",
+   "kind": "triage",
+   "ticker": "REGN",
+   "priority": 4,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Clayton.json",
+    "summary": "$1049.62: +2.6% over 5 days, +6.9% over 20, +2.6% vs its 20-day average, moves about 1.1% a day"
+   }
+  },
+  {
+   "id": "triage-REGN-27",
+   "kind": "triage",
+   "ticker": "REGN",
+   "priority": 4,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-ARES-28",
+   "kind": "triage",
+   "ticker": "ARES",
+   "priority": 3,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Dillon.json",
+    "summary": "1 headline(s), real news (lawsuit): Residents File Lawsuit Against Ares Management-Owned GLP Japan. Residents in Tokyo have filed an injunction suit against GLP"
+   }
+  },
+  {
+   "id": "triage-ARES-29",
+   "kind": "triage",
+   "ticker": "ARES",
+   "priority": 3,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Clayton.json",
+    "summary": "$132.16: +5.2% over 5 days, -0.2% over 20, +1.2% vs its 20-day average, moves about 1.8% a day"
+   }
+  },
+  {
+   "id": "triage-ARES-30",
+   "kind": "triage",
+   "ticker": "ARES",
+   "priority": 3,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-CF-31",
+   "kind": "triage",
+   "ticker": "CF",
+   "priority": 2,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Dillon.json",
+    "summary": "2 headline(s), nothing that usually moves a stock: Canaccord Genuity Wealth Limited Files Form 8.3 Disclosure. Canaccord Genuity Wealth Limited has submitted a "
+   }
+  },
+  {
+   "id": "triage-CF-32",
+   "kind": "triage",
+   "ticker": "CF",
+   "priority": 2,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Clayton.json",
+    "summary": "$110.72: +3.4% over 5 days, -5.8% over 20, -2.5% vs its 20-day average, moves about 1.5% a day"
+   }
+  },
+  {
+   "id": "triage-CF-33",
+   "kind": "triage",
+   "ticker": "CF",
+   "priority": 2,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-MSTR-34",
+   "kind": "triage",
+   "ticker": "MSTR",
+   "priority": 1,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Dillon.json",
+    "summary": "2 headline(s), real news (dividend): Citi Adjusts Strategy Inc. (MSTR) Target Price to $105. Citi maintained its 'Buy/High Risk' rating on Strategy Inc. while l"
+   }
+  },
+  {
+   "id": "triage-MSTR-35",
+   "kind": "triage",
+   "ticker": "MSTR",
+   "priority": 1,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Clayton.json",
+    "summary": "$65.79: +11.9% over 5 days, -17.9% over 20, -0.6% vs its 20-day average, moves about 5.0% a day"
+   }
+  },
+  {
+   "id": "triage-MSTR-36",
+   "kind": "triage",
+   "ticker": "MSTR",
+   "priority": 1,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-28T13:01:21Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-28T13:01:21Z",
+   "done_at": "2026-12-28T13:01:21Z",
+   "result": {
+    "file": "2026-12-28-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "council-MAR-37",
+   "kind": "council",
+   "ticker": "MAR",
+   "priority": 10,
+   "run": "morning",
+   "status": "done",
+   "owner": "Council",
+   "blocked_by": [
+    "triage-MAR-7",
+    "triage-MAR-8",
+    "triage-MAR-9"
+   ],
+   "created_at": "2026-12-28T13:01:36Z",
+   "notes": [],
+   "lane": "news",
+   "why": "real news: partnership, sued",
+   "done_at": "2026-12-28T13:03:15Z",
+   "result": {
+    "run_id": "MAR-2026-12-24-20261228T130138Z",
+    "voted": true,
+    "trade": false
+   }
+  },
+  {
+   "id": "council-CNC-38",
+   "kind": "council",
+   "ticker": "CNC",
+   "priority": 10,
+   "run": "morning",
+   "status": "done",
+   "owner": "Council",
+   "blocked_by": [
+    "triage-CNC-16",
+    "triage-CNC-17",
+    "triage-CNC-18"
+   ],
+   "created_at": "2026-12-28T13:01:36Z",
+   "notes": [],
+   "lane": "news",
+   "why": "real news: probe",
+   "done_at": "2026-12-28T13:04:44Z",
+   "result": {
+    "run_id": "CNC-2026-12-24-20261228T130315Z",
+    "voted": true,
+    "trade": false
+   }
+  },
+  {
+   "id": "council-HPQ-39",
+   "kind": "council",
+   "ticker": "HPQ",
+   "priority": 10,
+   "run": "morning",
+   "status": "done",
+   "owner": "Council",
+   "blocked_by": [
+    "triage-HPQ-19",
+    "triage-HPQ-20",
+    "triage-HPQ-21"
+   ],
+   "created_at": "2026-12-28T13:01:36Z",
+   "notes": [],
+   "lane": "news",
+   "why": "real news: contract",
+   "done_at": "2026-12-28T13:06:12Z",
+   "result": {
+    "run_id": "HPQ-2026-12-24-20261228T130444Z",
+    "voted": true,
+    "trade": true
+   }
+  }
+ ],
+ "as_of": "2026-12-24"
+}

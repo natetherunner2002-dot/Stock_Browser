@@ -1,0 +1,90 @@
+{
+ "AMZN": {
+  "news": false,
+  "headlines": 5,
+  "words": [],
+  "text": "5 headline(s), nothing that usually moves a stock: Amazon Reports Progress in Combating Fake Reviews. Amazon has provided an update on its ongoing efforts to eliminate fak"
+ },
+ "BLK": {
+  "news": false,
+  "headlines": 5,
+  "words": [],
+  "text": "5 headline(s), nothing that usually moves a stock: BlackRock, Inc. Updates Voting Rights Position in Fresenius Medical Care AG. BlackRock, Inc. announced a change in its v"
+ },
+ "MAR": {
+  "news": true,
+  "headlines": 3,
+  "words": [
+   "partnership",
+   "sued"
+  ],
+  "text": "3 headline(s), real news (partnership, sued): Marriott International Sued Over Alleged Loss of $100,000 in Jewelry. Marriott International, Inc. and Strategic Hotels and Resorts LLC have been named as defen"
+ },
+ "NVDA": {
+  "news": false,
+  "headlines": 3,
+  "words": [],
+  "text": "3 headline(s), nothing that usually moves a stock: NVIDIA Reorganizes Engineering Group Focused on AI Chip Testing. NVIDIA has reportedly reorganized its internal engineer"
+ },
+ "ELV": {
+  "news": false,
+  "headlines": 3,
+  "words": [],
+  "text": "3 headline(s), nothing that usually moves a stock: Elevance Health Subpoenaed by House Judiciary Committee Regarding ACA Subsidies. Elevance Health and several other healt"
+ },
+ "CNC": {
+  "news": true,
+  "headlines": 1,
+  "words": [
+   "probe"
+  ],
+  "text": "1 headline(s), real news (probe): Centene Corporation Subpoenaed by House Judiciary Committee in ACA Subsidy Probe. Centene Corporation and several other health insurers have been subpoenaed by "
+ },
+ "HPQ": {
+  "news": true,
+  "headlines": 1,
+  "words": [
+   "contract"
+  ],
+  "text": "1 headline(s), real news (contract): Bechtle Wins Dataport Framework Contract with HP Inc. as Technology Partner. Bechtle has secured a four-year framework contract from Dataport to supply approxim"
+ },
+ "ABNB": {
+  "news": true,
+  "headlines": 1,
+  "words": [
+   "sues"
+  ],
+  "text": "1 headline(s), real news (sues): Landlord Sues Airbnb for $22.5 Million Following Fatal Old Montreal Fire. The owner of an Old Montreal building where a fatal fire occurred has filed a $22.5 mi"
+ },
+ "REGN": {
+  "news": true,
+  "headlines": 1,
+  "words": [
+   "fda",
+   "recall"
+  ],
+  "text": "1 headline(s), real news (fda, recall): FDA Recall Notice for Regeneron's Libtayo. Regeneron Pharmaceuticals, Inc. is listed in an FDA database entry regarding a recall of Libtayo (cemiplimab-rwlc) in"
+ },
+ "ARES": {
+  "news": true,
+  "headlines": 1,
+  "words": [
+   "lawsuit"
+  ],
+  "text": "1 headline(s), real news (lawsuit): Residents File Lawsuit Against Ares Management-Owned GLP Japan. Residents in Tokyo have filed an injunction suit against GLP Japan, a subsidiary of Ares Managem"
+ },
+ "CF": {
+  "news": false,
+  "headlines": 2,
+  "words": [],
+  "text": "2 headline(s), nothing that usually moves a stock: Canaccord Genuity Wealth Limited Files Form 8.3 Disclosure. Canaccord Genuity Wealth Limited has submitted a regulatory "
+ },
+ "MSTR": {
+  "news": true,
+  "headlines": 2,
+  "words": [
+   "dividend"
+  ],
+  "text": "2 headline(s), real news (dividend): Citi Adjusts Strategy Inc. (MSTR) Target Price to $105. Citi maintained its 'Buy/High Risk' rating on Strategy Inc. while lowering its 12-month price target fro"
+ }
+}

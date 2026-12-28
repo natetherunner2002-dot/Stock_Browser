@@ -1,0 +1,209 @@
+{
+ "day": "2026-12-28",
+ "ran_at": "2026-12-28T12:58:52+00:00",
+ "settled": [],
+ "decided": [
+  {
+   "ticker": "MAR",
+   "run_id": "MAR-2026-12-24-20261228T130138Z",
+   "as_of": "2026-12-24",
+   "proposal": {
+    "symbol": "MAR",
+    "side": "SELL",
+    "qty": 0,
+    "entry_usd": 403.3,
+    "horizon": "next session close",
+    "why": "research leans negative (-1 net signals)",
+    "stop_loss_pct": 5.0,
+    "hold_days": 1,
+    "size_usd": 50.0,
+    "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 48% on average)",
+    "approved_by": "starter"
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (25% confident): Evidence is thin: one immaterial lawsuit offset by positive news, no tested setup, and the stats are at coin-flip and abstain. There is no confirmed edge for a short."
+    },
+    "Matthew": {
+     "worth_voting": false,
+     "reason": "Pass (35% confident): Zero shares would not create a trade, and the hypothetical short lacks a tested setup or confirmed material catalyst. Ask Dillon to verify the lawsuit and Clayton to check a comparable short setup."
+    },
+    "Clayton": {
+     "worth_voting": false,
+     "reason": "Sitting out: MAR leans +0.05% (up, p=0.45), target $403.3 (no change), 50% range $399.5 to $407.5; vol 1.47%/day; abstain (0.034 vols, needs 0.05)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "no",
+     "reason": "Vote no. SELL 0 shares cannot make money as written. A nonzero short is about 47-48% at best. No tested setup covers shorts, and stats-only calls lost in our backtest (-0.15%/trade, 47% wins). Clayton abstains and leans slightly up (+0.05%). The only negative headline is an immaterial $100K lawsuit, offset by positive EMEA and partnership news. Costs erase any sliver of edge. My low yes rate doesn't justify backing a sub-50% idea; a starter only loses less. Matthew's case is stronger."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "SELL 0 cannot generate a profit. A nonzero short also lacks a tested setup or confirmed material catalyst; Clayton abstains and costs weaken the uncertain edge. A smaller starter would not create one, though passing could miss a profitable move."
+    },
+    "Clayton": {
+     "vote": "no",
+     "reason": "Stats point up (+0.05%), not down."
+    }
+   },
+   "trade_open": false,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.05,
+    "probability": 0.45
+   }
+  },
+  {
+   "ticker": "CNC",
+   "run_id": "CNC-2026-12-24-20261228T130315Z",
+   "as_of": "2026-12-24",
+   "proposal": {
+    "symbol": "CNC",
+    "side": "SELL",
+    "qty": 0,
+    "entry_usd": 64.44,
+    "horizon": "next session close",
+    "why": "research leans negative (-1 net signals)",
+    "stop_loss_pct": 5.0,
+    "hold_days": 1,
+    "size_usd": 50.0,
+    "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 48% on average)",
+    "approved_by": "starter"
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (30% confident): Single unconfirmed headline that may already be priced, no tested short setup, neutral stats, and daily noise far exceeds any edge."
+    },
+    "Matthew": {
+     "worth_voting": false,
+     "reason": "Pass (35% confident): The headline is unconfirmed, no tested setup applies, and the forecast is too weak to establish a reliable edge."
+    },
+    "Clayton": {
+     "worth_voting": false,
+     "reason": "Sitting out: CNC leans +0.13% (up, p=0.48), target $64.44 (no change), 50% range $63.3 to $65.75; vol 2.82%/day; abstain (0.045 vols, needs 0.05)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "no",
+     "reason": "Matthew's case is stronger. The only bearish fact is one unverified subpoena headline, dated 12/28, that hits several insurers and may already be priced in. There is no tested short setup. Clayton leans +0.13% against the short, drift works against shorts, and Clayton-call trades averaged -0.15% after costs. Borrow and spread costs eat any thin tilt. I put it at 47%, a loser after costs. The learning target doesn't justify backing a setup with no edge. I'd revisit if the probe is confirmed as material to CNC specifically."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "The subpoena headline could drive a decline, but it remains independently unverified and may already be priced in. No tested setup establishes an edge, and Clayton's small forecast is adverse to the short and swamped by volatility. Borrow and trading costs further weaken the case; a 5% stop cannot guarantee the exit price. Pass, including on a starter."
+    },
+    "Clayton": {
+     "vote": "no",
+     "reason": "Stats point up (+0.13%), not down."
+    }
+   },
+   "trade_open": false,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.13,
+    "probability": 0.48
+   }
+  },
+  {
+   "ticker": "HPQ",
+   "run_id": "HPQ-2026-12-24-20261228T130444Z",
+   "as_of": "2026-12-24",
+   "proposal": {
+    "symbol": "HPQ",
+    "side": "BUY",
+    "qty": 1.5174,
+    "entry_usd": 32.95,
+    "horizon": "next session close",
+    "why": "research leans positive (+1 net signals)",
+    "stop_loss_pct": 5.0,
+    "hold_days": 1,
+    "size_usd": 50.0,
+    "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 48% on average)",
+    "approved_by": "starter"
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (30% confident): Single unconfirmed headline about an immaterial contract, stats near coin-flip (p=0.48, Clayton abstains), no tested setup, extended after +13.7% in 5 days. Too thin to vote."
+    },
+    "Matthew": {
+     "worth_voting": false,
+     "reason": "Pass (38% confident): The headline is unconfirmed, its financial impact is unknown, and no tested setup supports a reliable trade-specific edge. Ask Dillon to verify the contract and Clayton to check stop-adjusted results."
+    },
+    "Clayton": {
+     "worth_voting": false,
+     "reason": "Sitting out: HPQ leans +0.13% (up, p=0.48), target $32.95 (no change), 50% range $32.3 to $33.68; vol 3.11%/day; abstain (0.043 vols, needs 0.05)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "no",
+     "reason": "Matthew's case is stronger. My honest odds are 48%, below a coin flip. The Dataport headline is unconfirmed and likely immaterial to HP's revenue. Clayton's +0.13% is 0.043 vols, below his own 0.05 bar, so he abstains. No tested setup matches. After +13.7% in five days, reversion is as plausible as continuation, and a gap could go through the -5% stop. My low yes rate doesn't justify backing a trade I rate as a likely loser. Taylor's starter can still gather practice evidence."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "The trade-specific edge is unproven: the unconfirmed contract's benefit to HP is unknown, no tested setup matches, and the model abstains. Its 0.13% forecast is small against 3.11% daily volatility and only 0.08 percentage points above the benchmark before costs. Momentum could continue, but after a 13.7% five-day rise a pullback is possible, and a 5% stop cannot prevent a larger gap loss. Estimated chance of profit: 47%, with low confidence."
+    },
+    "Clayton": {
+     "vote": "no",
+     "reason": "Stats lean up (+0.13%) but too weakly to make a call."
+    }
+   },
+   "trade_open": true,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.13,
+    "probability": 0.48
+   }
+  }
+ ],
+ "report_card": {
+  "Patrick": "I",
+  "Matthew": "I",
+  "Clayton": "I",
+  "Dillon": "D",
+  "Taylor": "I"
+ },
+ "lessons": {
+  "version": 3,
+  "active": {
+   "Cameron": [
+    "In 5 recent rounds where most of what you found was speculation or unvetted accounts, the side it pointed to lost. Say plainly when the conversation is mostly hype, and keep the finding neutral unless a trusted source confirms it."
+   ]
+  },
+  "clayton_z_call": 0.05,
+  "changes": []
+ },
+ "stopped": null,
+ "costs_usd": {
+  "Cameron": 0.0,
+  "Patrick": 0.2439,
+  "Claude_final_calls": 0.0,
+  "Patrick_reviews_part": 0.0
+ },
+ "claude_total_spent_usd": 4.5846,
+ "matthew_openai": {
+  "completed_calls": 12,
+  "reserved_usd": 0.27731,
+  "total_reserved_usd": 2.06183
+ },
+ "paper_learning": {
+  "Patrick": {
+   "opportunities": 3,
+   "ballots": 3,
+   "backed": 0,
+   "settled_ballots": 0,
+   "correct": 0
+  },
+  "Matthew": {
+   "opportunities": 3,
+   "ballots": 3,
+   "backed": 0,
+   "settled_ballots": 0,
+   "correct": 0
+  }
+ }
+}
