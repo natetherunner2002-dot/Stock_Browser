@@ -1,0 +1,1292 @@
+{
+ "status": "pending",
+ "run_id": "MS-2026-12-28-20261229T130047Z",
+ "case": {
+  "case_id": "MS-2026-12-28",
+  "ticker": "MS",
+  "source": "Alpaca market data (real)",
+  "as_of": "2026-12-28",
+  "horizon": "next session close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.05,
+  "prior_closes_usd": [
+   167.68,
+   168.77,
+   167.9
+  ],
+  "price_history_usd": [
+   173.82,
+   172.56,
+   170.91,
+   169.08,
+   172.99,
+   175.69,
+   175.48,
+   177.5,
+   177.86,
+   175.88,
+   175.11,
+   173.57,
+   177.92,
+   182.42,
+   183.6,
+   180.67,
+   180.6,
+   182.17,
+   182.43,
+   178.78,
+   176.75,
+   187.02,
+   184.9,
+   178.0,
+   179.24,
+   178.98,
+   175.01,
+   177.79,
+   178.65,
+   178.23,
+   178.26,
+   179.8,
+   182.01,
+   179.82,
+   177.01,
+   172.85,
+   176.91,
+   179.3,
+   174.91,
+   173.68,
+   165.26,
+   168.31,
+   168.69,
+   173.62,
+   171.39,
+   172.37,
+   164.07,
+   165.94,
+   170.82,
+   174.47,
+   163.68,
+   164.18,
+   163.08,
+   164.73,
+   159.8,
+   157.53,
+   157.74,
+   158.05,
+   158.18,
+   151.72,
+   152.28,
+   153.11,
+   155.18,
+   156.33,
+   155.88,
+   158.76,
+   161.59,
+   163.05,
+   162.86,
+   160.48,
+   155.72,
+   155.68,
+   161.8,
+   163.39,
+   163.01,
+   163.76,
+   165.6,
+   173.05,
+   175.26,
+   174.64,
+   178.08,
+   180.2,
+   188.4,
+   184.11,
+   185.65,
+   187.48,
+   186.12,
+   187.85,
+   185.45,
+   184.89,
+   186.94,
+   187.17,
+   183.95,
+   188.39,
+   187.98,
+   185.88,
+   187.05,
+   191.07,
+   187.93,
+   190.83,
+   188.87,
+   189.59,
+   191.68,
+   192.28,
+   190.24,
+   190.5,
+   187.39,
+   195.48,
+   198.19,
+   198.64,
+   199.43,
+   199.29,
+   201.33,
+   205.65,
+   208.55,
+   212.56,
+   207.78,
+   215.73,
+   209.58,
+   209.72,
+   207.88,
+   204.27,
+   210.28,
+   211.61,
+   215.5,
+   218.29,
+   222.56,
+   220.62,
+   224.67,
+   223.61,
+   217.46,
+   218.39,
+   209.59,
+   209.37,
+   206.58,
+   209.44,
+   211.43,
+   219.52,
+   219.52,
+   215.62,
+   219.55,
+   219.62,
+   218.58,
+   225.51,
+   225.85,
+   215.79,
+   212.94,
+   208.54,
+   213.91,
+   216.04,
+   212.68,
+   211.99,
+   212.01,
+   209.23,
+   200.91,
+   207.66,
+   209.29,
+   209.97,
+   215.75,
+   216.9,
+   212.41,
+   215.03,
+   214.11,
+   213.77,
+   216.38,
+   217.02,
+   216.02,
+   216.87,
+   216.16,
+   212.95,
+   206.1,
+   212.9,
+   212.75,
+   215.53,
+   212.69,
+   213.58,
+   213.46,
+   212.04,
+   209.86,
+   210.54,
+   215.84,
+   216.39,
+   215.01,
+   214.01,
+   211.44,
+   213.16,
+   205.31,
+   204.91,
+   201.27,
+   202.4,
+   201.33,
+   204.86,
+   198.96,
+   197.23,
+   195.1,
+   195.13,
+   192.54,
+   191.56,
+   186.99,
+   186.91,
+   189.1,
+   189.01,
+   189.89,
+   188.56,
+   186.31,
+   188.82,
+   188.86,
+   185.49,
+   180.48,
+   180.99,
+   179.48,
+   177.34,
+   179.29,
+   185.98,
+   182.82,
+   178.4,
+   182.4,
+   185.84,
+   189.16,
+   188.86,
+   184.34,
+   185.75,
+   186.1,
+   193.97,
+   182.45,
+   181.41,
+   187.13,
+   187.56,
+   190.5,
+   189.2,
+   190.65,
+   185.56,
+   183.46,
+   181.12,
+   175.05,
+   165.74,
+   172.65,
+   168.72,
+   167.49,
+   171.04,
+   172.14,
+   174.84,
+   174.82,
+   173.7,
+   169.81,
+   167.28,
+   168.4,
+   168.41,
+   162.38,
+   162.22,
+   160.39,
+   158.28,
+   161.34,
+   167.82,
+   168.25,
+   168.4,
+   167.28,
+   167.68,
+   168.77,
+   167.9
+  ],
+  "benchmark_history_usd": [
+   727.31,
+   731.55,
+   728.62,
+   734.48,
+   740.08,
+   738.63
+  ],
+  "research": [
+   {
+    "agent": "Dillon",
+    "ticker": "MS",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-29T11:31:28Z",
+    "finding": "Morgan Stanley Discloses Reduction in Halfords Group PLC Stake. Morgan Stanley filed a regulatory notification confirming its interest in Halfords Group PLC has fallen below the 5% threshold.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Morgan Stanley Discloses Reduction in Halfords Group PLC Stake",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://www.finanzen.at/nachrichten/aktien/halfords-group-plc-holding-in-company-1036855184"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "MS",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-29T03:01:43Z",
+    "finding": "Morgan Stanley Deploys AI Agent for Financial Reconciliation. Morgan Stanley is utilizing an artificial intelligence agent to assist controllers in investigating and resolving financial reconciliation breaks, having processed 18,000 instances in its first month.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Morgan Stanley Deploys AI Agent for Financial Reconciliation",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://www.pymnts.com/news/artificial-intelligence/2026/morgan-stanley-puts-ai-work-when-numbers-do-not-add-up/"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "MS",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-28T22:31:36Z",
+    "finding": "Morgan Stanley Served as Financial Advisor in Proofpoint's Acquisition of Varonis. Morgan Stanley & Co. LLC acted as a financial advisor to Proofpoint, Inc. in its $6.3 billion acquisition of Varonis Systems, Inc.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Morgan Stanley Served as Financial Advisor in Proofpoint's Acquisition of Varonis",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://www.globenewswire.com/news-release/2026/12/28/3427723/35374/en/proofpoint-completes-acquisition-of-varonis.html"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "MS",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-28T21:31:52Z",
+    "finding": "Morgan Stanley Issues Buy Recommendation for Eli Lilly. Morgan Stanley has issued a 'Buy' recommendation for Eli Lilly, setting a price target of $1,596 per share.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Morgan Stanley Issues Buy Recommendation for Eli Lilly",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://thenightly.com.au/australia/analysts-name-wealth-winning-ai-stocks-in-2027-c-23307097"
+    ]
+   }
+  ],
+  "team": {
+   "lane": "news",
+   "why": "real news: acquisition, stake",
+   "findings": {
+    "Dillon": {
+     "news": true,
+     "headlines": 4,
+     "words": [
+      "acquisition",
+      "stake"
+     ],
+     "text": "4 headline(s), real news (acquisition, stake): Morgan Stanley Discloses Reduction in Halfords Group PLC Stake. Morgan Stanley filed a regulatory notification confirming its interest in Halfords Group PLC has"
+    },
+    "Clayton": {
+     "r5": -0.21,
+     "r20": -1.84,
+     "avg_move": 1.09,
+     "vs_sma20": 0.24,
+     "text": "$167.9: -0.2% over 5 days, -1.8% over 20, +0.2% vs its 20-day average, moves about 1.1% a day"
+    },
+    "Setups": {
+     "setup": null,
+     "text": "no tested setup"
+    }
+   },
+   "regime_line": "Market regime today: high_vol_chop."
+  }
+ },
+ "pub": {
+  "case_id": "MS-2026-12-28",
+  "ticker": "MS",
+  "source": "Alpaca market data (real)",
+  "as_of": "2026-12-28",
+  "horizon": "next session close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.05,
+  "prior_closes_usd": [
+   167.68,
+   168.77,
+   167.9
+  ],
+  "price_history_usd": [
+   173.82,
+   172.56,
+   170.91,
+   169.08,
+   172.99,
+   175.69,
+   175.48,
+   177.5,
+   177.86,
+   175.88,
+   175.11,
+   173.57,
+   177.92,
+   182.42,
+   183.6,
+   180.67,
+   180.6,
+   182.17,
+   182.43,
+   178.78,
+   176.75,
+   187.02,
+   184.9,
+   178.0,
+   179.24,
+   178.98,
+   175.01,
+   177.79,
+   178.65,
+   178.23,
+   178.26,
+   179.8,
+   182.01,
+   179.82,
+   177.01,
+   172.85,
+   176.91,
+   179.3,
+   174.91,
+   173.68,
+   165.26,
+   168.31,
+   168.69,
+   173.62,
+   171.39,
+   172.37,
+   164.07,
+   165.94,
+   170.82,
+   174.47,
+   163.68,
+   164.18,
+   163.08,
+   164.73,
+   159.8,
+   157.53,
+   157.74,
+   158.05,
+   158.18,
+   151.72,
+   152.28,
+   153.11,
+   155.18,
+   156.33,
+   155.88,
+   158.76,
+   161.59,
+   163.05,
+   162.86,
+   160.48,
+   155.72,
+   155.68,
+   161.8,
+   163.39,
+   163.01,
+   163.76,
+   165.6,
+   173.05,
+   175.26,
+   174.64,
+   178.08,
+   180.2,
+   188.4,
+   184.11,
+   185.65,
+   187.48,
+   186.12,
+   187.85,
+   185.45,
+   184.89,
+   186.94,
+   187.17,
+   183.95,
+   188.39,
+   187.98,
+   185.88,
+   187.05,
+   191.07,
+   187.93,
+   190.83,
+   188.87,
+   189.59,
+   191.68,
+   192.28,
+   190.24,
+   190.5,
+   187.39,
+   195.48,
+   198.19,
+   198.64,
+   199.43,
+   199.29,
+   201.33,
+   205.65,
+   208.55,
+   212.56,
+   207.78,
+   215.73,
+   209.58,
+   209.72,
+   207.88,
+   204.27,
+   210.28,
+   211.61,
+   215.5,
+   218.29,
+   222.56,
+   220.62,
+   224.67,
+   223.61,
+   217.46,
+   218.39,
+   209.59,
+   209.37,
+   206.58,
+   209.44,
+   211.43,
+   219.52,
+   219.52,
+   215.62,
+   219.55,
+   219.62,
+   218.58,
+   225.51,
+   225.85,
+   215.79,
+   212.94,
+   208.54,
+   213.91,
+   216.04,
+   212.68,
+   211.99,
+   212.01,
+   209.23,
+   200.91,
+   207.66,
+   209.29,
+   209.97,
+   215.75,
+   216.9,
+   212.41,
+   215.03,
+   214.11,
+   213.77,
+   216.38,
+   217.02,
+   216.02,
+   216.87,
+   216.16,
+   212.95,
+   206.1,
+   212.9,
+   212.75,
+   215.53,
+   212.69,
+   213.58,
+   213.46,
+   212.04,
+   209.86,
+   210.54,
+   215.84,
+   216.39,
+   215.01,
+   214.01,
+   211.44,
+   213.16,
+   205.31,
+   204.91,
+   201.27,
+   202.4,
+   201.33,
+   204.86,
+   198.96,
+   197.23,
+   195.1,
+   195.13,
+   192.54,
+   191.56,
+   186.99,
+   186.91,
+   189.1,
+   189.01,
+   189.89,
+   188.56,
+   186.31,
+   188.82,
+   188.86,
+   185.49,
+   180.48,
+   180.99,
+   179.48,
+   177.34,
+   179.29,
+   185.98,
+   182.82,
+   178.4,
+   182.4,
+   185.84,
+   189.16,
+   188.86,
+   184.34,
+   185.75,
+   186.1,
+   193.97,
+   182.45,
+   181.41,
+   187.13,
+   187.56,
+   190.5,
+   189.2,
+   190.65,
+   185.56,
+   183.46,
+   181.12,
+   175.05,
+   165.74,
+   172.65,
+   168.72,
+   167.49,
+   171.04,
+   172.14,
+   174.84,
+   174.82,
+   173.7,
+   169.81,
+   167.28,
+   168.4,
+   168.41,
+   162.38,
+   162.22,
+   160.39,
+   158.28,
+   161.34,
+   167.82,
+   168.25,
+   168.4,
+   167.28,
+   167.68,
+   168.77,
+   167.9
+  ],
+  "benchmark_history_usd": [
+   727.31,
+   731.55,
+   728.62,
+   734.48,
+   740.08,
+   738.63
+  ],
+  "research": [
+   {
+    "agent": "Dillon",
+    "ticker": "MS",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-29T11:31:28Z",
+    "finding": "Morgan Stanley Discloses Reduction in Halfords Group PLC Stake. Morgan Stanley filed a regulatory notification confirming its interest in Halfords Group PLC has fallen below the 5% threshold.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Morgan Stanley Discloses Reduction in Halfords Group PLC Stake",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://www.finanzen.at/nachrichten/aktien/halfords-group-plc-holding-in-company-1036855184"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "MS",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-29T03:01:43Z",
+    "finding": "Morgan Stanley Deploys AI Agent for Financial Reconciliation. Morgan Stanley is utilizing an artificial intelligence agent to assist controllers in investigating and resolving financial reconciliation breaks, having processed 18,000 instances in its first month.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Morgan Stanley Deploys AI Agent for Financial Reconciliation",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://www.pymnts.com/news/artificial-intelligence/2026/morgan-stanley-puts-ai-work-when-numbers-do-not-add-up/"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "MS",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-28T22:31:36Z",
+    "finding": "Morgan Stanley Served as Financial Advisor in Proofpoint's Acquisition of Varonis. Morgan Stanley & Co. LLC acted as a financial advisor to Proofpoint, Inc. in its $6.3 billion acquisition of Varonis Systems, Inc.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Morgan Stanley Served as Financial Advisor in Proofpoint's Acquisition of Varonis",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://www.globenewswire.com/news-release/2026/12/28/3427723/35374/en/proofpoint-completes-acquisition-of-varonis.html"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "MS",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-28T21:31:52Z",
+    "finding": "Morgan Stanley Issues Buy Recommendation for Eli Lilly. Morgan Stanley has issued a 'Buy' recommendation for Eli Lilly, setting a price target of $1,596 per share.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Morgan Stanley Issues Buy Recommendation for Eli Lilly",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://thenightly.com.au/australia/analysts-name-wealth-winning-ai-stocks-in-2027-c-23307097"
+    ]
+   }
+  ],
+  "team": {
+   "lane": "news",
+   "why": "real news: acquisition, stake",
+   "findings": {
+    "Dillon": {
+     "news": true,
+     "headlines": 4,
+     "words": [
+      "acquisition",
+      "stake"
+     ],
+     "text": "4 headline(s), real news (acquisition, stake): Morgan Stanley Discloses Reduction in Halfords Group PLC Stake. Morgan Stanley filed a regulatory notification confirming its interest in Halfords Group PLC has"
+    },
+    "Clayton": {
+     "r5": -0.21,
+     "r20": -1.84,
+     "avg_move": 1.09,
+     "vs_sma20": 0.24,
+     "text": "$167.9: -0.2% over 5 days, -1.8% over 20, +0.2% vs its 20-day average, moves about 1.1% a day"
+    },
+    "Setups": {
+     "setup": null,
+     "text": "no tested setup"
+    }
+   },
+   "regime_line": "Market regime today: high_vol_chop."
+  }
+ },
+ "stats": {
+  "ticker": "MS",
+  "horizon": "next session close",
+  "direction": "up",
+  "forecast_usd": 167.9,
+  "expected_return_pct": 0.09,
+  "probability": 0.47,
+  "expected_excess_return_pct": 0.04,
+  "supporting_evidence": [
+   "Long-run market drift adds +0.10%.",
+   "20-day trend line adds +0.01%.",
+   "Yesterday's move adds +0.01%.",
+   "Likely range for the next close: 50% $165.9 to $170.2, 80% $163.97 to $172.13.",
+   "Method tested on a later year it never saw (26139 stock-days): average miss 1.71% vs 1.71% for no change; its buy/sell calls were right 55% of the time.",
+   "Price +0.24% vs its 20-day average; -1.84% over 20 days, -0.21% over 5, -4.54% over a year."
+  ],
+  "contradicting_evidence": [
+   "S&p 500 last 5 days adds -0.03%.",
+   "Expected move is 0.047 volatilities, under the 0.05 needed to call a side, so Clayton abstains.",
+   "Daily volatility is 1.90%, so a one-day move of that size is ordinary noise."
+  ],
+  "assumptions": [
+   "Tomorrow's return comes from the same distribution as recent daily returns.",
+   "News and research are not used; only prices."
+  ],
+  "invalidation_conditions": [
+   "A close outside $163.97 to $172.13 (the 80% range) would show the volatility estimate is too low.",
+   "The trend line breaks: price closes back through its 20-day average."
+  ],
+  "action": "abstain",
+  "summary": "MS leans +0.09% (up, p=0.47), target $167.9 (no change), 50% range $165.9 to $170.2; vol 1.90%/day; abstain (0.047 vols, needs 0.05).",
+  "made_at": "2026-12-29T13:00:57Z"
+ },
+ "proposal": {
+  "symbol": "MS",
+  "side": "BUY",
+  "qty": 0.2977,
+  "entry_usd": 167.9,
+  "horizon": "next session close",
+  "why": "research is neutral, so following Clayton's stats (up)",
+  "stop_loss_pct": 5.0,
+  "hold_days": 1,
+  "size_usd": 50.0,
+  "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 47% on average)",
+  "limit_slack_pct": 1.0,
+  "approved_by": "starter"
+ },
+ "arguments": {
+  "Patrick": {
+   "stance": "for",
+   "points": [
+    "Clayton leans up at +0.09% vs the 0.05% benchmark, but p=0.47 is below a coin flip. He abstained himself (0.047 vols vs the 0.05 threshold).",
+    "Long-run drift (+0.10%) is the only real tailwind. The stock is +0.24% above its 20-day average after a -1.84% 20-day slide, so a mild mean-reversion bounce is plausible.",
+    "The news is mildly positive but immaterial: advisory on the $6.3B Proofpoint/Varonis deal, an AI-efficiency headline, and a Halfords stake trim that is routine. None is a catalyst for a one-day move.",
+    "The -5% stop is about 2.6 daily vols away, so it is rarely hit in one session. Downside is bounded, but so is the edge."
+   ],
+   "risks": [
+    "Backtest: trades on Clayton's call alone averaged -0.15% after costs with a 47% win rate. That is exactly this setup.",
+    "The high_vol_chop regime and no tested setup (not gap_and_go or breakout) mean there is no historical edge here.",
+    "Costs likely exceed the +0.09% expected move.",
+    "The news headlines are unconfirmed and not price-relevant."
+   ],
+   "assumptions": [
+    "Drift persists over one session.",
+    "No major macro or year-end liquidity shock in thin late-December trading.",
+    "Headlines are accurate but immaterial."
+   ],
+   "probability": 0.47,
+   "expected_return_pct": -0.05,
+   "confidence": 0.3,
+   "worth_voting": false,
+   "pass_reason": "Only a sub-threshold stats lean (p=0.47, Clayton abstains); stats-only trades lost in backtest; news immaterial; no tested setup in chop regime.",
+   "summary": "Weak bull case: tiny drift lean, immaterial news, no setup. Backtest says stats-only trades lose after costs. Pass.",
+   "made_at": "2026-12-29T13:01:11Z"
+  },
+  "Matthew": {
+   "stance": "against",
+   "points": [
+    "Clayton's forecast is only +0.09%, just 0.04 percentage points above the benchmark before costs, and the model itself abstains.",
+    "The later-year test showed no improvement in average forecast error over predicting no change. Its 55% directional accuracy does not establish an edge for this particular trade.",
+    "No tested setup is identified, so the historical returns for specific setups in choppy markets cannot be applied confidently.",
+    "The reported headlines are unconfirmed and do not establish a next-session catalyst; any known information may already be priced in."
+   ],
+   "risks": [
+    "The forecast could prove right and passing could forgo a gain; a small positive gross return remains plausible.",
+    "Daily volatility is much larger than the forecast edge, and a 5% stop does not guarantee an exit at that price.",
+    "The brief cites roughly 1.1% daily moves while Clayton cites 1.90% daily volatility; ask Clayton to reconcile the measures."
+   ],
+   "assumptions": [
+    "The 0.47 forecast probability is treated as a rough guide, not a validated probability for this particular trade.",
+    "The expected return is an approximate gross estimate; execution costs and the stop's effect are not quantified.",
+    "The weekly result of 2 profitable trades out of 15 is too small and potentially unrepresentative to use directly as this trade's probability."
+   ],
+   "probability": 0.47,
+   "expected_return_pct": 0.05,
+   "confidence": 0.35,
+   "worth_voting": false,
+   "pass_reason": "The edge is below the model's own trading threshold, with no tested setup or confirmed catalyst. Ask Clayton to check the volatility discrepancy and conditional performance.",
+   "summary": "Pass: the estimated gross edge is tiny relative to volatility and may not survive costs; the evidence is too thin for a confident vote.",
+   "made_at": "2026-12-29T13:01:21Z"
+  }
+ },
+ "gate": {
+  "Patrick": {
+   "worth_voting": false,
+   "reason": "Pass (30% confident): Only a sub-threshold stats lean (p=0.47, Clayton abstains); stats-only trades lost in backtest; news immaterial; no tested setup in chop regime."
+  },
+  "Matthew": {
+   "worth_voting": false,
+   "reason": "Pass (35% confident): The edge is below the model's own trading threshold, with no tested setup or confirmed catalyst. Ask Clayton to check the volatility discrepancy and conditional performance."
+  },
+  "Clayton": {
+   "worth_voting": false,
+   "reason": "Sitting out: MS leans +0.09% (up, p=0.47), target $167.9 (no change), 50% range $165.9 to $170.2; vol 1.90%/day; abstain (0.047 vols, needs 0.05)."
+  }
+ },
+ "votes": {
+  "Patrick": {
+   "vote": "no",
+   "reason": "The case against is stronger. Clayton's +0.09% lean is only 0.04 points over the benchmark before costs, with p=0.47, and he abstains himself (0.047 vs 0.05 vols). The closest backtest match, stats-only trades, averaged -0.15% after costs on a 47% win rate. Today's high_vol_chop regime has no tested setup, and the headlines are not next-session catalysts. My yes rate is low, but this isn't a plausible borderline idea; it's a negative-expectancy one. A small starter just loses less. I put the odds at 47%. Skip it."
+  },
+  "Matthew": {
+   "vote": "no",
+   "reason": "The forecast is only 0.04 percentage points above the benchmark before costs, and Clayton abstains. The reported stats-only backtest lost money after costs, though its match to this trade is uncertain. No tested setup or confirmed catalyst supports the trade; a smaller position would limit exposure but not establish an edge. Drift or a bounce could still produce a gain."
+  },
+  "Clayton": {
+   "vote": "no",
+   "reason": "Stats lean up (+0.09%) but too weakly to make a call."
+  }
+ },
+ "passed": true,
+ "risk_checks": [
+  [
+   "size fits the position limit",
+   true
+  ],
+  [
+   "position $49.98 <= $500 limit",
+   true
+  ],
+  [
+   "position $49.98 <= $1500 cash",
+   true
+  ],
+  [
+   "price $167.9 >= $1",
+   true
+  ],
+  [
+   "trades today 0 < 5",
+   true
+  ],
+  [
+   "starter $49.98 <= $50",
+   true
+  ]
+ ],
+ "trade": {
+  "id": "MS-2026-12-28-20261229T130047Z-trade",
+  "agent": "Taylor",
+  "symbol": "MS",
+  "side": "BUY",
+  "qty": 0.2977,
+  "entry_usd": 167.9,
+  "horizon": "next session close",
+  "why": "research is neutral, so following Clayton's stats (up)",
+  "stop_loss_pct": 5.0,
+  "hold_days": 1,
+  "size_usd": 50.0,
+  "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 47% on average)",
+  "limit_slack_pct": 1.0,
+  "approved_by": "starter",
+  "mode": "simulated paper",
+  "votes": {
+   "Patrick": {
+    "vote": "no",
+    "reason": "The case against is stronger. Clayton's +0.09% lean is only 0.04 points over the benchmark before costs, with p=0.47, and he abstains himself (0.047 vs 0.05 vols). The closest backtest match, stats-only trades, averaged -0.15% after costs on a 47% win rate. Today's high_vol_chop regime has no tested setup, and the headlines are not next-session catalysts. My yes rate is low, but this isn't a plausible borderline idea; it's a negative-expectancy one. A small starter just loses less. I put the odds at 47%. Skip it."
+   },
+   "Matthew": {
+    "vote": "no",
+    "reason": "The forecast is only 0.04 percentage points above the benchmark before costs, and Clayton abstains. The reported stats-only backtest lost money after costs, though its match to this trade is uncertain. No tested setup or confirmed catalyst supports the trade; a smaller position would limit exposure but not establish an edge. Drift or a bounce could still produce a gain."
+   },
+   "Clayton": {
+    "vote": "no",
+    "reason": "Stats lean up (+0.09%) but too weakly to make a call."
+   }
+  }
+ },
+ "rules": {
+  "budget_usd": 1500.0,
+  "max_position_usd": 500.0,
+  "max_trades_per_day": 5,
+  "min_price_usd": 1.0,
+  "stop_loss_pct": 5.0,
+  "min_yes_votes": 2,
+  "min_confident": 2,
+  "min_confidence": 0.5,
+  "fractional_buys": true,
+  "risk_sizing": true,
+  "min_position_usd": 50.0,
+  "setup_rules": true,
+  "setup_stop_pct": 15.0,
+  "setup_limit_slack_pct": 3.0,
+  "starter_limit_slack_pct": 1.0,
+  "setup_same_risk": true,
+  "starter_usd": 50.0,
+  "starter_min_odds": 0.4,
+  "max_starters_per_day": 4,
+  "setup_starters": true,
+  "shorts": true,
+  "short_max_usd": 150.0,
+  "max_shorts_per_day": 2
+ },
+ "vote_weights": {},
+ "setup_weights": {},
+ "ruling": null,
+ "debate": [
+  {
+   "turn": 1,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "rebuttal",
+   "reply": "Patrick's strongest point is that long-run drift and a possible mean-reversion bounce could support a gain. I concede that: passing could forgo a profit. But the +0.09% forecast is only 0.04 percentage points above the benchmark before costs, and Clayton abstains. Patrick also reports that stats-only trades lost 0.15% after costs in the backtest, though we cannot establish that this trade matches that sample exactly. No tested setup or confirmed catalyst is identified, and headlines may already be priced in. A 5% stop does not guarantee that exit price. I would pass rather than take even a small starter; 47% remains a rough estimate, not a validated trade-specific probability.",
+   "answers_point": "Long-run drift and a possible mean-reversion bounce support the buy",
+   "probability": 0.47,
+   "changed_mind": false,
+   "made_at": "2026-12-29T13:01:46Z"
+  },
+  {
+   "turn": 2,
+   "speaker": "Patrick",
+   "to": "Matthew",
+   "kind": "answer",
+   "reply": "Matthew, I agree, and I won't oversell this. The drift and bounce case is the best I have, but it's thin: +0.09% sits 0.04 points over the benchmark before costs, and Clayton abstains at 0.047 vols. You're right that we can't prove this trade matches the stats-only backtest sample exactly, but it's the closest match we have, and that sample lost 0.15% after costs on a 47% win rate. The news doesn't change that: the Varonis advisory, the AI tool, the Halfords trim and the Lilly call aren't next-session catalysts. On the starter, Taylor, a smaller size doesn't fix a negative edge; it just loses less. I'd pass rather than take a starter. I stay at 47%.",
+   "answers_point": "Matthew's claim that the stats-only backtest may not match this trade, and his view to pass rather than take even a small starter.",
+   "probability": 0.47,
+   "changed_mind": false,
+   "made_at": "2026-12-29T13:01:53Z"
+  },
+  {
+   "turn": 3,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "final word",
+   "reply": "Patrick, I agree: a smaller starter limits exposure but does not create an edge. Drift or a bounce could still produce a gain, and the stats-only backtest may not match this trade exactly. But the forecast is just 0.04 percentage points above the benchmark before costs, Clayton abstains, and no tested setup or confirmed catalyst is identified. The reported headlines may already be priced in. A 5% stop does not guarantee that exit price. I would pass; 47% is a rough estimate, not a validated trade-specific probability.",
+   "answers_point": "Whether the stats-only backtest and a smaller starter justify the trade",
+   "probability": 0.47,
+   "changed_mind": false,
+   "made_at": "2026-12-29T13:02:00Z"
+  }
+ ],
+ "chat": [
+  {
+   "seq": 1,
+   "agent": "Taylor",
+   "to": [
+    "Dillon"
+   ],
+   "kind": "open",
+   "text": "New round on MS (last close $167.9). Our goal is $1,000,000, one sound trade at a time. Dillon, what have you got?",
+   "at": "2026-12-29T13:00:47Z"
+  },
+  {
+   "seq": 2,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Morgan Stanley Discloses Reduction in Halfords Group PLC Stake. Morgan Stanley filed a regulatory notification confirming its interest in Halfords Group PLC has fallen below the 5% threshold. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-29T13:00:49Z"
+  },
+  {
+   "seq": 3,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Morgan Stanley Deploys AI Agent for Financial Reconciliation. Morgan Stanley is utilizing an artificial intelligence agent to assist controllers in investigating and resolving financial reconciliation breaks, having processed 18,000 instances in its first month. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-29T13:00:51Z"
+  },
+  {
+   "seq": 4,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Morgan Stanley Served as Financial Advisor in Proofpoint's Acquisition of Varonis. Morgan Stanley & Co. LLC acted as a financial advisor to Proofpoint, Inc. in its $6.3 billion acquisition of Varonis Systems, Inc. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-29T13:00:53Z"
+  },
+  {
+   "seq": 5,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Morgan Stanley Issues Buy Recommendation for Eli Lilly. Morgan Stanley has issued a 'Buy' recommendation for Eli Lilly, setting a price target of $1,596 per share. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-29T13:00:56Z"
+  },
+  {
+   "seq": 6,
+   "agent": "Clayton",
+   "to": [],
+   "kind": "stats",
+   "text": "My numbers: MS up +0.1% to $167.9 (next session close), abstain. MS leans +0.09% (up, p=0.47), target $167.9 (no change), 50% range $165.9 to $170.2; vol 1.90%/day; abstain (0.047 vols, needs 0.05).",
+   "at": "2026-12-29T13:00:58Z"
+  },
+  {
+   "seq": 7,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "proposal",
+   "text": "I propose BUY 2.9779 MS at about $167.9, stop -5%. Why: research is neutral, so following Clayton's stats (up). Patrick, make the case for it; Matthew, against it; Clayton, check the numbers.",
+   "at": "2026-12-29T13:01:00Z"
+  },
+  {
+   "seq": 8,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case for the trade: Weak bull case: tiny drift lean, immaterial news, no setup. Backtest says stats-only trades lose after costs. Pass. Main point: Clayton leans up at +0.09% vs the 0.05% benchmark, but p=0.47 is below a coin flip. He abstained himself (0.047 vols vs the 0.05 threshold). I put the odds it makes money at 47%.",
+   "at": "2026-12-29T13:01:22Z"
+  },
+  {
+   "seq": 9,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case against the trade: Pass: the estimated gross edge is tiny relative to volatility and may not survive costs; the evidence is too thin for a confident vote. Main point: Clayton's forecast is only +0.09%, just 0.04 percentage points above the benchmark before costs, and the model itself abstains. I put the odds it makes money at 47%.",
+   "at": "2026-12-29T13:01:24Z"
+  },
+  {
+   "seq": 10,
+   "agent": "Matthew",
+   "to": [
+    "Clayton"
+   ],
+   "kind": "ask",
+   "text": "Clayton, can you check this? My main worry: The forecast could prove right and passing could forgo a gain; a small positive gross return remains plausible.",
+   "at": "2026-12-29T13:01:25Z"
+  },
+  {
+   "seq": 11,
+   "agent": "Clayton",
+   "to": [
+    "Matthew"
+   ],
+   "kind": "answer",
+   "text": "$167.9: -0.2% over 5 days, -1.8% over 20, +0.2% vs its 20-day average, moves about 1.1% a day. Market regime today: high_vol_chop.",
+   "at": "2026-12-29T13:01:26Z"
+  },
+  {
+   "seq": 12,
+   "agent": "Patrick",
+   "to": [
+    "Clayton"
+   ],
+   "kind": "ask",
+   "text": "Clayton, can you check this? My main point: Clayton leans up at +0.09% vs the 0.05% benchmark, but p=0.47 is below a coin flip. He abstained himself (0.047 vols vs the 0.05 threshold).",
+   "at": "2026-12-29T13:01:27Z"
+  },
+  {
+   "seq": 13,
+   "agent": "Clayton",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "answer",
+   "text": "$167.9: -0.2% over 5 days, -1.8% over 20, +0.2% vs its 20-day average, moves about 1.1% a day. Market regime today: high_vol_chop.",
+   "at": "2026-12-29T13:01:28Z"
+  },
+  {
+   "seq": 14,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "pass",
+   "text": "Worth a vote? No. Pass (30% confident): Only a sub-threshold stats lean (p=0.47, Clayton abstains); stats-only trades lost in backtest; news immaterial; no tested setup in chop regime.",
+   "at": "2026-12-29T13:01:31Z"
+  },
+  {
+   "seq": 15,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "pass",
+   "text": "Worth a vote? No. Pass (35% confident): The edge is below the model's own trading threshold, with no tested setup or confirmed catalyst. Ask Clayton to check the volatility discrepancy and conditional performance.",
+   "at": "2026-12-29T13:01:33Z"
+  },
+  {
+   "seq": 16,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "pass",
+   "text": "Worth a vote? No. Sitting out: MS leans +0.09% (up, p=0.47), target $167.9 (no change), 50% range $165.9 to $170.2; vol 1.90%/day; abstain (0.047 vols, needs 0.05).",
+   "at": "2026-12-29T13:01:35Z"
+  },
+  {
+   "seq": 17,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "gate",
+   "text": "Not enough confidence for a normal vote, but the odds are close to a coin flip (47%), so we vote; if it fails I'll take a small starter.",
+   "at": "2026-12-29T13:01:38Z"
+  },
+  {
+   "seq": 18,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "Referee check: stats lean up, the trade's way (+0.09%, p=47%, no call). Patrick puts the trade's odds at 47%, Matthew at 47%; the numbers are too weak to settle it, so it comes down to the research.",
+   "at": "2026-12-29T13:01:40Z"
+  },
+  {
+   "seq": 19,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "Patrick's strongest point is that long-run drift and a possible mean-reversion bounce could support a gain. I concede that: passing could forgo a profit. But the +0.09% forecast is only 0.04 percentage points above the benchmark before costs, and Clayton abstains. Patrick also reports that stats-only trades lost 0.15% after costs in the backtest, though we cannot establish that this trade matches that sample exactly. No tested setup or confirmed catalyst is identified, and headlines may already be priced in. A 5% stop does not guarantee that exit price. I would pass rather than take even a small starter; 47% remains a rough estimate, not a validated trade-specific probability. (Now 47% the trade makes money.)",
+   "at": "2026-12-29T13:01:47Z"
+  },
+  {
+   "seq": 20,
+   "agent": "Patrick",
+   "to": [
+    "Matthew"
+   ],
+   "kind": "debate",
+   "text": "Matthew, I agree, and I won't oversell this. The drift and bounce case is the best I have, but it's thin: +0.09% sits 0.04 points over the benchmark before costs, and Clayton abstains at 0.047 vols. You're right that we can't prove this trade matches the stats-only backtest sample exactly, but it's the closest match we have, and that sample lost 0.15% after costs on a 47% win rate. The news doesn't change that: the Varonis advisory, the AI tool, the Halfords trim and the Lilly call aren't next-session catalysts. On the starter, Taylor, a smaller size doesn't fix a negative edge; it just loses less. I'd pass rather than take a starter. I stay at 47%. (Now 47% the trade makes money.)",
+   "at": "2026-12-29T13:01:54Z"
+  },
+  {
+   "seq": 21,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "Patrick, I agree: a smaller starter limits exposure but does not create an edge. Drift or a bounce could still produce a gain, and the stats-only backtest may not match this trade exactly. But the forecast is just 0.04 percentage points above the benchmark before costs, Clayton abstains, and no tested setup or confirmed catalyst is identified. The reported headlines may already be priced in. A 5% stop does not guarantee that exit price. I would pass; 47% is a rough estimate, not a validated trade-specific probability. (Now 47% the trade makes money.)",
+   "at": "2026-12-29T13:02:01Z"
+  },
+  {
+   "seq": 22,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "After the debate: stats lean up, the trade's way (+0.09%, p=47%, no call). Patrick puts the trade's odds at 47%, Matthew at 47%; the numbers are too weak to settle it, so it comes down to the research.",
+   "at": "2026-12-29T13:02:03Z"
+  },
+  {
+   "seq": 23,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "call",
+   "text": "Time to vote: yes to place it, no to skip it.",
+   "at": "2026-12-29T13:02:05Z"
+  },
+  {
+   "seq": 24,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. The case against is stronger. Clayton's +0.09% lean is only 0.04 points over the benchmark before costs, with p=0.47, and he abstains himself (0.047 vs 0.05 vols). The closest backtest match, stats-only trades, averaged -0.15% after costs on a 47% win rate. Today's high_vol_chop regime has no tested setup, and the headlines are not next-session catalysts. My yes rate is low, but this isn't a plausible borderline idea; it's a negative-expectancy one. A small starter just loses less. I put the odds at 47%. Skip it.",
+   "at": "2026-12-29T13:02:16Z"
+  },
+  {
+   "seq": 25,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. The forecast is only 0.04 percentage points above the benchmark before costs, and Clayton abstains. The reported stats-only backtest lost money after costs, though its match to this trade is uncertain. No tested setup or confirmed catalyst supports the trade; a smaller position would limit exposure but not establish an edge. Drift or a bounce could still produce a gain.",
+   "at": "2026-12-29T13:02:18Z"
+  },
+  {
+   "seq": 26,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. Stats lean up (+0.09%) but too weakly to make a call.",
+   "at": "2026-12-29T13:02:21Z"
+  },
+  {
+   "seq": 27,
+   "agent": "Taylor",
+   "to": [],
+   "kind": "decision",
+   "text": "Vote 0-3 Patrick no, Matthew no, Clayton no. Close to a coin flip (47%): $50 starter. Risk checks passed, placing BUY 0.2977 MS (simulated paper).",
+   "at": "2026-12-29T13:02:23Z"
+  }
+ ],
+ "chat_title": "Pre-market round: MS",
+ "benchmark_close_usd": 738.63,
+ "regime": "high_vol_chop",
+ "team": {
+  "lane": "news",
+  "why": "real news: acquisition, stake",
+  "regime_line": "Market regime today: high_vol_chop."
+ },
+ "decided_at": "2026-12-29T13:02:24+00:00",
+ "modes": {
+  "Patrick": "claude",
+  "Cameron": "off",
+  "Matthew": "openai"
+ },
+ "lessons_version": 3
+}

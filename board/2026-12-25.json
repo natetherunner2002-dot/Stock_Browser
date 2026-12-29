@@ -758,5 +758,26 @@
    }
   }
  ],
- "as_of": "2026-12-24"
+ "as_of": "2026-12-24",
+ "scorecard": {
+  "session": "2026-12-28",
+  "chosen_avg_pct": 0.21,
+  "skipped_avg_pct": 0.52,
+  "chosen": {
+   "ABNB": -0.04,
+   "BLK": 0.28,
+   "JPM": 0.4
+  },
+  "skipped": {
+   "AIZ": -0.25,
+   "AMZN": 0.66,
+   "CVX": 0.99,
+   "DAL": 0.78,
+   "MAR": 0.87,
+   "META": 0.38,
+   "MSTR": 0.91,
+   "NVDA": 2.32,
+   "SHOP": -1.95
+  }
+ }
 }

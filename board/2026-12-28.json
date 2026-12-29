@@ -758,5 +758,26 @@
    }
   }
  ],
- "as_of": "2026-12-24"
+ "as_of": "2026-12-24",
+ "scorecard": {
+  "session": "2026-12-28",
+  "chosen_avg_pct": 0.09,
+  "skipped_avg_pct": 0.43,
+  "chosen": {
+   "CNC": -0.09,
+   "HPQ": -0.5,
+   "MAR": 0.87
+  },
+  "skipped": {
+   "ABNB": -0.04,
+   "AMZN": 0.66,
+   "ARES": 0.02,
+   "BLK": 0.28,
+   "CF": 0.33,
+   "ELV": 0.36,
+   "MSTR": 0.91,
+   "NVDA": 2.32,
+   "REGN": -0.94
+  }
+ }
 }

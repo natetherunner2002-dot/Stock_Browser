@@ -1,0 +1,90 @@
+{
+ "MS": {
+  "news": true,
+  "headlines": 4,
+  "words": [
+   "acquisition",
+   "stake"
+  ],
+  "text": "4 headline(s), real news (acquisition, stake): Morgan Stanley Discloses Reduction in Halfords Group PLC Stake. Morgan Stanley filed a regulatory notification confirming its interest in Halfords Group PLC has"
+ },
+ "AMAT": {
+  "news": false,
+  "headlines": 2,
+  "words": [],
+  "text": "2 headline(s), nothing that usually moves a stock: Applied Materials Secures $65 Million Equipment Purchase Order from Truly Opto-Electronics. Applied Materials has entere"
+ },
+ "BLK": {
+  "news": false,
+  "headlines": 3,
+  "words": [],
+  "text": "3 headline(s), nothing that usually moves a stock: BlackRock, Inc. Reports Change in Voting Rights in Brenntag SE. BlackRock, Inc. disclosed a change in its voting rights "
+ },
+ "APO": {
+  "news": true,
+  "headlines": 3,
+  "words": [
+   "acquire",
+   "forecast",
+   "stake"
+  ],
+  "text": "3 headline(s), real news (acquire, forecast, stake): Apollo Global Management Chief Economist Releases Forecast on U.S. AI Infrastructure Growth. Apollo Global Management's chief economist, Torsten Sl\u00f8k, released "
+ },
+ "LHX": {
+  "news": false,
+  "headlines": 1,
+  "words": [],
+  "text": "1 headline(s), nothing that usually moves a stock: L3Harris Awarded Additional US Marine Corps SATCOM Terminal Order. L3Harris Technologies has received an additional orde"
+ },
+ "CVX": {
+  "news": true,
+  "headlines": 2,
+  "words": [
+   "ceo"
+  ],
+  "text": "2 headline(s), real news (ceo): Chevron Sets Record for Venezuelan Oil Exports in November. Chevron achieved an all-time monthly record for Venezuelan oil exports, reaching 325,000 barrels per"
+ },
+ "UBER": {
+  "news": true,
+  "headlines": 2,
+  "words": [
+   "stake",
+   "trial"
+  ],
+  "text": "2 headline(s), real news (stake, trial): Kingdom Holding Company Divests Stake in Uber Technologies, Inc.. Kingdom Holding Company announced the sale of its equity holdings in several companies, includ"
+ },
+ "JPM": {
+  "news": false,
+  "headlines": 2,
+  "words": [],
+  "text": "2 headline(s), nothing that usually moves a stock: JPMorgan Chase Facilitates $747 Million Payment for Zain to Syria. JPMorgan Chase reportedly facilitated a $747 million "
+ },
+ "FE": {
+  "news": true,
+  "headlines": 2,
+  "words": [
+   "sues"
+  ],
+  "text": "2 headline(s), real news (sues): Dominion, Appalachian Power and FirstEnergy Report Significant Outages. FirstEnergy and other regional utilities reported significant power outages affecting te"
+ },
+ "TSLA": {
+  "news": true,
+  "headlines": 2,
+  "words": [
+   "settlement"
+  ],
+  "text": "2 headline(s), real news (settlement): NHTSA Opens Engineering Analysis into Tesla Door Handles. The U.S. National Highway Traffic Safety Administration (NHTSA) has initiated an engineering analysis "
+ },
+ "AWK": {
+  "news": false,
+  "headlines": 2,
+  "words": [],
+  "text": "2 headline(s), nothing that usually moves a stock: American Water Charitable Foundation Awards $28,000 in Grants to Virginia Nonprofits. The American Water Charitable Foun"
+ },
+ "META": {
+  "news": false,
+  "headlines": 2,
+  "words": [],
+  "text": "2 headline(s), nothing that usually moves a stock: Kingdom Holding Sells Stakes in Meta Platforms, Inc. and Other Global Companies for $2.07 Billion. Saudi Arabia's Kingdo"
+ }
+}

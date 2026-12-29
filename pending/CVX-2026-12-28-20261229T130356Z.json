@@ -1,0 +1,1211 @@
+{
+ "status": "pending",
+ "run_id": "CVX-2026-12-28-20261229T130356Z",
+ "case": {
+  "case_id": "CVX-2026-12-28",
+  "ticker": "CVX",
+  "source": "Alpaca market data (real)",
+  "as_of": "2026-12-28",
+  "horizon": "next session close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.05,
+  "prior_closes_usd": [
+   208.49,
+   209.78,
+   213.21
+  ],
+  "price_history_usd": [
+   144.58,
+   141.55,
+   144.25,
+   142.5,
+   142.52,
+   144.49,
+   145.23,
+   145.28,
+   144.75,
+   145.65,
+   146.95,
+   147.05,
+   150.4,
+   158.11,
+   151.07,
+   149.72,
+   153.68,
+   156.45,
+   156.67,
+   158.13,
+   161.37,
+   160.29,
+   160.44,
+   159.49,
+   160.82,
+   160.76,
+   160.86,
+   161.51,
+   163.1,
+   163.93,
+   165.07,
+   170.76,
+   167.98,
+   171.77,
+   174.86,
+   172.89,
+   174.4,
+   176.16,
+   175.9,
+   179.37,
+   175.93,
+   177.18,
+   175.96,
+   179.04,
+   180.03,
+   179.13,
+   180.11,
+   180.57,
+   179.48,
+   179.34,
+   181.92,
+   184.64,
+   183.9,
+   181.28,
+   184.96,
+   184.99,
+   184.57,
+   181.46,
+   186.9,
+   191.89,
+   191.76,
+   191.72,
+   192.92,
+   193.48,
+   196.24,
+   196.5,
+   200.04,
+   201.44,
+   199.84,
+   202.49,
+   205.69,
+   205.34,
+   201.59,
+   192.3,
+   193.85,
+   193.72,
+   196.35,
+   187.92,
+   185.53,
+   183.71,
+   186.81,
+   182.12,
+   180.08,
+   183.27,
+   179.25,
+   178.53,
+   181.22,
+   181.53,
+   182.86,
+   180.4,
+   180.09,
+   183.44,
+   187.31,
+   188.5,
+   185.75,
+   187.38,
+   187.7,
+   180.37,
+   177.79,
+   176.81,
+   179.94,
+   181.19,
+   181.19,
+   181.82,
+   186.19,
+   191.09,
+   194.03,
+   188.14,
+   187.8,
+   188.21,
+   181.55,
+   179.36,
+   180.05,
+   179.39,
+   182.73,
+   184.49,
+   186.55,
+   185.17,
+   184.16,
+   186.02,
+   183.58,
+   186.64,
+   182.7,
+   184.05,
+   177.34,
+   177.13,
+   174.64,
+   170.67,
+   172.12,
+   173.17,
+   168.68,
+   169.41,
+   168.02,
+   165.62,
+   162.97,
+   162.91,
+   166.29,
+   165.31,
+   171.0,
+   172.96,
+   171.06,
+   173.36,
+   179.14,
+   178.68,
+   178.51,
+   180.76,
+   184.2,
+   186.07,
+   187.85,
+   189.74,
+   191.15,
+   191.44,
+   186.76,
+   184.53,
+   188.79,
+   189.3,
+   193.54,
+   189.92,
+   187.22,
+   183.28,
+   186.07,
+   183.42,
+   191.64,
+   193.35,
+   193.31,
+   194.4,
+   196.66,
+   199.32,
+   202.24,
+   204.09,
+   204.11,
+   203.52,
+   201.36,
+   198.26,
+   198.54,
+   198.2,
+   200.18,
+   204.54,
+   209.28,
+   210.08,
+   209.53,
+   206.83,
+   208.25,
+   212.04,
+   211.03,
+   212.3,
+   210.4,
+   215.92,
+   209.81,
+   209.85,
+   207.68,
+   202.03,
+   200.79,
+   203.79,
+   203.93,
+   202.76,
+   204.68,
+   202.73,
+   202.73,
+   205.44,
+   205.01,
+   204.75,
+   205.9,
+   203.48,
+   209.82,
+   210.24,
+   213.25,
+   216.03,
+   220.26,
+   217.56,
+   223.14,
+   222.64,
+   223.8,
+   224.89,
+   224.71,
+   231.31,
+   230.1,
+   226.39,
+   227.4,
+   229.52,
+   233.7,
+   225.96,
+   223.47,
+   215.19,
+   211.26,
+   210.88,
+   209.12,
+   209.47,
+   211.52,
+   214.71,
+   218.04,
+   215.36,
+   214.37,
+   205.89,
+   206.59,
+   208.44,
+   206.12,
+   208.74,
+   210.99,
+   212.59,
+   212.07,
+   213.59,
+   215.68,
+   212.37,
+   212.3,
+   211.94,
+   212.4,
+   212.3,
+   210.06,
+   198.48,
+   196.9,
+   191.45,
+   192.6,
+   196.69,
+   200.66,
+   204.35,
+   208.31,
+   208.49,
+   209.78,
+   213.21
+  ],
+  "benchmark_history_usd": [
+   727.31,
+   731.55,
+   728.62,
+   734.48,
+   740.08,
+   738.63
+  ],
+  "research": [
+   {
+    "agent": "Dillon",
+    "ticker": "CVX",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-29T11:31:29Z",
+    "finding": "Chevron Sets Record for Venezuelan Oil Exports in November. Chevron achieved an all-time monthly record for Venezuelan oil exports, reaching 325,000 barrels per day in November.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Chevron Sets Record for Venezuelan Oil Exports in November",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://energynow.com/2026/12/venezuelas-oil-exports-down-in-november-to-9-month-low-shipping-data-says/"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "CVX",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-29T03:01:38Z",
+    "finding": "President Trump Publicly Criticizes Chevron CEO Mike Wirth. U.S. President Donald Trump publicly admonished Chevron CEO Mike Wirth for failing to credit his administration for its role in supporting the oil industry.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "President Trump Publicly Criticizes Chevron CEO Mike Wirth",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://energynow.com/2026/08/trump-demands-lower-gas-prices-from-oil-companies-chides-chevron-ceo/"
+    ]
+   }
+  ],
+  "team": {
+   "lane": "news",
+   "why": "real news: ceo",
+   "findings": {
+    "Dillon": {
+     "news": true,
+     "headlines": 2,
+     "words": [
+      "ceo"
+     ],
+     "text": "2 headline(s), real news (ceo): Chevron Sets Record for Venezuelan Oil Exports in November. Chevron achieved an all-time monthly record for Venezuelan oil exports, reaching 325,000 barrels per"
+    },
+    "Clayton": {
+     "r5": 6.25,
+     "r20": 0.29,
+     "avg_move": 1.25,
+     "vs_sma20": 3.16,
+     "text": "$213.21: +6.3% over 5 days, +0.3% over 20, +3.2% vs its 20-day average, moves about 1.2% a day"
+    },
+    "Setups": {
+     "setup": null,
+     "text": "no tested setup"
+    }
+   },
+   "regime_line": "Market regime today: high_vol_chop."
+  }
+ },
+ "pub": {
+  "case_id": "CVX-2026-12-28",
+  "ticker": "CVX",
+  "source": "Alpaca market data (real)",
+  "as_of": "2026-12-28",
+  "horizon": "next session close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.05,
+  "prior_closes_usd": [
+   208.49,
+   209.78,
+   213.21
+  ],
+  "price_history_usd": [
+   144.58,
+   141.55,
+   144.25,
+   142.5,
+   142.52,
+   144.49,
+   145.23,
+   145.28,
+   144.75,
+   145.65,
+   146.95,
+   147.05,
+   150.4,
+   158.11,
+   151.07,
+   149.72,
+   153.68,
+   156.45,
+   156.67,
+   158.13,
+   161.37,
+   160.29,
+   160.44,
+   159.49,
+   160.82,
+   160.76,
+   160.86,
+   161.51,
+   163.1,
+   163.93,
+   165.07,
+   170.76,
+   167.98,
+   171.77,
+   174.86,
+   172.89,
+   174.4,
+   176.16,
+   175.9,
+   179.37,
+   175.93,
+   177.18,
+   175.96,
+   179.04,
+   180.03,
+   179.13,
+   180.11,
+   180.57,
+   179.48,
+   179.34,
+   181.92,
+   184.64,
+   183.9,
+   181.28,
+   184.96,
+   184.99,
+   184.57,
+   181.46,
+   186.9,
+   191.89,
+   191.76,
+   191.72,
+   192.92,
+   193.48,
+   196.24,
+   196.5,
+   200.04,
+   201.44,
+   199.84,
+   202.49,
+   205.69,
+   205.34,
+   201.59,
+   192.3,
+   193.85,
+   193.72,
+   196.35,
+   187.92,
+   185.53,
+   183.71,
+   186.81,
+   182.12,
+   180.08,
+   183.27,
+   179.25,
+   178.53,
+   181.22,
+   181.53,
+   182.86,
+   180.4,
+   180.09,
+   183.44,
+   187.31,
+   188.5,
+   185.75,
+   187.38,
+   187.7,
+   180.37,
+   177.79,
+   176.81,
+   179.94,
+   181.19,
+   181.19,
+   181.82,
+   186.19,
+   191.09,
+   194.03,
+   188.14,
+   187.8,
+   188.21,
+   181.55,
+   179.36,
+   180.05,
+   179.39,
+   182.73,
+   184.49,
+   186.55,
+   185.17,
+   184.16,
+   186.02,
+   183.58,
+   186.64,
+   182.7,
+   184.05,
+   177.34,
+   177.13,
+   174.64,
+   170.67,
+   172.12,
+   173.17,
+   168.68,
+   169.41,
+   168.02,
+   165.62,
+   162.97,
+   162.91,
+   166.29,
+   165.31,
+   171.0,
+   172.96,
+   171.06,
+   173.36,
+   179.14,
+   178.68,
+   178.51,
+   180.76,
+   184.2,
+   186.07,
+   187.85,
+   189.74,
+   191.15,
+   191.44,
+   186.76,
+   184.53,
+   188.79,
+   189.3,
+   193.54,
+   189.92,
+   187.22,
+   183.28,
+   186.07,
+   183.42,
+   191.64,
+   193.35,
+   193.31,
+   194.4,
+   196.66,
+   199.32,
+   202.24,
+   204.09,
+   204.11,
+   203.52,
+   201.36,
+   198.26,
+   198.54,
+   198.2,
+   200.18,
+   204.54,
+   209.28,
+   210.08,
+   209.53,
+   206.83,
+   208.25,
+   212.04,
+   211.03,
+   212.3,
+   210.4,
+   215.92,
+   209.81,
+   209.85,
+   207.68,
+   202.03,
+   200.79,
+   203.79,
+   203.93,
+   202.76,
+   204.68,
+   202.73,
+   202.73,
+   205.44,
+   205.01,
+   204.75,
+   205.9,
+   203.48,
+   209.82,
+   210.24,
+   213.25,
+   216.03,
+   220.26,
+   217.56,
+   223.14,
+   222.64,
+   223.8,
+   224.89,
+   224.71,
+   231.31,
+   230.1,
+   226.39,
+   227.4,
+   229.52,
+   233.7,
+   225.96,
+   223.47,
+   215.19,
+   211.26,
+   210.88,
+   209.12,
+   209.47,
+   211.52,
+   214.71,
+   218.04,
+   215.36,
+   214.37,
+   205.89,
+   206.59,
+   208.44,
+   206.12,
+   208.74,
+   210.99,
+   212.59,
+   212.07,
+   213.59,
+   215.68,
+   212.37,
+   212.3,
+   211.94,
+   212.4,
+   212.3,
+   210.06,
+   198.48,
+   196.9,
+   191.45,
+   192.6,
+   196.69,
+   200.66,
+   204.35,
+   208.31,
+   208.49,
+   209.78,
+   213.21
+  ],
+  "benchmark_history_usd": [
+   727.31,
+   731.55,
+   728.62,
+   734.48,
+   740.08,
+   738.63
+  ],
+  "research": [
+   {
+    "agent": "Dillon",
+    "ticker": "CVX",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-29T11:31:29Z",
+    "finding": "Chevron Sets Record for Venezuelan Oil Exports in November. Chevron achieved an all-time monthly record for Venezuelan oil exports, reaching 325,000 barrels per day in November.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Chevron Sets Record for Venezuelan Oil Exports in November",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://energynow.com/2026/12/venezuelas-oil-exports-down-in-november-to-9-month-low-shipping-data-says/"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "CVX",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-29T03:01:38Z",
+    "finding": "President Trump Publicly Criticizes Chevron CEO Mike Wirth. U.S. President Donald Trump publicly admonished Chevron CEO Mike Wirth for failing to credit his administration for its role in supporting the oil industry.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "President Trump Publicly Criticizes Chevron CEO Mike Wirth",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://energynow.com/2026/08/trump-demands-lower-gas-prices-from-oil-companies-chides-chevron-ceo/"
+    ]
+   }
+  ],
+  "team": {
+   "lane": "news",
+   "why": "real news: ceo",
+   "findings": {
+    "Dillon": {
+     "news": true,
+     "headlines": 2,
+     "words": [
+      "ceo"
+     ],
+     "text": "2 headline(s), real news (ceo): Chevron Sets Record for Venezuelan Oil Exports in November. Chevron achieved an all-time monthly record for Venezuelan oil exports, reaching 325,000 barrels per"
+    },
+    "Clayton": {
+     "r5": 6.25,
+     "r20": 0.29,
+     "avg_move": 1.25,
+     "vs_sma20": 3.16,
+     "text": "$213.21: +6.3% over 5 days, +0.3% over 20, +3.2% vs its 20-day average, moves about 1.2% a day"
+    },
+    "Setups": {
+     "setup": null,
+     "text": "no tested setup"
+    }
+   },
+   "regime_line": "Market regime today: high_vol_chop."
+  }
+ },
+ "stats": {
+  "ticker": "CVX",
+  "horizon": "next session close",
+  "direction": "up",
+  "forecast_usd": 213.21,
+  "expected_return_pct": 0.1,
+  "probability": 0.46,
+  "expected_excess_return_pct": 0.05,
+  "supporting_evidence": [
+   "Long-run market drift adds +0.08%.",
+   "1-year average move adds +0.04%.",
+   "5-day average move adds +0.02%.",
+   "20-day trend line adds +0.01%.",
+   "Likely range for the next close: 50% $210.99 to $215.85, 80% $208.79 to $218.04.",
+   "Method tested on a later year it never saw (26139 stock-days): average miss 1.71% vs 1.71% for no change; its buy/sell calls were right 55% of the time.",
+   "Price +3.16% vs its 20-day average; +0.29% over 20 days, +6.25% over 5, +46.39% over a year."
+  ],
+  "contradicting_evidence": [
+   "S&p 500 last 5 days adds -0.03%.",
+   "Yesterday's move adds -0.02%.",
+   "Daily volatility is 1.69%, so a one-day move of that size is ordinary noise."
+  ],
+  "assumptions": [
+   "Tomorrow's return comes from the same distribution as recent daily returns.",
+   "News and research are not used; only prices."
+  ],
+  "invalidation_conditions": [
+   "A close outside $208.79 to $218.04 (the 80% range) would show the volatility estimate is too low.",
+   "The trend line breaks: price closes back through its 20-day average."
+  ],
+  "action": "buy",
+  "summary": "CVX leans +0.10% (up, p=0.46), target $213.21 (no change), 50% range $210.99 to $215.85; vol 1.69%/day; buy (0.058 vols).",
+  "made_at": "2026-12-29T13:04:02Z"
+ },
+ "proposal": {
+  "symbol": "CVX",
+  "side": "BUY",
+  "qty": 0.2345,
+  "entry_usd": 213.21,
+  "horizon": "next session close",
+  "why": "research is neutral, so following Clayton's stats (up)",
+  "stop_loss_pct": 5.0,
+  "hold_days": 1,
+  "size_usd": 50.0,
+  "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 46% on average)",
+  "limit_slack_pct": 1.0,
+  "approved_by": "starter"
+ },
+ "arguments": {
+  "Patrick": {
+   "stance": "for",
+   "points": [
+    "Clayton leans up (+0.10% expected, above the 0.05% benchmark), driven by long-run drift and the 1-year trend: CVX is +46% over a year.",
+    "Short-term momentum is strong: +6.25% over 5 days and 3.2% above the 20-day average. Momentum has made +0.76% vs the average stock in high-vol chop regimes.",
+    "The Venezuelan export record headline, if true, is a fundamental positive for production.",
+    "The -5% stop is about 3 daily vols away, so it is unlikely to be hit in one session."
+   ],
+   "risks": [
+    "Clayton's own probability is 0.46, below a coin flip, and the target is no change. The backtest of stats-only calls averaged -0.15% per trade with a 47% win rate.",
+    "The Venezuela headline is unconfirmed, and its linked article says Venezuelan exports fell to a 9-month low, which contradicts it.",
+    "Trump publicly criticizing the Chevron CEO adds political headline risk.",
+    "After a +6% move in 5 days in a choppy market, mean reversion is plausible.",
+    "No tested setup applies (not gap_and_go or breakout)."
+   ],
+   "assumptions": [
+    "The 1-year trend and drift persist for one session.",
+    "No major oil price shock occurs at the next session.",
+    "The news has little net effect on price."
+   ],
+   "probability": 0.47,
+   "expected_return_pct": 0.0,
+   "confidence": 0.3,
+   "worth_voting": false,
+   "pass_reason": "Stats-only call with p=0.46 and a negative stats-only backtest; the Venezuela headline is unconfirmed and contradicted by its own link; no tested setup applies.",
+   "summary": "The bull case rests on the yearly trend and 5-day momentum, but Clayton's odds are below 50%, stats-only trades have lost money, and the news is unconfirmed or contradictory. The edge is roughly zero, so I pass.",
+   "made_at": "2026-12-29T13:04:13Z"
+  },
+  "Matthew": {
+   "stance": "against",
+   "points": [
+    "The forecast's +0.10% expected return is only 0.05 percentage points above the benchmark, before trading costs, and is small relative to the stated 1.69% daily volatility.",
+    "The forecast gives a 46% probability despite an up direction, and its $213.21 target equals the entry price. Clayton should clarify the probability and target before the team relies on them.",
+    "The model's reported average miss matched the no-change forecast at 1.71%; its 55% directional accuracy across stock-days does not establish a profitable CVX edge after costs.",
+    "Neither headline is independently confirmed, and the CEO article's link indicates an older publication date. Dillon should verify the news and whether it is already reflected in the price.",
+    "No tested setup is identified. Regime statistics for other setups do not establish an edge for this trade; the single prior council observation is not enough to validate one."
+   ],
+   "risks": [
+    "The stock could continue its recent rise, and Clayton's positive expected return could prove correct.",
+    "A 5% stop does not guarantee a maximum 5% loss if the price gaps or execution slips; costs could also consume the small forecast edge."
+   ],
+   "assumptions": [
+    "The stated 46% probability is interpreted as the chance of a positive move, although Clayton should confirm its definition.",
+    "Expected return is approximated by Clayton's +0.10% forecast before costs; the stop's effect and execution costs cannot be quantified from the supplied data."
+   ],
+   "probability": 0.46,
+   "expected_return_pct": 0.1,
+   "confidence": 0.35,
+   "worth_voting": false,
+   "pass_reason": "The forecast is internally unclear, the headlines are unconfirmed, and no tested setup supports this specific trade. Ask Clayton and Dillon to clarify before voting.",
+   "summary": "Pass: the estimated pre-cost edge is tiny and insufficiently supported, even though the supplied forecast remains slightly positive.",
+   "made_at": "2026-12-29T13:04:23Z"
+  }
+ },
+ "gate": {
+  "Patrick": {
+   "worth_voting": false,
+   "reason": "Pass (30% confident): Stats-only call with p=0.46 and a negative stats-only backtest; the Venezuela headline is unconfirmed and contradicted by its own link; no tested setup applies."
+  },
+  "Matthew": {
+   "worth_voting": false,
+   "reason": "Pass (35% confident): The forecast is internally unclear, the headlines are unconfirmed, and no tested setup supports this specific trade. Ask Clayton and Dillon to clarify before voting."
+  },
+  "Clayton": {
+   "worth_voting": true,
+   "reason": "Stats make a call: buy (up, p=46%)."
+  }
+ },
+ "votes": {
+  "Patrick": {
+   "vote": "no",
+   "reason": "Honest odds are about 47%. Clayton's p=0.46 and an unchanged $213.21 target conflict with his +0.10% call. That edge is 0.05pp before costs, which is noise against 1.69% daily vol. Stats-only calls lost 0.15% per trade at a 47% win rate, and no tested setup applies. The Venezuela headline is contradicted by its own link. After +6% in 5 days in a choppy market, mean reversion is plausible. My 6 of 60 yes record pushes toward yes on borderline ideas, but this one rests on a strategy with a negative record, not just thin evidence. Skip it."
+  },
+  "Matthew": {
+   "vote": "no",
+   "reason": "The forecast's 0.05 percentage-point advantage over the benchmark is before costs and not a demonstrated edge. Stats-only calls reportedly lost 0.15% per trade, and no tested setup applies. The 46% probability and unchanged target need clarification; the Venezuela headline is unconfirmed and reportedly contradicted by its link. Momentum could continue, but a 5% stop cannot guarantee the loss limit."
+  },
+  "Clayton": {
+   "vote": "yes",
+   "reason": "Stats call it: buy (up +0.10%, p=46%)."
+  }
+ },
+ "passed": true,
+ "risk_checks": [
+  [
+   "size fits the position limit",
+   true
+  ],
+  [
+   "position $50 <= $500 limit",
+   true
+  ],
+  [
+   "position $50 <= $1400.02 cash",
+   true
+  ],
+  [
+   "price $213.21 >= $1",
+   true
+  ],
+  [
+   "trades today 2 < 5",
+   true
+  ],
+  [
+   "starter $50 <= $50",
+   true
+  ]
+ ],
+ "trade": {
+  "id": "CVX-2026-12-28-20261229T130356Z-trade",
+  "agent": "Taylor",
+  "symbol": "CVX",
+  "side": "BUY",
+  "qty": 0.2345,
+  "entry_usd": 213.21,
+  "horizon": "next session close",
+  "why": "research is neutral, so following Clayton's stats (up)",
+  "stop_loss_pct": 5.0,
+  "hold_days": 1,
+  "size_usd": 50.0,
+  "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 46% on average)",
+  "limit_slack_pct": 1.0,
+  "approved_by": "starter",
+  "mode": "simulated paper",
+  "votes": {
+   "Patrick": {
+    "vote": "no",
+    "reason": "Honest odds are about 47%. Clayton's p=0.46 and an unchanged $213.21 target conflict with his +0.10% call. That edge is 0.05pp before costs, which is noise against 1.69% daily vol. Stats-only calls lost 0.15% per trade at a 47% win rate, and no tested setup applies. The Venezuela headline is contradicted by its own link. After +6% in 5 days in a choppy market, mean reversion is plausible. My 6 of 60 yes record pushes toward yes on borderline ideas, but this one rests on a strategy with a negative record, not just thin evidence. Skip it."
+   },
+   "Matthew": {
+    "vote": "no",
+    "reason": "The forecast's 0.05 percentage-point advantage over the benchmark is before costs and not a demonstrated edge. Stats-only calls reportedly lost 0.15% per trade, and no tested setup applies. The 46% probability and unchanged target need clarification; the Venezuela headline is unconfirmed and reportedly contradicted by its link. Momentum could continue, but a 5% stop cannot guarantee the loss limit."
+   },
+   "Clayton": {
+    "vote": "yes",
+    "reason": "Stats call it: buy (up +0.10%, p=46%)."
+   }
+  }
+ },
+ "rules": {
+  "budget_usd": 1500.0,
+  "max_position_usd": 500.0,
+  "max_trades_per_day": 5,
+  "min_price_usd": 1.0,
+  "stop_loss_pct": 5.0,
+  "min_yes_votes": 2,
+  "min_confident": 2,
+  "min_confidence": 0.5,
+  "fractional_buys": true,
+  "risk_sizing": true,
+  "min_position_usd": 50.0,
+  "setup_rules": true,
+  "setup_stop_pct": 15.0,
+  "setup_limit_slack_pct": 3.0,
+  "starter_limit_slack_pct": 1.0,
+  "setup_same_risk": true,
+  "starter_usd": 50.0,
+  "starter_min_odds": 0.4,
+  "max_starters_per_day": 4,
+  "setup_starters": true,
+  "shorts": true,
+  "short_max_usd": 150.0,
+  "max_shorts_per_day": 2
+ },
+ "vote_weights": {},
+ "setup_weights": {},
+ "ruling": null,
+ "debate": [
+  {
+   "turn": 1,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "rebuttal",
+   "reply": "The year-long trend and recent momentum could persist, and Clayton's expected return is positive. But the forecast's 0.05 percentage-point advantage over the benchmark is before costs and tiny relative to daily volatility; it is not a demonstrated edge. Clayton's 46% probability needs a clear definition, and his unchanged target conflicts with the stated gain. The reported stats-only backtest lost 0.15% per trade, and no tested setup applies. The Venezuela headline is unconfirmed and reportedly contradicted by its link. A 5% stop can slip or be bypassed by a gap. I would pass rather than take even a starter without clarification.",
+   "answers_point": "Patrick's positive forecast supported by the one-year trend and recent momentum",
+   "probability": 0.46,
+   "changed_mind": false,
+   "made_at": "2026-12-29T13:04:48Z"
+  },
+  {
+   "turn": 2,
+   "speaker": "Patrick",
+   "to": "Matthew",
+   "kind": "answer",
+   "reply": "Matthew, I agree with most of this. The strongest bull points are real: CVX is +46% over a year, +6.3% over 5 days, 3.2% above its 20-day average, and momentum has beaten the average stock by 0.76% in high-vol chop. Clayton's expected return is positive. But you're right that 0.05pp over benchmark, before costs, is noise against 1.69% daily vol. Stats-only calls lost 0.15% per trade at a 47% win rate. The Venezuela headline is contradicted by its own link. I can't honestly argue this is a money-maker. A starter would only make sense as a learning trade, not an edge trade. I hold at 47% and still pass.",
+   "answers_point": "Matthew's claim that the +0.10% forecast is not a demonstrated edge after costs, given the negative stats-only backtest and the unconfirmed news.",
+   "probability": 0.47,
+   "changed_mind": false,
+   "made_at": "2026-12-29T13:04:56Z"
+  },
+  {
+   "turn": 3,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "final word",
+   "reply": "Patrick, agreed: the trend and momentum could persist, and the forecast is positive. But the 0.05 percentage-point benchmark advantage is before costs, while stats-only calls lost 0.15% per trade and no tested setup applies here. The Venezuela headline remains unconfirmed and reportedly contradicts its link. Clayton should clarify the 46% probability and unchanged target. I would pass rather than take a starter without a demonstrated edge; the 5% stop also cannot guarantee a maximum loss. I remain at 46%, with low confidence.",
+   "answers_point": "Whether momentum and a small starter justify the trade despite weak evidence of an edge",
+   "probability": 0.46,
+   "changed_mind": false,
+   "made_at": "2026-12-29T13:05:03Z"
+  }
+ ],
+ "chat": [
+  {
+   "seq": 1,
+   "agent": "Taylor",
+   "to": [
+    "Dillon"
+   ],
+   "kind": "open",
+   "text": "New round on CVX (last close $213.21). Our goal is $1,000,000, one sound trade at a time. Dillon, what have you got?",
+   "at": "2026-12-29T13:03:56Z"
+  },
+  {
+   "seq": 2,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Chevron Sets Record for Venezuelan Oil Exports in November. Chevron achieved an all-time monthly record for Venezuelan oil exports, reaching 325,000 barrels per day in November. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-29T13:03:59Z"
+  },
+  {
+   "seq": 3,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: President Trump Publicly Criticizes Chevron CEO Mike Wirth. U.S. President Donald Trump publicly admonished Chevron CEO Mike Wirth for failing to credit his administration for its role in supporting the oil industry. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-29T13:04:01Z"
+  },
+  {
+   "seq": 4,
+   "agent": "Clayton",
+   "to": [],
+   "kind": "stats",
+   "text": "My numbers: CVX up +0.1% to $213.21 (next session close), buy. CVX leans +0.10% (up, p=0.46), target $213.21 (no change), 50% range $210.99 to $215.85; vol 1.69%/day; buy (0.058 vols).",
+   "at": "2026-12-29T13:04:03Z"
+  },
+  {
+   "seq": 5,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "proposal",
+   "text": "I propose BUY 2.3451 CVX at about $213.21, stop -5%. Why: research is neutral, so following Clayton's stats (up). Patrick, make the case for it; Matthew, against it; Clayton, check the numbers.",
+   "at": "2026-12-29T13:04:06Z"
+  },
+  {
+   "seq": 6,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case for the trade: The bull case rests on the yearly trend and 5-day momentum, but Clayton's odds are below 50%, stats-only trades have lost money, and the news is unconfirmed or contradictory. The edge is roughly zero, so I pass. Main point: Clayton leans up (+0.10% expected, above the 0.05% benchmark), driven by long-run drift and the 1-year trend: CVX is +46% over a year. I put the odds it makes money at 47%.",
+   "at": "2026-12-29T13:04:25Z"
+  },
+  {
+   "seq": 7,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case against the trade: Pass: the estimated pre-cost edge is tiny and insufficiently supported, even though the supplied forecast remains slightly positive. Main point: The forecast's +0.10% expected return is only 0.05 percentage points above the benchmark, before trading costs, and is small relative to the stated 1.69% daily volatility. I put the odds it makes money at 46%.",
+   "at": "2026-12-29T13:04:26Z"
+  },
+  {
+   "seq": 8,
+   "agent": "Matthew",
+   "to": [
+    "Clayton"
+   ],
+   "kind": "ask",
+   "text": "Clayton, can you check this? My main worry: The stock could continue its recent rise, and Clayton's positive expected return could prove correct.",
+   "at": "2026-12-29T13:04:27Z"
+  },
+  {
+   "seq": 9,
+   "agent": "Clayton",
+   "to": [
+    "Matthew"
+   ],
+   "kind": "answer",
+   "text": "$213.21: +6.3% over 5 days, +0.3% over 20, +3.2% vs its 20-day average, moves about 1.2% a day. Market regime today: high_vol_chop.",
+   "at": "2026-12-29T13:04:28Z"
+  },
+  {
+   "seq": 10,
+   "agent": "Patrick",
+   "to": [
+    "Clayton"
+   ],
+   "kind": "ask",
+   "text": "Clayton, can you check this? My main point: Clayton leans up (+0.10% expected, above the 0.05% benchmark), driven by long-run drift and the 1-year trend: CVX is +46% over a year.",
+   "at": "2026-12-29T13:04:29Z"
+  },
+  {
+   "seq": 11,
+   "agent": "Clayton",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "answer",
+   "text": "$213.21: +6.3% over 5 days, +0.3% over 20, +3.2% vs its 20-day average, moves about 1.2% a day. Market regime today: high_vol_chop.",
+   "at": "2026-12-29T13:04:30Z"
+  },
+  {
+   "seq": 12,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "pass",
+   "text": "Worth a vote? No. Pass (30% confident): Stats-only call with p=0.46 and a negative stats-only backtest; the Venezuela headline is unconfirmed and contradicted by its own link; no tested setup applies.",
+   "at": "2026-12-29T13:04:32Z"
+  },
+  {
+   "seq": 13,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "pass",
+   "text": "Worth a vote? No. Pass (35% confident): The forecast is internally unclear, the headlines are unconfirmed, and no tested setup supports this specific trade. Ask Clayton and Dillon to clarify before voting.",
+   "at": "2026-12-29T13:04:35Z"
+  },
+  {
+   "seq": 14,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "gate",
+   "text": "Worth a vote? Yes. Stats make a call: buy (up, p=46%).",
+   "at": "2026-12-29T13:04:37Z"
+  },
+  {
+   "seq": 15,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "gate",
+   "text": "Not enough confidence for a normal vote, but the odds are close to a coin flip (46%), so we vote; if it fails I'll take a small starter.",
+   "at": "2026-12-29T13:04:39Z"
+  },
+  {
+   "seq": 16,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "Referee check: stats lean up, the trade's way (+0.10%, p=46%, a call). Patrick puts the trade's odds at 47%, Matthew at 46%; the numbers back Patrick's side.",
+   "at": "2026-12-29T13:04:42Z"
+  },
+  {
+   "seq": 17,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "The year-long trend and recent momentum could persist, and Clayton's expected return is positive. But the forecast's 0.05 percentage-point advantage over the benchmark is before costs and tiny relative to daily volatility; it is not a demonstrated edge. Clayton's 46% probability needs a clear definition, and his unchanged target conflicts with the stated gain. The reported stats-only backtest lost 0.15% per trade, and no tested setup applies. The Venezuela headline is unconfirmed and reportedly contradicted by its link. A 5% stop can slip or be bypassed by a gap. I would pass rather than take even a starter without clarification. (Now 46% the trade makes money.)",
+   "at": "2026-12-29T13:04:49Z"
+  },
+  {
+   "seq": 18,
+   "agent": "Patrick",
+   "to": [
+    "Matthew"
+   ],
+   "kind": "debate",
+   "text": "Matthew, I agree with most of this. The strongest bull points are real: CVX is +46% over a year, +6.3% over 5 days, 3.2% above its 20-day average, and momentum has beaten the average stock by 0.76% in high-vol chop. Clayton's expected return is positive. But you're right that 0.05pp over benchmark, before costs, is noise against 1.69% daily vol. Stats-only calls lost 0.15% per trade at a 47% win rate. The Venezuela headline is contradicted by its own link. I can't honestly argue this is a money-maker. A starter would only make sense as a learning trade, not an edge trade. I hold at 47% and still pass. (Now 47% the trade makes money.)",
+   "at": "2026-12-29T13:04:57Z"
+  },
+  {
+   "seq": 19,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "Patrick, agreed: the trend and momentum could persist, and the forecast is positive. But the 0.05 percentage-point benchmark advantage is before costs, while stats-only calls lost 0.15% per trade and no tested setup applies here. The Venezuela headline remains unconfirmed and reportedly contradicts its link. Clayton should clarify the 46% probability and unchanged target. I would pass rather than take a starter without a demonstrated edge; the 5% stop also cannot guarantee a maximum loss. I remain at 46%, with low confidence. (Now 46% the trade makes money.)",
+   "at": "2026-12-29T13:05:04Z"
+  },
+  {
+   "seq": 20,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "After the debate: stats lean up, the trade's way (+0.10%, p=46%, a call). Patrick puts the trade's odds at 47%, Matthew at 46%; the numbers back Patrick's side.",
+   "at": "2026-12-29T13:05:06Z"
+  },
+  {
+   "seq": 21,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "call",
+   "text": "Time to vote: yes to place it, no to skip it.",
+   "at": "2026-12-29T13:05:07Z"
+  },
+  {
+   "seq": 22,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. Honest odds are about 47%. Clayton's p=0.46 and an unchanged $213.21 target conflict with his +0.10% call. That edge is 0.05pp before costs, which is noise against 1.69% daily vol. Stats-only calls lost 0.15% per trade at a 47% win rate, and no tested setup applies. The Venezuela headline is contradicted by its own link. After +6% in 5 days in a choppy market, mean reversion is plausible. My 6 of 60 yes record pushes toward yes on borderline ideas, but this one rests on a strategy with a negative record, not just thin evidence. Skip it.",
+   "at": "2026-12-29T13:05:19Z"
+  },
+  {
+   "seq": 23,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. The forecast's 0.05 percentage-point advantage over the benchmark is before costs and not a demonstrated edge. Stats-only calls reportedly lost 0.15% per trade, and no tested setup applies. The 46% probability and unchanged target need clarification; the Venezuela headline is unconfirmed and reportedly contradicted by its link. Momentum could continue, but a 5% stop cannot guarantee the loss limit.",
+   "at": "2026-12-29T13:05:21Z"
+  },
+  {
+   "seq": 24,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote yes. Stats call it: buy (up +0.10%, p=46%).",
+   "at": "2026-12-29T13:05:23Z"
+  },
+  {
+   "seq": 25,
+   "agent": "Taylor",
+   "to": [],
+   "kind": "decision",
+   "text": "Vote 1-2 Patrick no, Matthew no, Clayton yes. Close to a coin flip (46%): $50 starter. Risk checks passed, placing BUY 0.2345 CVX (simulated paper).",
+   "at": "2026-12-29T13:05:26Z"
+  }
+ ],
+ "chat_title": "Pre-market round: CVX",
+ "benchmark_close_usd": 738.63,
+ "regime": "high_vol_chop",
+ "team": {
+  "lane": "news",
+  "why": "real news: ceo",
+  "regime_line": "Market regime today: high_vol_chop."
+ },
+ "decided_at": "2026-12-29T13:05:27+00:00",
+ "modes": {
+  "Patrick": "claude",
+  "Cameron": "off",
+  "Matthew": "openai"
+ },
+ "lessons_version": 3
+}

@@ -1,0 +1,1253 @@
+{
+ "status": "pending",
+ "run_id": "APO-2026-12-28-20261229T130224Z",
+ "case": {
+  "case_id": "APO-2026-12-28",
+  "ticker": "APO",
+  "source": "Alpaca market data (real)",
+  "as_of": "2026-12-28",
+  "horizon": "next session close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.05,
+  "prior_closes_usd": [
+   115.66,
+   116.67,
+   118.0
+  ],
+  "price_history_usd": [
+   144.5,
+   144.65,
+   143.99,
+   143.86,
+   143.84,
+   146.23,
+   145.82,
+   146.29,
+   145.97,
+   144.71,
+   143.58,
+   142.27,
+   144.04,
+   147.17,
+   150.07,
+   141.76,
+   143.7,
+   143.32,
+   141.47,
+   140.82,
+   141.57,
+   141.61,
+   141.41,
+   136.28,
+   137.11,
+   137.26,
+   133.96,
+   129.31,
+   129.46,
+   130.62,
+   132.12,
+   132.32,
+   130.87,
+   124.71,
+   130.5,
+   123.91,
+   130.84,
+   131.62,
+   130.12,
+   124.77,
+   123.17,
+   122.93,
+   123.05,
+   123.25,
+   116.68,
+   118.16,
+   112.18,
+   112.62,
+   115.67,
+   112.82,
+   103.2,
+   105.06,
+   105.71,
+   108.38,
+   109.76,
+   107.27,
+   106.71,
+   106.77,
+   104.67,
+   99.03,
+   103.09,
+   102.1,
+   107.5,
+   109.75,
+   109.91,
+   110.54,
+   109.04,
+   109.79,
+   108.36,
+   108.56,
+   107.03,
+   108.6,
+   109.97,
+   108.87,
+   105.64,
+   104.71,
+   104.01,
+   105.7,
+   105.56,
+   102.94,
+   108.52,
+   113.29,
+   119.02,
+   119.21,
+   123.01,
+   125.66,
+   125.65,
+   127.44,
+   123.19,
+   122.58,
+   121.7,
+   121.95,
+   120.72,
+   127.04,
+   128.77,
+   127.47,
+   128.54,
+   127.76,
+   126.08,
+   131.38,
+   128.75,
+   130.17,
+   129.85,
+   133.63,
+   133.59,
+   132.32,
+   130.1,
+   130.98,
+   129.68,
+   127.33,
+   128.75,
+   129.07,
+   126.39,
+   127.47,
+   126.96,
+   127.63,
+   123.25,
+   127.26,
+   126.88,
+   126.46,
+   131.52,
+   130.01,
+   132.72,
+   132.69,
+   134.92,
+   137.21,
+   137.66,
+   136.23,
+   133.94,
+   129.41,
+   121.49,
+   120.35,
+   117.22,
+   113.84,
+   117.29,
+   117.3,
+   117.56,
+   121.13,
+   118.23,
+   117.09,
+   118.71,
+   119.25,
+   117.82,
+   118.91,
+   120.7,
+   122.19,
+   119.37,
+   117.2,
+   117.38,
+   117.97,
+   117.93,
+   121.53,
+   123.13,
+   123.66,
+   118.74,
+   119.24,
+   124.52,
+   128.34,
+   131.99,
+   128.45,
+   126.77,
+   126.35,
+   130.87,
+   138.96,
+   137.37,
+   142.25,
+   139.46,
+   133.31,
+   132.61,
+   132.97,
+   129.36,
+   132.05,
+   132.13,
+   132.65,
+   132.99,
+   132.81,
+   134.42,
+   136.05,
+   131.1,
+   131.62,
+   133.86,
+   132.92,
+   131.21,
+   130.26,
+   127.29,
+   128.37,
+   127.7,
+   126.37,
+   124.0,
+   125.41,
+   125.29,
+   127.36,
+   123.61,
+   123.77,
+   120.09,
+   121.11,
+   118.44,
+   118.43,
+   115.59,
+   113.77,
+   113.47,
+   114.74,
+   115.36,
+   115.03,
+   114.72,
+   118.05,
+   118.68,
+   115.71,
+   112.85,
+   111.22,
+   110.3,
+   110.49,
+   110.66,
+   111.15,
+   114.24,
+   112.27,
+   113.83,
+   113.73,
+   112.93,
+   117.98,
+   115.27,
+   118.91,
+   113.13,
+   122.19,
+   116.75,
+   116.2,
+   121.65,
+   122.17,
+   122.34,
+   120.7,
+   122.91,
+   119.4,
+   117.34,
+   117.28,
+   116.34,
+   111.11,
+   116.87,
+   119.77,
+   120.51,
+   123.0,
+   123.61,
+   123.53,
+   122.79,
+   124.26,
+   120.52,
+   117.93,
+   118.25,
+   119.12,
+   112.26,
+   110.86,
+   106.48,
+   105.92,
+   106.38,
+   113.33,
+   114.15,
+   115.97,
+   115.14,
+   115.66,
+   116.67,
+   118.0
+  ],
+  "benchmark_history_usd": [
+   727.31,
+   731.55,
+   728.62,
+   734.48,
+   740.08,
+   738.63
+  ],
+  "research": [
+   {
+    "agent": "Dillon",
+    "ticker": "APO",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-29T11:31:53Z",
+    "finding": "Apollo Global Management Chief Economist Releases Forecast on U.S. AI Infrastructure Growth. Apollo Global Management's chief economist, Torsten Sl\u00f8k, released an analysis projecting significant growth in U.S. AI computing capacity through 2028.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Apollo Global Management Chief Economist Releases Forecast on U.S. AI Infrastructure Growth",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://www.moomoo.com/news/post/1008719729/can-the-ai-infrastructure-boom-in-the-united-states-sustain"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "APO",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-28T22:31:39Z",
+    "finding": "Apollo Funds to Acquire Minority Stake in KAEFER. Apollo Funds have agreed to become a strategic minority partner in the industrial services provider KAEFER as part of a transaction that restores majority control to the company's shareholder family.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Apollo Funds to Acquire Minority Stake in KAEFER",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://news.europawire.eu/kaefer-shareholder-family-to-regain-majority-control-as-altor-and-sms-group-agree-to-sell-their-stake/2026/12/28/13/32/04/197692/"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "APO",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-28T21:31:46Z",
+    "finding": "Apollo Global Management Subsidiary Finalizes $51.3 Billion GPU Leasing Agreement with SpaceX. Apollo Global Management has completed a five-year equipment leasing agreement with SpaceX involving up to $51.3 billion in GPU pods.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Apollo Global Management Subsidiary Finalizes $51.3 Billion GPU Leasing Agreement with SpaceX",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://www.moomoo.com/hant/news/post/1008674049"
+    ]
+   }
+  ],
+  "team": {
+   "lane": "news",
+   "why": "real news: acquire, forecast, stake",
+   "findings": {
+    "Dillon": {
+     "news": true,
+     "headlines": 3,
+     "words": [
+      "acquire",
+      "forecast",
+      "stake"
+     ],
+     "text": "3 headline(s), real news (acquire, forecast, stake): Apollo Global Management Chief Economist Releases Forecast on U.S. AI Infrastructure Growth. Apollo Global Management's chief economist, Torsten Sl\u00f8k, released "
+    },
+    "Clayton": {
+     "r5": 3.37,
+     "r20": -4.07,
+     "avg_move": 1.62,
+     "vs_sma20": 1.69,
+     "text": "$118: +3.4% over 5 days, -4.1% over 20, +1.7% vs its 20-day average, moves about 1.6% a day"
+    },
+    "Setups": {
+     "setup": null,
+     "text": "no tested setup"
+    }
+   },
+   "regime_line": "Market regime today: high_vol_chop."
+  }
+ },
+ "pub": {
+  "case_id": "APO-2026-12-28",
+  "ticker": "APO",
+  "source": "Alpaca market data (real)",
+  "as_of": "2026-12-28",
+  "horizon": "next session close",
+  "benchmark": "S&P 500",
+  "benchmark_expected_return_pct": 0.05,
+  "prior_closes_usd": [
+   115.66,
+   116.67,
+   118.0
+  ],
+  "price_history_usd": [
+   144.5,
+   144.65,
+   143.99,
+   143.86,
+   143.84,
+   146.23,
+   145.82,
+   146.29,
+   145.97,
+   144.71,
+   143.58,
+   142.27,
+   144.04,
+   147.17,
+   150.07,
+   141.76,
+   143.7,
+   143.32,
+   141.47,
+   140.82,
+   141.57,
+   141.61,
+   141.41,
+   136.28,
+   137.11,
+   137.26,
+   133.96,
+   129.31,
+   129.46,
+   130.62,
+   132.12,
+   132.32,
+   130.87,
+   124.71,
+   130.5,
+   123.91,
+   130.84,
+   131.62,
+   130.12,
+   124.77,
+   123.17,
+   122.93,
+   123.05,
+   123.25,
+   116.68,
+   118.16,
+   112.18,
+   112.62,
+   115.67,
+   112.82,
+   103.2,
+   105.06,
+   105.71,
+   108.38,
+   109.76,
+   107.27,
+   106.71,
+   106.77,
+   104.67,
+   99.03,
+   103.09,
+   102.1,
+   107.5,
+   109.75,
+   109.91,
+   110.54,
+   109.04,
+   109.79,
+   108.36,
+   108.56,
+   107.03,
+   108.6,
+   109.97,
+   108.87,
+   105.64,
+   104.71,
+   104.01,
+   105.7,
+   105.56,
+   102.94,
+   108.52,
+   113.29,
+   119.02,
+   119.21,
+   123.01,
+   125.66,
+   125.65,
+   127.44,
+   123.19,
+   122.58,
+   121.7,
+   121.95,
+   120.72,
+   127.04,
+   128.77,
+   127.47,
+   128.54,
+   127.76,
+   126.08,
+   131.38,
+   128.75,
+   130.17,
+   129.85,
+   133.63,
+   133.59,
+   132.32,
+   130.1,
+   130.98,
+   129.68,
+   127.33,
+   128.75,
+   129.07,
+   126.39,
+   127.47,
+   126.96,
+   127.63,
+   123.25,
+   127.26,
+   126.88,
+   126.46,
+   131.52,
+   130.01,
+   132.72,
+   132.69,
+   134.92,
+   137.21,
+   137.66,
+   136.23,
+   133.94,
+   129.41,
+   121.49,
+   120.35,
+   117.22,
+   113.84,
+   117.29,
+   117.3,
+   117.56,
+   121.13,
+   118.23,
+   117.09,
+   118.71,
+   119.25,
+   117.82,
+   118.91,
+   120.7,
+   122.19,
+   119.37,
+   117.2,
+   117.38,
+   117.97,
+   117.93,
+   121.53,
+   123.13,
+   123.66,
+   118.74,
+   119.24,
+   124.52,
+   128.34,
+   131.99,
+   128.45,
+   126.77,
+   126.35,
+   130.87,
+   138.96,
+   137.37,
+   142.25,
+   139.46,
+   133.31,
+   132.61,
+   132.97,
+   129.36,
+   132.05,
+   132.13,
+   132.65,
+   132.99,
+   132.81,
+   134.42,
+   136.05,
+   131.1,
+   131.62,
+   133.86,
+   132.92,
+   131.21,
+   130.26,
+   127.29,
+   128.37,
+   127.7,
+   126.37,
+   124.0,
+   125.41,
+   125.29,
+   127.36,
+   123.61,
+   123.77,
+   120.09,
+   121.11,
+   118.44,
+   118.43,
+   115.59,
+   113.77,
+   113.47,
+   114.74,
+   115.36,
+   115.03,
+   114.72,
+   118.05,
+   118.68,
+   115.71,
+   112.85,
+   111.22,
+   110.3,
+   110.49,
+   110.66,
+   111.15,
+   114.24,
+   112.27,
+   113.83,
+   113.73,
+   112.93,
+   117.98,
+   115.27,
+   118.91,
+   113.13,
+   122.19,
+   116.75,
+   116.2,
+   121.65,
+   122.17,
+   122.34,
+   120.7,
+   122.91,
+   119.4,
+   117.34,
+   117.28,
+   116.34,
+   111.11,
+   116.87,
+   119.77,
+   120.51,
+   123.0,
+   123.61,
+   123.53,
+   122.79,
+   124.26,
+   120.52,
+   117.93,
+   118.25,
+   119.12,
+   112.26,
+   110.86,
+   106.48,
+   105.92,
+   106.38,
+   113.33,
+   114.15,
+   115.97,
+   115.14,
+   115.66,
+   116.67,
+   118.0
+  ],
+  "benchmark_history_usd": [
+   727.31,
+   731.55,
+   728.62,
+   734.48,
+   740.08,
+   738.63
+  ],
+  "research": [
+   {
+    "agent": "Dillon",
+    "ticker": "APO",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-29T11:31:53Z",
+    "finding": "Apollo Global Management Chief Economist Releases Forecast on U.S. AI Infrastructure Growth. Apollo Global Management's chief economist, Torsten Sl\u00f8k, released an analysis projecting significant growth in U.S. AI computing capacity through 2028.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Apollo Global Management Chief Economist Releases Forecast on U.S. AI Infrastructure Growth",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://www.moomoo.com/news/post/1008719729/can-the-ai-infrastructure-boom-in-the-united-states-sustain"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "APO",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-28T22:31:39Z",
+    "finding": "Apollo Funds to Acquire Minority Stake in KAEFER. Apollo Funds have agreed to become a strategic minority partner in the industrial services provider KAEFER as part of a transaction that restores majority control to the company's shareholder family.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Apollo Funds to Acquire Minority Stake in KAEFER",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://news.europawire.eu/kaefer-shareholder-family-to-regain-majority-control-as-altor-and-sms-group-agree-to-sell-their-stake/2026/12/28/13/32/04/197692/"
+    ]
+   },
+   {
+    "agent": "Dillon",
+    "ticker": "APO",
+    "source": "Fiscal.Ai via Alpaca",
+    "timestamp": "2026-12-28T21:31:46Z",
+    "finding": "Apollo Global Management Subsidiary Finalizes $51.3 Billion GPU Leasing Agreement with SpaceX. Apollo Global Management has completed a five-year equipment leasing agreement with SpaceX involving up to $51.3 billion in GPU pods.",
+    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
+    "headline": "Apollo Global Management Subsidiary Finalizes $51.3 Billion GPU Leasing Agreement with SpaceX",
+    "about": "company",
+    "lean": 0,
+    "links": [
+     "https://www.moomoo.com/hant/news/post/1008674049"
+    ]
+   }
+  ],
+  "team": {
+   "lane": "news",
+   "why": "real news: acquire, forecast, stake",
+   "findings": {
+    "Dillon": {
+     "news": true,
+     "headlines": 3,
+     "words": [
+      "acquire",
+      "forecast",
+      "stake"
+     ],
+     "text": "3 headline(s), real news (acquire, forecast, stake): Apollo Global Management Chief Economist Releases Forecast on U.S. AI Infrastructure Growth. Apollo Global Management's chief economist, Torsten Sl\u00f8k, released "
+    },
+    "Clayton": {
+     "r5": 3.37,
+     "r20": -4.07,
+     "avg_move": 1.62,
+     "vs_sma20": 1.69,
+     "text": "$118: +3.4% over 5 days, -4.1% over 20, +1.7% vs its 20-day average, moves about 1.6% a day"
+    },
+    "Setups": {
+     "setup": null,
+     "text": "no tested setup"
+    }
+   },
+   "regime_line": "Market regime today: high_vol_chop."
+  }
+ },
+ "stats": {
+  "ticker": "APO",
+  "horizon": "next session close",
+  "direction": "up",
+  "forecast_usd": 118.0,
+  "expected_return_pct": 0.1,
+  "probability": 0.47,
+  "expected_excess_return_pct": 0.05,
+  "supporting_evidence": [
+   "Long-run market drift adds +0.12%.",
+   "20-day trend line adds +0.02%.",
+   "5-day average move adds +0.01%.",
+   "Likely range for the next close: 50% $116.16 to $120.08, 80% $114.39 to $121.84.",
+   "Method tested on a later year it never saw (26139 stock-days): average miss 1.71% vs 1.71% for no change; its buy/sell calls were right 55% of the time.",
+   "Price +1.69% vs its 20-day average; -4.07% over 20 days, +3.37% over 5, -18.46% over a year."
+  ],
+  "contradicting_evidence": [
+   "S&p 500 last 5 days adds -0.03%.",
+   "1-year average move adds -0.02%.",
+   "Yesterday's move adds -0.02%.",
+   "Expected move is 0.040 volatilities, under the 0.05 needed to call a side, so Clayton abstains.",
+   "Daily volatility is 2.46%, so a one-day move of that size is ordinary noise."
+  ],
+  "assumptions": [
+   "Tomorrow's return comes from the same distribution as recent daily returns.",
+   "News and research are not used; only prices."
+  ],
+  "invalidation_conditions": [
+   "A close outside $114.39 to $121.84 (the 80% range) would show the volatility estimate is too low.",
+   "The trend line breaks: price closes back through its 20-day average."
+  ],
+  "action": "abstain",
+  "summary": "APO leans +0.10% (up, p=0.47), target $118 (no change), 50% range $116.16 to $120.08; vol 2.46%/day; abstain (0.040 vols, needs 0.05).",
+  "made_at": "2026-12-29T13:02:32Z"
+ },
+ "proposal": {
+  "symbol": "APO",
+  "side": "BUY",
+  "qty": 0.4237,
+  "entry_usd": 118.0,
+  "horizon": "next session close",
+  "why": "research is neutral, so following Clayton's stats (up)",
+  "stop_loss_pct": 5.0,
+  "hold_days": 1,
+  "size_usd": 50.0,
+  "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 46% on average)",
+  "limit_slack_pct": 1.0,
+  "approved_by": "starter"
+ },
+ "arguments": {
+  "Patrick": {
+   "stance": "for",
+   "points": [
+    "Clayton leans up (+0.10%) with drift and short-term trend slightly positive; price is +3.4% over 5 days and +1.7% above its 20-day average, a mild short-term momentum tilt.",
+    "Headlines are constructive if true: a reported $51.3B GPU leasing deal with SpaceX and a KAEFER minority stake show Apollo's deal flow in AI infrastructure and industrial credit, which could support sentiment.",
+    "Small position with a -5% stop (about 2 daily vols) limits the downside to a defined loss on a one-session hold."
+   ],
+   "risks": [
+    "Clayton's own probability is 0.47 and the model abstains (0.040 vols vs the 0.05 needed). The edge is essentially zero.",
+    "The backtest of trading Clayton's calls alone averaged -0.15% per trade after costs with a 47% win rate. Expected return after costs is likely negative.",
+    "All three headlines are unconfirmed. The GPU deal news is a day old and probably already priced. The economist forecast is not company news.",
+    "High-vol chop regime and no tested setup (not gap_and_go or breakout). The stock is -18% over a year, and the 20-day trend is down."
+   ],
+   "assumptions": [
+    "The headlines are accurate but already largely reflected in the 12/28-12/29 price.",
+    "Costs are roughly 0.05-0.1% round trip, which wipes out a +0.10% forecast edge."
+   ],
+   "probability": 0.46,
+   "expected_return_pct": -0.05,
+   "confidence": 0.3,
+   "worth_voting": false,
+   "pass_reason": "Stats-only trade at p=0.47 with the model abstaining; the backtest shows stats-only calls lose after costs; the news is unconfirmed and likely priced; there is no tested setup in a choppy regime.",
+   "summary": "The bull case is thin: there is mild short-term momentum and positive deal headlines, but Clayton abstains at p=0.47 and stats-only trades lose after costs. I'd pass rather than back this.",
+   "made_at": "2026-12-29T13:02:44Z"
+  },
+  "Matthew": {
+   "stance": "against",
+   "points": [
+    "Clayton's forecast is only +0.10% and explicitly falls below its own trading threshold; the stated target is unchanged at $118.",
+    "The model's out-of-sample average miss was no better than a no-change forecast. Its 55% directional accuracy across stock-days does not establish an APO-specific edge after costs.",
+    "No tested setup is identified, so the historical regime results cannot be assumed to apply to this trade.",
+    "The news reports are unverified headlines. Even if confirmed, their financial relevance and how much is already reflected in APO's price are unclear."
+   ],
+   "risks": [
+    "A 5% stop is much larger than the forecast gain and does not guarantee an exit at that price, especially after an overnight gap.",
+    "The stock could rise despite the weak signal; the positive forecast and historical directional accuracy are counterpoints to the bearish case.",
+    "The recent 2-of-15 team win rate is a small sample and should not be treated as a reliable APO-specific base rate."
+   ],
+   "assumptions": [
+    "Entry is near $118 and the position is closed by the next session close unless the stop triggers.",
+    "The probability estimate is approximate; execution costs and the stop's effect on returns are not quantified."
+   ],
+   "probability": 0.47,
+   "expected_return_pct": 0.0,
+   "confidence": 0.3,
+   "worth_voting": false,
+   "pass_reason": "The signal is below its own threshold, no tested setup applies, and potentially material headlines remain unverified. Ask Dillon to verify the GPU agreement and Clayton to check net returns for this exact holding period and stop.",
+   "summary": "Pass: the forecast edge is too small and uncertain to justify the risk and trading costs. The zero return estimate is an uncertain approximation, not a demonstrated forecast.",
+   "made_at": "2026-12-29T13:02:55Z"
+  }
+ },
+ "gate": {
+  "Patrick": {
+   "worth_voting": false,
+   "reason": "Pass (30% confident): Stats-only trade at p=0.47 with the model abstaining; the backtest shows stats-only calls lose after costs; the news is unconfirmed and likely priced; there is no tested setup in a choppy regime."
+  },
+  "Matthew": {
+   "worth_voting": false,
+   "reason": "Pass (30% confident): The signal is below its own threshold, no tested setup applies, and potentially material headlines remain unverified. Ask Dillon to verify the GPU agreement and Clayton to check net returns for this exact holding period and stop."
+  },
+  "Clayton": {
+   "worth_voting": false,
+   "reason": "Sitting out: APO leans +0.10% (up, p=0.47), target $118 (no change), 50% range $116.16 to $120.08; vol 2.46%/day; abstain (0.040 vols, needs 0.05)."
+  }
+ },
+ "votes": {
+  "Patrick": {
+   "vote": "no",
+   "reason": "Vote no. The case against is stronger: Clayton abstains at p=0.47, below his own threshold, and the +0.10% edge is wiped out by costs. Stats-only calls averaged -0.15% per trade after costs. There is no tested setup in high-vol chop, and the GPU headline is unverified and likely priced. My low yes rate is noted, but practice volume doesn't justify a trade with negative expected value. I'd revisit if Dillon confirms the deal is new information or a tested setup appears. Odds it makes money: 46%."
+  },
+  "Matthew": {
+   "vote": "no",
+   "reason": "The +0.10% forecast is below the model\u2019s trading threshold, and the reported stats-only backtest lost 0.15% per trade after costs, though it is not specific to this setup. Headlines remain unverified and their price impact is unclear. Momentum could lift APO, but a 5% stop cannot guarantee the exit price. Estimated chance of profit: 47%, with low confidence. Pass, including on a starter."
+  },
+  "Clayton": {
+   "vote": "no",
+   "reason": "Stats lean up (+0.10%) but too weakly to make a call."
+  }
+ },
+ "passed": true,
+ "risk_checks": [
+  [
+   "size fits the position limit",
+   true
+  ],
+  [
+   "position $50 <= $500 limit",
+   true
+  ],
+  [
+   "position $50 <= $1450.02 cash",
+   true
+  ],
+  [
+   "price $118 >= $1",
+   true
+  ],
+  [
+   "trades today 1 < 5",
+   true
+  ],
+  [
+   "starter $50 <= $50",
+   true
+  ]
+ ],
+ "trade": {
+  "id": "APO-2026-12-28-20261229T130224Z-trade",
+  "agent": "Taylor",
+  "symbol": "APO",
+  "side": "BUY",
+  "qty": 0.4237,
+  "entry_usd": 118.0,
+  "horizon": "next session close",
+  "why": "research is neutral, so following Clayton's stats (up)",
+  "stop_loss_pct": 5.0,
+  "hold_days": 1,
+  "size_usd": 50.0,
+  "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 46% on average)",
+  "limit_slack_pct": 1.0,
+  "approved_by": "starter",
+  "mode": "simulated paper",
+  "votes": {
+   "Patrick": {
+    "vote": "no",
+    "reason": "Vote no. The case against is stronger: Clayton abstains at p=0.47, below his own threshold, and the +0.10% edge is wiped out by costs. Stats-only calls averaged -0.15% per trade after costs. There is no tested setup in high-vol chop, and the GPU headline is unverified and likely priced. My low yes rate is noted, but practice volume doesn't justify a trade with negative expected value. I'd revisit if Dillon confirms the deal is new information or a tested setup appears. Odds it makes money: 46%."
+   },
+   "Matthew": {
+    "vote": "no",
+    "reason": "The +0.10% forecast is below the model\u2019s trading threshold, and the reported stats-only backtest lost 0.15% per trade after costs, though it is not specific to this setup. Headlines remain unverified and their price impact is unclear. Momentum could lift APO, but a 5% stop cannot guarantee the exit price. Estimated chance of profit: 47%, with low confidence. Pass, including on a starter."
+   },
+   "Clayton": {
+    "vote": "no",
+    "reason": "Stats lean up (+0.10%) but too weakly to make a call."
+   }
+  }
+ },
+ "rules": {
+  "budget_usd": 1500.0,
+  "max_position_usd": 500.0,
+  "max_trades_per_day": 5,
+  "min_price_usd": 1.0,
+  "stop_loss_pct": 5.0,
+  "min_yes_votes": 2,
+  "min_confident": 2,
+  "min_confidence": 0.5,
+  "fractional_buys": true,
+  "risk_sizing": true,
+  "min_position_usd": 50.0,
+  "setup_rules": true,
+  "setup_stop_pct": 15.0,
+  "setup_limit_slack_pct": 3.0,
+  "starter_limit_slack_pct": 1.0,
+  "setup_same_risk": true,
+  "starter_usd": 50.0,
+  "starter_min_odds": 0.4,
+  "max_starters_per_day": 4,
+  "setup_starters": true,
+  "shorts": true,
+  "short_max_usd": 150.0,
+  "max_shorts_per_day": 2
+ },
+ "vote_weights": {},
+ "setup_weights": {},
+ "ruling": null,
+ "debate": [
+  {
+   "turn": 1,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "rebuttal",
+   "reply": "Patrick\u2019s momentum point is real: APO is up 3.4% over five days and sits 1.7% above its 20-day average. But it is down 4.1% over 20 days, and the market is in high-volatility chop. Clayton\u2019s +0.10% forecast falls below its trading threshold; the reported stats-only backtest lost 0.15% per trade after costs, though it is not specific to this setup. The deal headlines remain unverified, and their financial impact and what is priced in are unclear. A 5% stop cannot guarantee that exit, particularly after a gap. I would pass, including on a starter; the stock could still rise.",
+   "answers_point": "Patrick\u2019s mild short-term momentum case",
+   "probability": 0.47,
+   "changed_mind": false,
+   "made_at": "2026-12-29T13:03:19Z"
+  },
+  {
+   "turn": 2,
+   "speaker": "Patrick",
+   "to": "Matthew",
+   "kind": "answer",
+   "reply": "Matthew, I agree with nearly all of that. The best case for the trade is still the 5-day momentum (+3.4%, +1.7% over the 20-day average) plus the deal headlines. But that tilt is weak against a -4.1% 20-day trend in high-vol chop. Clayton's +0.10% sits below his own threshold, and his stats-only calls lost 0.15% per trade after costs. That backtest isn't APO-specific, but it is the best record we have. The headlines are unverified and probably priced. On a starter: a smaller size doesn't fix a negative expected value, it only shrinks the loss. I'm staying at 46% and still say pass. If Dillon confirms the GPU deal is new information, I'd look again.",
+   "answers_point": "Matthew's claim that the stats-only backtest, the weak signal and the unverified headlines justify passing, even on a starter.",
+   "probability": 0.46,
+   "changed_mind": false,
+   "made_at": "2026-12-29T13:03:27Z"
+  },
+  {
+   "turn": 3,
+   "speaker": "Matthew",
+   "to": "Patrick",
+   "kind": "final word",
+   "reply": "Patrick, I agree that a smaller starter reduces exposure but does not create an edge. The five-day momentum is real, and APO could rise, but the +0.10% forecast is below Clayton\u2019s threshold. The reported -0.15% after-cost backtest is concerning, though not specific to this trade. The deal headlines remain unverified; even if confirmed, their financial impact and how much is priced in are unclear. A 5% stop does not guarantee an exit at that level. I would pass, including on a starter, and revisit if the deal is verified and this exact setup shows positive net returns.",
+   "answers_point": "Momentum, unverified deal news, and whether a smaller starter improves the trade",
+   "probability": 0.47,
+   "changed_mind": false,
+   "made_at": "2026-12-29T13:03:35Z"
+  }
+ ],
+ "chat": [
+  {
+   "seq": 1,
+   "agent": "Taylor",
+   "to": [
+    "Dillon"
+   ],
+   "kind": "open",
+   "text": "New round on APO (last close $118). Our goal is $1,000,000, one sound trade at a time. Dillon, what have you got?",
+   "at": "2026-12-29T13:02:24Z"
+  },
+  {
+   "seq": 2,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Apollo Global Management Chief Economist Releases Forecast on U.S. AI Infrastructure Growth. Apollo Global Management's chief economist, Torsten Sl\u00f8k, released an analysis projecting significant growth in U.S. AI computing capacity through 2028. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-29T13:02:27Z"
+  },
+  {
+   "seq": 3,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Apollo Funds to Acquire Minority Stake in KAEFER. Apollo Funds have agreed to become a strategic minority partner in the industrial services provider KAEFER as part of a transaction that restores majority control to the company's shareholder family. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-29T13:02:29Z"
+  },
+  {
+   "seq": 4,
+   "agent": "Dillon",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "research",
+   "text": "From Fiscal.Ai via Alpaca: Apollo Global Management Subsidiary Finalizes $51.3 Billion GPU Leasing Agreement with SpaceX. Apollo Global Management has completed a five-year equipment leasing agreement with SpaceX involving up to $51.3 billion in GPU pods. Uncertainty: Headline only; Dillon has not checked it against other sources.",
+   "at": "2026-12-29T13:02:31Z"
+  },
+  {
+   "seq": 5,
+   "agent": "Clayton",
+   "to": [],
+   "kind": "stats",
+   "text": "My numbers: APO up +0.1% to $118 (next session close), abstain. APO leans +0.10% (up, p=0.47), target $118 (no change), 50% range $116.16 to $120.08; vol 2.46%/day; abstain (0.040 vols, needs 0.05).",
+   "at": "2026-12-29T13:02:33Z"
+  },
+  {
+   "seq": 6,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "proposal",
+   "text": "I propose BUY 4.2372 APO at about $118, stop -5%. Why: research is neutral, so following Clayton's stats (up). Patrick, make the case for it; Matthew, against it; Clayton, check the numbers.",
+   "at": "2026-12-29T13:02:36Z"
+  },
+  {
+   "seq": 7,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case for the trade: The bull case is thin: there is mild short-term momentum and positive deal headlines, but Clayton abstains at p=0.47 and stats-only trades lose after costs. I'd pass rather than back this. Main point: Clayton leans up (+0.10%) with drift and short-term trend slightly positive; price is +3.4% over 5 days and +1.7% above its 20-day average, a mild short-term momentum tilt. I put the odds it makes money at 46%.",
+   "at": "2026-12-29T13:02:56Z"
+  },
+  {
+   "seq": 8,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "case",
+   "text": "My case against the trade: Pass: the forecast edge is too small and uncertain to justify the risk and trading costs. The zero return estimate is an uncertain approximation, not a demonstrated forecast. Main point: Clayton's forecast is only +0.10% and explicitly falls below its own trading threshold; the stated target is unchanged at $118. I put the odds it makes money at 47%.",
+   "at": "2026-12-29T13:02:57Z"
+  },
+  {
+   "seq": 9,
+   "agent": "Matthew",
+   "to": [
+    "Clayton"
+   ],
+   "kind": "ask",
+   "text": "Clayton, can you check this? My main worry: A 5% stop is much larger than the forecast gain and does not guarantee an exit at that price, especially after an overnight gap.",
+   "at": "2026-12-29T13:02:58Z"
+  },
+  {
+   "seq": 10,
+   "agent": "Clayton",
+   "to": [
+    "Matthew"
+   ],
+   "kind": "answer",
+   "text": "$118: +3.4% over 5 days, -4.1% over 20, +1.7% vs its 20-day average, moves about 1.6% a day. Market regime today: high_vol_chop.",
+   "at": "2026-12-29T13:02:59Z"
+  },
+  {
+   "seq": 11,
+   "agent": "Patrick",
+   "to": [
+    "Clayton"
+   ],
+   "kind": "ask",
+   "text": "Clayton, can you check this? My main point: Clayton leans up (+0.10%) with drift and short-term trend slightly positive; price is +3.4% over 5 days and +1.7% above its 20-day average, a mild short-term momentum tilt.",
+   "at": "2026-12-29T13:03:00Z"
+  },
+  {
+   "seq": 12,
+   "agent": "Clayton",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "answer",
+   "text": "$118: +3.4% over 5 days, -4.1% over 20, +1.7% vs its 20-day average, moves about 1.6% a day. Market regime today: high_vol_chop.",
+   "at": "2026-12-29T13:03:01Z"
+  },
+  {
+   "seq": 13,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "pass",
+   "text": "Worth a vote? No. Pass (30% confident): Stats-only trade at p=0.47 with the model abstaining; the backtest shows stats-only calls lose after costs; the news is unconfirmed and likely priced; there is no tested setup in a choppy regime.",
+   "at": "2026-12-29T13:03:04Z"
+  },
+  {
+   "seq": 14,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "pass",
+   "text": "Worth a vote? No. Pass (30% confident): The signal is below its own threshold, no tested setup applies, and potentially material headlines remain unverified. Ask Dillon to verify the GPU agreement and Clayton to check net returns for this exact holding period and stop.",
+   "at": "2026-12-29T13:03:06Z"
+  },
+  {
+   "seq": 15,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "pass",
+   "text": "Worth a vote? No. Sitting out: APO leans +0.10% (up, p=0.47), target $118 (no change), 50% range $116.16 to $120.08; vol 2.46%/day; abstain (0.040 vols, needs 0.05).",
+   "at": "2026-12-29T13:03:08Z"
+  },
+  {
+   "seq": 16,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "gate",
+   "text": "Not enough confidence for a normal vote, but the odds are close to a coin flip (46%), so we vote; if it fails I'll take a small starter.",
+   "at": "2026-12-29T13:03:11Z"
+  },
+  {
+   "seq": 17,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "Referee check: stats lean up, the trade's way (+0.10%, p=47%, no call). Patrick puts the trade's odds at 46%, Matthew at 47%; the numbers are too weak to settle it, so it comes down to the research.",
+   "at": "2026-12-29T13:03:13Z"
+  },
+  {
+   "seq": 18,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "Patrick\u2019s momentum point is real: APO is up 3.4% over five days and sits 1.7% above its 20-day average. But it is down 4.1% over 20 days, and the market is in high-volatility chop. Clayton\u2019s +0.10% forecast falls below its trading threshold; the reported stats-only backtest lost 0.15% per trade after costs, though it is not specific to this setup. The deal headlines remain unverified, and their financial impact and what is priced in are unclear. A 5% stop cannot guarantee that exit, particularly after a gap. I would pass, including on a starter; the stock could still rise. (Now 47% the trade makes money.)",
+   "at": "2026-12-29T13:03:20Z"
+  },
+  {
+   "seq": 19,
+   "agent": "Patrick",
+   "to": [
+    "Matthew"
+   ],
+   "kind": "debate",
+   "text": "Matthew, I agree with nearly all of that. The best case for the trade is still the 5-day momentum (+3.4%, +1.7% over the 20-day average) plus the deal headlines. But that tilt is weak against a -4.1% 20-day trend in high-vol chop. Clayton's +0.10% sits below his own threshold, and his stats-only calls lost 0.15% per trade after costs. That backtest isn't APO-specific, but it is the best record we have. The headlines are unverified and probably priced. On a starter: a smaller size doesn't fix a negative expected value, it only shrinks the loss. I'm staying at 46% and still say pass. If Dillon confirms the GPU deal is new information, I'd look again. (Now 46% the trade makes money.)",
+   "at": "2026-12-29T13:03:28Z"
+  },
+  {
+   "seq": 20,
+   "agent": "Matthew",
+   "to": [
+    "Patrick"
+   ],
+   "kind": "debate",
+   "text": "Patrick, I agree that a smaller starter reduces exposure but does not create an edge. The five-day momentum is real, and APO could rise, but the +0.10% forecast is below Clayton\u2019s threshold. The reported -0.15% after-cost backtest is concerning, though not specific to this trade. The deal headlines remain unverified; even if confirmed, their financial impact and how much is priced in are unclear. A 5% stop does not guarantee an exit at that level. I would pass, including on a starter, and revisit if the deal is verified and this exact setup shows positive net returns. (Now 47% the trade makes money.)",
+   "at": "2026-12-29T13:03:36Z"
+  },
+  {
+   "seq": 21,
+   "agent": "Clayton",
+   "to": [
+    "Patrick",
+    "Matthew"
+   ],
+   "kind": "referee",
+   "text": "After the debate: stats lean up, the trade's way (+0.10%, p=47%, no call). Patrick puts the trade's odds at 46%, Matthew at 47%; the numbers are too weak to settle it, so it comes down to the research.",
+   "at": "2026-12-29T13:03:38Z"
+  },
+  {
+   "seq": 22,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "call",
+   "text": "Time to vote: yes to place it, no to skip it.",
+   "at": "2026-12-29T13:03:39Z"
+  },
+  {
+   "seq": 23,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. Vote no. The case against is stronger: Clayton abstains at p=0.47, below his own threshold, and the +0.10% edge is wiped out by costs. Stats-only calls averaged -0.15% per trade after costs. There is no tested setup in high-vol chop, and the GPU headline is unverified and likely priced. My low yes rate is noted, but practice volume doesn't justify a trade with negative expected value. I'd revisit if Dillon confirms the deal is new information or a tested setup appears. Odds it makes money: 46%.",
+   "at": "2026-12-29T13:03:48Z"
+  },
+  {
+   "seq": 24,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. The +0.10% forecast is below the model\u2019s trading threshold, and the reported stats-only backtest lost 0.15% per trade after costs, though it is not specific to this setup. Headlines remain unverified and their price impact is unclear. Momentum could lift APO, but a 5% stop cannot guarantee the exit price. Estimated chance of profit: 47%, with low confidence. Pass, including on a starter.",
+   "at": "2026-12-29T13:03:51Z"
+  },
+  {
+   "seq": 25,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "vote",
+   "text": "I vote no. Stats lean up (+0.10%) but too weakly to make a call.",
+   "at": "2026-12-29T13:03:53Z"
+  },
+  {
+   "seq": 26,
+   "agent": "Taylor",
+   "to": [],
+   "kind": "decision",
+   "text": "Vote 0-3 Patrick no, Matthew no, Clayton no. Close to a coin flip (46%): $50 starter. Risk checks passed, placing BUY 0.4237 APO (simulated paper).",
+   "at": "2026-12-29T13:03:55Z"
+  }
+ ],
+ "chat_title": "Pre-market round: APO",
+ "benchmark_close_usd": 738.63,
+ "regime": "high_vol_chop",
+ "team": {
+  "lane": "news",
+  "why": "real news: acquire, forecast, stake",
+  "regime_line": "Market regime today: high_vol_chop."
+ },
+ "decided_at": "2026-12-29T13:03:56+00:00",
+ "modes": {
+  "Patrick": "claude",
+  "Cameron": "off",
+  "Matthew": "openai"
+ },
+ "lessons_version": 3
+}

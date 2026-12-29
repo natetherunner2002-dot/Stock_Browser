@@ -1,0 +1,463 @@
+{
+ "day": "2026-12-29",
+ "ran_at": "2026-12-29T12:56:47+00:00",
+ "settled": [
+  {
+   "ticker": "ABNB",
+   "run_id": "ABNB-2026-12-24-20261225T125820Z",
+   "trade": false,
+   "outcome": {
+    "ticker": "ABNB",
+    "entry_usd": 184.54,
+    "close_usd": 182.41,
+    "return_pct": -1.15,
+    "benchmark_return_pct": -0.196,
+    "excess_return_pct": -0.95,
+    "events_after": [],
+    "open_usd": 182.47,
+    "proposed_trade_pnl_usd": 0.0,
+    "trade_return_pct": 0.03,
+    "date": "2026-12-28"
+   },
+   "scores": {
+    "Clayton": {
+     "actual_direction": "down",
+     "direction_correct": false,
+     "forecast_error_usd": 2.13,
+     "return_error_pct": 1.22,
+     "brier": 0.2209,
+     "vote": "no",
+     "vote_correct": true
+    },
+    "Patrick": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.2025
+    },
+    "Matthew": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.0
+    }
+   }
+  },
+  {
+   "ticker": "BLK",
+   "run_id": "BLK-2026-12-24-20261225T125634Z",
+   "trade": false,
+   "outcome": {
+    "ticker": "BLK",
+    "entry_usd": 1142.15,
+    "close_usd": 1141.54,
+    "return_pct": -0.05,
+    "benchmark_return_pct": -0.196,
+    "excess_return_pct": 0.15,
+    "events_after": [],
+    "open_usd": 1138.4,
+    "proposed_trade_pnl_usd": 0.14,
+    "trade_return_pct": 0.28,
+    "date": "2026-12-28"
+   },
+   "scores": {
+    "Clayton": {
+     "actual_direction": "flat",
+     "direction_correct": false,
+     "forecast_error_usd": 0.61,
+     "return_error_pct": 0.09,
+     "brier": 0.2025,
+     "vote": "no",
+     "vote_correct": false
+    },
+    "Patrick": {
+     "vote": "no",
+     "trade_profitable": true,
+     "vote_correct": false,
+     "brier": 0.2916
+    },
+    "Matthew": {
+     "vote": "no",
+     "trade_profitable": true,
+     "vote_correct": false,
+     "brier": 0.2704
+    }
+   }
+  },
+  {
+   "ticker": "CNC",
+   "run_id": "CNC-2026-12-24-20261228T130315Z",
+   "trade": false,
+   "outcome": {
+    "ticker": "CNC",
+    "entry_usd": 64.44,
+    "close_usd": 64.34,
+    "return_pct": -0.16,
+    "benchmark_return_pct": -0.196,
+    "excess_return_pct": 0.04,
+    "events_after": [],
+    "open_usd": 64.41,
+    "proposed_trade_pnl_usd": 0.0,
+    "trade_return_pct": 0.11,
+    "date": "2026-12-28"
+   },
+   "scores": {
+    "Clayton": {
+     "actual_direction": "flat",
+     "direction_correct": false,
+     "forecast_error_usd": 0.1,
+     "return_error_pct": 0.29,
+     "brier": 0.2304,
+     "vote": "no",
+     "vote_correct": true
+    },
+    "Patrick": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.2304
+    },
+    "Matthew": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.2304
+    }
+   }
+  },
+  {
+   "ticker": "HPQ",
+   "run_id": "HPQ-2026-12-24-20261228T130444Z",
+   "trade": true,
+   "outcome": {
+    "ticker": "HPQ",
+    "entry_usd": 32.95,
+    "close_usd": 32.7,
+    "return_pct": -0.76,
+    "benchmark_return_pct": -0.196,
+    "excess_return_pct": -0.56,
+    "events_after": [],
+    "alpaca_paper": {
+     "status": "unfilled"
+    },
+    "open_usd": 32.87,
+    "proposed_trade_pnl_usd": -0.26,
+    "trade_return_pct": -0.52,
+    "taylor_pnl_usd": -0.26,
+    "date": "2026-12-28"
+   },
+   "scores": {
+    "Clayton": {
+     "actual_direction": "down",
+     "direction_correct": false,
+     "forecast_error_usd": 0.25,
+     "return_error_pct": 0.89,
+     "brier": 0.2304,
+     "vote": "no",
+     "vote_correct": true
+    },
+    "Patrick": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.2304
+    },
+    "Matthew": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.2209
+    }
+   }
+  },
+  {
+   "ticker": "JPM",
+   "run_id": "JPM-2026-12-24-20261225T125954Z",
+   "trade": false,
+   "outcome": {
+    "ticker": "JPM",
+    "entry_usd": 311.52,
+    "close_usd": 311.44,
+    "return_pct": -0.03,
+    "benchmark_return_pct": -0.196,
+    "excess_return_pct": 0.17,
+    "events_after": [],
+    "open_usd": 310.18,
+    "proposed_trade_pnl_usd": 0.2,
+    "trade_return_pct": 0.41,
+    "date": "2026-12-28"
+   },
+   "scores": {
+    "Clayton": {
+     "actual_direction": "flat",
+     "direction_correct": false,
+     "forecast_error_usd": 0.08,
+     "return_error_pct": 0.07,
+     "brier": 0.1936,
+     "vote": "no",
+     "vote_correct": false
+    },
+    "Patrick": {
+     "vote": "no",
+     "trade_profitable": true,
+     "vote_correct": false,
+     "brier": 0.3136
+    },
+    "Matthew": {
+     "vote": "no",
+     "trade_profitable": true,
+     "vote_correct": false,
+     "brier": 0.3364
+    }
+   }
+  },
+  {
+   "ticker": "MAR",
+   "run_id": "MAR-2026-12-24-20261228T130138Z",
+   "trade": false,
+   "outcome": {
+    "ticker": "MAR",
+    "entry_usd": 403.3,
+    "close_usd": 406.07,
+    "return_pct": 0.69,
+    "benchmark_return_pct": -0.196,
+    "excess_return_pct": 0.89,
+    "events_after": [],
+    "open_usd": 402.57,
+    "proposed_trade_pnl_usd": -0.0,
+    "trade_return_pct": -0.87,
+    "date": "2026-12-28"
+   },
+   "scores": {
+    "Clayton": {
+     "actual_direction": "up",
+     "direction_correct": true,
+     "forecast_error_usd": -2.77,
+     "return_error_pct": -0.64,
+     "brier": 0.3025,
+     "vote": "no",
+     "vote_correct": true
+    },
+    "Patrick": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.2304
+    },
+    "Matthew": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.2304
+    }
+   }
+  }
+ ],
+ "decided": [
+  {
+   "ticker": "MS",
+   "run_id": "MS-2026-12-28-20261229T130047Z",
+   "as_of": "2026-12-28",
+   "proposal": {
+    "symbol": "MS",
+    "side": "BUY",
+    "qty": 0.2977,
+    "entry_usd": 167.9,
+    "horizon": "next session close",
+    "why": "research is neutral, so following Clayton's stats (up)",
+    "stop_loss_pct": 5.0,
+    "hold_days": 1,
+    "size_usd": 50.0,
+    "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 47% on average)",
+    "limit_slack_pct": 1.0,
+    "approved_by": "starter"
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (30% confident): Only a sub-threshold stats lean (p=0.47, Clayton abstains); stats-only trades lost in backtest; news immaterial; no tested setup in chop regime."
+    },
+    "Matthew": {
+     "worth_voting": false,
+     "reason": "Pass (35% confident): The edge is below the model's own trading threshold, with no tested setup or confirmed catalyst. Ask Clayton to check the volatility discrepancy and conditional performance."
+    },
+    "Clayton": {
+     "worth_voting": false,
+     "reason": "Sitting out: MS leans +0.09% (up, p=0.47), target $167.9 (no change), 50% range $165.9 to $170.2; vol 1.90%/day; abstain (0.047 vols, needs 0.05)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "no",
+     "reason": "The case against is stronger. Clayton's +0.09% lean is only 0.04 points over the benchmark before costs, with p=0.47, and he abstains himself (0.047 vs 0.05 vols). The closest backtest match, stats-only trades, averaged -0.15% after costs on a 47% win rate. Today's high_vol_chop regime has no tested setup, and the headlines are not next-session catalysts. My yes rate is low, but this isn't a plausible borderline idea; it's a negative-expectancy one. A small starter just loses less. I put the odds at 47%. Skip it."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "The forecast is only 0.04 percentage points above the benchmark before costs, and Clayton abstains. The reported stats-only backtest lost money after costs, though its match to this trade is uncertain. No tested setup or confirmed catalyst supports the trade; a smaller position would limit exposure but not establish an edge. Drift or a bounce could still produce a gain."
+    },
+    "Clayton": {
+     "vote": "no",
+     "reason": "Stats lean up (+0.09%) but too weakly to make a call."
+    }
+   },
+   "trade_open": true,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.09,
+    "probability": 0.47
+   }
+  },
+  {
+   "ticker": "APO",
+   "run_id": "APO-2026-12-28-20261229T130224Z",
+   "as_of": "2026-12-28",
+   "proposal": {
+    "symbol": "APO",
+    "side": "BUY",
+    "qty": 0.4237,
+    "entry_usd": 118.0,
+    "horizon": "next session close",
+    "why": "research is neutral, so following Clayton's stats (up)",
+    "stop_loss_pct": 5.0,
+    "hold_days": 1,
+    "size_usd": 50.0,
+    "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 46% on average)",
+    "limit_slack_pct": 1.0,
+    "approved_by": "starter"
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (30% confident): Stats-only trade at p=0.47 with the model abstaining; the backtest shows stats-only calls lose after costs; the news is unconfirmed and likely priced; there is no tested setup in a choppy regime."
+    },
+    "Matthew": {
+     "worth_voting": false,
+     "reason": "Pass (30% confident): The signal is below its own threshold, no tested setup applies, and potentially material headlines remain unverified. Ask Dillon to verify the GPU agreement and Clayton to check net returns for this exact holding period and stop."
+    },
+    "Clayton": {
+     "worth_voting": false,
+     "reason": "Sitting out: APO leans +0.10% (up, p=0.47), target $118 (no change), 50% range $116.16 to $120.08; vol 2.46%/day; abstain (0.040 vols, needs 0.05)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "no",
+     "reason": "Vote no. The case against is stronger: Clayton abstains at p=0.47, below his own threshold, and the +0.10% edge is wiped out by costs. Stats-only calls averaged -0.15% per trade after costs. There is no tested setup in high-vol chop, and the GPU headline is unverified and likely priced. My low yes rate is noted, but practice volume doesn't justify a trade with negative expected value. I'd revisit if Dillon confirms the deal is new information or a tested setup appears. Odds it makes money: 46%."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "The +0.10% forecast is below the model\u2019s trading threshold, and the reported stats-only backtest lost 0.15% per trade after costs, though it is not specific to this setup. Headlines remain unverified and their price impact is unclear. Momentum could lift APO, but a 5% stop cannot guarantee the exit price. Estimated chance of profit: 47%, with low confidence. Pass, including on a starter."
+    },
+    "Clayton": {
+     "vote": "no",
+     "reason": "Stats lean up (+0.10%) but too weakly to make a call."
+    }
+   },
+   "trade_open": true,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.1,
+    "probability": 0.47
+   }
+  },
+  {
+   "ticker": "CVX",
+   "run_id": "CVX-2026-12-28-20261229T130356Z",
+   "as_of": "2026-12-28",
+   "proposal": {
+    "symbol": "CVX",
+    "side": "BUY",
+    "qty": 0.2345,
+    "entry_usd": 213.21,
+    "horizon": "next session close",
+    "why": "research is neutral, so following Clayton's stats (up)",
+    "stop_loss_pct": 5.0,
+    "hold_days": 1,
+    "size_usd": 50.0,
+    "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 46% on average)",
+    "limit_slack_pct": 1.0,
+    "approved_by": "starter"
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (30% confident): Stats-only call with p=0.46 and a negative stats-only backtest; the Venezuela headline is unconfirmed and contradicted by its own link; no tested setup applies."
+    },
+    "Matthew": {
+     "worth_voting": false,
+     "reason": "Pass (35% confident): The forecast is internally unclear, the headlines are unconfirmed, and no tested setup supports this specific trade. Ask Clayton and Dillon to clarify before voting."
+    },
+    "Clayton": {
+     "worth_voting": true,
+     "reason": "Stats make a call: buy (up, p=46%)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "no",
+     "reason": "Honest odds are about 47%. Clayton's p=0.46 and an unchanged $213.21 target conflict with his +0.10% call. That edge is 0.05pp before costs, which is noise against 1.69% daily vol. Stats-only calls lost 0.15% per trade at a 47% win rate, and no tested setup applies. The Venezuela headline is contradicted by its own link. After +6% in 5 days in a choppy market, mean reversion is plausible. My 6 of 60 yes record pushes toward yes on borderline ideas, but this one rests on a strategy with a negative record, not just thin evidence. Skip it."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "The forecast's 0.05 percentage-point advantage over the benchmark is before costs and not a demonstrated edge. Stats-only calls reportedly lost 0.15% per trade, and no tested setup applies. The 46% probability and unchanged target need clarification; the Venezuela headline is unconfirmed and reportedly contradicted by its link. Momentum could continue, but a 5% stop cannot guarantee the loss limit."
+    },
+    "Clayton": {
+     "vote": "yes",
+     "reason": "Stats call it: buy (up +0.10%, p=46%)."
+    }
+   },
+   "trade_open": true,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.1,
+    "probability": 0.46
+   }
+  }
+ ],
+ "report_card": {
+  "Patrick": "I",
+  "Matthew": "I",
+  "Clayton": "I",
+  "Dillon": "D",
+  "Taylor": "I"
+ },
+ "lessons": {
+  "version": 3,
+  "active": {
+   "Cameron": [
+    "In 5 recent rounds where most of what you found was speculation or unvetted accounts, the side it pointed to lost. Say plainly when the conversation is mostly hype, and keep the finding neutral unless a trusted source confirms it."
+   ]
+  },
+  "clayton_z_call": 0.05,
+  "changes": []
+ },
+ "stopped": null,
+ "costs_usd": {
+  "Cameron": 0.0,
+  "Patrick": 0.2528,
+  "Claude_final_calls": 0.0,
+  "Patrick_reviews_part": 0.0
+ },
+ "claude_total_spent_usd": 4.8374,
+ "matthew_openai": {
+  "completed_calls": 18,
+  "reserved_usd": 0.408695,
+  "total_reserved_usd": 2.470525
+ },
+ "paper_learning": {
+  "Patrick": {
+   "opportunities": 3,
+   "ballots": 3,
+   "backed": 0,
+   "settled_ballots": 6,
+   "correct": 4
+  },
+  "Matthew": {
+   "opportunities": 3,
+   "ballots": 3,
+   "backed": 0,
+   "settled_ballots": 6,
+   "correct": 4
+  }
+ }
+}

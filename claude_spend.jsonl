@@ -164,3 +164,12 @@
 {"at": "2026-12-28T13:04:58Z", "cost_usd": 0.025916, "agent": "Patrick", "task": "argue", "model": "claude-opus-5-5", "input_tokens": 3389, "output_tokens": 618}
 {"at": "2026-12-28T13:05:40Z", "cost_usd": 0.025584, "agent": "Patrick", "task": "debate", "model": "claude-opus-5-5", "input_tokens": 4741, "output_tokens": 331}
 {"at": "2026-12-28T13:05:57Z", "cost_usd": 0.029036, "agent": "Patrick", "task": "ballot", "model": "claude-opus-5-5", "input_tokens": 5829, "output_tokens": 286}
+{"at": "2026-12-29T13:01:11Z", "cost_usd": 0.029548, "agent": "Patrick", "task": "argue", "model": "claude-opus-5-5", "input_tokens": 4272, "output_tokens": 623}
+{"at": "2026-12-29T13:01:53Z", "cost_usd": 0.027252, "agent": "Patrick", "task": "debate", "model": "claude-opus-5-5", "input_tokens": 5248, "output_tokens": 313}
+{"at": "2026-12-29T13:02:10Z", "cost_usd": 0.029256, "agent": "Patrick", "task": "ballot", "model": "claude-opus-5-5", "input_tokens": 5954, "output_tokens": 272}
+{"at": "2026-12-29T13:02:44Z", "cost_usd": 0.028972, "agent": "Patrick", "task": "argue", "model": "claude-opus-5-5", "input_tokens": 3923, "output_tokens": 664}
+{"at": "2026-12-29T13:03:27Z", "cost_usd": 0.026728, "agent": "Patrick", "task": "debate", "model": "claude-opus-5-5", "input_tokens": 5117, "output_tokens": 313}
+{"at": "2026-12-29T13:03:43Z", "cost_usd": 0.027312, "agent": "Patrick", "task": "ballot", "model": "claude-opus-5-5", "input_tokens": 5863, "output_tokens": 193}
+{"at": "2026-12-29T13:04:13Z", "cost_usd": 0.027232, "agent": "Patrick", "task": "argue", "model": "claude-opus-5-5", "input_tokens": 3683, "output_tokens": 625}
+{"at": "2026-12-29T13:04:56Z", "cost_usd": 0.025684, "agent": "Patrick", "task": "debate", "model": "claude-opus-5-5", "input_tokens": 4876, "output_tokens": 309}
+{"at": "2026-12-29T13:05:13Z", "cost_usd": 0.030832, "agent": "Patrick", "task": "ballot", "model": "claude-opus-5-5", "input_tokens": 5928, "output_tokens": 356}
