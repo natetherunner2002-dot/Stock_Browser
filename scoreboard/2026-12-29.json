@@ -1,6 +1,17 @@
 {
   "open_orders": [
     {
+      "symbol": "FDXF",
+      "side": "sell",
+      "type": "stop",
+      "qty": "0.4078",
+      "stop_price": "116.47",
+      "tif": "day",
+      "status": "new",
+      "id": "taylor-b9d3119cdcdaa186f5a81f0b-stop",
+      "created_at": "2026-12-29T19:38:47.678171031Z"
+    },
+    {
       "symbol": "MS",
       "side": "sell",
       "type": "stop",
@@ -9,7 +20,7 @@
       "tif": "day",
       "status": "new",
       "id": "taylor-bd54a3afb79becc0fdb589ab-stop",
-      "created_at": "2026-12-29T14:32:24.163695804Z"
+      "created_at": "2026-12-29T14:32:24.163696Z"
     },
     {
       "symbol": "CVX",
@@ -51,8 +62,32 @@
       "type": "market",
       "status": "filled",
       "tif": "day",
+      "id": "taylor-core-202612291438-sell",
+      "created_at": "2026-12-29T19:38:48.167973576Z"
+    },
+    {
+      "symbol": "FDXF",
+      "type": "stop",
+      "status": "new",
+      "tif": "day",
+      "id": "taylor-b9d3119cdcdaa186f5a81f0b-stop",
+      "created_at": "2026-12-29T19:38:47.678171031Z"
+    },
+    {
+      "symbol": "FDXF",
+      "type": "limit",
+      "status": "filled",
+      "tif": "day",
+      "id": "taylor-b9d3119cdcdaa186f5a81f0b-buy",
+      "created_at": "2026-12-29T19:38:45.105706Z"
+    },
+    {
+      "symbol": "SPY",
+      "type": "market",
+      "status": "filled",
+      "tif": "day",
       "id": "taylor-core-202612290932-sell",
-      "created_at": "2026-12-29T14:32:24.833130319Z"
+      "created_at": "2026-12-29T14:32:24.83313Z"
     },
     {
       "symbol": "MS",
@@ -60,7 +95,7 @@
       "status": "new",
       "tif": "day",
       "id": "taylor-bd54a3afb79becc0fdb589ab-stop",
-      "created_at": "2026-12-29T14:32:24.163695804Z"
+      "created_at": "2026-12-29T14:32:24.163696Z"
     },
     {
       "symbol": "MS",
@@ -181,38 +216,14 @@
       "tif": "day",
       "id": "taylor-d42019037830f57520634d1c-stop-20261222",
       "created_at": "2026-12-22T14:31:56.934656Z"
-    },
-    {
-      "symbol": "LH",
-      "type": "stop",
-      "status": "expired",
-      "tif": "day",
-      "id": "taylor-ab6df68e6169819dfe10d79b-stop-20261222",
-      "created_at": "2026-12-22T14:31:55.501849Z"
-    },
-    {
-      "symbol": "SPY",
-      "type": "market",
-      "status": "filled",
-      "tif": "day",
-      "id": "taylor-core-202612161543-buy",
-      "created_at": "2026-12-16T20:43:59.807639Z"
-    },
-    {
-      "symbol": "JBL",
-      "type": "market",
-      "status": "filled",
-      "tif": "day",
-      "id": "taylor-439483cf658ecc3fd0239373-exit",
-      "created_at": "2026-12-16T20:41:57.909493Z"
     }
   ],
-  "generated_at": "2026-12-29T14:30:09-05:00",
+  "generated_at": "2026-12-29T15:22:16-05:00",
   "baseline": "2026-12-09",
   "baseline_equity": 99995.14,
   "budget_usd": 1500.0,
   "spy_feed": "sip",
-  "account_equity": 100015.79,
+  "account_equity": 100018.55,
   "today_priced_at": "live",
   "days": [
     {
@@ -334,49 +345,56 @@
     },
     {
       "date": "2026-12-29",
-      "equity": 100015.79,
-      "book_pnl_usd": 20.65,
-      "book_pct": 1.377,
-      "spy_close": 734.925,
-      "spy_pct": 1.734,
-      "edge_pct": -0.357
+      "equity": 100018.55,
+      "book_pnl_usd": 23.41,
+      "book_pct": 1.561,
+      "spy_close": 736.24,
+      "spy_pct": 1.916,
+      "edge_pct": -0.355
     }
   ],
   "positions": [
     {
       "symbol": "APO",
       "qty": "0.4237",
-      "value": 49.31868,
-      "unrealized_pl": -0.680462,
-      "change_today_pct": -1.36
+      "value": 49.373761,
+      "unrealized_pl": -0.625381,
+      "change_today_pct": -1.25
     },
     {
       "symbol": "CVX",
       "qty": "0.2345",
-      "value": 50.392878,
-      "unrealized_pl": 0.146563,
-      "change_today_pct": 0.79
+      "value": 50.438371,
+      "unrealized_pl": 0.192056,
+      "change_today_pct": 0.88
+    },
+    {
+      "symbol": "FDXF",
+      "qty": "0.4078",
+      "value": 50.204258,
+      "unrealized_pl": 0.204716,
+      "change_today_pct": -1.83
     },
     {
       "symbol": "MS",
       "qty": "0.2977",
-      "value": 49.683153,
-      "unrealized_pl": -0.372125,
-      "change_today_pct": -0.63
+      "value": 49.80521,
+      "unrealized_pl": -0.250068,
+      "change_today_pct": -0.39
     },
     {
       "symbol": "SPY",
-      "qty": "1.760551773",
-      "value": 1293.847103,
-      "unrealized_pl": 22.241517,
-      "change_today_pct": -0.5
+      "qty": "1.699951773",
+      "value": 1251.521495,
+      "unrealized_pl": 23.685879,
+      "change_today_pct": -0.32
     },
     {
       "symbol": "YUM",
       "qty": "0.2931",
-      "value": 48.409862,
-      "unrealized_pl": -1.743651,
-      "change_today_pct": -0.34
+      "value": 48.50805,
+      "unrealized_pl": -1.645463,
+      "change_today_pct": -0.13
     }
   ],
   "fills_since_baseline": [
@@ -577,8 +595,24 @@
       "side": "sell",
       "qty": "0.2166",
       "price": "738.446",
-      "at": "2026-12-29T14:32:24.838554075Z",
+      "at": "2026-12-29T14:32:24.838554Z",
       "id": "taylor-core-202612290932-sell"
+    },
+    {
+      "symbol": "FDXF",
+      "side": "buy",
+      "qty": "0.4078",
+      "price": "122.608",
+      "at": "2026-12-29T19:38:45.109806Z",
+      "id": "taylor-b9d3119cdcdaa186f5a81f0b-buy"
+    },
+    {
+      "symbol": "SPY",
+      "side": "sell",
+      "qty": "0.0606",
+      "price": "735.364",
+      "at": "2026-12-29T19:38:48.170314961Z",
+      "id": "taylor-core-202612291438-sell"
     }
   ]
 }
