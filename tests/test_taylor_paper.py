@@ -437,3 +437,32 @@ class CoreAndSlackFixTests(unittest.TestCase):
         rec["trade"]["limit_slack_pct"] = 9
         with self.assertRaisesRegex(PaperError, "slack"):
             plan(rec)
+
+
+class ExitRetryTests(unittest.TestCase):
+    def test_sell_waits_for_a_just_canceled_stop_to_leave_the_open_list(self):
+        from examples import taylor_auto
+        api = Mock()
+        listed = [[{"client_order_id": "taylor-x-stop"}], [{"client_order_id": "taylor-x-stop"}], []]
+
+        def request(path, payload=None, **k):
+            if path.startswith("/positions/"):
+                return {"side": "long", "qty": "1"}
+            if path.startswith("/orders?"):
+                return listed.pop(0)
+            return {"client_order_id": payload["client_order_id"], "status": "new"}
+        api.request.side_effect = request
+        pauses = []
+        with patch.object(taylor_auto, "RETRY_PAUSE", pauses.append):
+            order = taylor_auto.sell(api, "MS", taylor_auto.Decimal("1"), "taylor-x-exit", type="market")
+        self.assertEqual(order["client_order_id"], "taylor-x-exit")
+        self.assertEqual(len(pauses), 2)
+
+    def test_sell_still_refuses_when_an_order_stays_open(self):
+        from examples import taylor_auto
+        api = Mock()
+        api.request.side_effect = lambda path, *a, **k: (
+            {"side": "long", "qty": "1"} if path.startswith("/positions/") else [{"client_order_id": "other"}])
+        with patch.object(taylor_auto, "RETRY_PAUSE", lambda s: None):
+            with self.assertRaisesRegex(PaperError, "open order already exists"):
+                taylor_auto.sell(api, "MS", taylor_auto.Decimal("1"), "taylor-x-exit", type="market")
