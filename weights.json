@@ -2,6 +2,19 @@
  "updated": "2026-12-29",
  "rule": "1.0 until 100+ graded calls on 20+ days",
  "tracks": {
+  "Dillon:headlines": {
+   "calls": 62,
+   "no_opinion": 0,
+   "days": 1,
+   "horizon": 5,
+   "right_pct": 48.4,
+   "edge_pct": -0.359,
+   "t": 0.0,
+   "brier": 0.2555,
+   "vs_spy_pct": null,
+   "weight": 1.0,
+   "ready": false
+  },
   "Matthew:council": {
    "calls": 20,
    "no_opinion": 0,
@@ -24,6 +37,45 @@
    "edge_pct": -0.065,
    "t": -0.06,
    "brier": 0.2455,
+   "vs_spy_pct": null,
+   "weight": 1.0,
+   "ready": false
+  },
+  "Patrick:sheet": {
+   "calls": 6,
+   "no_opinion": 24,
+   "days": 1,
+   "horizon": 5,
+   "right_pct": 33.3,
+   "edge_pct": -1.005,
+   "t": 0.0,
+   "brier": 0.2609,
+   "vs_spy_pct": null,
+   "weight": 1.0,
+   "ready": false
+  },
+  "Quinn:earnings": {
+   "calls": 1,
+   "no_opinion": 2,
+   "days": 1,
+   "horizon": 5,
+   "right_pct": 0.0,
+   "edge_pct": -2.38,
+   "t": 0.0,
+   "brier": 0.2809,
+   "vs_spy_pct": null,
+   "weight": 1.0,
+   "ready": false
+  },
+  "Quinn:report": {
+   "calls": 0,
+   "no_opinion": 3,
+   "days": 0,
+   "horizon": 1,
+   "right_pct": null,
+   "edge_pct": null,
+   "t": 0.0,
+   "brier": null,
    "vs_spy_pct": null,
    "weight": 1.0,
    "ready": false
