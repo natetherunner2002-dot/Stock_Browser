@@ -49,11 +49,27 @@ def submit(api, payload):
         raise
 
 
+def settle_open_orders(api, symbol, pause=None, tries=6):
+    """no_open_orders, waiting a little first: right after Taylor cancels a stop, Alpaca can still list it as open
+    for a few seconds, and the exit then failed with "An open order already exists" (FDXF and MS, 2026-12-29)."""
+    pause = pause or RETRY_PAUSE
+    for attempt in range(tries):
+        try:
+            return no_open_orders(api, symbol)
+        except PaperError:
+            if attempt == tries - 1:
+                raise
+            pause(2)
+
+
+RETRY_PAUSE = time.sleep
+
+
 def sell(api, symbol, qty, order_id, **fields):
     position = api.request("/positions/" + quote(symbol), allow_missing=True)
     if not position or position.get("side") != "long" or Decimal(position["qty"]) != qty:
         raise PaperError("The position does not match Taylor's fills. Check Alpaca Paper.")
-    no_open_orders(api, symbol)
+    settle_open_orders(api, symbol)
     return submit(api, {"symbol": symbol, "qty": str(qty), "side": "sell", "time_in_force": "day",
                         "client_order_id": order_id, **fields})
 
@@ -126,7 +142,7 @@ def cover(api, symbol, qty, order_id, **fields):
     position = api.request("/positions/" + quote(symbol), allow_missing=True)
     if not position or position.get("side") != "short" or abs(Decimal(position["qty"])) != qty:
         raise PaperError("The short position does not match Taylor's fills. Check Alpaca Paper.")
-    no_open_orders(api, symbol)
+    settle_open_orders(api, symbol)
     return submit(api, {"symbol": symbol, "qty": str(qty), "side": "buy", "time_in_force": "day",
                         "client_order_id": order_id, **fields})
 
