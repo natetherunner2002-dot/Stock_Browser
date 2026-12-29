@@ -76,8 +76,54 @@
    "scanned": 514,
    "headlines": 0,
    "big_news": []
+  },
+  {
+   "at": "2026-12-29T19:19:49+00:00",
+   "window": "scan",
+   "triggers": [
+    {
+     "ticker": "FDXF",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.87,
+     "why": "breaking news (earnings): FedEx Freight Announces Earnings Release Date for January 2027; stock -2.2%"
+    },
+    {
+     "ticker": "COIN",
+     "kinds": [
+      "news"
+     ],
+     "score": 3.54,
+     "why": "breaking news (halts): Federal Judge Halts Single-Stock Perpetuals Trading on Coinbase; stock -2.8%"
+    }
+   ],
+   "woken": [
+    {
+     "ticker": "FDXF",
+     "kinds": [
+      "news"
+     ],
+     "cost_usd": 0.072,
+     "run_id": "FDXF-2026-12-29-intraday-20261229T191952Z",
+     "trade_open": true,
+     "stopped": null
+    }
+   ],
+   "spend_usd": 0.071996,
+   "scanned": 514,
+   "headlines": 19,
+   "big_news": [
+    "COIN",
+    "CRWD",
+    "FDXF",
+    "META",
+    "MRSH"
+   ]
   }
  ],
- "woken": [],
- "last_news_check": "2026-12-29T18:32:56+00:00"
+ "woken": [
+  "FDXF"
+ ],
+ "last_news_check": "2026-12-29T19:19:49+00:00"
 }
