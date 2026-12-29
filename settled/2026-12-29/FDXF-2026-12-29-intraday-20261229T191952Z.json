@@ -1,428 +1,7 @@
 {
- "status": "pending",
  "run_id": "FDXF-2026-12-29-intraday-20261229T191952Z",
- "case": {
-  "case_id": "FDXF-2026-12-29-intraday",
-  "ticker": "FDXF",
-  "source": "Alpaca market data (real, intraday)",
-  "as_of": "2026-12-28",
-  "horizon": "today's close",
-  "benchmark": "S&P 500",
-  "benchmark_expected_return_pct": 0.02,
-  "prior_closes_usd": [
-   124.75,
-   125.39,
-   122.59
-  ],
-  "price_history_usd": [
-   151.15,
-   154.75,
-   152.51,
-   158.0,
-   167.78,
-   178.9,
-   188.99,
-   175.54,
-   179.22,
-   174.72,
-   166.85,
-   164.08,
-   162.13,
-   163.43,
-   161.24,
-   166.88,
-   160.49,
-   158.43,
-   153.75,
-   149.92,
-   150.93,
-   155.77,
-   150.88,
-   152.87,
-   144.67,
-   143.36,
-   154.37,
-   150.08,
-   148.38,
-   144.68,
-   142.05,
-   152.73,
-   152.2,
-   150.14,
-   150.3,
-   149.29,
-   154.97,
-   157.88,
-   150.3,
-   151.02,
-   144.43,
-   137.54,
-   140.57,
-   139.18,
-   142.71,
-   143.21,
-   146.38,
-   144.94,
-   141.44,
-   139.45,
-   141.33,
-   151.81,
-   150.31,
-   144.07,
-   139.18,
-   138.11,
-   136.69,
-   137.39,
-   131.22,
-   128.76,
-   131.09,
-   133.25,
-   133.39,
-   134.01,
-   127.56,
-   126.64,
-   127.15,
-   129.31,
-   129.11,
-   124.81,
-   124.02,
-   128.12,
-   129.42,
-   127.24,
-   121.84,
-   122.58,
-   120.07,
-   117.65,
-   119.05,
-   119.28,
-   113.84,
-   113.24,
-   112.39,
-   112.05,
-   109.47,
-   110.69,
-   112.82,
-   111.59,
-   111.97,
-   113.57,
-   115.66,
-   115.62,
-   113.0,
-   110.35,
-   108.64,
-   110.53,
-   113.22,
-   110.22,
-   109.54,
-   107.89,
-   110.96,
-   110.05,
-   109.28,
-   108.45,
-   108.23,
-   109.9,
-   126.21,
-   131.93,
-   130.15,
-   129.42,
-   124.46,
-   123.82,
-   129.03,
-   129.79,
-   132.69,
-   131.0,
-   133.78,
-   133.13,
-   132.02,
-   129.48,
-   126.63,
-   118.54,
-   116.71,
-   114.93,
-   118.61,
-   121.41,
-   125.69,
-   131.01,
-   131.3,
-   133.13,
-   128.91,
-   123.86,
-   122.82,
-   123.28,
-   117.89,
-   121.3,
-   119.13,
-   116.06,
-   115.27,
-   120.06,
-   121.0,
-   120.39,
-   120.41,
-   124.17,
-   124.75,
-   125.39,
-   122.59
-  ],
-  "benchmark_history_usd": [
-   731.55,
-   728.62,
-   734.48,
-   740.08,
-   738.63,
-   735.4
-  ],
-  "research": [
-   {
-    "agent": "Dillon",
-    "ticker": "FDXF",
-    "source": "Fiscal.Ai via Alpaca",
-    "timestamp": "2026-12-29T19:02:03Z",
-    "finding": "FedEx Freight Announces Earnings Release Date for January 2027. FedEx Freight Holding Company, Inc. has scheduled its upcoming earnings report for January 28, 2027.",
-    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
-    "headline": "FedEx Freight Announces Earnings Release Date for January 2027",
-    "about": "company",
-    "lean": 0,
-    "links": [
-     "https://www.streetinsider.com/Press+Releases?before_id=27502729"
-    ]
-   }
-  ],
-  "intraday": {
-   "day": "2026-12-29",
-   "price_usd": 122.59,
-   "at": "2026-12-29T19:15:21.039092242Z",
-   "move_pct": -2.23,
-   "sigma": -0.87,
-   "trigger": {
-    "kinds": [
-     "news"
-    ],
-    "score": 3.87,
-    "why": "breaking news (earnings): FedEx Freight Announces Earnings Release Date for January 2027; stock -2.2%",
-    "headlines": [
-     {
-      "headline": "FedEx Freight Announces Earnings Release Date for January 2027",
-      "url": "https://www.streetinsider.com/Press+Releases?before_id=27502729",
-      "created_at": "2026-12-29T19:02:03Z",
-      "words": [
-       "earnings"
-      ]
-     }
-    ]
-   }
-  }
- },
- "pub": {
-  "case_id": "FDXF-2026-12-29-intraday",
-  "ticker": "FDXF",
-  "source": "Alpaca market data (real, intraday)",
-  "as_of": "2026-12-28",
-  "horizon": "today's close",
-  "benchmark": "S&P 500",
-  "benchmark_expected_return_pct": 0.02,
-  "prior_closes_usd": [
-   124.75,
-   125.39,
-   122.59
-  ],
-  "price_history_usd": [
-   151.15,
-   154.75,
-   152.51,
-   158.0,
-   167.78,
-   178.9,
-   188.99,
-   175.54,
-   179.22,
-   174.72,
-   166.85,
-   164.08,
-   162.13,
-   163.43,
-   161.24,
-   166.88,
-   160.49,
-   158.43,
-   153.75,
-   149.92,
-   150.93,
-   155.77,
-   150.88,
-   152.87,
-   144.67,
-   143.36,
-   154.37,
-   150.08,
-   148.38,
-   144.68,
-   142.05,
-   152.73,
-   152.2,
-   150.14,
-   150.3,
-   149.29,
-   154.97,
-   157.88,
-   150.3,
-   151.02,
-   144.43,
-   137.54,
-   140.57,
-   139.18,
-   142.71,
-   143.21,
-   146.38,
-   144.94,
-   141.44,
-   139.45,
-   141.33,
-   151.81,
-   150.31,
-   144.07,
-   139.18,
-   138.11,
-   136.69,
-   137.39,
-   131.22,
-   128.76,
-   131.09,
-   133.25,
-   133.39,
-   134.01,
-   127.56,
-   126.64,
-   127.15,
-   129.31,
-   129.11,
-   124.81,
-   124.02,
-   128.12,
-   129.42,
-   127.24,
-   121.84,
-   122.58,
-   120.07,
-   117.65,
-   119.05,
-   119.28,
-   113.84,
-   113.24,
-   112.39,
-   112.05,
-   109.47,
-   110.69,
-   112.82,
-   111.59,
-   111.97,
-   113.57,
-   115.66,
-   115.62,
-   113.0,
-   110.35,
-   108.64,
-   110.53,
-   113.22,
-   110.22,
-   109.54,
-   107.89,
-   110.96,
-   110.05,
-   109.28,
-   108.45,
-   108.23,
-   109.9,
-   126.21,
-   131.93,
-   130.15,
-   129.42,
-   124.46,
-   123.82,
-   129.03,
-   129.79,
-   132.69,
-   131.0,
-   133.78,
-   133.13,
-   132.02,
-   129.48,
-   126.63,
-   118.54,
-   116.71,
-   114.93,
-   118.61,
-   121.41,
-   125.69,
-   131.01,
-   131.3,
-   133.13,
-   128.91,
-   123.86,
-   122.82,
-   123.28,
-   117.89,
-   121.3,
-   119.13,
-   116.06,
-   115.27,
-   120.06,
-   121.0,
-   120.39,
-   120.41,
-   124.17,
-   124.75,
-   125.39,
-   122.59
-  ],
-  "benchmark_history_usd": [
-   731.55,
-   728.62,
-   734.48,
-   740.08,
-   738.63,
-   735.4
-  ],
-  "research": [
-   {
-    "agent": "Dillon",
-    "ticker": "FDXF",
-    "source": "Fiscal.Ai via Alpaca",
-    "timestamp": "2026-12-29T19:02:03Z",
-    "finding": "FedEx Freight Announces Earnings Release Date for January 2027. FedEx Freight Holding Company, Inc. has scheduled its upcoming earnings report for January 28, 2027.",
-    "uncertainty": "Headline only; Dillon has not checked it against other sources.",
-    "headline": "FedEx Freight Announces Earnings Release Date for January 2027",
-    "about": "company",
-    "lean": 0,
-    "links": [
-     "https://www.streetinsider.com/Press+Releases?before_id=27502729"
-    ]
-   }
-  ],
-  "intraday": {
-   "day": "2026-12-29",
-   "price_usd": 122.59,
-   "at": "2026-12-29T19:15:21.039092242Z",
-   "move_pct": -2.23,
-   "sigma": -0.87,
-   "trigger": {
-    "kinds": [
-     "news"
-    ],
-    "score": 3.87,
-    "why": "breaking news (earnings): FedEx Freight Announces Earnings Release Date for January 2027; stock -2.2%",
-    "headlines": [
-     {
-      "headline": "FedEx Freight Announces Earnings Release Date for January 2027",
-      "url": "https://www.streetinsider.com/Press+Releases?before_id=27502729",
-      "created_at": "2026-12-29T19:02:03Z",
-      "words": [
-       "earnings"
-      ]
-     }
-    ]
-   }
-  }
- },
+ "case_id": "FDXF-2026-12-29-intraday",
+ "ticker": "FDXF",
  "stats": {
   "ticker": "FDXF",
   "horizon": "today's close",
@@ -606,6 +185,90 @@
    }
   }
  },
+ "outcome": {
+  "ticker": "FDXF",
+  "entry_usd": 122.59,
+  "close_usd": 123.04,
+  "return_pct": 0.37,
+  "benchmark_return_pct": 0.11,
+  "excess_return_pct": 0.26,
+  "events_after": [],
+  "alpaca_paper": {
+   "status": "closed",
+   "qty": "0.4078",
+   "entry_price": "122.608",
+   "exit_price": "123.026",
+   "pnl_usd": 0.1704604
+  },
+  "proposed_trade_pnl_usd": 0.18,
+  "trade_return_pct": 0.37,
+  "taylor_pnl_usd": 0.18,
+  "date": "2026-12-29"
+ },
+ "scores": {
+  "Clayton": {
+   "actual_direction": "up",
+   "direction_correct": true,
+   "forecast_error_usd": -0.45,
+   "return_error_pct": -0.22,
+   "brier": 0.2601,
+   "vote": "no",
+   "vote_correct": false
+  },
+  "Patrick": {
+   "vote": "no",
+   "trade_profitable": true,
+   "vote_correct": false,
+   "brier": 0.2704
+  },
+  "Matthew": {
+   "vote": "no",
+   "trade_profitable": true,
+   "vote_correct": false,
+   "brier": 0.3025
+  }
+ },
+ "reviews": {
+  "Clayton": {
+   "category": "sound_reasoning",
+   "assumptions_held": [
+    "Tomorrow's return comes from the same distribution as recent daily returns.",
+    "News and research are not used; only prices."
+   ],
+   "assumptions_failed": [],
+   "what_was_missed": "",
+   "confidence_justified": true,
+   "improvement_hypothesis": "Keep the current weighting; one case is not evidence of skill.",
+   "proposed_experiment": "Re-run the same prompt on fresh fictional cases with hidden outcomes and compare its error with a flat-price baseline.",
+   "diagnosis_confidence": 0.3
+  },
+  "Patrick": {
+   "category": "normal_uncertainty",
+   "assumptions_held": [],
+   "assumptions_failed": [
+    "Clayton's drift estimate holds for a one-day hold.",
+    "The research report is a routine date notice with no price impact.",
+    "Execution near $122.59 with minimal slippage."
+   ],
+   "what_was_missed": "Cannot tell from the available evidence.",
+   "confidence_justified": false,
+   "improvement_hypothesis": "Patrick overweights its main signal when evidence is thin.",
+   "proposed_experiment": "Re-run the same prompt on fresh fictional cases with hidden outcomes and compare its error with a flat-price baseline.",
+   "diagnosis_confidence": 0.3
+  },
+  "Matthew": {
+   "category": "normal_uncertainty",
+   "assumptions_held": [],
+   "assumptions_failed": [
+    "Much of the good news is already expected by the market."
+   ],
+   "what_was_missed": "Cannot tell from the available evidence.",
+   "confidence_justified": false,
+   "improvement_hypothesis": "Matthew overweights its main signal when evidence is thin.",
+   "proposed_experiment": "Re-run the same prompt on fresh fictional cases with hidden outcomes and compare its error with a flat-price baseline.",
+   "diagnosis_confidence": 0.3
+  }
+ },
  "rules": {
   "budget_usd": 1500.0,
   "max_position_usd": 500.0,
@@ -631,8 +294,6 @@
   "short_max_usd": 150.0,
   "max_shorts_per_day": 2
  },
- "vote_weights": {},
- "setup_weights": {},
  "ruling": null,
  "debate": [
   {
@@ -915,40 +576,71 @@
    "kind": "decision",
    "text": "Vote 0-3 Patrick no, Matthew no, Clayton no. Close to a coin flip (46%): $50 starter. Risk checks passed, placing BUY 0.4078 FDXF (simulated paper).",
    "at": "2026-12-29T19:20:27Z"
+  },
+  {
+   "seq": 25,
+   "agent": "Taylor",
+   "to": [
+    "Patrick",
+    "Matthew",
+    "Clayton"
+   ],
+   "kind": "outcome",
+   "text": "Results are in: FDXF closed $123.04 (+0.37% from $122.59); the proposed BUY would have made +0.37% and we took it. Everyone, how did your call do?",
+   "at": "2026-12-29T23:47:06Z"
+  },
+  {
+   "seq": 26,
+   "agent": "Clayton",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "review",
+   "text": "Right direction, off $0.45, vote no was wrong. Sound reasoning. Next time: Keep the current weighting; one case is not evidence of skill.",
+   "at": "2026-12-29T23:47:07Z"
+  },
+  {
+   "seq": 27,
+   "agent": "Patrick",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "review",
+   "text": "Voted no, wrong call. Normal uncertainty. Next time: Patrick overweights its main signal when evidence is thin.",
+   "at": "2026-12-29T23:47:08Z"
+  },
+  {
+   "seq": 28,
+   "agent": "Matthew",
+   "to": [
+    "Taylor"
+   ],
+   "kind": "review",
+   "text": "Voted no, wrong call. Normal uncertainty. Next time: Matthew overweights its main signal when evidence is thin.",
+   "at": "2026-12-29T23:47:09Z"
+  },
+  {
+   "seq": 29,
+   "agent": "Taylor",
+   "to": [],
+   "kind": "decision",
+   "text": "Trade closed: +$0.18. Thanks, team.",
+   "at": "2026-12-29T23:47:10Z"
   }
  ],
- "chat_title": "All-day watch: FDXF",
- "benchmark_close_usd": 735.4,
- "regime": "high_vol_chop",
- "intraday": {
-  "day": "2026-12-29",
-  "price_usd": 122.59,
-  "at": "2026-12-29T19:15:21.039092242Z",
-  "move_pct": -2.23,
-  "sigma": -0.87,
-  "trigger": {
-   "kinds": [
-    "news"
-   ],
-   "score": 3.87,
-   "why": "breaking news (earnings): FedEx Freight Announces Earnings Release Date for January 2027; stock -2.2%",
-   "headlines": [
-    {
-     "headline": "FedEx Freight Announces Earnings Release Date for January 2027",
-     "url": "https://www.streetinsider.com/Press+Releases?before_id=27502729",
-     "created_at": "2026-12-29T19:02:03Z",
-     "words": [
-      "earnings"
-     ]
-    }
-   ]
+ "learning": {
+  "modes": {
+   "Patrick": "claude",
+   "Cameron": "off",
+   "Matthew": "mock"
+  },
+  "lessons_version": 3,
+  "clayton_z": 0.056,
+  "clayton_enough": false,
+  "proposal_from": "stats",
+  "reading": {
+   "lean": 0,
+   "old_word_list": 0
   }
- },
- "decided_at": "2026-12-29T19:20:28+00:00",
- "modes": {
-  "Patrick": "claude",
-  "Cameron": "off",
-  "Matthew": "mock"
- },
- "lessons_version": 3
+ }
 }
