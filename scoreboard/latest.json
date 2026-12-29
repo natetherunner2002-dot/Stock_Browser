@@ -207,12 +207,12 @@
       "created_at": "2026-12-16T20:41:57.909493Z"
     }
   ],
-  "generated_at": "2026-12-29T10:27:30-05:00",
+  "generated_at": "2026-12-29T11:26:58-05:00",
   "baseline": "2026-12-09",
   "baseline_equity": 99995.14,
   "budget_usd": 1500.0,
   "spy_feed": "sip",
-  "account_equity": 100020.18,
+  "account_equity": 100019.22,
   "today_priced_at": "live",
   "days": [
     {
@@ -334,49 +334,49 @@
     },
     {
       "date": "2026-12-29",
-      "equity": 100020.18,
-      "book_pnl_usd": 25.04,
-      "book_pct": 1.669,
-      "spy_close": 737.26,
-      "spy_pct": 2.057,
-      "edge_pct": -0.388
+      "equity": 100019.22,
+      "book_pnl_usd": 24.08,
+      "book_pct": 1.605,
+      "spy_close": 736.71,
+      "spy_pct": 1.981,
+      "edge_pct": -0.376
     }
   ],
   "positions": [
     {
       "symbol": "APO",
       "qty": "0.4237",
-      "value": 49.339865,
-      "unrealized_pl": -0.659277,
-      "change_today_pct": -1.32
+      "value": 49.388591,
+      "unrealized_pl": -0.610551,
+      "change_today_pct": -1.22
     },
     {
       "symbol": "CVX",
       "qty": "0.2345",
-      "value": 50.53475,
-      "unrealized_pl": 0.288435,
-      "change_today_pct": 1.07
+      "value": 50.335425,
+      "unrealized_pl": 0.08911,
+      "change_today_pct": 0.68
     },
     {
       "symbol": "MS",
       "qty": "0.2977",
-      "value": 49.893032,
-      "unrealized_pl": -0.162246,
-      "change_today_pct": -0.21
+      "value": 49.820125,
+      "unrealized_pl": -0.235153,
+      "change_today_pct": -0.36
     },
     {
       "symbol": "SPY",
       "qty": "1.760551773",
-      "value": 1297.790739,
-      "unrealized_pl": 26.185153,
-      "change_today_pct": -0.19
+      "value": 1297.104124,
+      "unrealized_pl": 25.498538,
+      "change_today_pct": -0.25
     },
     {
       "symbol": "YUM",
       "qty": "0.2931",
-      "value": 48.484602,
-      "unrealized_pl": -1.668911,
-      "change_today_pct": -0.18
+      "value": 48.411327,
+      "unrealized_pl": -1.742186,
+      "change_today_pct": -0.33
     }
   ],
   "fills_since_baseline": [
