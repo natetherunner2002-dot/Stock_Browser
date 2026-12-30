@@ -185,12 +185,12 @@
       "created_at": "2026-12-29T14:32:19.326459Z"
     }
   ],
-  "generated_at": "2026-12-30T11:25:41-05:00",
+  "generated_at": "2026-12-30T12:23:59-05:00",
   "baseline": "2026-12-09",
   "baseline_equity": 99995.14,
   "budget_usd": 1500.0,
   "spy_feed": "sip",
-  "account_equity": 100010.48,
+  "account_equity": 100010.49,
   "today_priced_at": "live",
   "days": [
     {
@@ -321,34 +321,34 @@
     },
     {
       "date": "2026-12-30",
-      "equity": 100010.48,
-      "book_pnl_usd": 15.34,
+      "equity": 100010.49,
+      "book_pnl_usd": 15.35,
       "book_pct": 1.023,
-      "spy_close": 731.89,
-      "spy_pct": 1.314,
-      "edge_pct": -0.291
+      "spy_close": 731.79,
+      "spy_pct": 1.3,
+      "edge_pct": -0.277
     }
   ],
   "positions": [
     {
       "symbol": "LMT",
       "qty": "0.0796",
-      "value": 50.312772,
-      "unrealized_pl": 0.209985,
-      "change_today_pct": 0.76
+      "value": 50.393168,
+      "unrealized_pl": 0.290381,
+      "change_today_pct": 0.92
     },
     {
       "symbol": "RTX",
       "qty": "0.2392",
-      "value": 49.748816,
-      "unrealized_pl": -0.239678,
-      "change_today_pct": -0.47
+      "value": 49.757188,
+      "unrealized_pl": -0.231306,
+      "change_today_pct": -0.45
     },
     {
       "symbol": "SPY",
       "qty": "1.900541879",
-      "value": 1391.111131,
-      "unrealized_pl": 15.283439,
+      "value": 1391.063617,
+      "unrealized_pl": 15.235925,
       "change_today_pct": -0.59
     }
   ],
