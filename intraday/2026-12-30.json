@@ -71,8 +71,21 @@
    "scanned": 513,
    "headlines": 0,
    "big_news": []
+  },
+  {
+   "at": "2026-12-30T19:19:50+00:00",
+   "window": "scan",
+   "triggers": [],
+   "woken": [],
+   "spend_usd": 0.0,
+   "scanned": 513,
+   "headlines": 17,
+   "big_news": [
+    "HIG",
+    "MSTR"
+   ]
   }
  ],
  "woken": [],
- "last_news_check": "2026-12-30T18:28:48+00:00"
+ "last_news_check": "2026-12-30T19:19:50+00:00"
 }
