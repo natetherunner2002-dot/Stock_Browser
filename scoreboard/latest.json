@@ -1,13 +1,84 @@
 {
-  "open_orders": [],
+  "open_orders": [
+    {
+      "symbol": "RTX",
+      "side": "sell",
+      "type": "stop",
+      "qty": "0.2392",
+      "stop_price": "198.53",
+      "tif": "day",
+      "status": "new",
+      "id": "taylor-ea3f16e3abf44887b86ce76d-stop",
+      "created_at": "2026-12-30T14:32:49.743558483Z"
+    },
+    {
+      "symbol": "LMT",
+      "side": "sell",
+      "type": "stop",
+      "qty": "0.0796",
+      "stop_price": "597.96",
+      "tif": "day",
+      "status": "new",
+      "id": "taylor-cc1620e4cdc97dbd70fb3b3e-stop",
+      "created_at": "2026-12-30T14:32:47.371475Z"
+    }
+  ],
   "recent_orders": [
     {
       "symbol": "SPY",
       "type": "market",
       "status": "filled",
       "tif": "day",
+      "id": "taylor-core-202612300932-sell",
+      "created_at": "2026-12-30T14:32:49.928147088Z"
+    },
+    {
+      "symbol": "RTX",
+      "type": "stop",
+      "status": "new",
+      "tif": "day",
+      "id": "taylor-ea3f16e3abf44887b86ce76d-stop",
+      "created_at": "2026-12-30T14:32:49.743558483Z"
+    },
+    {
+      "symbol": "RTX",
+      "type": "limit",
+      "status": "filled",
+      "tif": "day",
+      "id": "taylor-ea3f16e3abf44887b86ce76d-buy",
+      "created_at": "2026-12-30T14:32:47.633428Z"
+    },
+    {
+      "symbol": "LMT",
+      "type": "stop",
+      "status": "new",
+      "tif": "day",
+      "id": "taylor-cc1620e4cdc97dbd70fb3b3e-stop",
+      "created_at": "2026-12-30T14:32:47.371475Z"
+    },
+    {
+      "symbol": "LMT",
+      "type": "limit",
+      "status": "filled",
+      "tif": "day",
+      "id": "taylor-cc1620e4cdc97dbd70fb3b3e-buy",
+      "created_at": "2026-12-30T14:32:45.249742Z"
+    },
+    {
+      "symbol": "BAC",
+      "type": "limit",
+      "status": "canceled",
+      "tif": "day",
+      "id": "taylor-87d82e4628afe8be881077c5-buy",
+      "created_at": "2026-12-30T14:32:28.782414Z"
+    },
+    {
+      "symbol": "SPY",
+      "type": "market",
+      "status": "filled",
+      "tif": "day",
       "id": "taylor-core-202612291546-buy",
-      "created_at": "2026-12-29T20:46:11.658143107Z"
+      "created_at": "2026-12-29T20:46:11.658143Z"
     },
     {
       "symbol": "SPY",
@@ -112,63 +183,15 @@
       "tif": "day",
       "id": "taylor-cb90cb9c301de9c5c42b809d-stop",
       "created_at": "2026-12-29T14:32:19.326459Z"
-    },
-    {
-      "symbol": "CVX",
-      "type": "limit",
-      "status": "filled",
-      "tif": "day",
-      "id": "taylor-cb90cb9c301de9c5c42b809d-buy",
-      "created_at": "2026-12-29T14:32:16.142751Z"
-    },
-    {
-      "symbol": "APO",
-      "type": "stop",
-      "status": "canceled",
-      "tif": "day",
-      "id": "taylor-f6cd7c3bc0ae763447264d03-stop",
-      "created_at": "2026-12-29T14:32:14.476213Z"
-    },
-    {
-      "symbol": "APO",
-      "type": "limit",
-      "status": "filled",
-      "tif": "day",
-      "id": "taylor-f6cd7c3bc0ae763447264d03-buy",
-      "created_at": "2026-12-29T14:32:11.294332Z"
-    },
-    {
-      "symbol": "YUM",
-      "type": "stop",
-      "status": "canceled",
-      "tif": "day",
-      "id": "taylor-d42019037830f57520634d1c-stop-20261229",
-      "created_at": "2026-12-29T14:32:09.606892Z"
-    },
-    {
-      "symbol": "HPQ",
-      "type": "limit",
-      "status": "canceled",
-      "tif": "day",
-      "id": "taylor-3423269cac937f8c5c4be7c7-buy",
-      "created_at": "2026-12-28T14:31:52.33228Z"
-    },
-    {
-      "symbol": "YUM",
-      "type": "stop",
-      "status": "expired",
-      "tif": "day",
-      "id": "taylor-d42019037830f57520634d1c-stop-20261228",
-      "created_at": "2026-12-28T14:31:51.530909Z"
     }
   ],
-  "generated_at": "2026-12-29T17:13:54-05:00",
+  "generated_at": "2026-12-30T10:25:51-05:00",
   "baseline": "2026-12-09",
   "baseline_equity": 99995.14,
   "budget_usd": 1500.0,
   "spy_feed": "sip",
-  "account_equity": 100018.16,
-  "today_priced_at": "close",
+  "account_equity": 100018.36,
+  "today_priced_at": "live",
   "days": [
     {
       "date": "2026-12-09",
@@ -289,21 +312,44 @@
     },
     {
       "date": "2026-12-29",
-      "equity": 100018.65,
-      "book_pnl_usd": 23.51,
-      "book_pct": 1.567,
+      "equity": 100018.63,
+      "book_pnl_usd": 23.49,
+      "book_pct": 1.566,
       "spy_close": 736.27,
       "spy_pct": 1.92,
-      "edge_pct": -0.353
+      "edge_pct": -0.354
+    },
+    {
+      "date": "2026-12-30",
+      "equity": 100018.36,
+      "book_pnl_usd": 23.22,
+      "book_pct": 1.548,
+      "spy_close": 736.3,
+      "spy_pct": 1.924,
+      "edge_pct": -0.376
     }
   ],
   "positions": [
     {
+      "symbol": "LMT",
+      "qty": "0.0796",
+      "value": 50.524389,
+      "unrealized_pl": 0.421602,
+      "change_today_pct": 1.18
+    },
+    {
+      "symbol": "RTX",
+      "qty": "0.2392",
+      "value": 50.00476,
+      "unrealized_pl": 0.016266,
+      "change_today_pct": 0.04
+    },
+    {
       "symbol": "SPY",
-      "qty": "2.037741879",
-      "value": 1499.839155,
-      "unrealized_pl": 23.353539,
-      "change_today_pct": -0.34
+      "qty": "1.900541879",
+      "value": 1398.54225,
+      "unrealized_pl": 22.714558,
+      "change_today_pct": -0.06
     }
   ],
   "fills_since_baseline": [
@@ -576,8 +622,32 @@
       "side": "buy",
       "qty": "0.13582246",
       "price": "736.108",
-      "at": "2026-12-29T20:46:11.661347342Z",
+      "at": "2026-12-29T20:46:11.661347Z",
       "id": "taylor-core-202612291546-buy"
+    },
+    {
+      "symbol": "LMT",
+      "side": "buy",
+      "qty": "0.0796",
+      "price": "629.432",
+      "at": "2026-12-30T14:32:45.253191Z",
+      "id": "taylor-cc1620e4cdc97dbd70fb3b3e-buy"
+    },
+    {
+      "symbol": "RTX",
+      "side": "buy",
+      "qty": "0.2392",
+      "price": "208.982",
+      "at": "2026-12-30T14:32:47.641807Z",
+      "id": "taylor-ea3f16e3abf44887b86ce76d-buy"
+    },
+    {
+      "symbol": "SPY",
+      "side": "sell",
+      "qty": "0.1372",
+      "price": "736.666",
+      "at": "2026-12-30T14:32:49.930676343Z",
+      "id": "taylor-core-202612300932-sell"
     }
   ]
 }
