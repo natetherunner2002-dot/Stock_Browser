@@ -162,12 +162,12 @@
       "created_at": "2026-12-29T14:32:24.83313Z"
     }
   ],
-  "generated_at": "2026-12-30T16:18:58-05:00",
+  "generated_at": "2026-12-30T16:51:52-05:00",
   "baseline": "2026-12-09",
   "baseline_equity": 99995.14,
   "budget_usd": 1500.0,
   "spy_feed": "sip",
-  "account_equity": 100006.57,
+  "account_equity": 100006.24,
   "today_priced_at": "close",
   "days": [
     {
@@ -310,9 +310,9 @@
     {
       "symbol": "SPY",
       "qty": "2.055647566",
-      "value": 1500.129368,
-      "unrealized_pl": 11.121676,
-      "change_today_pct": -0.88
+      "value": 1499.800464,
+      "unrealized_pl": 10.792772,
+      "change_today_pct": -0.91
     }
   ],
   "fills_since_baseline": [
