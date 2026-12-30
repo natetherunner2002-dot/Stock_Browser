@@ -27,8 +27,22 @@
    "scanned": 511,
    "headlines": 0,
    "big_news": []
+  },
+  {
+   "at": "2026-12-30T16:15:50+00:00",
+   "window": "scan",
+   "triggers": [],
+   "woken": [],
+   "spend_usd": 0.0,
+   "scanned": 513,
+   "headlines": 5,
+   "big_news": [
+    "CI",
+    "INTC",
+    "PG"
+   ]
   }
  ],
  "woken": [],
- "last_news_check": "2026-12-30T15:27:16+00:00"
+ "last_news_check": "2026-12-30T16:15:50+00:00"
 }
