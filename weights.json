@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "rule": "1.0 until 100+ graded calls on 20+ days",
  "tracks": {
   "Dillon:headlines": {
@@ -16,27 +16,27 @@
    "ready": false
   },
   "Matthew:council": {
-   "calls": 20,
+   "calls": 23,
    "no_opinion": 0,
-   "days": 6,
+   "days": 7,
    "horizon": 1,
-   "right_pct": 65.0,
-   "edge_pct": 0.044,
-   "t": 0.47,
-   "brier": 0.2356,
+   "right_pct": 65.2,
+   "edge_pct": 0.04,
+   "t": 0.49,
+   "brier": 0.2353,
    "vs_spy_pct": null,
    "weight": 1.0,
    "ready": false
   },
   "Patrick:council": {
-   "calls": 37,
+   "calls": 40,
    "no_opinion": 0,
-   "days": 12,
+   "days": 13,
    "horizon": 1,
-   "right_pct": 56.8,
-   "edge_pct": -0.065,
-   "t": -0.06,
-   "brier": 0.2455,
+   "right_pct": 57.5,
+   "edge_pct": -0.059,
+   "t": -0.05,
+   "brier": 0.2446,
    "vs_spy_pct": null,
    "weight": 1.0,
    "ready": false
