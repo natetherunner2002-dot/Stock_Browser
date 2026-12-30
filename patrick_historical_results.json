@@ -1,0 +1,141 @@
+{
+  "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2025-01-01&coed=2025-03-31",
+  "case_count": 11,
+  "summary": {
+    "patrick": {
+      "mae_percentage_points": 0.9724,
+      "direction_correct_count": 3
+    },
+    "flat": {
+      "mae_percentage_points": 0.6149,
+      "direction_correct_count": 0
+    },
+    "momentum": {
+      "mae_percentage_points": 1.2557,
+      "direction_correct_count": 3
+    }
+  },
+  "cases": [
+    {
+      "as_of": "2025-01-10",
+      "target": "2025-01-13",
+      "actual_return_pct": 0.157541,
+      "rationale": "The past returns are mixed, with two positive days and three negative days. The average of the past returns is -0.25%, so a forecast of -0.75% suggests a continuation of the negative trend, but with a slightly larger magnitude.",
+      "forecasts_pct": {
+        "patrick": -0.75,
+        "flat": 0.0,
+        "momentum": -1.541165
+      }
+    },
+    {
+      "as_of": "2025-01-17",
+      "target": "2025-01-21",
+      "actual_return_pct": 0.876821,
+      "rationale": "The returns are somewhat mixed, but the majority are positive. The most recent return is 0.999101%, which is the highest among the past five returns. Given this trend, a slight positive forecast of 0.35% seems reasonable.",
+      "forecasts_pct": {
+        "patrick": 0.35,
+        "flat": 0.0,
+        "momentum": 0.999101
+      }
+    },
+    {
+      "as_of": "2025-01-27",
+      "target": "2025-01-28",
+      "actual_return_pct": 0.92178,
+      "rationale": "The recent returns show a mix of positive and negative values, but the trend seems to be declining. The last two returns are significantly negative, which might indicate a potential reversal. However, without a clear pattern, a moderate negative forecast is reasonable.",
+      "forecasts_pct": {
+        "patrick": -0.5,
+        "flat": 0.0,
+        "momentum": -1.458064
+      }
+    },
+    {
+      "as_of": "2025-02-03",
+      "target": "2025-02-04",
+      "actual_return_pct": 0.722487,
+      "rationale": "The recent returns show a pattern of alternating positive and negative values, with the last two being negative. Given the last two returns are both around -0.5%, a similar return of -0.5% seems reasonable to forecast for the next session.",
+      "forecasts_pct": {
+        "patrick": -0.5,
+        "flat": 0.0,
+        "momentum": -0.76086
+      }
+    },
+    {
+      "as_of": "2025-02-10",
+      "target": "2025-02-11",
+      "actual_return_pct": 0.033957,
+      "rationale": "The past returns show a mix of positive and negative values, but the last two returns are positive. Given the recent trend, a slight positive forecast is reasonable, but not overly optimistic.",
+      "forecasts_pct": {
+        "patrick": 0.25,
+        "flat": 0.0,
+        "momentum": 0.671259
+      }
+    },
+    {
+      "as_of": "2025-02-18",
+      "target": "2025-02-19",
+      "actual_return_pct": 0.2377,
+      "rationale": "The returns are somewhat volatile, with both positive and negative values. However, the last two returns are positive, which might suggest a slight upward trend. Given the variability, a moderate positive forecast of 15% seems reasonable.",
+      "forecasts_pct": {
+        "patrick": 0.15,
+        "flat": 0.0,
+        "momentum": 0.244496
+      }
+    },
+    {
+      "as_of": "2025-02-25",
+      "target": "2025-02-26",
+      "actual_return_pct": 0.013601,
+      "rationale": "The past returns show a general downward trend with negative values. The average of the past returns is -0.76%, suggesting a slight negative movement. However, for simplicity, I am forecasting a -0.5% return for the next session.",
+      "forecasts_pct": {
+        "patrick": -0.5,
+        "flat": 0.0,
+        "momentum": -0.467973
+      }
+    },
+    {
+      "as_of": "2025-03-04",
+      "target": "2025-03-05",
+      "actual_return_pct": 1.115928,
+      "rationale": "The past returns show a slight fluctuation around zero, with the last two days showing negative returns. Given the recent trend, a mild rebound is forecasted.",
+      "forecasts_pct": {
+        "patrick": -0.5,
+        "flat": 0.0,
+        "momentum": -1.223477
+      }
+    },
+    {
+      "as_of": "2025-03-11",
+      "target": "2025-03-12",
+      "actual_return_pct": 0.488687,
+      "rationale": "The past returns show a mix of positive and negative values, but overall, they are slightly negative. Given the recent trend, a forecast of zero change (-1.0%) seems reasonable.",
+      "forecasts_pct": {
+        "patrick": -1.0,
+        "flat": 0.0,
+        "momentum": -0.756782
+      }
+    },
+    {
+      "as_of": "2025-03-18",
+      "target": "2025-03-19",
+      "actual_return_pct": 1.079852,
+      "rationale": "The past returns are relatively balanced around zero, with no clear trend or pattern that would suggest a significant positive or negative movement in the next session.",
+      "forecasts_pct": {
+        "patrick": 0,
+        "flat": 0.0,
+        "momentum": -1.065352
+      }
+    },
+    {
+      "as_of": "2025-03-25",
+      "target": "2025-03-26",
+      "actual_return_pct": -1.115699,
+      "rationale": "The past returns are somewhat mixed, with two positive days and three positive days, but the last two returns are relatively small. Given this pattern, a moderate positive forecast seems reasonable, but not overly optimistic.",
+      "forecasts_pct": {
+        "patrick": 0.5,
+        "flat": 0.0,
+        "momentum": 0.157432
+      }
+    }
+  ]
+}

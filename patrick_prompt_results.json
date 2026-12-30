@@ -1,0 +1,247 @@
+{
+  "summary": {
+    "case_count": 9,
+    "current": {
+      "mae_usd": 1.4333,
+      "direction_correct_count": 5
+    },
+    "expectations": {
+      "mae_usd": 1.6667,
+      "direction_correct_count": 4
+    },
+    "flat": {
+      "mae_usd": 1.3333,
+      "direction_correct_count": 3
+    },
+    "expectations_closer": 2,
+    "current_closer": 3,
+    "equal_error": 4
+  },
+  "cases": [
+    {
+      "ticker": "MIRA",
+      "current": {
+        "ticker": "MIRA",
+        "forecast_usd": 51,
+        "rationale": "Given the information, the company MIRA has already launched its expected product in March, which is a month earlier than planned. This could potentially lead to positive market reaction, as early launches often indicate a company's readiness and capability to meet market demands. The closing prices have been increasing, from 47 to 49 to 50. Considering these trends and the positive event of the early launch, it is reasonable to forecast a further increase to 51 USD for the next closing price.",
+        "actual_usd": 52,
+        "flat_forecast_usd": 50,
+        "patrick_absolute_error_usd": 1,
+        "flat_absolute_error_usd": 2,
+        "patrick_direction_correct": true,
+        "flat_direction_correct": false
+      },
+      "expectations": {
+        "ticker": "MIRA",
+        "forecast_usd": 51,
+        "rationale": "The company launched its product earlier than expected, which could be seen as positive as it suggests the company is more agile and can respond to market demands faster. However, the market might also be concerned about the potential impact on the product's lifecycle or the possibility of reduced exclusivity. Given the trend of closing prices increasing over the last three days, and the positive aspect of the early launch, I forecast the next closing price to be $51. This is an optimistic projection based on the positive news, but it's important to note that the market's reaction could be mixed due to the early launch timing.",
+        "actual_usd": 52,
+        "flat_forecast_usd": 50,
+        "patrick_absolute_error_usd": 1,
+        "flat_absolute_error_usd": 2,
+        "patrick_direction_correct": true,
+        "flat_direction_correct": false
+      }
+    },
+    {
+      "ticker": "NOVA",
+      "current": {
+        "ticker": "NOVA",
+        "forecast_usd": 82,
+        "rationale": "Given the closing prices of $76, $78, and $80 over the past three days, there appears to be a positive trend in the stock price of NOVA. The mention of the launch happening in April, which matched public expectations, suggests that the market may have reacted positively to this news. Assuming the trend continues and the positive sentiment persists, a forecast of $82 for the next closing price seems reasonable.",
+        "actual_usd": 80,
+        "flat_forecast_usd": 80,
+        "patrick_absolute_error_usd": 2,
+        "flat_absolute_error_usd": 0,
+        "patrick_direction_correct": false,
+        "flat_direction_correct": true
+      },
+      "expectations": {
+        "ticker": "NOVA",
+        "forecast_usd": 81,
+        "rationale": "Given the closing prices of $76, $78, and $80 over the last three days, the trend shows a steady increase. The launch in April, which matched public expectations, suggests that the market was already anticipating a positive outcome. Therefore, it's reasonable to forecast a further increase to $81, continuing the upward trend and aligning with the expectations set by the successful launch.",
+        "actual_usd": 80,
+        "flat_forecast_usd": 80,
+        "patrick_absolute_error_usd": 1,
+        "flat_absolute_error_usd": 0,
+        "patrick_direction_correct": false,
+        "flat_direction_correct": true
+      }
+    },
+    {
+      "ticker": "ORIN",
+      "current": {
+        "ticker": "ORIN",
+        "forecast_usd": 47,
+        "rationale": "Given that the launch of the product or service occurred in June, which is two months later than expected in April, this could indicate a positive development for the company. Typically, delayed launches can be seen as a cautious approach to ensure quality and thoroughness, which can be viewed favorably by investors. Additionally, the positive trend in closing prices from 44 to 46 USD suggests an upward momentum. Therefore, it's reasonable to forecast a further increase to 47 USD for the next closing price.",
+        "actual_usd": 44,
+        "flat_forecast_usd": 46,
+        "patrick_absolute_error_usd": 3,
+        "flat_absolute_error_usd": 2,
+        "patrick_direction_correct": false,
+        "flat_direction_correct": false
+      },
+      "expectations": {
+        "ticker": "ORIN",
+        "forecast_usd": 47,
+        "rationale": "Given that the launch of the product or service went ahead in June, which is later than the analysts' expectations in April, it suggests that the company might have faced some delays or challenges. However, the closing prices have been steadily increasing, moving from $44 to $46. This trend indicates positive market sentiment. Considering the delay, the market might be expecting some positive news or performance from the launch, which could push the price higher. A forecast of $47 seems reasonable, as it reflects the upward trend while accounting for the potential positive impact of the delayed launch.",
+        "actual_usd": 44,
+        "flat_forecast_usd": 46,
+        "patrick_absolute_error_usd": 3,
+        "flat_absolute_error_usd": 2,
+        "patrick_direction_correct": false,
+        "flat_direction_correct": false
+      }
+    },
+    {
+      "ticker": "PAVE",
+      "current": {
+        "ticker": "PAVE",
+        "forecast_usd": 25.5,
+        "rationale": "Given that the inspection passed on schedule and analysts had already expected approval, there is likely no significant positive or negative impact on the stock price. The recent closing prices of 23, 24, and 25 USD suggest a stable trend. A moderate increase to 25.5 USD seems reasonable, reflecting the status quo without any major changes in the market expectations.",
+        "actual_usd": 25,
+        "flat_forecast_usd": 25,
+        "patrick_absolute_error_usd": 0.5,
+        "flat_absolute_error_usd": 0,
+        "patrick_direction_correct": false,
+        "flat_direction_correct": true
+      },
+      "expectations": {
+        "ticker": "PAVE",
+        "forecast_usd": 26,
+        "rationale": "Given that the inspection passed on schedule and analysts had already expected approval, there is likely no significant positive or negative surprise. The previous closing prices of 23, 24, and 25 suggest a steady trend. A modest increase to 26 USD is a reasonable forecast, reflecting the expected positive outcome without a strong market reaction.",
+        "actual_usd": 25,
+        "flat_forecast_usd": 25,
+        "patrick_absolute_error_usd": 1,
+        "flat_absolute_error_usd": 0,
+        "patrick_direction_correct": false,
+        "flat_direction_correct": true
+      }
+    },
+    {
+      "ticker": "QUAY",
+      "current": {
+        "ticker": "QUAY",
+        "forecast_usd": 58.5,
+        "rationale": "Given the reported 8% growth, which is below the analysts' expected 12%, it suggests a slight disappointment in the market. The closing prices for the last three days have been 58, 59, and 60 USD. Considering the downward trend in expectations, the next closing price might be slightly lower than the recent average. Thus, a forecast of 58.5 USD seems reasonable.",
+        "actual_usd": 57,
+        "flat_forecast_usd": 60,
+        "patrick_absolute_error_usd": 1.5,
+        "flat_absolute_error_usd": 3,
+        "patrick_direction_correct": true,
+        "flat_direction_correct": false
+      },
+      "expectations": {
+        "ticker": "QUAY",
+        "forecast_usd": 61,
+        "rationale": "The company reported 8% growth, which is below the analysts' expectations of 12%. This suggests some disappointment in the market, but the closing prices have been trending upwards over the last three days. Given the upward trend and the fact that the growth is not entirely negative, the next closing price might be slightly lower than the recent trend but still positive. A forecast of $61 seems reasonable, reflecting the mixed sentiment but leaning slightly positive due to the recent upward movement.",
+        "actual_usd": 57,
+        "flat_forecast_usd": 60,
+        "patrick_absolute_error_usd": 4,
+        "flat_absolute_error_usd": 3,
+        "patrick_direction_correct": false,
+        "flat_direction_correct": false
+      }
+    },
+    {
+      "ticker": "RILL",
+      "current": {
+        "ticker": "RILL",
+        "forecast_usd": 88.1,
+        "rationale": "Given the guidance cut of 3% instead of the expected 10%, this suggests a weaker-than-expected performance. The recent closing prices have been in a downward trend, decreasing from 91 to 89. Considering the negative sentiment and the reduction in guidance, a further decline is likely. A simple linear extrapolation from the last two days' closing prices (90 and 89) would suggest a price of 88.5, but given the unexpected cut, I've adjusted it slightly lower to 88.1.",
+        "actual_usd": 91,
+        "flat_forecast_usd": 89,
+        "patrick_absolute_error_usd": 2.9000000000000057,
+        "flat_absolute_error_usd": 2,
+        "patrick_direction_correct": false,
+        "flat_direction_correct": false
+      },
+      "expectations": {
+        "ticker": "RILL",
+        "forecast_usd": 87,
+        "rationale": "Given the guidance cut of 3% instead of the expected 10%, the market may react negatively. The stock has been trending downward, closing at 89 USD, which is a 2% decrease from the initial close of 91 USD. Considering the underwhelming guidance, it's reasonable to forecast a further decline. A 5% drop from the last close of 89 USD would put the next closing price at 85.1 USD, but given the trend, I'm adjusting it to 87 USD to account for potential selling pressure.",
+        "actual_usd": 91,
+        "flat_forecast_usd": 89,
+        "patrick_absolute_error_usd": 4,
+        "flat_absolute_error_usd": 2,
+        "patrick_direction_correct": false,
+        "flat_direction_correct": false
+      }
+    },
+    {
+      "ticker": "SOLA",
+      "current": {
+        "ticker": "SOLA",
+        "forecast_usd": 65,
+        "rationale": "Given that the closing prices for SOLA have been consistently at $65 for the past three days, and there is no prior expectation or additional information to suggest a change in the price, it is reasonable to forecast that the next closing price will also be $65. The new contract mentioned in the trade blog does not provide enough context to predict a change in the price without more specific details about its impact on the company's stock.",
+        "actual_usd": 65,
+        "flat_forecast_usd": 65,
+        "patrick_absolute_error_usd": 0,
+        "flat_absolute_error_usd": 0,
+        "patrick_direction_correct": true,
+        "flat_direction_correct": true
+      },
+      "expectations": {
+        "ticker": "SOLA",
+        "forecast_usd": 65,
+        "rationale": "The closing prices for SOLA have been consistently at $65 for the past three days. Given the lack of any prior expectations or significant news, it is reasonable to predict that the next closing price will remain at $65. The new contract mentioned in the trade blog does not provide enough context or information to suggest a change in the price trend. Therefore, the forecast remains unchanged based on the historical data provided.",
+        "actual_usd": 65,
+        "flat_forecast_usd": 65,
+        "patrick_absolute_error_usd": 0,
+        "flat_absolute_error_usd": 0,
+        "patrick_direction_correct": true,
+        "flat_direction_correct": true
+      }
+    },
+    {
+      "ticker": "TERN",
+      "current": {
+        "ticker": "TERN",
+        "forecast_usd": 38,
+        "rationale": "Given that the initial capacity was only half of the expected level, this suggests that the company may face challenges in meeting demand and could potentially impact the stock price negatively. The launch coming early might also indicate some uncertainty or risk, which could further depress the stock price. Considering the recent closing prices of 38, 39, and 40 USD, and the negative outlook from the report, it's reasonable to forecast a price of 38 USD for the next closing, as it aligns with the current trend and the negative news.",
+        "actual_usd": 39,
+        "flat_forecast_usd": 40,
+        "patrick_absolute_error_usd": 1,
+        "flat_absolute_error_usd": 1,
+        "patrick_direction_correct": true,
+        "flat_direction_correct": false
+      },
+      "expectations": {
+        "ticker": "TERN",
+        "forecast_usd": 39,
+        "rationale": "The initial capacity being half of the expected level suggests that the market might have overestimated the company's capabilities or the demand for the product. However, the launch coming early could be seen as a positive sign, indicating that the company is proactive and might have better planning in the future. Given the recent trend of closing prices at 38, 39, and 40 USD, and considering the mixed signals from the report, a forecast of 39 USD seems reasonable. This price aligns with the current closing price and slightly accounts for the potential disappointment in capacity.",
+        "actual_usd": 39,
+        "flat_forecast_usd": 40,
+        "patrick_absolute_error_usd": 0,
+        "flat_absolute_error_usd": 1,
+        "patrick_direction_correct": true,
+        "flat_direction_correct": false
+      }
+    },
+    {
+      "ticker": "VANTA",
+      "current": {
+        "ticker": "VANTA",
+        "forecast_usd": 73,
+        "rationale": "Given the company's announcement of a deal with a new distributor, which was unexpected by analysts, it suggests positive news for the company. This could lead to an increase in the stock price. The recent closing prices have been on an upward trend (70, 71, 72), and considering the positive news, a forecast of 73 seems reasonable.",
+        "actual_usd": 74,
+        "flat_forecast_usd": 72,
+        "patrick_absolute_error_usd": 1,
+        "flat_absolute_error_usd": 2,
+        "patrick_direction_correct": true,
+        "flat_direction_correct": false
+      },
+      "expectations": {
+        "ticker": "VANTA",
+        "forecast_usd": 75,
+        "rationale": "The company's announcement of a deal with a new distributor is positive news, which could potentially increase the company's revenue and market share. Since analysts did not expect such a deal, the market might react positively, leading to an increase in the stock price. Given the recent trend of closing prices at 70, 71, and 72 USD, and considering the positive impact of the deal, a forecast of 75 USD seems reasonable. However, the exact magnitude of the increase is uncertain without more market expectations or historical data on similar events.",
+        "actual_usd": 74,
+        "flat_forecast_usd": 72,
+        "patrick_absolute_error_usd": 1,
+        "flat_absolute_error_usd": 2,
+        "patrick_direction_correct": true,
+        "flat_direction_correct": false
+      }
+    }
+  ]
+}

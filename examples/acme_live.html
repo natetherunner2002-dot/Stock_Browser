@@ -1,0 +1,27 @@
+<!doctype html><meta charset=utf-8><title>ACME agent replay</title><style>
+body{background:#101829;color:#edf5ff;font:17px system-ui;max-width:850px;margin:7vh auto;padding:20px}button,input{font:inherit}button{padding:8px 16px}#team{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0}.agent{background:#1c2940;border:2px solid transparent;border-radius:16px;padding:16px;text-align:center}.active{border-color:#88ddff}.icon{font-size:34px;display:block}.mail{position:fixed;pointer-events:none;font-size:28px}#caption{min-height:3em}small{display:block;color:#b0c8de}
+.agent[data-tone=blue]{border-color:#70bcff}.agent[data-tone=amber]{border-color:#ffc768}.agent[data-tone=green]{border-color:#62e8a0}.agent[data-tone=red]{border-color:#ff808d}.agent[data-tone=white]{border-color:white}</style><h1>Agent Towers · ACME replay</h1><button id=b>Run offline test</button><div id=team></div><p id=caption role=status></p><script>
+const names=['Cameron','Dillon','Patrick','Matthew','Clayton','Taylor'], cards={};
+const team=document.querySelector('#team'), caption=document.querySelector('#caption'), play=document.querySelector('#b');
+for(const name of names){const el=document.createElement('div');el.className='agent';el.innerHTML='<span class="icon">😴</span><strong>'+name+'</strong><small>Waiting</small>';team.append(el);cards[name]=el}
+function show(name,icon,state){const el=cards[name];el.classList.add('active');delete el.dataset.tone;if(state==='Researching'||state==='Sending research')el.dataset.tone='blue';else if(state.includes('evidence flagged'))el.dataset.tone='amber';else if(state.startsWith('Direction correct'))el.dataset.tone='green';else if(state.startsWith('Direction missed'))el.dataset.tone='red';else if(state==='Simulated buy')el.dataset.tone='white';else if(state.startsWith('Trade closed'))el.dataset.tone=state.includes('P&L +0 USD')?'white':state.includes('P&L -')?'red':'green';el.querySelector('.icon').textContent=icon;el.querySelector('small').textContent=state}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function send(from,to){const a=cards[from].getBoundingClientRect(),b=cards[to].getBoundingClientRect(),el=document.createElement('span');el.className='mail';el.textContent='✉️';el.style.left=a.x+a.width/2+'px';el.style.top=a.y+a.height/2+'px';document.body.append(el);if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.remove();return}el.animate([{transform:'translate(0,0)'},{transform:'translate('+(b.x+b.width/2-a.x-a.width/2)+'px,'+(b.y+b.height/2-a.y-a.height/2)+'px)'}],650).finished.then(()=>el.remove())}
+play.onclick=()=>{
+ play.disabled=true;
+ for(const name of names){show(name,'😴','Waiting');cards[name].classList.remove('active')}
+ let warning='';
+ const stream=new EventSource('/events');
+ function finish(message){stream.close();play.disabled=false;caption.textContent=message+(warning?' '+warning:'')}
+ stream.addEventListener('stage',e=>{
+  const [name,icon,status,detail,...recipients]=JSON.parse(e.data);
+  for(const el of Object.values(cards))el.classList.remove('active');
+  show(name,icon,status);caption.textContent=detail;
+  recipients.forEach(to=>send(name,to))
+ });
+ stream.addEventListener('notice',e=>{warning=JSON.parse(e.data)});
+ stream.addEventListener('done',()=>finish('ACME test complete.'));
+ stream.onerror=()=>finish('The test stream disconnected.');
+};
+</script>
+
