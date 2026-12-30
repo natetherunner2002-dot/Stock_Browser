@@ -1,0 +1,762 @@
+{
+ "day": "2026-12-30",
+ "tasks": [
+  {
+   "id": "triage-LEN-1",
+   "kind": "triage",
+   "ticker": "LEN",
+   "priority": 12,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Dillon.json",
+    "summary": "no single-stock headlines since the last close"
+   }
+  },
+  {
+   "id": "triage-LEN-2",
+   "kind": "triage",
+   "ticker": "LEN",
+   "priority": 12,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Clayton.json",
+    "summary": "$63.29: +0.6% over 5 days, -23.1% over 20, -11.4% vs its 20-day average, moves about 2.0% a day"
+   }
+  },
+  {
+   "id": "triage-LEN-3",
+   "kind": "triage",
+   "ticker": "LEN",
+   "priority": 12,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-NVR-4",
+   "kind": "triage",
+   "ticker": "NVR",
+   "priority": 11,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Dillon.json",
+    "summary": "no single-stock headlines since the last close"
+   }
+  },
+  {
+   "id": "triage-NVR-5",
+   "kind": "triage",
+   "ticker": "NVR",
+   "priority": 11,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Clayton.json",
+    "summary": "$4766.86: -1.2% over 5 days, -18.8% over 20, -8.3% vs its 20-day average, moves about 1.5% a day"
+   }
+  },
+  {
+   "id": "triage-NVR-6",
+   "kind": "triage",
+   "ticker": "NVR",
+   "priority": 11,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-BAC-7",
+   "kind": "triage",
+   "ticker": "BAC",
+   "priority": 10,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Dillon.json",
+    "summary": "4 headline(s), real news (stake): Bank of America Survey on Hedge Fund Holdings. A survey conducted by Bank of America indicates that the average investor has r"
+   }
+  },
+  {
+   "id": "triage-BAC-8",
+   "kind": "triage",
+   "ticker": "BAC",
+   "priority": 10,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Clayton.json",
+    "summary": "$47.18: +0.6% over 5 days, -2.2% over 20, +1.6% vs its 20-day average, moves about 0.9% a day"
+   }
+  },
+  {
+   "id": "triage-BAC-9",
+   "kind": "triage",
+   "ticker": "BAC",
+   "priority": 10,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-VTRS-10",
+   "kind": "triage",
+   "ticker": "VTRS",
+   "priority": 9,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Dillon.json",
+    "summary": "1 headline(s), nothing that usually moves a stock: Viatris Inc. Recalls Levalbuterol Inhalation Solution. Viatris Inc. has issued a recall for Levalbuterol Inha"
+   }
+  },
+  {
+   "id": "triage-VTRS-11",
+   "kind": "triage",
+   "ticker": "VTRS",
+   "priority": 9,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Clayton.json",
+    "summary": "$19.29: -1.5% over 5 days, -4.6% over 20, -1.9% vs its 20-day average, moves about 1.4% a day"
+   }
+  },
+  {
+   "id": "triage-VTRS-12",
+   "kind": "triage",
+   "ticker": "VTRS",
+   "priority": 9,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-LMT-13",
+   "kind": "triage",
+   "ticker": "LMT",
+   "priority": 8,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Dillon.json",
+    "summary": "1 headline(s), real news (contract): Lockheed Martin Awarded $69.8 Million US Army Contract for AH-64 Apache Support. Lockheed Martin has secured a $69.8 millio"
+   }
+  },
+  {
+   "id": "triage-LMT-14",
+   "kind": "triage",
+   "ticker": "LMT",
+   "priority": 8,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Clayton.json",
+    "summary": "$627.59: +2.9% over 5 days, +3.4% over 20, +2.7% vs its 20-day average, moves about 1.2% a day"
+   }
+  },
+  {
+   "id": "triage-LMT-15",
+   "kind": "triage",
+   "ticker": "LMT",
+   "priority": 8,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-RTX-16",
+   "kind": "triage",
+   "ticker": "RTX",
+   "priority": 7,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Dillon.json",
+    "summary": "1 headline(s), real news (contract): RTX's Raytheon Awarded Contract Worth Up to $137.4 Million. RTX Corporation's Raytheon segment has been awarded a defense c"
+   }
+  },
+  {
+   "id": "triage-RTX-17",
+   "kind": "triage",
+   "ticker": "RTX",
+   "priority": 7,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Clayton.json",
+    "summary": "$208.97: +1.7% over 5 days, +5.0% over 20, +2.2% vs its 20-day average, moves about 1.0% a day"
+   }
+  },
+  {
+   "id": "triage-RTX-18",
+   "kind": "triage",
+   "ticker": "RTX",
+   "priority": 7,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-PANW-19",
+   "kind": "triage",
+   "ticker": "PANW",
+   "priority": 6,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Dillon.json",
+    "summary": "1 headline(s), real news (downgrades): StoneX Downgrades Palo Alto Networks to Hold. StoneX has downgraded its rating for Palo Alto Networks, Inc. from Buy to H"
+   }
+  },
+  {
+   "id": "triage-PANW-20",
+   "kind": "triage",
+   "ticker": "PANW",
+   "priority": 6,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Clayton.json",
+    "summary": "$507.63: +3.0% over 5 days, +25.7% over 20, +9.6% vs its 20-day average, moves about 2.5% a day"
+   }
+  },
+  {
+   "id": "triage-PANW-21",
+   "kind": "triage",
+   "ticker": "PANW",
+   "priority": 6,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-BSX-22",
+   "kind": "triage",
+   "ticker": "BSX",
+   "priority": 5,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Dillon.json",
+    "summary": "1 headline(s), nothing that usually moves a stock: Boston Scientific Recalls Certain WATCHMAN FLX Left Atrial Appendage Closure Devices. Boston Scientific has i"
+   }
+  },
+  {
+   "id": "triage-BSX-23",
+   "kind": "triage",
+   "ticker": "BSX",
+   "priority": 5,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Clayton.json",
+    "summary": "$46.02: +1.1% over 5 days, +2.8% over 20, +2.1% vs its 20-day average, moves about 1.2% a day"
+   }
+  },
+  {
+   "id": "triage-BSX-24",
+   "kind": "triage",
+   "ticker": "BSX",
+   "priority": 5,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-SPGI-25",
+   "kind": "triage",
+   "ticker": "SPGI",
+   "priority": 4,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Dillon.json",
+    "summary": "2 headline(s), nothing that usually moves a stock: S&P Global Surpasses 2025 Office and Travel Sustainability Targets. S&P Global Inc. has successfully exceeded"
+   }
+  },
+  {
+   "id": "triage-SPGI-26",
+   "kind": "triage",
+   "ticker": "SPGI",
+   "priority": 4,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Clayton.json",
+    "summary": "$471.13: +1.2% over 5 days, +1.9% over 20, +1.6% vs its 20-day average, moves about 1.1% a day"
+   }
+  },
+  {
+   "id": "triage-SPGI-27",
+   "kind": "triage",
+   "ticker": "SPGI",
+   "priority": 4,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-GL-28",
+   "kind": "triage",
+   "ticker": "GL",
+   "priority": 3,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Dillon.json",
+    "summary": "1 headline(s), nothing that usually moves a stock: Globe Life Inc. Appoints Dolores Skarjune as Chief Operations Officer. Globe Life Inc. has announced the appo"
+   }
+  },
+  {
+   "id": "triage-GL-29",
+   "kind": "triage",
+   "ticker": "GL",
+   "priority": 3,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Clayton.json",
+    "summary": "$142.95: +1.8% over 5 days, -7.7% over 20, -2.3% vs its 20-day average, moves about 1.0% a day"
+   }
+  },
+  {
+   "id": "triage-GL-30",
+   "kind": "triage",
+   "ticker": "GL",
+   "priority": 3,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-PFE-31",
+   "kind": "triage",
+   "ticker": "PFE",
+   "priority": 2,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Dillon.json",
+    "summary": "1 headline(s), nothing that usually moves a stock: Pfizer Partners with PAHO, Argentina, and Sinergium for Regional Vaccine Production. Pfizer has joined a coll"
+   }
+  },
+  {
+   "id": "triage-PFE-32",
+   "kind": "triage",
+   "ticker": "PFE",
+   "priority": 2,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Clayton.json",
+    "summary": "$26.67: +2.2% over 5 days, -6.6% over 20, -2.4% vs its 20-day average, moves about 1.3% a day"
+   }
+  },
+  {
+   "id": "triage-PFE-33",
+   "kind": "triage",
+   "ticker": "PFE",
+   "priority": 2,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "triage-MTB-34",
+   "kind": "triage",
+   "ticker": "MTB",
+   "priority": 1,
+   "run": "morning",
+   "status": "done",
+   "owner": "Dillon",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Dillon",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Dillon.json",
+    "summary": "1 headline(s), nothing that usually moves a stock: Citigroup Adjusts Price Target on M&T Bank to $210 From $230. Citigroup has revised its price target for M&T "
+   }
+  },
+  {
+   "id": "triage-MTB-35",
+   "kind": "triage",
+   "ticker": "MTB",
+   "priority": 1,
+   "run": "morning",
+   "status": "done",
+   "owner": "Clayton",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Clayton",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Clayton.json",
+    "summary": "$191.38: +1.8% over 5 days, -9.9% over 20, -2.1% vs its 20-day average, moves about 1.1% a day"
+   }
+  },
+  {
+   "id": "triage-MTB-36",
+   "kind": "triage",
+   "ticker": "MTB",
+   "priority": 1,
+   "run": "morning",
+   "status": "done",
+   "owner": "Setups",
+   "blocked_by": [],
+   "created_at": "2026-12-30T12:59:21Z",
+   "notes": [],
+   "checker": "Setups",
+   "claimed_at": "2026-12-30T12:59:21Z",
+   "done_at": "2026-12-30T12:59:21Z",
+   "result": {
+    "file": "2026-12-30-morning-Setups.json",
+    "summary": "no tested setup"
+   }
+  },
+  {
+   "id": "council-BAC-37",
+   "kind": "council",
+   "ticker": "BAC",
+   "priority": 10,
+   "run": "morning",
+   "status": "done",
+   "owner": "Council",
+   "blocked_by": [
+    "triage-BAC-7",
+    "triage-BAC-8",
+    "triage-BAC-9"
+   ],
+   "created_at": "2026-12-30T12:59:30Z",
+   "notes": [],
+   "lane": "news",
+   "why": "real news: stake",
+   "done_at": "2026-12-30T13:01:11Z",
+   "result": {
+    "run_id": "BAC-2026-12-29-20261230T125932Z",
+    "voted": true,
+    "trade": true
+   }
+  },
+  {
+   "id": "council-LMT-38",
+   "kind": "council",
+   "ticker": "LMT",
+   "priority": 10,
+   "run": "morning",
+   "status": "done",
+   "owner": "Council",
+   "blocked_by": [
+    "triage-LMT-13",
+    "triage-LMT-14",
+    "triage-LMT-15"
+   ],
+   "created_at": "2026-12-30T12:59:30Z",
+   "notes": [],
+   "lane": "news",
+   "why": "real news: contract",
+   "done_at": "2026-12-30T13:02:40Z",
+   "result": {
+    "run_id": "LMT-2026-12-29-20261230T130111Z",
+    "voted": true,
+    "trade": true
+   }
+  },
+  {
+   "id": "council-RTX-39",
+   "kind": "council",
+   "ticker": "RTX",
+   "priority": 10,
+   "run": "morning",
+   "status": "done",
+   "owner": "Council",
+   "blocked_by": [
+    "triage-RTX-16",
+    "triage-RTX-17",
+    "triage-RTX-18"
+   ],
+   "created_at": "2026-12-30T12:59:30Z",
+   "notes": [],
+   "lane": "news",
+   "why": "real news: contract",
+   "done_at": "2026-12-30T13:04:09Z",
+   "result": {
+    "run_id": "RTX-2026-12-29-20261230T130240Z",
+    "voted": true,
+    "trade": true
+   }
+  }
+ ],
+ "as_of": "2026-12-29"
+}

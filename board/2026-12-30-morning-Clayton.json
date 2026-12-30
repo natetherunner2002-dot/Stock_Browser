@@ -1,0 +1,86 @@
+{
+ "LEN": {
+  "r5": 0.62,
+  "r20": -23.12,
+  "avg_move": 1.96,
+  "vs_sma20": -11.36,
+  "text": "$63.29: +0.6% over 5 days, -23.1% over 20, -11.4% vs its 20-day average, moves about 2.0% a day"
+ },
+ "NVR": {
+  "r5": -1.2,
+  "r20": -18.77,
+  "avg_move": 1.54,
+  "vs_sma20": -8.31,
+  "text": "$4766.86: -1.2% over 5 days, -18.8% over 20, -8.3% vs its 20-day average, moves about 1.5% a day"
+ },
+ "BAC": {
+  "r5": 0.58,
+  "r20": -2.24,
+  "avg_move": 0.95,
+  "vs_sma20": 1.6,
+  "text": "$47.18: +0.6% over 5 days, -2.2% over 20, +1.6% vs its 20-day average, moves about 0.9% a day"
+ },
+ "VTRS": {
+  "r5": -1.53,
+  "r20": -4.6,
+  "avg_move": 1.41,
+  "vs_sma20": -1.88,
+  "text": "$19.29: -1.5% over 5 days, -4.6% over 20, -1.9% vs its 20-day average, moves about 1.4% a day"
+ },
+ "LMT": {
+  "r5": 2.86,
+  "r20": 3.41,
+  "avg_move": 1.18,
+  "vs_sma20": 2.67,
+  "text": "$627.59: +2.9% over 5 days, +3.4% over 20, +2.7% vs its 20-day average, moves about 1.2% a day"
+ },
+ "RTX": {
+  "r5": 1.68,
+  "r20": 5.03,
+  "avg_move": 1.03,
+  "vs_sma20": 2.17,
+  "text": "$208.97: +1.7% over 5 days, +5.0% over 20, +2.2% vs its 20-day average, moves about 1.0% a day"
+ },
+ "PANW": {
+  "r5": 2.99,
+  "r20": 25.73,
+  "avg_move": 2.54,
+  "vs_sma20": 9.64,
+  "text": "$507.63: +3.0% over 5 days, +25.7% over 20, +9.6% vs its 20-day average, moves about 2.5% a day"
+ },
+ "BSX": {
+  "r5": 1.05,
+  "r20": 2.79,
+  "avg_move": 1.18,
+  "vs_sma20": 2.12,
+  "text": "$46.02: +1.1% over 5 days, +2.8% over 20, +2.1% vs its 20-day average, moves about 1.2% a day"
+ },
+ "SPGI": {
+  "r5": 1.19,
+  "r20": 1.93,
+  "avg_move": 1.14,
+  "vs_sma20": 1.64,
+  "text": "$471.13: +1.2% over 5 days, +1.9% over 20, +1.6% vs its 20-day average, moves about 1.1% a day"
+ },
+ "GL": {
+  "r5": 1.79,
+  "r20": -7.67,
+  "avg_move": 0.96,
+  "vs_sma20": -2.33,
+  "text": "$142.95: +1.8% over 5 days, -7.7% over 20, -2.3% vs its 20-day average, moves about 1.0% a day"
+ },
+ "PFE": {
+  "r5": 2.22,
+  "r20": -6.62,
+  "avg_move": 1.27,
+  "vs_sma20": -2.42,
+  "text": "$26.67: +2.2% over 5 days, -6.6% over 20, -2.4% vs its 20-day average, moves about 1.3% a day"
+ },
+ "MTB": {
+  "r5": 1.77,
+  "r20": -9.86,
+  "avg_move": 1.07,
+  "vs_sma20": -2.05,
+  "text": "$191.38: +1.8% over 5 days, -9.9% over 20, -2.1% vs its 20-day average, moves about 1.1% a day"
+ }
+}

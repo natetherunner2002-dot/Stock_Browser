@@ -1,0 +1,82 @@
+{
+ "LEN": {
+  "news": false,
+  "headlines": 0,
+  "words": [],
+  "text": "no single-stock headlines since the last close"
+ },
+ "NVR": {
+  "news": false,
+  "headlines": 0,
+  "words": [],
+  "text": "no single-stock headlines since the last close"
+ },
+ "BAC": {
+  "news": true,
+  "headlines": 4,
+  "words": [
+   "stake"
+  ],
+  "text": "4 headline(s), real news (stake): Bank of America Survey on Hedge Fund Holdings. A survey conducted by Bank of America indicates that the average investor has reduced the number of hedge funds h"
+ },
+ "VTRS": {
+  "news": false,
+  "headlines": 1,
+  "words": [],
+  "text": "1 headline(s), nothing that usually moves a stock: Viatris Inc. Recalls Levalbuterol Inhalation Solution. Viatris Inc. has issued a recall for Levalbuterol Inhalation Solu"
+ },
+ "LMT": {
+  "news": true,
+  "headlines": 1,
+  "words": [
+   "contract"
+  ],
+  "text": "1 headline(s), real news (contract): Lockheed Martin Awarded $69.8 Million US Army Contract for AH-64 Apache Support. Lockheed Martin has secured a $69.8 million contract modification from the U.S."
+ },
+ "RTX": {
+  "news": true,
+  "headlines": 1,
+  "words": [
+   "contract"
+  ],
+  "text": "1 headline(s), real news (contract): RTX's Raytheon Awarded Contract Worth Up to $137.4 Million. RTX Corporation's Raytheon segment has been awarded a defense contract valued at up to $137.4 millio"
+ },
+ "PANW": {
+  "news": true,
+  "headlines": 1,
+  "words": [
+   "downgrades"
+  ],
+  "text": "1 headline(s), real news (downgrades): StoneX Downgrades Palo Alto Networks to Hold. StoneX has downgraded its rating for Palo Alto Networks, Inc. from Buy to Hold."
+ },
+ "BSX": {
+  "news": false,
+  "headlines": 1,
+  "words": [],
+  "text": "1 headline(s), nothing that usually moves a stock: Boston Scientific Recalls Certain WATCHMAN FLX Left Atrial Appendage Closure Devices. Boston Scientific has initiated a "
+ },
+ "SPGI": {
+  "news": false,
+  "headlines": 2,
+  "words": [],
+  "text": "2 headline(s), nothing that usually moves a stock: S&P Global Surpasses 2025 Office and Travel Sustainability Targets. S&P Global Inc. has successfully exceeded its establ"
+ },
+ "GL": {
+  "news": false,
+  "headlines": 1,
+  "words": [],
+  "text": "1 headline(s), nothing that usually moves a stock: Globe Life Inc. Appoints Dolores Skarjune as Chief Operations Officer. Globe Life Inc. has announced the appointment of "
+ },
+ "PFE": {
+  "news": false,
+  "headlines": 1,
+  "words": [],
+  "text": "1 headline(s), nothing that usually moves a stock: Pfizer Partners with PAHO, Argentina, and Sinergium for Regional Vaccine Production. Pfizer has joined a collaborative i"
+ },
+ "MTB": {
+  "news": false,
+  "headlines": 1,
+  "words": [],
+  "text": "1 headline(s), nothing that usually moves a stock: Citigroup Adjusts Price Target on M&T Bank to $210 From $230. Citigroup has revised its price target for M&T Bank Corpor"
+ }
+}

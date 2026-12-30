@@ -1,0 +1,360 @@
+{
+ "day": "2026-12-30",
+ "ran_at": "2026-12-30T12:56:12+00:00",
+ "settled": [
+  {
+   "ticker": "APO",
+   "run_id": "APO-2026-12-28-20261229T130224Z",
+   "trade": true,
+   "outcome": {
+    "ticker": "APO",
+    "entry_usd": 118.0,
+    "close_usd": 116.78,
+    "return_pct": -1.03,
+    "benchmark_return_pct": -0.328,
+    "excess_return_pct": -0.7,
+    "events_after": [],
+    "alpaca_paper": {
+     "status": "closed",
+     "qty": "0.4237",
+     "entry_price": "118.006",
+     "exit_price": "116.584",
+     "pnl_usd": -0.6025014
+    },
+    "open_usd": 117.55,
+    "proposed_trade_pnl_usd": -0.33,
+    "trade_return_pct": -0.66,
+    "taylor_pnl_usd": -0.33,
+    "date": "2026-12-29"
+   },
+   "scores": {
+    "Clayton": {
+     "actual_direction": "down",
+     "direction_correct": false,
+     "forecast_error_usd": 1.22,
+     "return_error_pct": 1.13,
+     "brier": 0.2209,
+     "vote": "no",
+     "vote_correct": true
+    },
+    "Patrick": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.2116
+    },
+    "Matthew": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.2209
+    }
+   }
+  },
+  {
+   "ticker": "CVX",
+   "run_id": "CVX-2026-12-28-20261229T130356Z",
+   "trade": true,
+   "outcome": {
+    "ticker": "CVX",
+    "entry_usd": 213.21,
+    "close_usd": 215.17,
+    "return_pct": 0.92,
+    "benchmark_return_pct": -0.328,
+    "excess_return_pct": 1.25,
+    "events_after": [],
+    "alpaca_paper": {
+     "status": "closed",
+     "qty": "0.2345",
+     "entry_price": "214.27",
+     "exit_price": "215.052",
+     "pnl_usd": 0.183379
+    },
+    "open_usd": 214.28,
+    "proposed_trade_pnl_usd": 0.21,
+    "trade_return_pct": 0.42,
+    "taylor_pnl_usd": 0.21,
+    "date": "2026-12-29"
+   },
+   "scores": {
+    "Clayton": {
+     "actual_direction": "up",
+     "direction_correct": true,
+     "forecast_error_usd": -1.96,
+     "return_error_pct": -0.82,
+     "brier": 0.2916,
+     "vote": "yes",
+     "vote_correct": true
+    },
+    "Patrick": {
+     "vote": "no",
+     "trade_profitable": true,
+     "vote_correct": false,
+     "brier": 0.2809
+    },
+    "Matthew": {
+     "vote": "no",
+     "trade_profitable": true,
+     "vote_correct": false,
+     "brier": 0.2916
+    }
+   }
+  },
+  {
+   "ticker": "MS",
+   "run_id": "MS-2026-12-28-20261229T130047Z",
+   "trade": true,
+   "outcome": {
+    "ticker": "MS",
+    "entry_usd": 167.9,
+    "close_usd": 166.83,
+    "return_pct": -0.64,
+    "benchmark_return_pct": -0.328,
+    "excess_return_pct": -0.31,
+    "events_after": [],
+    "alpaca_paper": {
+     "status": "closed",
+     "qty": "0.2977",
+     "entry_price": "168.14",
+     "exit_price": "167.136",
+     "pnl_usd": -0.2988908
+    },
+    "open_usd": 167.99,
+    "proposed_trade_pnl_usd": -0.35,
+    "trade_return_pct": -0.69,
+    "taylor_pnl_usd": -0.35,
+    "date": "2026-12-29"
+   },
+   "scores": {
+    "Clayton": {
+     "actual_direction": "down",
+     "direction_correct": false,
+     "forecast_error_usd": 1.07,
+     "return_error_pct": 0.73,
+     "brier": 0.2209,
+     "vote": "no",
+     "vote_correct": true
+    },
+    "Patrick": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.2209
+    },
+    "Matthew": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.2209
+    }
+   }
+  }
+ ],
+ "decided": [
+  {
+   "ticker": "BAC",
+   "run_id": "BAC-2026-12-29-20261230T125932Z",
+   "as_of": "2026-12-29",
+   "proposal": {
+    "symbol": "BAC",
+    "side": "BUY",
+    "qty": 1.0597,
+    "entry_usd": 47.18,
+    "horizon": "next session close",
+    "why": "research is neutral, so following Clayton's stats (up)",
+    "stop_loss_pct": 5.0,
+    "hold_days": 1,
+    "size_usd": 50.0,
+    "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 46% on average)",
+    "limit_slack_pct": 1.0,
+    "approved_by": "starter"
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (30% confident): Only a stats call that abstained (p=0.45), with no confirmed catalyst and no tested setup; stats-only calls lost money in the backtest. Too thin to vote."
+    },
+    "Matthew": {
+     "worth_voting": false,
+     "reason": "Pass (40% confident): The model abstains, no tested setup applies, and the headlines are unconfirmed. The small forecast edge is too uncertain to justify a vote."
+    },
+    "Clayton": {
+     "worth_voting": false,
+     "reason": "Sitting out: BAC leans +0.06% (up, p=0.45), target $47.18 (no change), 50% range $46.76 to $47.65; vol 1.40%/day; abstain (0.042 vols, needs 0.05)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "no",
+     "reason": "The stronger case is Matthew's. The trade rests only on Clayton's stats lean: +0.06% at p=0.45, and the model itself abstained (0.042 vols vs 0.05 needed). Stats-only calls lost -0.15% per trade in the backtest. The news is immaterial and the Citi target is a cut. There is no tested setup for high-vol chop. My odds are 47%, so expected value after costs is negative. The learning target favors borderline ideas, but this one has no edge. A starter just loses less."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "The model abstains: its 0.06% gross forecast is just 0.01 percentage point above the S&P expectation, before costs. No tested setup or confirmed next-session catalyst establishes an edge. BAC could rise, but a smaller starter does not resolve the uncertainty, and a 5% stop cannot prevent a larger gap loss. My provisional profit probability is 45%."
+    },
+    "Clayton": {
+     "vote": "no",
+     "reason": "Stats lean up (+0.06%) but too weakly to make a call."
+    }
+   },
+   "trade_open": true,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.06,
+    "probability": 0.45
+   }
+  },
+  {
+   "ticker": "LMT",
+   "run_id": "LMT-2026-12-29-20261230T130111Z",
+   "as_of": "2026-12-29",
+   "proposal": {
+    "symbol": "LMT",
+    "side": "BUY",
+    "qty": 0.0796,
+    "entry_usd": 627.59,
+    "horizon": "next session close",
+    "why": "research leans positive (+1 net signals)",
+    "stop_loss_pct": 5.0,
+    "hold_days": 1,
+    "size_usd": 50.0,
+    "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 48% on average)",
+    "limit_slack_pct": 1.0,
+    "approved_by": "starter"
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (30% confident): Only an immaterial routine contract headline plus a near-zero stats edge (p=0.47); stats-only calls backtested negative. Too thin to vote."
+    },
+    "Matthew": {
+     "worth_voting": false,
+     "reason": "Pass (25% confident): The headline is unconfirmed, no tested setup is identified, and the forecast fields conflict. The evidence is too thin for a reliable vote."
+    },
+    "Clayton": {
+     "worth_voting": true,
+     "reason": "Stats make a call: buy (up, p=47%)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "no",
+     "reason": "My honest odds are 48%, below even. The contract is real but immaterial (under 0.1% of revenue). Clayton's edge is +0.11% before costs at p=0.47 with an unchanged target, and stats-only calls backtested at -0.15%/trade. Momentum is mild and is not a tested setup. High-vol chop and thin year-end liquidity add noise. My low yes rate doesn't justify backing a setup whose numbers say it loses. If Taylor still takes a starter, keep it small."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "The forecast edge is just 0.11% before costs, with a 47% up probability and an unchanged target; stats-only calls reportedly lost 0.15% per trade. Momentum is supportive but not tied to a tested setup here. The contract headline has not been independently checked, and its incremental impact may be negligible or priced in. A smaller position limits exposure but does not establish an edge."
+    },
+    "Clayton": {
+     "vote": "yes",
+     "reason": "Stats call it: buy (up +0.11%, p=47%)."
+    }
+   },
+   "trade_open": true,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.11,
+    "probability": 0.47
+   }
+  },
+  {
+   "ticker": "RTX",
+   "run_id": "RTX-2026-12-29-20261230T130240Z",
+   "as_of": "2026-12-29",
+   "proposal": {
+    "symbol": "RTX",
+    "side": "BUY",
+    "qty": 0.2392,
+    "entry_usd": 208.97,
+    "horizon": "next session close",
+    "why": "research leans positive (+1 net signals)",
+    "stop_loss_pct": 5.0,
+    "hold_days": 1,
+    "size_usd": 50.0,
+    "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 47% on average)",
+    "limit_slack_pct": 1.0,
+    "approved_by": "starter"
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (30% confident): Catalyst is immaterial and unconfirmed, there is no tested setup, and the stats are flat (p=0.46). Odds are near a coin flip and lose after costs, so I'm passing rather than voting."
+    },
+    "Matthew": {
+     "worth_voting": false,
+     "reason": "Pass (35% confident): The headline is unconfirmed, the forecast fields conflict, and no tested setup establishes a trade-specific edge."
+    },
+    "Clayton": {
+     "worth_voting": true,
+     "reason": "Stats make a call: buy (up, p=46%)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "no",
+     "reason": "I estimate 48%, below a coin flip, with near-zero expected return. The $137.4M contract is immaterial for RTX and unconfirmed. There is no tested setup. Dip-buying in high_vol_chop has underperformed, and the stats-only backtest lost 0.15% per trade after costs. Clayton's +0.08% (p=0.46) is noise. My low yes rate is a concern, but this is not a plausible borderline trade: the odds are below 50% and costs erase any drift. I won't back a likely loser just for practice. Skip it, including the starter."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "The unverified contract headline may already be priced in, and no tested setup establishes an edge. The forecast\u2019s 0.08% gain is only 0.03 percentage points above the benchmark before costs; its unchanged target needs clarification. The uptrend offers some support, but a 5% stop cannot protect against a larger gap loss. I estimate a 46% chance of profit, with low confidence; skip even a starter."
+    },
+    "Clayton": {
+     "vote": "yes",
+     "reason": "Stats call it: buy (up +0.08%, p=46%)."
+    }
+   },
+   "trade_open": true,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.08,
+    "probability": 0.46
+   }
+  }
+ ],
+ "report_card": {
+  "Patrick": "I",
+  "Matthew": "I",
+  "Clayton": "I",
+  "Dillon": "D",
+  "Taylor": "I"
+ },
+ "lessons": {
+  "version": 3,
+  "active": {
+   "Cameron": [
+    "In 5 recent rounds where most of what you found was speculation or unvetted accounts, the side it pointed to lost. Say plainly when the conversation is mostly hype, and keep the finding neutral unless a trusted source confirms it."
+   ]
+  },
+  "clayton_z_call": 0.05,
+  "changes": []
+ },
+ "stopped": null,
+ "costs_usd": {
+  "Cameron": 0.0,
+  "Patrick": 0.2403,
+  "Claude_final_calls": 0.0,
+  "Patrick_reviews_part": 0.0
+ },
+ "claude_total_spent_usd": 5.0778,
+ "matthew_openai": {
+  "completed_calls": 15,
+  "reserved_usd": 0.342085,
+  "total_reserved_usd": 2.81261
+ },
+ "paper_learning": {
+  "Patrick": {
+   "opportunities": 3,
+   "ballots": 3,
+   "backed": 0,
+   "settled_ballots": 3,
+   "correct": 2
+  },
+  "Matthew": {
+   "opportunities": 3,
+   "ballots": 3,
+   "backed": 0,
+   "settled_ballots": 3,
+   "correct": 2
+  }
+ }
+}
