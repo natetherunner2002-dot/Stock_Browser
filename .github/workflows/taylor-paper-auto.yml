@@ -74,8 +74,14 @@ jobs:
           if [ -d paper ]; then git add -- paper; fi
           if git diff --cached --quiet; then exit 0; fi
           git -c user.name="Taylor paper bot" -c user.email="actions@users.noreply.github.com" commit -m "Record Alpaca Paper outcome"
-          for i in 1 2 3; do
+          # Another job may have pushed since the checkout. A shallow "pull --rebase" replays that job's commits too and
+          # conflicts (2026-12-23 and 12-30), so put just our paper/ change on top of the newest records instead.
+          git diff --binary HEAD~1 HEAD > "$RUNNER_TEMP/paper.patch"
+          for i in 1 2 3 4 5; do
             git push origin HEAD:daily-rounds && exit 0
-            git pull --rebase --depth=1 origin daily-rounds || git pull --rebase origin daily-rounds
+            git fetch --depth=1 origin daily-rounds
+            git reset --hard FETCH_HEAD
+            git apply --index "$RUNNER_TEMP/paper.patch"
+            git -c user.name="Taylor paper bot" -c user.email="actions@users.noreply.github.com" commit -m "Record Alpaca Paper outcome"
           done
           exit 1
