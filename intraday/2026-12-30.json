@@ -1,0 +1,24 @@
+{
+ "day": "2026-12-30",
+ "runs": [
+  {
+   "at": "2026-12-30T15:19:55+00:00",
+   "window": "scan",
+   "triggers": [],
+   "woken": [],
+   "spend_usd": 0.0,
+   "scanned": 509,
+   "headlines": 15,
+   "big_news": [
+    "BLK",
+    "MKC",
+    "OXY",
+    "PDD",
+    "SYF",
+    "ZTS"
+   ]
+  }
+ ],
+ "woken": [],
+ "last_news_check": "2026-12-30T15:19:55+00:00"
+}
