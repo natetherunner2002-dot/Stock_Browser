@@ -794,6 +794,25 @@
     "voted": true,
     "trade": false
    }
+  },
+  {
+   "id": "council-IT-42",
+   "kind": "council",
+   "ticker": "IT",
+   "priority": 0,
+   "run": "watch",
+   "status": "done",
+   "owner": "Council",
+   "blocked_by": [],
+   "created_at": "2026-12-31T19:14:14Z",
+   "notes": [],
+   "lane": "watch",
+   "done_at": "2026-12-31T19:14:14Z",
+   "result": {
+    "run_id": "IT-2026-12-31-intraday-20261231T191335Z",
+    "voted": true,
+    "trade": false
+   }
   }
  ],
  "as_of": "2026-12-30"
