@@ -1,0 +1,43 @@
+{
+ "day": "2026-12-31",
+ "runs": [
+  {
+   "at": "2026-12-31T15:19:45+00:00",
+   "window": "scan",
+   "triggers": [
+    {
+     "ticker": "FCX",
+     "kinds": [
+      "stats"
+     ],
+     "score": 6.18,
+     "why": "moving +14.1% today, 6.2x its normal daily swing (2.3%)"
+    }
+   ],
+   "woken": [
+    {
+     "ticker": "FCX",
+     "kinds": [
+      "stats"
+     ],
+     "cost_usd": 0.1067,
+     "run_id": "FCX-2026-12-31-intraday-20261231T151948Z",
+     "trade_open": false,
+     "stopped": null
+    }
+   ],
+   "spend_usd": 0.106728,
+   "scanned": 511,
+   "headlines": 12,
+   "big_news": [
+    "BLK",
+    "TSN",
+    "UNP"
+   ]
+  }
+ ],
+ "woken": [
+  "FCX"
+ ],
+ "last_news_check": "2026-12-31T15:19:45+00:00"
+}
