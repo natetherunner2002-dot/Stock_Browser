@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "rule": "1.0 until 100+ graded calls on 20+ days",
  "tracks": {
   "Clayton:sheet": {
@@ -42,27 +42,27 @@
    "ready": false
   },
   "Matthew:council": {
-   "calls": 23,
+   "calls": 26,
    "no_opinion": 0,
-   "days": 7,
+   "days": 8,
    "horizon": 1,
-   "right_pct": 65.2,
-   "edge_pct": 0.04,
-   "t": 0.49,
-   "brier": 0.2353,
+   "right_pct": 61.5,
+   "edge_pct": -0.12,
+   "t": -0.37,
+   "brier": 0.2398,
    "vs_spy_pct": null,
    "weight": 1.0,
    "ready": false
   },
   "Patrick:council": {
-   "calls": 40,
+   "calls": 43,
    "no_opinion": 0,
-   "days": 13,
+   "days": 14,
    "horizon": 1,
-   "right_pct": 57.5,
-   "edge_pct": -0.059,
-   "t": -0.05,
-   "brier": 0.2446,
+   "right_pct": 55.8,
+   "edge_pct": -0.149,
+   "t": -0.54,
+   "brier": 0.2466,
    "vs_spy_pct": null,
    "weight": 1.0,
    "ready": false
