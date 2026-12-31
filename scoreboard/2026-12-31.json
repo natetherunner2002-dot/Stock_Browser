@@ -1,0 +1,649 @@
+{
+  "open_orders": [],
+  "recent_orders": [
+    {
+      "symbol": "SPY",
+      "type": "market",
+      "status": "filled",
+      "tif": "day",
+      "id": "taylor-core-202612301544-buy",
+      "created_at": "2026-12-30T20:44:12.318904Z"
+    },
+    {
+      "symbol": "RTX",
+      "type": "market",
+      "status": "filled",
+      "tif": "day",
+      "id": "taylor-ea3f16e3abf44887b86ce76d-exit",
+      "created_at": "2026-12-30T20:42:08.821684Z"
+    },
+    {
+      "symbol": "LMT",
+      "type": "market",
+      "status": "filled",
+      "tif": "day",
+      "id": "taylor-cc1620e4cdc97dbd70fb3b3e-exit",
+      "created_at": "2026-12-30T20:42:05.066776Z"
+    },
+    {
+      "symbol": "SPY",
+      "type": "market",
+      "status": "filled",
+      "tif": "day",
+      "id": "taylor-core-202612300932-sell",
+      "created_at": "2026-12-30T14:32:49.928147Z"
+    },
+    {
+      "symbol": "RTX",
+      "type": "stop",
+      "status": "canceled",
+      "tif": "day",
+      "id": "taylor-ea3f16e3abf44887b86ce76d-stop",
+      "created_at": "2026-12-30T14:32:49.743558Z"
+    },
+    {
+      "symbol": "RTX",
+      "type": "limit",
+      "status": "filled",
+      "tif": "day",
+      "id": "taylor-ea3f16e3abf44887b86ce76d-buy",
+      "created_at": "2026-12-30T14:32:47.633428Z"
+    },
+    {
+      "symbol": "LMT",
+      "type": "stop",
+      "status": "canceled",
+      "tif": "day",
+      "id": "taylor-cc1620e4cdc97dbd70fb3b3e-stop",
+      "created_at": "2026-12-30T14:32:47.371475Z"
+    },
+    {
+      "symbol": "LMT",
+      "type": "limit",
+      "status": "filled",
+      "tif": "day",
+      "id": "taylor-cc1620e4cdc97dbd70fb3b3e-buy",
+      "created_at": "2026-12-30T14:32:45.249742Z"
+    },
+    {
+      "symbol": "BAC",
+      "type": "limit",
+      "status": "canceled",
+      "tif": "day",
+      "id": "taylor-87d82e4628afe8be881077c5-buy",
+      "created_at": "2026-12-30T14:32:28.782414Z"
+    },
+    {
+      "symbol": "SPY",
+      "type": "market",
+      "status": "filled",
+      "tif": "day",
+      "id": "taylor-core-202612291546-buy",
+      "created_at": "2026-12-29T20:46:11.658143Z"
+    },
+    {
+      "symbol": "SPY",
+      "type": "market",
+      "status": "filled",
+      "tif": "day",
+      "id": "taylor-core-202612291544-buy",
+      "created_at": "2026-12-29T20:44:08.348312Z"
+    },
+    {
+      "symbol": "MS",
+      "type": "market",
+      "status": "filled",
+      "tif": "day",
+      "id": "taylor-bd54a3afb79becc0fdb589ab-exit",
+      "created_at": "2026-12-29T20:44:05.978003Z"
+    },
+    {
+      "symbol": "FDXF",
+      "type": "market",
+      "status": "filled",
+      "tif": "day",
+      "id": "taylor-b9d3119cdcdaa186f5a81f0b-exit",
+      "created_at": "2026-12-29T20:44:05.01438Z"
+    },
+    {
+      "symbol": "APO",
+      "type": "market",
+      "status": "filled",
+      "tif": "day",
+      "id": "taylor-f6cd7c3bc0ae763447264d03-exit",
+      "created_at": "2026-12-29T20:42:02.268808Z"
+    },
+    {
+      "symbol": "CVX",
+      "type": "market",
+      "status": "filled",
+      "tif": "day",
+      "id": "taylor-cb90cb9c301de9c5c42b809d-exit",
+      "created_at": "2026-12-29T20:42:00.722884Z"
+    },
+    {
+      "symbol": "YUM",
+      "type": "market",
+      "status": "filled",
+      "tif": "day",
+      "id": "taylor-d42019037830f57520634d1c-exit",
+      "created_at": "2026-12-29T20:41:57.074296Z"
+    },
+    {
+      "symbol": "SPY",
+      "type": "market",
+      "status": "filled",
+      "tif": "day",
+      "id": "taylor-core-202612291438-sell",
+      "created_at": "2026-12-29T19:38:48.167974Z"
+    },
+    {
+      "symbol": "FDXF",
+      "type": "stop",
+      "status": "canceled",
+      "tif": "day",
+      "id": "taylor-b9d3119cdcdaa186f5a81f0b-stop",
+      "created_at": "2026-12-29T19:38:47.678171Z"
+    },
+    {
+      "symbol": "FDXF",
+      "type": "limit",
+      "status": "filled",
+      "tif": "day",
+      "id": "taylor-b9d3119cdcdaa186f5a81f0b-buy",
+      "created_at": "2026-12-29T19:38:45.105706Z"
+    },
+    {
+      "symbol": "SPY",
+      "type": "market",
+      "status": "filled",
+      "tif": "day",
+      "id": "taylor-core-202612290932-sell",
+      "created_at": "2026-12-29T14:32:24.83313Z"
+    }
+  ],
+  "generated_at": "2026-12-31T10:26:05-05:00",
+  "baseline": "2026-12-09",
+  "baseline_equity": 99995.14,
+  "budget_usd": 1500.0,
+  "spy_feed": "sip",
+  "account_equity": 99995.96,
+  "today_priced_at": "live",
+  "days": [
+    {
+      "date": "2026-12-09",
+      "equity": 99995.14,
+      "book_pnl_usd": 0.0,
+      "book_pct": 0.0,
+      "spy_close": 722.4,
+      "spy_pct": 0.0,
+      "edge_pct": 0.0
+    },
+    {
+      "date": "2026-12-10",
+      "equity": 99952.31,
+      "book_pnl_usd": -42.83,
+      "book_pct": -2.855,
+      "spy_close": 701.21,
+      "spy_pct": -2.933,
+      "edge_pct": 0.078
+    },
+    {
+      "date": "2026-12-11",
+      "equity": 99955.91,
+      "book_pnl_usd": -39.23,
+      "book_pct": -2.615,
+      "spy_close": 703,
+      "spy_pct": -2.685,
+      "edge_pct": 0.07
+    },
+    {
+      "date": "2026-12-14",
+      "equity": 99939.55,
+      "book_pnl_usd": -55.59,
+      "book_pct": -3.706,
+      "spy_close": 695.16,
+      "spy_pct": -3.771,
+      "edge_pct": 0.065
+    },
+    {
+      "date": "2026-12-15",
+      "equity": 99922.03,
+      "book_pnl_usd": -73.11,
+      "book_pct": -4.874,
+      "spy_close": 686.33,
+      "spy_pct": -4.993,
+      "edge_pct": 0.119
+    },
+    {
+      "date": "2026-12-16",
+      "equity": 99939.67,
+      "book_pnl_usd": -55.47,
+      "book_pct": -3.698,
+      "spy_close": 693.89,
+      "spy_pct": -3.947,
+      "edge_pct": 0.249
+    },
+    {
+      "date": "2026-12-17",
+      "equity": 99985.26,
+      "book_pnl_usd": -9.88,
+      "book_pct": -0.659,
+      "spy_close": 716.8,
+      "spy_pct": -0.775,
+      "edge_pct": 0.117
+    },
+    {
+      "date": "2026-12-18",
+      "equity": 100001.82,
+      "book_pnl_usd": 6.68,
+      "book_pct": 0.445,
+      "spy_close": 727.39,
+      "spy_pct": 0.691,
+      "edge_pct": -0.245
+    },
+    {
+      "date": "2026-12-21",
+      "equity": 100008.89,
+      "book_pnl_usd": 13.75,
+      "book_pct": 0.917,
+      "spy_close": 731.48,
+      "spy_pct": 1.257,
+      "edge_pct": -0.34
+    },
+    {
+      "date": "2026-12-22",
+      "equity": 100003.7,
+      "book_pnl_usd": 8.56,
+      "book_pct": 0.571,
+      "spy_close": 728.7,
+      "spy_pct": 0.872,
+      "edge_pct": -0.301
+    },
+    {
+      "date": "2026-12-23",
+      "equity": 100015.17,
+      "book_pnl_usd": 20.03,
+      "book_pct": 1.335,
+      "spy_close": 734.44,
+      "spy_pct": 1.667,
+      "edge_pct": -0.331
+    },
+    {
+      "date": "2026-12-24",
+      "equity": 100027.25,
+      "book_pnl_usd": 32.11,
+      "book_pct": 2.141,
+      "spy_close": 740.23,
+      "spy_pct": 2.468,
+      "edge_pct": -0.327
+    },
+    {
+      "date": "2026-12-28",
+      "equity": 100023.36,
+      "book_pnl_usd": 28.22,
+      "book_pct": 1.881,
+      "spy_close": 738.58,
+      "spy_pct": 2.24,
+      "edge_pct": -0.358
+    },
+    {
+      "date": "2026-12-29",
+      "equity": 100018.63,
+      "book_pnl_usd": 23.49,
+      "book_pct": 1.566,
+      "spy_close": 736.27,
+      "spy_pct": 1.92,
+      "edge_pct": -0.354
+    },
+    {
+      "date": "2026-12-30",
+      "equity": 100006.24,
+      "book_pnl_usd": 11.1,
+      "book_pct": 0.74,
+      "spy_close": 729.61,
+      "spy_pct": 0.998,
+      "edge_pct": -0.258
+    },
+    {
+      "date": "2026-12-31",
+      "equity": 99995.96,
+      "book_pnl_usd": 0.82,
+      "book_pct": 0.055,
+      "spy_close": 724.63,
+      "spy_pct": 0.309,
+      "edge_pct": -0.254
+    }
+  ],
+  "positions": [
+    {
+      "symbol": "SPY",
+      "qty": "2.055647566",
+      "value": 1489.563339,
+      "unrealized_pl": 0.992853,
+      "change_today_pct": -0.68
+    }
+  ],
+  "fills_since_baseline": [
+    {
+      "symbol": "LH",
+      "side": "buy",
+      "qty": "0.1811",
+      "price": "380.636",
+      "at": "2026-12-10T14:55:31.788352Z",
+      "id": "taylor-ab6df68e6169819dfe10d79b-buy"
+    },
+    {
+      "symbol": "SPY",
+      "side": "sell",
+      "qty": "0.0853",
+      "price": "723.086",
+      "at": "2026-12-10T14:55:51.693012Z",
+      "id": "taylor-core-202612100955-sell"
+    },
+    {
+      "symbol": "SPY",
+      "side": "buy",
+      "qty": "0.042841438",
+      "price": "707.726",
+      "at": "2026-12-10T18:08:01.49858Z",
+      "id": "taylor-core-202612101308-buy"
+    },
+    {
+      "symbol": "JPM",
+      "side": "buy",
+      "qty": "0.17",
+      "price": "293.056",
+      "at": "2026-12-15T14:31:43.738649Z",
+      "id": "taylor-37c546f56013fc26700fe778-buy"
+    },
+    {
+      "symbol": "YUM",
+      "side": "buy",
+      "qty": "0.2931",
+      "price": "171.114",
+      "at": "2026-12-15T14:32:10.64276Z",
+      "id": "taylor-d42019037830f57520634d1c-buy"
+    },
+    {
+      "symbol": "SPY",
+      "side": "sell",
+      "qty": "0.1221",
+      "price": "700.578",
+      "at": "2026-12-15T14:32:14.682702Z",
+      "id": "taylor-core-202612150931-sell"
+    },
+    {
+      "symbol": "RJF",
+      "side": "buy",
+      "qty": "0.337",
+      "price": "146.934",
+      "at": "2026-12-15T16:18:23.289924Z",
+      "id": "taylor-c6993677f9b6b8e5a2b3ac5c-buy"
+    },
+    {
+      "symbol": "SPY",
+      "side": "sell",
+      "qty": "0.0573",
+      "price": "695.266",
+      "at": "2026-12-15T16:18:26.836863Z",
+      "id": "taylor-core-202612151118-sell"
+    },
+    {
+      "symbol": "JPM",
+      "side": "sell",
+      "qty": "0.17",
+      "price": "292.694",
+      "at": "2026-12-15T20:40:22.718613Z",
+      "id": "taylor-37c546f56013fc26700fe778-exit"
+    },
+    {
+      "symbol": "RJF",
+      "side": "sell",
+      "qty": "0.337",
+      "price": "147.502",
+      "at": "2026-12-15T20:40:24.153808Z",
+      "id": "taylor-c6993677f9b6b8e5a2b3ac5c-exit"
+    },
+    {
+      "symbol": "SPY",
+      "side": "buy",
+      "qty": "0.152689731",
+      "price": "692.188",
+      "at": "2026-12-15T20:42:28.901037Z",
+      "id": "taylor-core-202612151542-buy"
+    },
+    {
+      "symbol": "PEP",
+      "side": "buy",
+      "qty": "0.3639",
+      "price": "135.32",
+      "at": "2026-12-16T14:32:27.413811Z",
+      "id": "taylor-14de9949c0255fcbf73493a6-buy"
+    },
+    {
+      "symbol": "SPY",
+      "side": "sell",
+      "qty": "0.0705",
+      "price": "691.544",
+      "at": "2026-12-16T14:32:30.268712Z",
+      "id": "taylor-core-202612160931-sell"
+    },
+    {
+      "symbol": "JBL",
+      "side": "buy",
+      "qty": "0.1832",
+      "price": "270.026",
+      "at": "2026-12-16T17:35:49.577632Z",
+      "id": "taylor-439483cf658ecc3fd0239373-buy"
+    },
+    {
+      "symbol": "SPY",
+      "side": "sell",
+      "qty": "0.074",
+      "price": "692.204",
+      "at": "2026-12-16T17:35:52.708062Z",
+      "id": "taylor-core-202612161235-sell"
+    },
+    {
+      "symbol": "PEP",
+      "side": "sell",
+      "qty": "0.3639",
+      "price": "136.224",
+      "at": "2026-12-16T20:41:57.728415Z",
+      "id": "taylor-14de9949c0255fcbf73493a6-exit"
+    },
+    {
+      "symbol": "JBL",
+      "side": "sell",
+      "qty": "0.1832",
+      "price": "286.142",
+      "at": "2026-12-16T20:41:57.913644Z",
+      "id": "taylor-439483cf658ecc3fd0239373-exit"
+    },
+    {
+      "symbol": "SPY",
+      "side": "buy",
+      "qty": "0.130065348",
+      "price": "697.188",
+      "at": "2026-12-16T20:43:59.81338Z",
+      "id": "taylor-core-202612161543-buy"
+    },
+    {
+      "symbol": "SPY",
+      "side": "sell",
+      "qty": "0.0845",
+      "price": "728.278",
+      "at": "2026-12-22T14:31:57.903665Z",
+      "id": "taylor-core-202612220931-sell"
+    },
+    {
+      "symbol": "LH",
+      "side": "sell",
+      "qty": "0.1811",
+      "price": "379.528",
+      "at": "2026-12-23T20:43:59.062488Z",
+      "id": "taylor-ab6df68e6169819dfe10d79b-exit"
+    },
+    {
+      "symbol": "SPY",
+      "side": "buy",
+      "qty": "0.08227905",
+      "price": "733.358",
+      "at": "2026-12-23T20:46:02.01503Z",
+      "id": "taylor-core-202612231545-buy"
+    },
+    {
+      "symbol": "APO",
+      "side": "buy",
+      "qty": "0.4237",
+      "price": "118.006",
+      "at": "2026-12-29T14:32:11.2974Z",
+      "id": "taylor-f6cd7c3bc0ae763447264d03-buy"
+    },
+    {
+      "symbol": "CVX",
+      "side": "buy",
+      "qty": "0.2345",
+      "price": "214.27",
+      "at": "2026-12-29T14:32:16.145603Z",
+      "id": "taylor-cb90cb9c301de9c5c42b809d-buy"
+    },
+    {
+      "symbol": "MS",
+      "side": "buy",
+      "qty": "0.2977",
+      "price": "168.14",
+      "at": "2026-12-29T14:32:20.982164Z",
+      "id": "taylor-bd54a3afb79becc0fdb589ab-buy"
+    },
+    {
+      "symbol": "SPY",
+      "side": "sell",
+      "qty": "0.2166",
+      "price": "738.446",
+      "at": "2026-12-29T14:32:24.838554Z",
+      "id": "taylor-core-202612290932-sell"
+    },
+    {
+      "symbol": "FDXF",
+      "side": "buy",
+      "qty": "0.4078",
+      "price": "122.608",
+      "at": "2026-12-29T19:38:45.109806Z",
+      "id": "taylor-b9d3119cdcdaa186f5a81f0b-buy"
+    },
+    {
+      "symbol": "SPY",
+      "side": "sell",
+      "qty": "0.0606",
+      "price": "735.364",
+      "at": "2026-12-29T19:38:48.170315Z",
+      "id": "taylor-core-202612291438-sell"
+    },
+    {
+      "symbol": "YUM",
+      "side": "sell",
+      "qty": "0.2931",
+      "price": "165.492",
+      "at": "2026-12-29T20:41:57.076649Z",
+      "id": "taylor-d42019037830f57520634d1c-exit"
+    },
+    {
+      "symbol": "CVX",
+      "side": "sell",
+      "qty": "0.2345",
+      "price": "215.052",
+      "at": "2026-12-29T20:42:00.725248Z",
+      "id": "taylor-cb90cb9c301de9c5c42b809d-exit"
+    },
+    {
+      "symbol": "APO",
+      "side": "sell",
+      "qty": "0.4237",
+      "price": "116.584",
+      "at": "2026-12-29T20:42:02.271542Z",
+      "id": "taylor-f6cd7c3bc0ae763447264d03-exit"
+    },
+    {
+      "symbol": "FDXF",
+      "side": "sell",
+      "qty": "0.4078",
+      "price": "123.026",
+      "at": "2026-12-29T20:44:05.018185Z",
+      "id": "taylor-b9d3119cdcdaa186f5a81f0b-exit"
+    },
+    {
+      "symbol": "MS",
+      "side": "sell",
+      "qty": "0.2977",
+      "price": "167.136",
+      "at": "2026-12-29T20:44:05.980532Z",
+      "id": "taylor-bd54a3afb79becc0fdb589ab-exit"
+    },
+    {
+      "symbol": "SPY",
+      "side": "buy",
+      "qty": "0.201967646",
+      "price": "736.108",
+      "at": "2026-12-29T20:44:08.35187Z",
+      "id": "taylor-core-202612291544-buy"
+    },
+    {
+      "symbol": "SPY",
+      "side": "buy",
+      "qty": "0.13582246",
+      "price": "736.108",
+      "at": "2026-12-29T20:46:11.661347Z",
+      "id": "taylor-core-202612291546-buy"
+    },
+    {
+      "symbol": "LMT",
+      "side": "buy",
+      "qty": "0.0796",
+      "price": "629.432",
+      "at": "2026-12-30T14:32:45.253191Z",
+      "id": "taylor-cc1620e4cdc97dbd70fb3b3e-buy"
+    },
+    {
+      "symbol": "RTX",
+      "side": "buy",
+      "qty": "0.2392",
+      "price": "208.982",
+      "at": "2026-12-30T14:32:47.641807Z",
+      "id": "taylor-ea3f16e3abf44887b86ce76d-buy"
+    },
+    {
+      "symbol": "SPY",
+      "side": "sell",
+      "qty": "0.1372",
+      "price": "736.666",
+      "at": "2026-12-30T14:32:49.930676Z",
+      "id": "taylor-core-202612300932-sell"
+    },
+    {
+      "symbol": "LMT",
+      "side": "sell",
+      "qty": "0.0796",
+      "price": "633.66",
+      "at": "2026-12-30T20:42:05.069812Z",
+      "id": "taylor-cc1620e4cdc97dbd70fb3b3e-exit"
+    },
+    {
+      "symbol": "RTX",
+      "side": "sell",
+      "qty": "0.2392",
+      "price": "208.592",
+      "at": "2026-12-30T20:42:08.824567Z",
+      "id": "taylor-ea3f16e3abf44887b86ce76d-exit"
+    },
+    {
+      "symbol": "SPY",
+      "side": "buy",
+      "qty": "0.155105687",
+      "price": "729.696",
+      "at": "2026-12-30T20:44:12.325067Z",
+      "id": "taylor-core-202612301544-buy"
+    }
+  ]
+}
