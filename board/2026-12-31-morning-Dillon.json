@@ -1,0 +1,76 @@
+{
+ "OKTA": {
+  "news": false,
+  "headlines": 0,
+  "words": [],
+  "text": "no single-stock headlines since the last close"
+ },
+ "FRT": {
+  "news": true,
+  "headlines": 1,
+  "words": [
+   "dividend"
+  ],
+  "text": "1 headline(s), real news (dividend): Federal Realty Investment Trust Declares Dividend with Ex-Dividend Date of January 4, 2027. Federal Realty Investment Trust has scheduled an ex-dividend date of"
+ },
+ "HST": {
+  "news": false,
+  "headlines": 0,
+  "words": [],
+  "text": "no single-stock headlines since the last close"
+ },
+ "LEN": {
+  "news": false,
+  "headlines": 0,
+  "words": [],
+  "text": "no single-stock headlines since the last close"
+ },
+ "GL": {
+  "news": false,
+  "headlines": 0,
+  "words": [],
+  "text": "no single-stock headlines since the last close"
+ },
+ "TGT": {
+  "news": false,
+  "headlines": 0,
+  "words": [],
+  "text": "no single-stock headlines since the last close"
+ },
+ "MDLZ": {
+  "news": false,
+  "headlines": 0,
+  "words": [],
+  "text": "no single-stock headlines since the last close"
+ },
+ "BEN": {
+  "news": false,
+  "headlines": 0,
+  "words": [],
+  "text": "no single-stock headlines since the last close"
+ },
+ "JNJ": {
+  "news": false,
+  "headlines": 0,
+  "words": [],
+  "text": "no single-stock headlines since the last close"
+ },
+ "CSX": {
+  "news": false,
+  "headlines": 0,
+  "words": [],
+  "text": "no single-stock headlines since the last close"
+ },
+ "DHI": {
+  "news": false,
+  "headlines": 0,
+  "words": [],
+  "text": "no single-stock headlines since the last close"
+ },
+ "PHM": {
+  "news": false,
+  "headlines": 0,
+  "words": [],
+  "text": "no single-stock headlines since the last close"
+ }
+}

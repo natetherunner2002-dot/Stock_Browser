@@ -1,0 +1,50 @@
+{
+ "OKTA": {
+  "setup": "breakout",
+  "text": "breakout: closed at a new 52-week high (above $242.5) on 1.6x normal volume, above its 50-day average (tested rule: hold 10 sessions)"
+ },
+ "FRT": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "HST": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "LEN": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "GL": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "TGT": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "MDLZ": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "BEN": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "JNJ": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "CSX": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "DHI": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "PHM": {
+  "setup": null,
+  "text": "no tested setup"
+ }
+}
