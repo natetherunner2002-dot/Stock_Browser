@@ -1,0 +1,684 @@
+[
+ {
+  "id": "2132173227434643822",
+  "author": "SecScottBessent",
+  "url": "https://x.com/SecScottBessent/status/2132173227434643822",
+  "posted_at": "2026-12-13T17:58:05Z",
+  "claim": "America pulling away with 4.3% Q3 GDP growth; Trump deregulatory agenda unleashing enterprise and energy superpower status.",
+  "tickers": [],
+  "sectors": [
+   "whole market",
+   "energy"
+  ],
+  "direction": "up",
+  "impact": "high",
+  "seen_at": "2026-12-13T21:53:47Z",
+  "scores": {}
+ },
+ {
+  "id": "2131738832944906482",
+  "author": "SecScottBessent",
+  "url": "https://x.com/SecScottBessent/status/2131738832944906482",
+  "posted_at": "2026-12-12T13:11:58Z",
+  "claim": "Blockade cuts Iran oil exports to China; Chinese crude imports surge 20%.",
+  "tickers": [],
+  "sectors": [
+   "energy"
+  ],
+  "direction": "up",
+  "impact": "high",
+  "seen_at": "2026-12-13T21:53:47Z",
+  "scores": {}
+ },
+ {
+  "id": "2132130563305652724",
+  "author": "JDVance",
+  "url": "https://x.com/JDVance/status/2132130563305652724",
+  "posted_at": "2026-12-13T15:08:34Z",
+  "claim": "Tell top business leaders at G20 to hire Americans first and not replace them with cheap labor from abroad.",
+  "tickers": [],
+  "sectors": [
+   "whole market"
+  ],
+  "direction": "mixed",
+  "impact": "medium",
+  "seen_at": "2026-12-13T21:53:47Z",
+  "scores": {}
+ },
+ {
+  "id": "2131909359689195579",
+  "author": "JDVance",
+  "url": "https://x.com/JDVance/status/2131909359689195579",
+  "posted_at": "2026-12-13T00:29:34Z",
+  "claim": "America became economic giant by giving workers ownership in the American Dream.",
+  "tickers": [],
+  "sectors": [
+   "whole market"
+  ],
+  "direction": "up",
+  "impact": "medium",
+  "seen_at": "2026-12-13T21:53:47Z",
+  "scores": {}
+ },
+ {
+  "id": "2132462359453044885",
+  "author": "howardlutnick",
+  "url": "https://x.com/howardlutnick/status/2132462359453044885",
+  "posted_at": "2026-12-14T13:07:00Z",
+  "claim": "Trump admin export controls cut NVIDIA China data center revenue forecast to zero vs 20-25% under Biden.",
+  "tickers": [
+   "NVDA"
+  ],
+  "sectors": [
+   "semiconductors"
+  ],
+  "direction": "down",
+  "impact": "high",
+  "seen_at": "2026-12-14T14:06:31Z",
+  "scores": {
+   "NVDA": {
+    "entry_day": "2026-12-14",
+    "1d": -2.9,
+    "1d_vs_spy": -1.47,
+    "1d_right": true,
+    "5d": 10.93,
+    "5d_vs_spy": 7.79,
+    "5d_right": false
+   }
+  }
+ },
+ {
+  "id": "2132461467370676389",
+  "author": "saylor",
+  "url": "https://x.com/saylor/status/2132461467370676389",
+  "posted_at": "2026-12-14T13:03:27Z",
+  "claim": "Strategy acquired 500 BTC and repurchased $307M STRC, now holds 853,500 BTC and $4.5B USD assets.",
+  "tickers": [
+   "MSTR"
+  ],
+  "sectors": [
+   "crypto"
+  ],
+  "direction": "up",
+  "impact": "medium",
+  "seen_at": "2026-12-14T14:06:31Z",
+  "scores": {
+   "MSTR": {
+    "entry_day": "2026-12-14",
+    "1d": -2.59,
+    "1d_vs_spy": -1.16,
+    "1d_right": false,
+    "5d": -2.42,
+    "5d_vs_spy": -5.56,
+    "5d_right": false
+   }
+  }
+ },
+ {
+  "id": "2132450490671628407",
+  "author": "jimcramer",
+  "url": "https://x.com/jimcramer/status/2132450490671628407",
+  "posted_at": "2026-12-14T12:19:50Z",
+  "claim": "Nvidia price cuts and neocloud risk (19% of business) driving estimate cuts and low multiples.",
+  "tickers": [
+   "NVDA"
+  ],
+  "sectors": [
+   "semiconductors"
+  ],
+  "direction": "down",
+  "impact": "low",
+  "seen_at": "2026-12-14T14:06:31Z",
+  "scores": {
+   "NVDA": {
+    "entry_day": "2026-12-14",
+    "1d": -2.9,
+    "1d_vs_spy": -1.47,
+    "1d_right": true,
+    "5d": 10.93,
+    "5d_vs_spy": 7.79,
+    "5d_right": false
+   }
+  }
+ },
+ {
+  "id": "2132371253801697337",
+  "author": "elonmusk",
+  "url": "https://x.com/elonmusk/status/2132371253801697337",
+  "posted_at": "2026-12-14T07:04:59Z",
+  "claim": "Tesla's new Roadster game allows phone as controller.",
+  "tickers": [
+   "TSLA"
+  ],
+  "sectors": [
+   "autos"
+  ],
+  "direction": "unclear",
+  "impact": "low",
+  "seen_at": "2026-12-14T14:06:31Z",
+  "scores": {
+   "TSLA": {
+    "entry_day": "2026-12-14",
+    "1d": 1.53,
+    "1d_vs_spy": 2.96,
+    "5d": 10.15,
+    "5d_vs_spy": 7.01
+   }
+  }
+ },
+ {
+  "id": "2132613049928569321",
+  "author": "USTradeRep",
+  "url": "https://x.com/USTradeRep/status/2132613049928569321",
+  "posted_at": "2026-12-14T23:05:47Z",
+  "claim": "Interim US-India trade deal eliminates/reduces tariffs on all US industrial goods and wide range of ag exports to 1.4B person market.",
+  "tickers": [],
+  "sectors": [
+   "manufacturing",
+   "agriculture"
+  ],
+  "direction": "up",
+  "impact": "high",
+  "seen_at": "2026-12-14T23:37:32Z",
+  "scores": {}
+ },
+ {
+  "id": "2132591295788990603",
+  "author": "jimcramer",
+  "url": "https://x.com/jimcramer/status/2132591295788990603",
+  "posted_at": "2026-12-14T21:39:21Z",
+  "claim": "Why Tesla was too expensive for SpaceX.",
+  "tickers": [
+   "TSLA"
+  ],
+  "sectors": [
+   "autos"
+  ],
+  "direction": "down",
+  "impact": "medium",
+  "seen_at": "2026-12-14T23:37:32Z",
+  "scores": {
+   "TSLA": {
+    "entry_day": "2026-12-15",
+    "1d": -2.53,
+    "1d_vs_spy": -0.74,
+    "1d_right": true,
+    "5d": 4.22,
+    "5d_vs_spy": -0.45,
+    "5d_right": true
+   }
+  }
+ },
+ {
+  "id": "2132588843287138489",
+  "author": "jimcramer",
+  "url": "https://x.com/jimcramer/status/2132588843287138489",
+  "posted_at": "2026-12-14T21:29:36Z",
+  "claim": "NVDA may have to address the vacuum.",
+  "tickers": [
+   "NVDA"
+  ],
+  "sectors": [
+   "semiconductors"
+  ],
+  "direction": "down",
+  "impact": "medium",
+  "seen_at": "2026-12-14T23:37:32Z",
+  "scores": {
+   "NVDA": {
+    "entry_day": "2026-12-15",
+    "1d": -3.18,
+    "1d_vs_spy": -1.39,
+    "1d_right": true,
+    "5d": 14.86,
+    "5d_vs_spy": 10.2,
+    "5d_right": false
+   }
+  }
+ },
+ {
+  "id": "2132461469635903682",
+  "author": "saylor",
+  "url": "https://x.com/saylor/status/2132461469635903682",
+  "posted_at": "2026-12-14T13:03:28Z",
+  "claim": "Trades increased MSTR net reserves by $392M and 270 sats/share; STRC BTC credit tightened.",
+  "tickers": [
+   "MSTR",
+   "STRC"
+  ],
+  "sectors": [
+   "crypto"
+  ],
+  "direction": "up",
+  "impact": "medium",
+  "seen_at": "2026-12-14T23:37:32Z",
+  "scores": {
+   "MSTR": {
+    "entry_day": "2026-12-14",
+    "1d": -2.59,
+    "1d_vs_spy": -1.16,
+    "1d_right": false,
+    "5d": -2.42,
+    "5d_vs_spy": -5.56,
+    "5d_right": false
+   }
+  }
+ },
+ {
+  "id": "2132586937961828580",
+  "author": "DavidSacks",
+  "url": "https://x.com/DavidSacks/status/2132586937961828580",
+  "posted_at": "2026-12-14T21:22:02Z",
+  "claim": "China controls on rare earths create chokehold on global semis and US AI boom.",
+  "tickers": [],
+  "sectors": [
+   "semiconductors"
+  ],
+  "direction": "down",
+  "impact": "medium",
+  "seen_at": "2026-12-14T23:37:32Z",
+  "scores": {}
+ },
+ {
+  "id": "2132475008341446855",
+  "author": "SecScottBessent",
+  "url": "https://x.com/SecScottBessent/status/2132475008341446855",
+  "posted_at": "2026-12-14T13:57:16Z",
+  "claim": "US Q3 GDP at 4.3% annualized on strong consumer spending and CapEx; forecasts solid Q4 growth.",
+  "tickers": [],
+  "sectors": [
+   "whole market"
+  ],
+  "direction": "up",
+  "impact": "medium",
+  "seen_at": "2026-12-14T23:37:32Z",
+  "scores": {}
+ },
+ {
+  "id": "2132826476613419419",
+  "author": "saylor",
+  "url": "https://x.com/saylor/status/2132826476613419419",
+  "posted_at": "2026-12-15T13:13:52Z",
+  "claim": "Bitcoin is on sale.",
+  "tickers": [
+   "MSTR"
+  ],
+  "sectors": [
+   "crypto"
+  ],
+  "direction": "up",
+  "impact": "medium",
+  "seen_at": "2026-12-15T13:56:09Z",
+  "scores": {
+   "MSTR": {
+    "entry_day": "2026-12-15",
+    "1d": -2.79,
+    "1d_vs_spy": -1.0,
+    "1d_right": false,
+    "5d": -0.7,
+    "5d_vs_spy": -5.37,
+    "5d_right": false
+   }
+  }
+ },
+ {
+  "id": "2132598054641705316",
+  "author": "DavidSacks",
+  "url": "https://x.com/DavidSacks/status/2132598054641705316",
+  "posted_at": "2026-12-14T22:06:12Z",
+  "claim": "Anthropic's IPO roadshow touted recursive self-improvement as competitive moat while pushing regulation on it as risk.",
+  "tickers": [],
+  "sectors": [
+   "semiconductors"
+  ],
+  "direction": "mixed",
+  "impact": "low",
+  "seen_at": "2026-12-15T13:56:09Z",
+  "scores": {}
+ },
+ {
+  "id": "2132635557914362079",
+  "author": "chamath",
+  "url": "https://x.com/chamath/status/2132635557914362079",
+  "posted_at": "2026-12-15T00:35:14Z",
+  "claim": "Oracle posted Q2 FY27 results.",
+  "tickers": [
+   "ORCL"
+  ],
+  "sectors": [
+   "software"
+  ],
+  "direction": "unclear",
+  "impact": "low",
+  "seen_at": "2026-12-15T13:56:09Z",
+  "scores": {
+   "ORCL": {
+    "entry_day": "2026-12-15",
+    "1d": 5.13,
+    "1d_vs_spy": 6.93,
+    "5d": 17.42,
+    "5d_vs_spy": 12.76
+   }
+  }
+ },
+ {
+  "id": "2132634490883199072",
+  "author": "SecScottBessent",
+  "url": "https://x.com/SecScottBessent/status/2132634490883199072",
+  "posted_at": "2026-12-15T00:30:59Z",
+  "claim": "Gulf oil production recovery limits Iran's ability to hold energy markets hostage.",
+  "tickers": [],
+  "sectors": [
+   "energy"
+  ],
+  "direction": "mixed",
+  "impact": "low",
+  "seen_at": "2026-12-15T13:56:09Z",
+  "scores": {}
+ },
+ {
+  "id": "2132942954474230091",
+  "author": "jimcramer",
+  "url": "https://x.com/jimcramer/status/2132942954474230091",
+  "posted_at": "2026-12-15T20:56:43Z",
+  "claim": "Why Oracle could go higher tonight.",
+  "tickers": [
+   "ORCL"
+  ],
+  "sectors": [
+   "software"
+  ],
+  "direction": "up",
+  "impact": "medium",
+  "seen_at": "2026-12-15T23:33:44Z",
+  "scores": {
+   "ORCL": {
+    "entry_day": "2026-12-16",
+    "1d": -0.15,
+    "1d_vs_spy": -0.77,
+    "1d_right": false
+   }
+  }
+ },
+ {
+  "id": "2132961576651194658",
+  "author": "jimcramer",
+  "url": "https://x.com/jimcramer/status/2132961576651194658",
+  "posted_at": "2026-12-15T22:10:43Z",
+  "claim": "Surprising stuff about Co-pilot and TJX.",
+  "tickers": [
+   "TJX"
+  ],
+  "sectors": [
+   "retail"
+  ],
+  "direction": "unclear",
+  "impact": "low",
+  "seen_at": "2026-12-15T23:33:44Z",
+  "scores": {
+   "TJX": {
+    "entry_day": "2026-12-16",
+    "1d": 3.38,
+    "1d_vs_spy": 2.76
+   }
+  }
+ },
+ {
+  "id": "2132976188541022464",
+  "author": "elonmusk",
+  "url": "https://x.com/elonmusk/status/2132976188541022464",
+  "posted_at": "2026-12-15T23:08:46Z",
+  "claim": "Electricity generation is a good proxy for industrial might, highlighting China's scale vs US.",
+  "tickers": [],
+  "sectors": [
+   "energy"
+  ],
+  "direction": "mixed",
+  "impact": "low",
+  "seen_at": "2026-12-15T23:33:44Z",
+  "scores": {}
+ },
+ {
+  "id": "2132975366134534633",
+  "author": "elonmusk",
+  "url": "https://x.com/elonmusk/status/2132975366134534633",
+  "posted_at": "2026-12-15T23:05:30Z",
+  "claim": "AI data center electricity consumption surged 50% in 2025.",
+  "tickers": [],
+  "sectors": [
+   "energy",
+   "semiconductors"
+  ],
+  "direction": "up",
+  "impact": "low",
+  "seen_at": "2026-12-15T23:33:44Z",
+  "scores": {}
+ },
+ {
+  "id": "2133187401078165674",
+  "author": "jimcramer",
+  "url": "https://x.com/jimcramer/status/2133187401078165674",
+  "posted_at": "2026-12-16T13:08:03Z",
+  "claim": "Commerce imposed 20x export penalties, shut unlicensed NVIDIA H20 sales to China, investigated Megaspeed and handed to DOJ.",
+  "tickers": [
+   "NVDA"
+  ],
+  "sectors": [
+   "semiconductors"
+  ],
+  "direction": "down",
+  "impact": "high",
+  "seen_at": "2026-12-16T13:09:43Z",
+  "scores": {
+   "NVDA": {
+    "entry_day": "2026-12-16",
+    "1d": 1.41,
+    "1d_vs_spy": 0.79,
+    "1d_right": false
+   }
+  }
+ },
+ {
+  "id": "2133186072473682163",
+  "author": "USTradeRep",
+  "url": "https://x.com/USTradeRep/status/2133186072473682163",
+  "posted_at": "2026-12-16T13:02:47Z",
+  "claim": "U.S. trade deficit with China dropped from $400B to nearly $150B.",
+  "tickers": [],
+  "sectors": [
+   "whole market"
+  ],
+  "direction": "up",
+  "impact": "medium",
+  "seen_at": "2026-12-16T13:09:43Z",
+  "scores": {}
+ },
+ {
+  "id": "2133186509826101333",
+  "author": "USTradeRep",
+  "url": "https://x.com/USTradeRep/status/2133186509826101333",
+  "posted_at": "2026-12-16T13:04:31Z",
+  "claim": "U.S.-China relationship on right trajectory under Trump-Xi.",
+  "tickers": [],
+  "sectors": [
+   "whole market"
+  ],
+  "direction": "up",
+  "impact": "medium",
+  "seen_at": "2026-12-16T13:09:43Z",
+  "scores": {}
+ },
+ {
+  "id": "2133186737522307296",
+  "author": "USTradeRep",
+  "url": "https://x.com/USTradeRep/status/2133186737522307296",
+  "posted_at": "2026-12-16T13:05:25Z",
+  "claim": "Trump proposing targeted tariffs to address structural excess capacity.",
+  "tickers": [],
+  "sectors": [
+   "whole market"
+  ],
+  "direction": "mixed",
+  "impact": "medium",
+  "seen_at": "2026-12-16T13:09:43Z",
+  "scores": {}
+ },
+ {
+  "id": "2133172023526601158",
+  "author": "jimcramer",
+  "url": "https://x.com/jimcramer/status/2133172023526601158",
+  "posted_at": "2026-12-16T12:06:57Z",
+  "claim": "Crypto-related equities declining due to bitcoin hack fears and bank targets.",
+  "tickers": [],
+  "sectors": [
+   "crypto"
+  ],
+  "direction": "down",
+  "impact": "medium",
+  "seen_at": "2026-12-16T13:09:43Z",
+  "scores": {}
+ },
+ {
+  "id": "2133169168308445294",
+  "author": "jimcramer",
+  "url": "https://x.com/jimcramer/status/2133169168308445294",
+  "posted_at": "2026-12-16T11:55:36Z",
+  "claim": "SK Hynix gains will lift Micron; Anthropic capital draw from tech.",
+  "tickers": [
+   "MU"
+  ],
+  "sectors": [
+   "semiconductors"
+  ],
+  "direction": "up",
+  "impact": "low",
+  "seen_at": "2026-12-16T13:09:43Z",
+  "scores": {
+   "MU": {
+    "entry_day": "2026-12-16",
+    "1d": 1.69,
+    "1d_vs_spy": 1.08,
+    "1d_right": true
+   }
+  }
+ },
+ {
+  "id": "2133165683760353682",
+  "author": "jimcramer",
+  "url": "https://x.com/jimcramer/status/2133165683760353682",
+  "posted_at": "2026-12-16T11:41:45Z",
+  "claim": "Don't assume Nvidia prevails without changes first.",
+  "tickers": [
+   "NVDA"
+  ],
+  "sectors": [
+   "semiconductors"
+  ],
+  "direction": "down",
+  "impact": "low",
+  "seen_at": "2026-12-16T13:09:43Z",
+  "scores": {
+   "NVDA": {
+    "entry_day": "2026-12-16",
+    "1d": 1.41,
+    "1d_vs_spy": 0.79,
+    "1d_right": false
+   }
+  }
+ },
+ {
+  "id": "2133325936846319878",
+  "author": "JDVance",
+  "url": "https://x.com/JDVance/status/2133325936846319878",
+  "posted_at": "2026-12-16T22:18:33Z",
+  "claim": "FTC won $1B settlement with Google over Gemini AI, giving parents option to disable features for kids.",
+  "tickers": [
+   "GOOGL"
+  ],
+  "sectors": [
+   "tech",
+   "AI"
+  ],
+  "direction": "down",
+  "impact": "high",
+  "seen_at": "2026-12-16T22:48:39Z",
+  "scores": {
+   "GOOGL": {
+    "entry_day": "2026-12-17",
+    "1d": 3.26,
+    "1d_vs_spy": 1.24,
+    "1d_right": false
+   }
+  }
+ },
+ {
+  "id": "2133304419655819456",
+  "author": "BillAckman",
+  "url": "https://x.com/BillAckman/status/2133304419655819456",
+  "posted_at": "2026-12-16T20:53:03Z",
+  "claim": "All the stocks I know are really cheap.",
+  "tickers": [],
+  "sectors": [
+   "whole market"
+  ],
+  "direction": "up",
+  "impact": "medium",
+  "seen_at": "2026-12-16T22:48:39Z",
+  "scores": {}
+ },
+ {
+  "id": "2133314592168190354",
+  "author": "BillAckman",
+  "url": "https://x.com/BillAckman/status/2133314592168190354",
+  "posted_at": "2026-12-16T21:33:28Z",
+  "claim": "Agrees Uber benefits from robotaxis as most will join its network.",
+  "tickers": [
+   "UBER"
+  ],
+  "sectors": [
+   "tech",
+   "autos"
+  ],
+  "direction": "up",
+  "impact": "medium",
+  "seen_at": "2026-12-16T22:48:39Z",
+  "scores": {
+   "UBER": {
+    "entry_day": "2026-12-17",
+    "1d": 0.28,
+    "1d_vs_spy": -1.74,
+    "1d_right": false
+   }
+  }
+ },
+ {
+  "id": "2135136955079782617",
+  "author": "USTradeRep",
+  "url": "https://x.com/USTradeRep/status/2135136955079782617",
+  "posted_at": "2026-12-21T22:14:53Z",
+  "claim": "Trump\u2019s trade deal with Colombia eliminates all tariffs on US agricultural exports and expands market access.",
+  "tickers": [],
+  "sectors": [
+   "agriculture"
+  ],
+  "direction": "up",
+  "impact": "high",
+  "seen_at": "2026-12-21T22:53:10Z"
+ },
+ {
+  "id": "2135122583066411471",
+  "author": "jimcramer",
+  "url": "https://x.com/jimcramer/status/2135122583066411471",
+  "posted_at": "2026-12-21T21:17:47Z",
+  "claim": "Pajama traders who took Nvidia up to $146 should learn their lesson and not come back tonight.",
+  "tickers": [
+   "NVDA"
+  ],
+  "sectors": [
+   "semiconductors"
+  ],
+  "direction": "mixed",
+  "impact": "low",
+  "seen_at": "2026-12-21T22:53:10Z"
+ }
+]
