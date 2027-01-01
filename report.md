@@ -7,8 +7,8 @@ Every call is written down before the open and scored against the S&P 500 later.
 | Clayton:sheet | 60 (1540 running) | 2 | 66.7% | +0.79% | +0.00 | 1 |
 | Dillon:headlines | 167 (148 running) | 3 | 50.9% | -0.14% | -0.97 | 1 |
 | Dillon:reading | 39 (38 running) | 2 | 43.6% | -0.01% | +0.00 | 1 |
-| Matthew:council | 26 (0 running) | 8 | 61.5% | -0.12% | -0.37 | 1 |
-| Patrick:council | 43 (0 running) | 14 | 55.8% | -0.15% | -0.54 | 1 |
+| Matthew:council | 29 (0 running) | 9 | 62.1% | -0.05% | -0.09 | 1 |
+| Patrick:council | 46 (0 running) | 15 | 56.5% | -0.10% | -0.33 | 1 |
 | Patrick:sheet | 34 (150 running) | 3 | 76.5% | +1.27% | +0.96 | 1 |
 | Quinn:earnings | 2 (0 running) | 2 | 0% | -1.49% | +0.00 | 1 |
 | Quinn:report | 1 (1 running) | 1 | 0% | -3.83% | +0.00 | 1 |
