@@ -1,0 +1,50 @@
+{
+ "FCX": {
+  "setup": "gap_and_go",
+  "text": "gap-and-go: opened +11.5% above the prior close, held the gap into the close on 3.5x normal volume (tested rule: hold 10 sessions)"
+ },
+ "AWK": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "HST": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "KO": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "FRT": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "GL": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "HLT": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "CCEP": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "MAR": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "KIM": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "JNJ": {
+  "setup": null,
+  "text": "no tested setup"
+ },
+ "SPG": {
+  "setup": null,
+  "text": "no tested setup"
+ }
+}

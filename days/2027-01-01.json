@@ -1,0 +1,335 @@
+{
+ "day": "2027-01-01",
+ "ran_at": "2027-01-01T12:54:50+00:00",
+ "settled": [
+  {
+   "ticker": "FRT",
+   "run_id": "FRT-2026-12-30-20261231T130045Z",
+   "trade": false,
+   "outcome": {
+    "ticker": "FRT",
+    "entry_usd": 109.47,
+    "close_usd": 107.6,
+    "return_pct": -1.71,
+    "benchmark_return_pct": -0.892,
+    "excess_return_pct": -0.82,
+    "events_after": [],
+    "open_usd": 108.86,
+    "proposed_trade_pnl_usd": -5.75,
+    "trade_return_pct": -1.16,
+    "date": "2026-12-31"
+   },
+   "scores": {
+    "Clayton": {
+     "actual_direction": "down",
+     "direction_correct": false,
+     "forecast_error_usd": 1.87,
+     "return_error_pct": 1.81,
+     "brier": 0.1936,
+     "vote": "yes",
+     "vote_correct": false
+    },
+    "Patrick": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.1225
+    },
+    "Matthew": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.1936
+    }
+   }
+  },
+  {
+   "ticker": "HST",
+   "run_id": "HST-2026-12-30-20261231T130227Z",
+   "trade": false,
+   "outcome": {
+    "ticker": "HST",
+    "entry_usd": 23.76,
+    "close_usd": 23.49,
+    "return_pct": -1.14,
+    "benchmark_return_pct": -0.892,
+    "excess_return_pct": -0.25,
+    "events_after": [],
+    "open_usd": 23.66,
+    "proposed_trade_pnl_usd": -0.36,
+    "trade_return_pct": -0.72,
+    "date": "2026-12-31"
+   },
+   "scores": {
+    "Clayton": {
+     "actual_direction": "down",
+     "direction_correct": false,
+     "forecast_error_usd": 0.27,
+     "return_error_pct": 1.31,
+     "brier": 0.2304,
+     "vote": "yes",
+     "vote_correct": false
+    },
+    "Patrick": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.2209
+    },
+    "Matthew": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.2304
+    }
+   }
+  },
+  {
+   "ticker": "OKTA",
+   "run_id": "OKTA-2026-12-30-20261231T125856Z",
+   "trade": false,
+   "outcome": {
+    "ticker": "OKTA",
+    "entry_usd": 254.07,
+    "close_usd": 248.6,
+    "return_pct": -2.15,
+    "benchmark_return_pct": -0.892,
+    "excess_return_pct": -1.26,
+    "events_after": [],
+    "open_usd": 254.4,
+    "proposed_trade_pnl_usd": -1.14,
+    "trade_return_pct": -2.28,
+    "date": "2026-12-31"
+   },
+   "scores": {
+    "Clayton": {
+     "actual_direction": "down",
+     "direction_correct": false,
+     "forecast_error_usd": 5.47,
+     "return_error_pct": 2.42,
+     "brier": 0.25,
+     "vote": "yes",
+     "vote_correct": false
+    },
+    "Patrick": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.25
+    },
+    "Matthew": {
+     "vote": "no",
+     "trade_profitable": false,
+     "vote_correct": true,
+     "brier": 0.25
+    }
+   }
+  }
+ ],
+ "decided": [
+  {
+   "ticker": "FCX",
+   "run_id": "FCX-2026-12-31-20270101T125759Z",
+   "as_of": "2026-12-31",
+   "proposal": {
+    "symbol": "FCX",
+    "side": "BUY",
+    "qty": 0.8885,
+    "entry_usd": 56.27,
+    "horizon": "up to 10 sessions (the tested hold)",
+    "why": "gap-and-go: opened +11.5% above the prior close, held the gap into the close on 3.5x normal volume (tested rule: hold 10 sessions)",
+    "stop_loss_pct": 15.0,
+    "hold_days": 10,
+    "setup": "gap_and_go",
+    "limit_slack_pct": 3.0,
+    "approved_by": "vote",
+    "size_usd": 50,
+    "size_why": "$50 risk-sized: voters 46% sure, 2 of 3 yes, stock moves 0.0% a day"
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (35% confident): Only edge is a thin, survivorship-flattered setup stat (+0.26% vs avg stock) with the catalyst unconfirmed and Clayton flat. Too thin to vote; I'd want the gap's cause confirmed first."
+    },
+    "Matthew": {
+     "worth_voting": true,
+     "reason": "Confident enough (58%)."
+    },
+    "Clayton": {
+     "worth_voting": false,
+     "reason": "Sitting out: FCX leans +0.09% (up, p=0.48), target $56.27 (no change), 50% range $54.93 to $57.71; vol 3.66%/day; abstain (0.025 vols, needs 0.05)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "yes",
+     "reason": "Modest yes, about 54%. The tested gap-and-go rule is positive: +1.1% vs the average stock over 782 trades, holding at +1.1% out of sample. The bear slice shows 57% wins and +1.19%/trade, though only +0.26% vs the average stock. The gap held on 3.5x volume. The stop is about 4 daily vols away, and the position is tiny and paper-only. Risks are real: unknown catalyst, flat stats (p=0.48), survivorship bias, no stop-adjusted after-cost test. Matthew and I agree on 53-54%, so this is a thin positive edge that fits the tested rule. Worth placing for practice evidence."
+    },
+    "Matthew": {
+     "vote": "yes",
+     "reason": "A borderline yes: the bear-market setup returned +1.19% per trade with 57% wins across 133 cases, and the broader 10-session relative result held up out of sample. I estimate about a 53% chance of profit. The bear-market relative edge was only +0.26%, however, and results for this entry, stop and costs are unverified. The catalyst is unknown, and a gap through the 15% stop could worsen the loss."
+    },
+    "Clayton": {
+     "vote": "no",
+     "reason": "Stats lean up (+0.09%) but too weakly to make a call."
+    }
+   },
+   "trade_open": true,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.09,
+    "probability": 0.48
+   }
+  },
+  {
+   "ticker": "AWK",
+   "run_id": "AWK-2026-12-31-20270101T125946Z",
+   "as_of": "2026-12-31",
+   "proposal": {
+    "symbol": "AWK",
+    "side": "BUY",
+    "qty": 0.3307,
+    "entry_usd": 151.16,
+    "horizon": "next session close",
+    "why": "research is neutral, so following Clayton's stats (up)",
+    "stop_loss_pct": 5.0,
+    "hold_days": 1,
+    "size_usd": 50.0,
+    "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 46% on average)",
+    "limit_slack_pct": 1.0
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (30% confident): Only edge is a stats lean with p=0.46 that has lost money in backtests; merger approval is incremental, expected and unconfirmed. Too thin to back."
+    },
+    "Matthew": {
+     "worth_voting": false,
+     "reason": "Pass (35% confident): The headline is unconfirmed, no tested setup applies, and the forecast's probability and unchanged target need clarification."
+    },
+    "Clayton": {
+     "worth_voting": true,
+     "reason": "Stats make a call: buy (up, p=46%)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "no",
+     "reason": "I vote no. The only support is Clayton's +0.14% lean, but his own probability is 46%, his target implies no change, and the model did no better than a no-change forecast when tested. Stats-only calls lost 0.15% per trade at a 47% win rate. The merger approval is the sixth, is unverified and is likely priced in. No tested setup fired, and the regime is bear. My low yes rate doesn't make this a fair borderline: the evidence points to negative expectancy, and a smaller starter just loses less. I put the odds at 46%."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "The +0.14% forecast is small before costs and conflicts with the unchanged target; the 46% probability also needs clarification. No tested dip-buy setup fired, and the merger headline lacks independent verification and may be priced in. Stats-only losses weaken the case without proving this trade will lose. Pass, including on a starter; a stop cannot guarantee the loss limit if the price gaps."
+    },
+    "Clayton": {
+     "vote": "yes",
+     "reason": "Stats call it: buy (up +0.14%, p=46%)."
+    }
+   },
+   "trade_open": false,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.14,
+    "probability": 0.46
+   }
+  },
+  {
+   "ticker": "HST",
+   "run_id": "HST-2026-12-31-20270101T130136Z",
+   "as_of": "2026-12-31",
+   "proposal": {
+    "symbol": "HST",
+    "side": "BUY",
+    "qty": 2.1285,
+    "entry_usd": 23.49,
+    "horizon": "next session close",
+    "why": "research is neutral, so following Clayton's stats (up)",
+    "stop_loss_pct": 5.0,
+    "hold_days": 1,
+    "size_usd": 50.0,
+    "size_why": "$50 starter: the vote was close to a coin flip (Patrick and Matthew put the odds at 47% on average)",
+    "limit_slack_pct": 1.0
+   },
+   "gate": {
+    "Patrick": {
+     "worth_voting": false,
+     "reason": "Pass (25% confident): Only a near-zero stats lean (p=0.48, target = no change). No setup, news or research, and the backtest shows stats-only calls lose after costs in this regime."
+    },
+    "Matthew": {
+     "worth_voting": false,
+     "reason": "Pass (35% confident): No tested setup or catalyst, and the forecast's target and probability need clarification. Ask Clayton to reconcile them before relying on the signal."
+    },
+    "Clayton": {
+     "worth_voting": true,
+     "reason": "Stats make a call: buy (up, p=48%)."
+    }
+   },
+   "votes": {
+    "Patrick": {
+     "vote": "no",
+     "reason": "I estimate a 46% chance this makes money, below a coin flip. Clayton's +0.20% lean is noise against 1.4% daily volatility: his p=0.48 and his target equals the entry. Stats-only calls averaged -0.15% after costs with 47% wins in this bear regime, and there is no tested setup, news or catalyst. The oversold bounce is possible but unproven. My low yes rate is a reason to back plausible borderline ideas, not negative-expectancy ones; a smaller losing trade is still a losing trade. Skip it and wait for a tested dip setup."
+    },
+    "Matthew": {
+     "vote": "no",
+     "reason": "A rebound is plausible, but this is not a tested dip setup. The stats-only backtest lost 0.15% per trade after costs, though its applicability to HST is uncertain. Clayton's +0.20% forecast remains unreconciled with the unchanged target and unclear 0.48 probability. The small projected gain may not survive costs, and a stop cannot prevent a larger gap loss. Pass, including on a small starter."
+    },
+    "Clayton": {
+     "vote": "yes",
+     "reason": "Stats call it: buy (up +0.20%, p=48%)."
+    }
+   },
+   "trade_open": false,
+   "clayton": {
+    "direction": "up",
+    "expected_return_pct": 0.2,
+    "probability": 0.48
+   }
+  }
+ ],
+ "report_card": {
+  "Patrick": "I",
+  "Matthew": "I",
+  "Clayton": "I",
+  "Dillon": "D",
+  "Taylor": "I"
+ },
+ "lessons": {
+  "version": 3,
+  "active": {
+   "Cameron": [
+    "In 5 recent rounds where most of what you found was speculation or unvetted accounts, the side it pointed to lost. Say plainly when the conversation is mostly hype, and keep the finding neutral unless a trusted source confirms it."
+   ]
+  },
+  "clayton_z_call": 0.05,
+  "changes": []
+ },
+ "stopped": null,
+ "costs_usd": {
+  "Cameron": 0.0,
+  "Patrick": 0.2546,
+  "Claude_final_calls": 0.1081,
+  "Patrick_reviews_part": 0.0
+ },
+ "claude_total_spent_usd": 5.7997,
+ "matthew_openai": {
+  "completed_calls": 15,
+  "reserved_usd": 0.34238,
+  "total_reserved_usd": 3.496637
+ },
+ "paper_learning": {
+  "Patrick": {
+   "opportunities": 3,
+   "ballots": 3,
+   "backed": 1,
+   "settled_ballots": 3,
+   "correct": 3
+  },
+  "Matthew": {
+   "opportunities": 3,
+   "ballots": 3,
+   "backed": 1,
+   "settled_ballots": 3,
+   "correct": 3
+  }
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "FCX": {
+  "news": false,
+  "headlines": 0,
+  "words": [],
+  "text": "no single-stock headlines since the last close"
+ },
+ "AWK": {
+  "news": true,
+  "headlines": 1,
+  "words": [
+   "approves",
+   "merger"
+  ],
+  "text": "1 headline(s), real news (approves, merger): North Carolina Utilities Commission Approves American Water and Essential Utilities Merger. The North Carolina Utilities Commission has issued an order approvin"
+ },
+ "HST": {
+  "news": false,
+  "headlines": 0,
+  "words": [],
+  "text": "no single-stock headlines since the last close"
+ },
+ "KO": {
+  "news": false,
+  "headlines": 0,
+  "words": [],
+  "text": "no single-stock headlines since the last close"
+ },
+ "FRT": {
+  "news": false,
+  "headlines": 0,
+  "words": [],
+  "text": "no single-stock headlines since the last close"
+ },
+ "GL": {
+  "news": false,
+  "headlines": 0,
+  "words": [],
+  "text": "no single-stock headlines since the last close"
+ },
+ "HLT": {
+  "news": false,
+  "headlines": 0,
+  "words": [],
+  "text": "no single-stock headlines since the last close"
+ },
+ "CCEP": {
+  "news": false,
+  "headlines": 0,
+  "words": [],
+  "text": "no single-stock headlines since the last close"
+ },
+ "MAR": {
+  "news": false,
+  "headlines": 0,
+  "words": [],
+  "text": "no single-stock headlines since the last close"
+ },
+ "KIM": {
+  "news": false,
+  "headlines": 0,
+  "words": [],
+  "text": "no single-stock headlines since the last close"
+ },
+ "JNJ": {
+  "news": false,
+  "headlines": 0,
+  "words": [],
+  "text": "no single-stock headlines since the last close"
+ },
+ "SPG": {
+  "news": false,
+  "headlines": 0,
+  "words": [],
+  "text": "no single-stock headlines since the last close"
+ }
+}
