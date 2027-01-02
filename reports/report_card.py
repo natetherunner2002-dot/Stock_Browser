@@ -373,6 +373,10 @@ def grade_manager(ev, by_round, actual):
     bt_ids = {e["id"] for e in trades if backtest(e)}
     trades = [e for e in trades if e["id"] not in bt_ids]
     closed = list({e["id"]: e for e in trades if e.get("status") in ("win", "loss")}.values())  # last close per trade
+    # One decision can close twice: the simulated round ("<round>-trade") and its Alpaca paper
+    # order ("<round>-alpaca-paper"). Count it once, the paper result when the order filled.
+    paper_rounds = {e["id"][: -len("-alpaca-paper")] for e in closed if e["id"].endswith("-alpaca-paper")}
+    closed = [e for e in closed if not (e["id"].endswith("-trade") and e["id"][: -len("-trade")] in paper_rounds)]
     opened = {e["id"]: e for e in trades if e.get("status") == "open"}
     m, notes = {}, []
     if closed:
