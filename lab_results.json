@@ -1,0 +1,822 @@
+[
+ {
+  "name": "gap-and-go (any big gap held on heavy volume)",
+  "family": "price",
+  "rules": {
+   "slots": 20,
+   "hold": 10
+  },
+  "dev": {
+   "name": "gap-and-go (any big gap held on heavy volume)",
+   "start": "2022-10-14",
+   "end": "2025-04-10",
+   "trades": 426,
+   "win_rate": 58.68544600938967,
+   "avg_net_pct": 2.1143933265638166,
+   "t_stat": 4.709092192930238,
+   "excess_pct_avg": 1.118354190990397,
+   "excess_t": 2.7141552559039908,
+   "final_equity": 18512.87,
+   "spy_equity": 17687.14,
+   "excess_pct": 4.67,
+   "max_dd_pct": 8.16,
+   "spy_max_dd_pct": 18.75,
+   "cagr_pct": 19.14,
+   "exposure_pct": 94.1,
+   "passed": true,
+   "why": []
+  },
+  "dev_luck": {
+   "signal": 18512.87,
+   "twin_median": 14684.27,
+   "beat_share": 1.0
+  },
+  "holdout": {
+   "name": "gap-and-go (any big gap held on heavy volume)",
+   "start": "2025-04-11",
+   "end": "2026-12-07",
+   "trades": 293,
+   "win_rate": 51.19453924914675,
+   "avg_net_pct": 1.3288023101982915,
+   "t_stat": 2.351717505939831,
+   "excess_pct_avg": 0.9525955004227175,
+   "excess_t": 1.7272571870546702,
+   "final_equity": 14460.8,
+   "spy_equity": 16812.82,
+   "excess_pct": -13.99,
+   "max_dd_pct": 6.66,
+   "spy_max_dd_pct": 11.46,
+   "cagr_pct": 11.96,
+   "exposure_pct": 93.5,
+   "passed": false,
+   "why": [
+    "did not beat SPY"
+   ]
+  },
+  "holdout_luck": {
+   "signal": 14460.8,
+   "twin_median": 12234.24,
+   "beat_share": 1.0
+  },
+  "passes_bar": false
+ },
+ {
+  "name": "gap-and-go + 12-month momentum above 0 (combo study 2026-12-08)",
+  "family": "price",
+  "rules": {
+   "slots": 10,
+   "hold": 10
+  },
+  "dev": {
+   "name": "gap-and-go + 12-month momentum above 0 (combo study 2026-12-08)",
+   "start": "2022-10-14",
+   "end": "2025-04-10",
+   "trades": 231,
+   "win_rate": 61.904761904761905,
+   "avg_net_pct": 2.723096973705423,
+   "t_stat": 4.016318184450558,
+   "excess_pct_avg": 1.7072926579719085,
+   "excess_t": 2.7245568135391967,
+   "final_equity": 21787.44,
+   "spy_equity": 17687.14,
+   "excess_pct": 23.18,
+   "max_dd_pct": 9.28,
+   "spy_max_dd_pct": 18.75,
+   "cagr_pct": 27.23,
+   "exposure_pct": 82.4,
+   "passed": true,
+   "why": []
+  },
+  "dev_luck": {
+   "signal": 21787.44,
+   "twin_median": 14639.325,
+   "beat_share": 1.0
+  },
+  "holdout": {
+   "name": "gap-and-go + 12-month momentum above 0 (combo study 2026-12-08)",
+   "start": "2025-04-11",
+   "end": "2026-12-07",
+   "trades": 158,
+   "win_rate": 56.32911392405063,
+   "avg_net_pct": 1.6372610525742877,
+   "t_stat": 2.173547089532351,
+   "excess_pct_avg": 1.150155149520063,
+   "excess_t": 1.5652318139307393,
+   "final_equity": 15363.08,
+   "spy_equity": 16812.82,
+   "excess_pct": -8.62,
+   "max_dd_pct": 10.47,
+   "spy_max_dd_pct": 11.46,
+   "cagr_pct": 16.14,
+   "exposure_pct": 83.9,
+   "passed": false,
+   "why": [
+    "did not beat SPY",
+    "drawdown 10.5% (limit 10%)"
+   ]
+  },
+  "holdout_luck": {
+   "signal": 15363.08,
+   "twin_median": 12582.035,
+   "beat_share": 1.0
+  },
+  "passes_bar": false
+ },
+ {
+  "name": "short-term reversal (5-day losers)",
+  "family": "price",
+  "rules": {
+   "slots": 10,
+   "hold": 5
+  },
+  "dev": {
+   "name": "short-term reversal (5-day losers)",
+   "start": "2022-10-14",
+   "end": "2025-04-10",
+   "trades": 1250,
+   "win_rate": 51.92,
+   "avg_net_pct": 0.3742447549822274,
+   "t_stat": 2.582544421441823,
+   "excess_pct_avg": 0.05205512273594465,
+   "excess_t": 0.3999966731275966,
+   "final_equity": 18165.68,
+   "spy_equity": 17687.14,
+   "excess_pct": 2.71,
+   "max_dd_pct": 22.52,
+   "spy_max_dd_pct": 18.75,
+   "cagr_pct": 18.23,
+   "exposure_pct": 79.8,
+   "passed": false,
+   "why": [
+    "drawdown 22.5% (limit 10%)"
+   ]
+  },
+  "dev_luck": {
+   "signal": 18165.68,
+   "twin_median": 15010.27,
+   "beat_share": 1.0
+  },
+  "holdout": {
+   "name": "short-term reversal (5-day losers)",
+   "start": "2025-04-11",
+   "end": "2026-12-07",
+   "trades": 840,
+   "win_rate": 52.38095238095239,
+   "avg_net_pct": 0.48774636815095135,
+   "t_stat": 2.543107955899717,
+   "excess_pct_avg": 0.02758973807045586,
+   "excess_t": 0.15428988082734546,
+   "final_equity": 17204.93,
+   "spy_equity": 16812.82,
+   "excess_pct": 2.33,
+   "max_dd_pct": 18.67,
+   "spy_max_dd_pct": 11.46,
+   "cagr_pct": 24.39,
+   "exposure_pct": 79.8,
+   "passed": false,
+   "why": [
+    "drawdown 18.7% (limit 10%)"
+   ]
+  },
+  "holdout_luck": {
+   "signal": 17204.93,
+   "twin_median": 15876.255000000001,
+   "beat_share": 0.85
+  },
+  "passes_bar": false
+ },
+ {
+  "name": "12-1 momentum (monthly top 10)",
+  "family": "price",
+  "rules": {
+   "slots": 10,
+   "hold": 21
+  },
+  "dev": {
+   "name": "12-1 momentum (monthly top 10)",
+   "start": "2022-10-14",
+   "end": "2025-04-10",
+   "trades": 260,
+   "win_rate": 60.76923076923077,
+   "avg_net_pct": 5.328742185911077,
+   "t_stat": 4.499485213322754,
+   "excess_pct_avg": 3.880565631640234,
+   "excess_t": 3.439375907464847,
+   "final_equity": 40028.17,
+   "spy_equity": 17687.14,
+   "excess_pct": 126.31,
+   "max_dd_pct": 35.09,
+   "spy_max_dd_pct": 18.75,
+   "cagr_pct": 62.66,
+   "exposure_pct": 83.3,
+   "passed": false,
+   "why": [
+    "drawdown 35.1% (limit 10%)"
+   ]
+  },
+  "dev_luck": {
+   "signal": 40028.17,
+   "twin_median": 16491.23,
+   "beat_share": 1.0
+  },
+  "holdout": {
+   "name": "12-1 momentum (monthly top 10)",
+   "start": "2025-04-11",
+   "end": "2026-12-07",
+   "trades": 170,
+   "win_rate": 55.294117647058826,
+   "avg_net_pct": 2.1278551655086657,
+   "t_stat": 1.229153057126571,
+   "excess_pct_avg": 1.184630378299006,
+   "excess_t": 0.6968880392111608,
+   "final_equity": 13870.04,
+   "spy_equity": 16812.82,
+   "excess_pct": -17.5,
+   "max_dd_pct": 58.92,
+   "spy_max_dd_pct": 11.46,
+   "cagr_pct": 9.17,
+   "exposure_pct": 81.7,
+   "passed": false,
+   "why": [
+    "did not beat SPY",
+    "drawdown 58.9% (limit 10%)"
+   ]
+  },
+  "holdout_luck": {
+   "signal": 13870.04,
+   "twin_median": 14200.154999999999,
+   "beat_share": 0.45
+  },
+  "passes_bar": false
+ },
+ {
+  "name": "52-week-high breakout",
+  "family": "price",
+  "rules": {
+   "slots": 10,
+   "hold": 20
+  },
+  "dev": {
+   "name": "52-week-high breakout",
+   "start": "2022-10-14",
+   "end": "2025-04-10",
+   "trades": 275,
+   "win_rate": 54.18181818181819,
+   "avg_net_pct": 0.9913259591792294,
+   "t_stat": 1.5582065653931907,
+   "excess_pct_avg": -0.06527483387351977,
+   "excess_t": -0.11362174432669697,
+   "final_equity": 14943.19,
+   "spy_equity": 17687.14,
+   "excess_pct": -15.51,
+   "max_dd_pct": 23.52,
+   "spy_max_dd_pct": 18.75,
+   "cagr_pct": 9.26,
+   "exposure_pct": 92.0,
+   "passed": false,
+   "why": [
+    "did not beat SPY",
+    "drawdown 23.5% (limit 10%)"
+   ]
+  },
+  "dev_luck": {
+   "signal": 14943.19,
+   "twin_median": 15069.07,
+   "beat_share": 0.45
+  },
+  "holdout": {
+   "name": "52-week-high breakout",
+   "start": "2025-04-11",
+   "end": "2026-12-07",
+   "trades": 183,
+   "win_rate": 58.46994535519126,
+   "avg_net_pct": 3.9417127504467353,
+   "t_stat": 3.217259034126071,
+   "excess_pct_avg": 2.5169166628029798,
+   "excess_t": 2.086564820199287,
+   "final_equity": 23613.59,
+   "spy_equity": 16812.82,
+   "excess_pct": 40.45,
+   "max_dd_pct": 15.44,
+   "spy_max_dd_pct": 11.46,
+   "cagr_pct": 50.69,
+   "exposure_pct": 95.0,
+   "passed": false,
+   "why": [
+    "drawdown 15.4% (limit 10%)"
+   ]
+  },
+  "holdout_luck": {
+   "signal": 23613.59,
+   "twin_median": 14907.525,
+   "beat_share": 1.0
+  },
+  "passes_bar": false
+ },
+ {
+  "name": "earnings beat (EPS + sales) and the stock agreed",
+  "family": "earnings",
+  "rules": {
+   "slots": 20,
+   "hold": 20
+  },
+  "dev": {
+   "name": "earnings beat (EPS + sales) and the stock agreed",
+   "start": "2026-04-29",
+   "end": "2026-09-09",
+   "trades": 53,
+   "win_rate": 43.39622641509434,
+   "avg_net_pct": 2.396364198290046,
+   "t_stat": 1.342900869083261,
+   "excess_pct_avg": -0.03594537136051996,
+   "excess_t": -0.02055636419247617,
+   "final_equity": 12754.62,
+   "spy_equity": 12894.12,
+   "excess_pct": -1.08,
+   "max_dd_pct": 4.18,
+   "spy_max_dd_pct": 4.49,
+   "cagr_pct": 18.18,
+   "exposure_pct": 97.8,
+   "passed": false,
+   "why": [
+    "did not beat SPY"
+   ]
+  },
+  "dev_luck": {
+   "signal": 12754.62,
+   "twin_median": 12658.355,
+   "beat_share": 0.5
+  },
+  "holdout": {
+   "name": "earnings beat (EPS + sales) and the stock agreed",
+   "start": "2026-09-10",
+   "end": "2026-12-07",
+   "trades": 28,
+   "win_rate": 42.857142857142854,
+   "avg_net_pct": -2.1084724342195487,
+   "t_stat": -1.442322231732556,
+   "excess_pct_avg": -1.6915539375418063,
+   "excess_t": -1.170221905267774,
+   "final_equity": 11662.95,
+   "spy_equity": 11438.68,
+   "excess_pct": 1.96,
+   "max_dd_pct": 6.92,
+   "spy_max_dd_pct": 11.46,
+   "cagr_pct": -10.93,
+   "exposure_pct": 75.8,
+   "passed": false,
+   "why": [
+    "only 28 trades (need 50)"
+   ]
+  },
+  "holdout_luck": {
+   "signal": 11662.95,
+   "twin_median": 11888.915,
+   "beat_share": 0.25
+  },
+  "passes_bar": false
+ },
+ {
+  "name": "earnings miss (EPS + sales), short",
+  "family": "earnings",
+  "rules": {
+   "slots": 20,
+   "hold": 10
+  },
+  "dev": {
+   "name": "earnings miss (EPS + sales), short",
+   "start": "2026-04-29",
+   "end": "2026-09-09",
+   "trades": 7,
+   "win_rate": 28.57142857142857,
+   "avg_net_pct": 0.44853388539074884,
+   "t_stat": 0.14694000941738375,
+   "excess_pct_avg": 2.2418999297165385,
+   "excess_t": 0.8404315707124221,
+   "final_equity": 12018.17,
+   "spy_equity": 12894.12,
+   "excess_pct": -6.79,
+   "max_dd_pct": 1.12,
+   "spy_max_dd_pct": 4.49,
+   "cagr_pct": 0.42,
+   "exposure_pct": 40.2,
+   "passed": false,
+   "why": [
+    "only 7 trades (need 50)",
+    "did not beat SPY"
+   ]
+  },
+  "dev_luck": {
+   "signal": 12018.17,
+   "twin_median": 11909.465,
+   "beat_share": 0.8
+  },
+  "holdout": {
+   "name": "earnings miss (EPS + sales), short",
+   "start": "2026-09-10",
+   "end": "2026-12-07",
+   "trades": 1,
+   "win_rate": 100.0,
+   "avg_net_pct": 10.494597017274318,
+   "t_stat": 0.0,
+   "excess_pct_avg": 6.642808974869826,
+   "excess_t": 0.0,
+   "final_equity": 12062.97,
+   "spy_equity": 11438.68,
+   "excess_pct": 5.46,
+   "max_dd_pct": 0.32,
+   "spy_max_dd_pct": 11.46,
+   "cagr_pct": 2.15,
+   "exposure_pct": 14.5,
+   "passed": false,
+   "why": [
+    "only 1 trades (need 50)"
+   ]
+  },
+  "holdout_luck": {
+   "signal": 12062.97,
+   "twin_median": 12028.855,
+   "beat_share": 0.8
+  },
+  "passes_bar": false
+ },
+ {
+  "name": "post-earnings drift (big move vs market, both sides)",
+  "family": "earnings",
+  "rules": {
+   "slots": 20,
+   "hold": 20
+  },
+  "dev": {
+   "name": "post-earnings drift (big move vs market, both sides)",
+   "start": "2026-04-29",
+   "end": "2026-09-09",
+   "trades": 88,
+   "win_rate": 52.27272727272727,
+   "avg_net_pct": 0.45556047759018,
+   "t_stat": 0.44172484764467684,
+   "excess_pct_avg": -0.05104102351062883,
+   "excess_t": -0.0510714108034129,
+   "final_equity": 12201.37,
+   "spy_equity": 12894.12,
+   "excess_pct": -5.37,
+   "max_dd_pct": 5.69,
+   "spy_max_dd_pct": 4.49,
+   "cagr_pct": 4.66,
+   "exposure_pct": 96.7,
+   "passed": false,
+   "why": [
+    "did not beat SPY"
+   ]
+  },
+  "dev_luck": {
+   "signal": 12201.37,
+   "twin_median": 12225.86,
+   "beat_share": 0.5
+  },
+  "holdout": {
+   "name": "post-earnings drift (big move vs market, both sides)",
+   "start": "2026-09-10",
+   "end": "2026-12-07",
+   "trades": 55,
+   "win_rate": 45.45454545454545,
+   "avg_net_pct": 0.21965578388741053,
+   "t_stat": 0.1852930468784113,
+   "excess_pct_avg": 0.5297718303414901,
+   "excess_t": 0.45513627376583127,
+   "final_equity": 12086.7,
+   "spy_equity": 11438.68,
+   "excess_pct": 5.67,
+   "max_dd_pct": 3.15,
+   "spy_max_dd_pct": 11.46,
+   "cagr_pct": 2.97,
+   "exposure_pct": 90.3,
+   "passed": true,
+   "why": []
+  },
+  "holdout_luck": {
+   "signal": 12086.7,
+   "twin_median": 12103.56,
+   "beat_share": 0.5
+  },
+  "passes_bar": false
+ },
+ {
+  "name": "earnings gap continuation",
+  "family": "earnings",
+  "rules": {
+   "slots": 20,
+   "hold": 10
+  },
+  "dev": {
+   "name": "earnings gap continuation",
+   "start": "2026-04-29",
+   "end": "2026-09-09",
+   "trades": 70,
+   "win_rate": 54.285714285714285,
+   "avg_net_pct": 0.2261663472344816,
+   "t_stat": 0.2826323745340015,
+   "excess_pct_avg": -0.6641648327860529,
+   "excess_t": -0.8150561118546915,
+   "final_equity": 12090.4,
+   "spy_equity": 12894.12,
+   "excess_pct": -6.23,
+   "max_dd_pct": 5.13,
+   "spy_max_dd_pct": 4.49,
+   "cagr_pct": 2.08,
+   "exposure_pct": 89.1,
+   "passed": false,
+   "why": [
+    "did not beat SPY"
+   ]
+  },
+  "dev_luck": {
+   "signal": 12090.4,
+   "twin_median": 12282.59,
+   "beat_share": 0.35
+  },
+  "holdout": {
+   "name": "earnings gap continuation",
+   "start": "2026-09-10",
+   "end": "2026-12-07",
+   "trades": 31,
+   "win_rate": 45.16129032258064,
+   "avg_net_pct": -0.8985505531718587,
+   "t_stat": -0.8285938039337108,
+   "excess_pct_avg": -0.5347936542408634,
+   "excess_t": -0.520663847434817,
+   "final_equity": 11859.96,
+   "spy_equity": 11438.68,
+   "excess_pct": 3.68,
+   "max_dd_pct": 3.79,
+   "spy_max_dd_pct": 11.46,
+   "cagr_pct": -4.66,
+   "exposure_pct": 66.1,
+   "passed": false,
+   "why": [
+    "only 31 trades (need 50)"
+   ]
+  },
+  "holdout_luck": {
+   "signal": 11859.96,
+   "twin_median": 11898.075,
+   "beat_share": 0.35
+  },
+  "passes_bar": false
+ },
+ {
+  "name": "analyst upgrade, stock agreed",
+  "family": "news",
+  "rules": {
+   "slots": 20,
+   "hold": 10
+  },
+  "dev": {
+   "name": "analyst upgrade, stock agreed",
+   "start": "2026-04-29",
+   "end": "2026-09-09",
+   "trades": 183,
+   "win_rate": 50.27322404371585,
+   "avg_net_pct": 0.9350929019880002,
+   "t_stat": 1.0622468362694613,
+   "excess_pct_avg": 0.13395504917444248,
+   "excess_t": 0.155879888205203,
+   "final_equity": 12932.07,
+   "spy_equity": 12894.12,
+   "excess_pct": 0.29,
+   "max_dd_pct": 10.49,
+   "spy_max_dd_pct": 4.49,
+   "cagr_pct": 22.74,
+   "exposure_pct": 97.8,
+   "passed": false,
+   "why": [
+    "drawdown 10.5% (limit 10%)"
+   ]
+  },
+  "dev_luck": {
+   "signal": 12932.07,
+   "twin_median": 12725.77,
+   "beat_share": 0.55
+  },
+  "holdout": {
+   "name": "analyst upgrade, stock agreed",
+   "start": "2026-09-10",
+   "end": "2026-12-07",
+   "trades": 127,
+   "win_rate": 48.818897637795274,
+   "avg_net_pct": -0.37167640514056116,
+   "t_stat": -0.5585036520949321,
+   "excess_pct_avg": -0.7433868836765863,
+   "excess_t": -1.1862274773710921,
+   "final_equity": 11726.89,
+   "spy_equity": 11438.68,
+   "excess_pct": 2.52,
+   "max_dd_pct": 11.31,
+   "spy_max_dd_pct": 11.46,
+   "cagr_pct": -8.93,
+   "exposure_pct": 98.4,
+   "passed": false,
+   "why": [
+    "drawdown 11.3% (limit 10%)"
+   ]
+  },
+  "holdout_luck": {
+   "signal": 11726.89,
+   "twin_median": 12232.86,
+   "beat_share": 0.15
+  },
+  "passes_bar": false
+ },
+ {
+  "name": "analyst downgrade, stock agreed (short)",
+  "family": "news",
+  "rules": {
+   "slots": 20,
+   "hold": 10
+  },
+  "dev": {
+   "name": "analyst downgrade, stock agreed (short)",
+   "start": "2026-04-29",
+   "end": "2026-09-09",
+   "trades": 168,
+   "win_rate": 42.857142857142854,
+   "avg_net_pct": -1.283455718249775,
+   "t_stat": -2.2644810642543347,
+   "excess_pct_avg": -0.7151556781247327,
+   "excess_t": -1.3138368295036236,
+   "final_equity": 10756.49,
+   "spy_equity": 12894.12,
+   "excess_pct": -16.58,
+   "max_dd_pct": 12.54,
+   "spy_max_dd_pct": 4.49,
+   "cagr_pct": -25.89,
+   "exposure_pct": 97.8,
+   "passed": false,
+   "why": [
+    "did not beat SPY",
+    "drawdown 12.5% (limit 10%)"
+   ]
+  },
+  "dev_luck": {
+   "signal": 10756.49,
+   "twin_median": 11281.355,
+   "beat_share": 0.2
+  },
+  "holdout": {
+   "name": "analyst downgrade, stock agreed (short)",
+   "start": "2026-09-10",
+   "end": "2026-12-07",
+   "trades": 120,
+   "win_rate": 36.666666666666664,
+   "avg_net_pct": -2.7273666923636353,
+   "t_stat": -3.264987251914556,
+   "excess_pct_avg": -2.678868147779009,
+   "excess_t": -3.3451174512837323,
+   "final_equity": 10161.81,
+   "spy_equity": 11438.68,
+   "excess_pct": -11.16,
+   "max_dd_pct": 16.09,
+   "spy_max_dd_pct": 11.46,
+   "cagr_pct": -49.13,
+   "exposure_pct": 98.4,
+   "passed": false,
+   "why": [
+    "did not beat SPY",
+    "drawdown 16.1% (limit 10%)"
+   ]
+  },
+  "holdout_luck": {
+   "signal": 10161.81,
+   "twin_median": 11800.235,
+   "beat_share": 0.0
+  },
+  "passes_bar": false
+ },
+ {
+  "name": "guidance raised, stock agreed",
+  "family": "news",
+  "rules": {
+   "slots": 20,
+   "hold": 20
+  },
+  "dev": {
+   "name": "guidance raised, stock agreed",
+   "start": "2026-04-29",
+   "end": "2026-09-09",
+   "trades": 60,
+   "win_rate": 45.0,
+   "avg_net_pct": 0.38739413503915376,
+   "t_stat": 0.3205851451344163,
+   "excess_pct_avg": -1.9935420399949255,
+   "excess_t": -1.6663123703747305,
+   "final_equity": 12133.42,
+   "spy_equity": 12894.12,
+   "excess_pct": -5.9,
+   "max_dd_pct": 3.84,
+   "spy_max_dd_pct": 4.49,
+   "cagr_pct": 3.08,
+   "exposure_pct": 97.8,
+   "passed": false,
+   "why": [
+    "did not beat SPY"
+   ]
+  },
+  "dev_luck": {
+   "signal": 12133.42,
+   "twin_median": 12743.654999999999,
+   "beat_share": 0.1
+  },
+  "holdout": {
+   "name": "guidance raised, stock agreed",
+   "start": "2026-09-10",
+   "end": "2026-12-07",
+   "trades": 31,
+   "win_rate": 51.61290322580645,
+   "avg_net_pct": -1.4312260867833928,
+   "t_stat": -0.8019252610872323,
+   "excess_pct_avg": -0.9632031801934458,
+   "excess_t": -0.5119885961761762,
+   "final_equity": 11732.78,
+   "spy_equity": 11438.68,
+   "excess_pct": 2.57,
+   "max_dd_pct": 6.04,
+   "spy_max_dd_pct": 11.46,
+   "cagr_pct": -8.75,
+   "exposure_pct": 75.8,
+   "passed": false,
+   "why": [
+    "only 31 trades (need 50)"
+   ]
+  },
+  "holdout_luck": {
+   "signal": 11732.78,
+   "twin_median": 11954.515,
+   "beat_share": 0.25
+  },
+  "passes_bar": false
+ },
+ {
+  "name": "guidance cut, stock agreed (short)",
+  "family": "news",
+  "rules": {
+   "slots": 20,
+   "hold": 10
+  },
+  "dev": {
+   "name": "guidance cut, stock agreed (short)",
+   "start": "2026-04-29",
+   "end": "2026-09-09",
+   "trades": 16,
+   "win_rate": 50.0,
+   "avg_net_pct": 0.6615664928179759,
+   "t_stat": 0.37653075438389716,
+   "excess_pct_avg": 1.398106286113609,
+   "excess_t": 0.8835127892139202,
+   "final_equity": 12062.38,
+   "spy_equity": 12894.12,
+   "excess_pct": -6.45,
+   "max_dd_pct": 1.75,
+   "spy_max_dd_pct": 4.49,
+   "cagr_pct": 1.43,
+   "exposure_pct": 63.0,
+   "passed": false,
+   "why": [
+    "only 16 trades (need 50)",
+    "did not beat SPY"
+   ]
+  },
+  "dev_luck": {
+   "signal": 12062.38,
+   "twin_median": 11920.96,
+   "beat_share": 0.85
+  },
+  "holdout": {
+   "name": "guidance cut, stock agreed (short)",
+   "start": "2026-09-10",
+   "end": "2026-12-07",
+   "trades": 4,
+   "win_rate": 75.0,
+   "avg_net_pct": 2.287356917687922,
+   "t_stat": 0.5575557542713389,
+   "excess_pct_avg": 0.5890913016291772,
+   "excess_t": 0.20536668413175252,
+   "final_equity": 12054.4,
+   "spy_equity": 11438.68,
+   "excess_pct": 5.38,
+   "max_dd_pct": 0.65,
+   "spy_max_dd_pct": 11.46,
+   "cagr_pct": 1.86,
+   "exposure_pct": 24.2,
+   "passed": false,
+   "why": [
+    "only 4 trades (need 50)"
+   ]
+  },
+  "holdout_luck": {
+   "signal": 12054.4,
+   "twin_median": 11997.67,
+   "beat_share": 0.7
+  },
+  "passes_bar": false
+ }
+]
