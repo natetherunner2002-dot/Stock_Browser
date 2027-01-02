@@ -84,22 +84,22 @@
   },
   "Taylor": {
    "grade": "C",
-   "score": 77.2,
+   "score": 70.9,
    "weakest": [
     {
      "metric": "win_rate",
-     "value": "7/15 trades won",
-     "score": 55.0
+     "value": "3/9 trades won",
+     "score": 35.0
     },
     {
      "metric": "pnl",
-     "value": "$-2.16 on $699.82 put in (-0.31%)",
-     "score": 66.9
+     "value": "$-2.73 on $399.91 put in (-0.68%)",
+     "score": 63.2
     }
    ],
    "advice": [
-    "7/15 trades won. Win rate needs more closed trades before it means much; stick to tested setups and the risk rules.",
-    "$-2.16 on $699.82 put in (-0.31%). Keep losers small with the stop and let tested setups run their tested holding period."
+    "3/9 trades won. Win rate needs more closed trades before it means much; stick to tested setups and the risk rules.",
+    "$-2.73 on $399.91 put in (-0.68%). Keep losers small with the stop and let tested setups run their tested holding period."
    ]
   }
  }
